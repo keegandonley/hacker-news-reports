@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, November 30, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 3,373 Points &middot; 1,991 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, November 30, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Hardware Desk &middot; The Lead</span><b>A clean-room Rust kernel driver for Nvidia GPUs takes the front page at 719 points &mdash; drop-in, lock-free, and three days old</b>
+    QuixiAI&rsquo;s nvdriver claims the proprietary driver&rsquo;s job with unmodified CUDA, PyTorch and NCCL, posts +26.8% memory bandwidth over it on eight V100s, and strips the closed driver&rsquo;s artificial locks. The thread argues over what &ldquo;clean-room&rdquo; means. 719 points, 378 comments.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Cryptanalysis &middot; Most-Discussed</span><b>The Anthropic cryptanalysis paper gets a title &mdash; guessed out of a commitment hash by two AI models</b>
+    &ldquo;Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings.&rdquo; A cryptographer briefed on the result hashed the title to commit to it; a reader used Gemini and Fable to guess it back out. 400 points, 525 comments &mdash; the day&rsquo;s biggest thread.</div>
+  <div class="cell"><span class="tag">AI Policy Desk</span><b>Anthropic&rsquo;s CEO publishes five principles for frontier AI legislation &mdash; including a 60-to-90-day &ldquo;control rod&rdquo; on recursive self-improvement</b>
+    Dario Amodei&rsquo;s &ldquo;We Must Pace the Frontier, Part 2&rdquo; argues against pausing AI while calling for speed limits: risk assessments per training run, third-party audits with blocking power, embedded evaluators, and capability gates. 254 points, 471 comments.</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Obituary</span><b>Philip Emanuel Weidmann, developer of Heretic, found dead &mdash; days after a public farewell</b>
+    The 44,095-star project&rsquo;s author posted &ldquo;Farewell&rdquo; on November 28; readers called the message, in hindsight, a public goodbye that no one acted on. 238 points, 78 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Hardware Desk &middot; The Lead</div>
+    <h2 class="headline">A clean-room Rust driver claims Nvidia&rsquo;s kernel seat &mdash; drop-in, three days old, and free of the locks, at 719 points</h2>
+    <h3 class="deck">QuixiAI&rsquo;s nvdriver runs unmodified CUDA, PyTorch and llama.cpp, lifts V100 memory bandwidth 26.8% over the proprietary driver &mdash; and its own README lists what is verified on real silicon and what is not</h3>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 719 pts</b> &middot; 378 cmts</span></div>
+    <figure>
+      <img src="images/nvdriver.png" alt="The nvdriver repository card on GitHub">
+      <figcaption>The repository card for QuixiAI/nvdriver, created November 27. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">SANTA CLARA, CALIFORNIA &mdash; The afternoon paper is led by a repository three days old that claims the one job Nvidia has never opened: nvdriver, a &ldquo;clean-room, open-source&rdquo; Rust Linux kernel driver for Nvidia GPUs, built as a &ldquo;drop-in replacement for NVIDIA&rsquo;s proprietary kernel driver.&rdquo; Its selling point is stated up front: it works out of the box with unmodified Nvidia userspace &mdash; CUDA, PyTorch, cuDNN, NCCL, llama.cpp, nvidia-smi, NVENC and NVDEC &mdash; and with the stock companion modules, while declining to reproduce what the README calls &ldquo;the artificial software locks NVIDIA ships in its closed driver.&rdquo; The unlocked list is long: peer-to-peer over PCIe and BAR1 across consumer and datacenter cards, Resizable BAR1 on by default, GPUDirect RDMA, unrestricted NVENC sessions, and no vGPU, hypervisor or cloud-provider allowlists.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The performance claims are specific. On eight Tesla V100-SXM2-32GB cards, nvdriver raises GV100&rsquo;s HBM2 memory clock from the stock 877.5&thinsp;MHz cap to 1107&thinsp;MHz &mdash; the V100S factory spec, +26.2% memory bandwidth &mdash; and measures a PyTorch STREAM Triad of 1,041.72&thinsp;GB/s per card against the proprietary driver 580.178.04&rsquo;s 821.85 (+26.8%), FP16 tensor GEMM at 107.17 vs 97.69&thinsp;TFLOPS, and llama.cpp prompt evaluation at 34,884 vs 31,067 tokens per second, with an eight-GPU NCCL AllReduce at 59.71&thinsp;GB/s bus bandwidth and zero error. The parity claims are just as enumerated: 73 of 73 Linux UVM ioctls, 2,096 of 2,096 RM controls dispatched, 899 passing Rust unit and oracle tests, and a &ldquo;10/10&rdquo; kernel ABI audit &mdash; zero GOT relocations, zero SIMD, every stack frame at most 1,024 bytes.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread did the diligence the launch notes invite. Eric Hartford of QuixiAI, the driver&rsquo;s author, posted to answer questions; one reader asked the obvious one &mdash; &ldquo;how can you claim your code is a clean-room re-implementation when you&rsquo;re using LLMs?&rdquo; Another pointed at Nvidia&rsquo;s own open kernel modules and asked what is actually new: &ldquo;I thought the remaining proprietary bits were the userland part, not the kernel driver?&rdquo; A former AMD driver developer was the most concrete: the chips carry &ldquo;myriad details&hellip; micro cache enables, chicken bits, N-1 toggles, memory access radices&rdquo; set once and &ldquo;clearly not documented anywhere outside HQ.&rdquo; The README&rsquo;s own Known Limitations box draws the line: only Volta is verified on physical silicon; Maxwell through Blackwell and Rubin are &ldquo;verified offline,&rdquo; &ldquo;awaiting physical silicon test.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50698903">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Weight-Space Programming</div>
+    <h2 class="headline">An LLM writes a language model&rsquo;s initial weights &mdash; as code: 97% of stored bytes, no gradient step</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 444 pts</b> &middot; 145 cmts</span></div>
+    <figure>
+      <img src="images/weights.png" alt="Diagram from the weights-as-code paper: an LLM writes a program that compiles a corpus into frozen sparse tables">
+      <figcaption>The paper&rsquo;s front figure: a program P compiles corpus D into frozen tables T; only the network trains. <span class="cr">weights-as-code.pages.dev</span></figcaption>
+    </figure>
+    <p class="first">Weight-space programming &mdash; a frontier LLM reading and writing a neural network&rsquo;s weights directly, without gradient descent &mdash; has so far managed small networks or sparse edits of existing models. A new paper goes further: have an LLM write the compiler that builds a language model&rsquo;s initial weights. The compiler turns 31.8 billion tokens of corpus statistics into a 7.96&thinsp;GiB bank of sparse tables &mdash; more than 97% of the model&rsquo;s stored bytes, &ldquo;without a single gradient step.&rdquo; Gradient descent then trains only a 103M-parameter network on top of the frozen tables, and an external edit layer adds new facts after pretraining with no training at all.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The numbers: trained on 10B tokens on a single GPU, the table model reaches word-level perplexity of 46.4 on held-out FineWeb-Edu text against 52.1 for a parameter-matched model without tables &mdash; 11% lower, comparable to making the network 1.5 times larger under standard scaling laws &mdash; plus 1.2 points on mean zero-shot accuracy across ten tasks. Over 10,000 sequential WikiBigEdit fact edits, the edit layer answers 99.9% of edited questions and 97.4% of their paraphrases, leaves 98.2% of unrelated answers unchanged, moves perplexity by 0.003%, and costs 12 milliseconds per fact; fine-tuning and LoRA &ldquo;recall at most 36.3% of the edits and push perplexity above 1,000.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The commentariat&rsquo;s sharpest cut is about the comparison: matching &ldquo;trainable parameters&rdquo; forgets the frozen tables &mdash; the 7.96&thinsp;GiB of stored bytes are parameters too, one reader writes; &ldquo;equal memory/disk space would be more appropriate.&rdquo; Another reader reports his own attempt in the same spirit: Fable 5.1 wrote a network agreeing with a Monte Carlo risk engine about 98% of the time, but it &ldquo;couldn&rsquo;t then be used as a starting point&rdquo; for gradient descent &mdash; far too sensitive. A third files the idea where it belongs: hypernetworks, 2017, &ldquo;a network that outputs the weights of another.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50699217">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Cryptanalysis &middot; Most-Discussed</div>
+    <h2 class="headline">The Anthropic cryptanalysis result gets a title &mdash; pulled out of a commitment hash by two AI models guessing</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 400 pts</b> &#8224; &middot; 525 cmts</span></div>
+    <figure>
+      <img src="images/titleleak.webp" alt="The attachment to taoki's post naming the Anthropic paper title">
+      <figcaption>The attachment to the post naming the title. <span class="cr">x.com</span></figcaption>
+    </figure>
+    <p class="first">The cryptanalysis story this morning&rsquo;s paper covered behind closed doors has, as of 1:42&thinsp;p.m. UTC today, a paper title &mdash; not from Anthropic, but from a leaked commitment. &ldquo;Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotonic rings,&rdquo; posted the X account taoki; the follow-up from Nadim Kobeissi reads: &ldquo;I&rsquo;ve obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it&rsquo;s very significant&hellip; I won&rsquo;t share more until Anthropic publishes.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>Per one widely-quoted account in the thread, Charles Hoskinson &mdash; one of the cryptographers briefed on the result &mdash; tweeted a cryptographic hash of the paper title, as a way of committing to it without revealing it; Michael DeBono then &ldquo;used Gemini and Fable to decrypt the title, basically just by guessing every plausible thing it could be.&rdquo; That detail, not the title, is what amazes the thread&rsquo;s top reply: a commitment scheme broken &ldquo;as a complete guess pulled out of thin air&rdquo; on &ldquo;(presumably) consumer hardware.&rdquo; Others kept score on the week&rsquo;s walk-backs &mdash; Wednesday, &ldquo;some of those algorithms will break currently deployed cryptosystems&rdquo;; today, &ldquo;huge development in cryptanalysis, but not an imminent danger&rdquo; &mdash; and one reader asks whether &ldquo;all of this fear is tied to an advancement in a quantum algorithm&hellip; one that would need to be implemented on a computer we have yet to build?&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>Still no paper, no Anthropic statement, and no named result in any source fetched this run &mdash; a title, a confirmation that &ldquo;there is a result,&rdquo; and a promise to publish this week. The morning&rsquo;s evidence stands: a closed November 17 MIT workshop, a scrubbed schedule line, and a Cryptography Incident Review Group saying only &ldquo;Forthcoming statement.&rdquo;<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50701252">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>AI Policy, Field &amp; Language Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">AI Policy Desk &middot; Anthropic</div>
+    <h2 class="headline">Amodei&rsquo;s five principles for frontier AI law: audits that block, embedded evaluators, and a waiting period as &ldquo;control rod&rdquo;</h2>
+    <div class="byline"><span>AI Policy Desk</span><span class="score"><b>&#9733; 254 pts</b> &middot; 471 cmts</span></div>
+    <figure>
+      <img src="images/amodei.png" alt="Header image from Dario Amodei's essay We Must Pace the Frontier, Part 2">
+      <figcaption>The essay&rsquo;s header image. <span class="cr">darioamodei.com</span></figcaption>
+    </figure>
+    <p class="first">Anthropic&rsquo;s chief executive Dario Amodei published &ldquo;We Must Pace the Frontier, Part 2&rdquo; today, a follow-up to his September essay, now arguing the shape of frontier AI legislation rather than the case for pacing. His stance is double-sided: stopping or pausing AI development is &ldquo;both infeasible and undesirable&rdquo; &mdash; democratic states must not let authoritarian ones build it first &mdash; but at &ldquo;this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The five proposed principles: risk assessment requirements every time a company commences training or internal deployment of a new frontier model, with public disclosure of serious incidents; mandatory testing and auditing by government agencies or licensed third parties, including the power to block releases and internal deployments; embedded evaluators with &ldquo;roughly employee-like access,&rdquo; on the model of bank supervision; a speed limit on full recursive self-improvement &mdash; a waiting period, &ldquo;perhaps 60 to 90 days initially,&rdquo; before a frontier model with significantly greater capabilities may be used to enhance future frontier models, &ldquo;a control rod that limits the speed of the AI automation loop&rdquo;; and pacing the frontier by blocking models that reach capability thresholds without matching safety gains, which he now prefers to compute limits. Anthropic, he writes, has voluntarily begun working with embedded evaluators, and the rules are aimed only at frontier companies.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread brackets it. One reader highlights a line from the essay&rsquo;s margins &mdash; Anthropic &ldquo;working to replace as many third-party dependencies as we can with internally built software, the secure construction of which has been sped up by Claude&rdquo; &mdash; as &ldquo;the end of the SaaS era.&rdquo; The top skeptical notes are older: &ldquo;A pause/pacing is announced, and yet, a new model follows shortly after,&rdquo; and the open question of why rival laboratories, all claiming &ldquo;AI for the good of mankind,&rdquo; cannot simply cooperate.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50699609">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Obituary</div>
+    <h2 class="headline">Philip Emanuel Weidmann, developer of Heretic, found dead &mdash; days after a public farewell</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 238 pts</b> &middot; 78 cmts</span></div>
+    <p class="first">A post to r/LocalLLaMA reports that Philip Emanuel Weidmann has been found dead, days after posting a goodbye to the community around his software. Heretic, his project, is a training-free tool for modifying language models &mdash; &ldquo;remove censorship, suppress slop, reduce sycophancy, and more,&rdquo; in its own description &mdash; with 44,095 stars on GitHub. The Reddit page would not load for this newsroom&rsquo;s fetcher, so the details here are the thread&rsquo;s.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>On November 28 he posted &ldquo;Farewell&rdquo; to Heretic&rsquo;s repository (issue #601), which became a 1,162-point thread here. His parting words, as quoted there: &ldquo;As AI continues to spread through your lives, you will find that controlling the models you use gradually transforms from an issue of Free Speech into an issue of Free Thought&hellip; The fight for the ability to shape that lens yourself is nothing less than the fight for the humanity in you.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>Today&rsquo;s thread is short and blunt. One reader links a news report &mdash; a 41-year-old German IT professional &mdash; and writes that it &ldquo;puts his farewell message into sad perspective. Guy was obviously hurting.&rdquo; Another, who had seen the goodbye in passing: &ldquo;It is really strange that it was, in hindsight, public suicide note and that no one acted on it.&rdquo; A third simply marks the timing &mdash; &ldquo;That was quick after the vague GitHub posts.&rdquo; Readers are asking who will carry the project on.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50704546">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Language Desk &middot; Release</div>
+    <h2 class="headline">Roc 0.1.0 ships, eight years in &mdash; Elm-inspired, hot-reloading, and 2.6% off C&rsquo;s compression median on an M1</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 405 pts</b> &middot; 101 cmts</span></div>
+    <p class="first">The Roc programming language has its first numbered release: version 0.1.0, posted today by Richard Feldman eight years after he started designing it in 2018. The pitch is &ldquo;fast, friendly, functional&rdquo; &mdash; designed to build faster than Go and run &ldquo;nearly as fast as Rust,&rdquo; with Hindley-Milner type inference plus purity inference and static dispatch, compiling to standalone binaries with hot reloading out of the box, or to WebAssembly. The timeline is its own story: first compiler commit in 2019, first public talk in 2020, a 2021 Strange Loop presentation, a 2025 scratch rewrite of the compiler completed this year &mdash; and no numbered release until now, Feldman writes, to make clear that nothing was stable yet.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>One design choice carries the thread: Roc&rsquo;s system of &ldquo;platforms and applications,&rdquo; which lets a Roc program hand its hard parts &mdash; I/O, effects &mdash; to a host written in another language without a foreign-function interface that would break Roc&rsquo;s guarantees. The benchmarks cited: roc-deflate, a pure-functional compression library, lands a median slowdown of 2.6% against C&rsquo;s libdeflate on an M1 MacBook Pro across 144 benchmarks, and 8.9% on a Ryzen 3900X. The thread&rsquo;s most common confession is that platforms remain hard to place: &ldquo;Platforms just seem to mean using another programming language to do the hard bits,&rdquo; one reader writes &mdash; &ldquo;might as well just use those languages to finish it off.&rdquo; Others note the error-handling design, which lets a function handle only the errors it wants and propagate the rest as a union; and one plans to run this year&rsquo;s Advent of Code in it against his usual Haskell.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50698834">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, HARDWARE, SCIENCE & TOOLS -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Security &amp; Hardware Briefing</span></div>
+    <div class="kicker">Security Desk &middot; Linux Kernel</div>
+    <h2 class="headline">CDN77 traces random nginx slowdowns to a hidden cgroup throttle &mdash; every socket in the cgroup, one second at a time</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 268 pts</b> &middot; 27 cmts</span></div>
+    <figure>
+      <img src="images/tcp.jpg" alt="The throughput-collapse graph from the CDN77 debugging article" style="max-height:340px;object-fit:cover;object-position:top">
+      <figcaption>The article&rsquo;s header graph. <span class="cr">cdn77.com</span></figcaption>
+    </figure>
+    <p class="first">A CDN77 post-mortem, by performance engineer Daniel Sedlak, walks a nasty one: a customer&rsquo;s downloads from an edge server collapse for certain connections, stay slow for hours, then recover on their own &mdash; one incident dropped before 3&thinsp;a.m. and returned to normal around 8&thinsp;a.m. &mdash; with no error codes, and only nginx processes affected, only on HTTP cache misses. sysctls, nginx configs, kernel versions and neighboring servers all matched. A bpftrace kprobe on <em>tcp_rcv_established</em> finally showed it: <em>rcv_ssthresh</em> pinned at exactly four times the advertised maximum segment size, a value written only when <em>tcp_under_memory_pressure()</em> returns true.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The mechanism, once found, is simple: memory reclaim reports how many pages it scanned and freed per cgroup; when roughly two megabytes have been scanned and less than about 40% freed, the kernel raises a pressure flag, writes <em>jiffies + HZ</em> into the cgroup&rsquo;s socket-pressure field, and every socket in that cgroup is throttled for at least one second &mdash; repeatedly, while the pressure persists. Because systemd gives each service its own cgroup, only nginx suffered; and because the trigger is a scan ratio, not free memory, a healthy machine can still throttle. The 2&thinsp;MB window was a hardcoded constant with a TODO comment asking it to scale with machine size; the TODO was removed about a month ago, one reader notes, but &ldquo;remains there in spirit.&rdquo; CDN77 reported it upstream and, with the memory maintainers, contributed a counter &mdash; <em>sock_throttled</em> in <em>memory.events</em>, in Linux since 6.19. The article&rsquo;s sign-off: &ldquo;The added counter is nice, but we&rsquo;ll share a proper fix. Stay tuned.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Hardware Desk &middot; Counting</div>
+    <h2 class="headline">A single RTX 5090 out-transistors the entire planet circa 1972 &mdash; 92.2 billion, against a cumulative 86 billion, by the chart&rsquo;s own log-linear reckoning</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 245 pts</b> &middot; 104 cmts</span></div>
+    <p class="first">An interactive chart by a reader posting as piyh sets 51 personal devices &mdash; 20 iPhones, 14 PCs and Macs, 9 GPUs, 8 supercomputers &mdash; against every transistor ever made. The headline device is the Nvidia GeForce RTX 5090 (2025, GB202): 92.2 billion transistors on its own, more than the world&rsquo;s cumulative production through 1972 on the chart&rsquo;s interpolation &mdash; roughly 8.6&times;10<sup>10</sup>, built by summing annual estimates from 1947&rsquo;s single Bell Labs point-contact transistor through 1954&rsquo;s 1.3 million commercial units and up the log-linear curve to 2002&rsquo;s ~10<sup>18</sup> a year. On that curve the 5090&rsquo;s logic count crosses the planetary cumulative between 1972 and 1973.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The chart&rsquo;s honesty is in its error bars: the global series interpolates between just five published anchors (1947, 1954, 2002, 2014, 2018) and extrapolates after, carrying &plusmn;0.3 orders of magnitude at the anchors and &plusmn;1.0 after 2018 &mdash; which the page itself says shifts crossover years by &ldquo;~1&ndash;2 years.&rdquo; The thread runs the same exercise on other axes: the first supercomputer faster than a single 5090&rsquo;s ~104.8&thinsp;TFLOPS of FP32 was IBM&rsquo;s Blue Gene/L in June 2005 (136.8&thinsp;TFLOPS), with FP64 surpassed back in 1997 by ASCI Red &mdash; and every PC on Earth combined in 1990, one reader estimates, offered 5 to 30&thinsp;TFLOPS. Another, straight-faced: &ldquo;Intel 8086 had more transistors than existed on the planet in 1947.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50703799">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Science &amp; Tools Desks</span></div>
+    <div class="kicker">Science Desk &middot; Energy</div>
+    <h2 class="headline">A Macon Waffle House pilot reports 40% less cooling energy &mdash; a salt solution that dehumidifies, stores energy, and buys power when it&rsquo;s cheap</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 225 pts</b> &middot; 136 cmts</span></div>
+    <figure>
+      <img src="images/waffle.webp" alt="The pilot Waffle House in Macon, Georgia, with the Blue Frontier system installed">
+      <figcaption>The Macon, Georgia pilot restaurant. <span class="cr">nlr.gov</span></figcaption>
+    </figure>
+    <p class="first">In July 2025, on a peak of about 92&deg;&thinsp;F, technicians installed a new air conditioner behind a Waffle House in Macon, Georgia &mdash; and the cooks came out of the kitchen to ask what the team had done: &ldquo;This is the first time we&rsquo;re not sweating in the middle of summer.&rdquo; The system, co-invented by researchers at the National Laboratory of the Rockies and the startup Blue Frontier under the lab&rsquo;s IN2 program, separates dehumidifying from cooling: a concentrated salt solution absorbs moisture from incoming air, and when the solution dilutes, heat evaporates the water back out to reconcentrate it. It stores energy too &mdash; &ldquo;It can be recharged like a battery, consuming electricity when it&rsquo;s cheap&rdquo; &mdash; so it can sit out the expensive afternoon peak. &ldquo;It&rsquo;s a complete rethinking of how we condition air,&rdquo; says NLR senior engineer Eric Kozubal, a co-inventor.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The pilot&rsquo;s numbers, per the lab&rsquo;s release: 40% less energy than the building&rsquo;s previous air conditioner, operating costs down 65%, driven in part by an 89% reduction in power use during peak grid hours. The thread&rsquo;s sharp question is where those numbers stop: the system, one reader works out, &ldquo;mostly arbitrag[es] energy costs between peak and non-peak rates,&rdquo; and &ldquo;it&rsquo;s not clear&rdquo; whether the heat used to reconcentrate the salt &mdash; boiling water, which is &ldquo;extremely energy intensive&rdquo; &mdash; is inside the 40% accounting. &ldquo;I kind of doubt they do.&rdquo; Another simply wonders why ordinary air conditioners never drip their cold condensate over their own hot coils to recover a little energy for free.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Tools Desk &middot; Symbolic AI</div>
+    <h2 class="headline">AlexNot, a pure-symbolic ARC solver, scores 13.33% on ARC-AGI-2&rsquo;s public eval &mdash; at $0.000035 per task</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 175 pts</b> &middot; 26 cmts</span></div>
+    <p class="first">Nicky Case and Nora Danger&rsquo;s paper &mdash; title: &ldquo;Understanding is Compression, Problem-Solving is Search, Intuition is Pattern-Matching&rdquo; &mdash; is a deliberate experiment in how far &ldquo;deep learning missing&rdquo; gets. AlexNot is a pure-symbolic program inductor: no neural nets, built on three principles from cognitive science and Global Workspace Theory, it searches for programs that best compress a dataset, guided by &ldquo;core knowledge&rdquo; pattern-matchers. The results: 13.33% on the ARC-AGI-2 Public Eval &mdash; which the paper puts on par with the top private-eval scores of 2025 &mdash; at 30 CPU-seconds and $0.000035 per task, &ldquo;over 5,000 times cheaper&rdquo; than the neural competition, with reasoning &ldquo;100% human-readable&rdquo; and answers returned as &ldquo;a whole approximate Bayesian distribution.&rdquo; Ensembled with last year&rsquo;s top pure-neural solver, it reaches 31.53% on the Kaggle leaderboard.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The authors are explicit that this is not a call to return to symbolic AI &mdash; &ldquo;we do not think our field should&rdquo; &mdash; but a proof that symbolic reasoning can induce &ldquo;robust causal world models&hellip; interpretable and verifiable, at extreme time/cost/data-efficiency&rdquo; on ordinary hardware, &ldquo;a win for AI abundance, AI security, and fighting the concentration of power in AI.&rdquo; The thread grades both halves: a PhD student near the field calls it &ldquo;the preliminary work you&rsquo;d do before you&rsquo;d try to write the paper&rdquo; &mdash; the community should catch what the literature reading can&rsquo;t &mdash; and another reader flags the headline comparison itself: a 2026 public score against last year&rsquo;s private scores &ldquo;is a bit deceiving,&rdquo; since ARC&rsquo;s whole point is puzzle types a solver was not designed for.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50699057">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;I continue to think that stopping or pausing AI development is both infeasible and undesirable&hellip; I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.&rdquo;
+      <span class="attr">&mdash; Dario Amodei, chief executive of Anthropic, in today&rsquo;s 471-comment thread<sup class="cite"><a href="#src7">[7]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups returning</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>3,373</td></tr>
+        <tr><td>Combined comments</td><td>1,991</td></tr>
+        <tr><td>Most-discussed story</td><td>Anthropic title leak &middot; 525 cmts</td></tr>
+        <tr><td>Held out as recently covered</td><td>Sudoku&rsquo;s Hidden Rule &middot; 447 pts</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: one Linux kernel driver, Rust, clean-room, drop-in. CUDA, PyTorch, NCCL and llama.cpp included. Locks removed; no license timer, no CSP allowlist, no Nvidia.</p>
+      <p>LOST: one paper title, committed as a hash by a briefed cryptographer. Recovered within days by two AI models guessing. Anthropic still holds the paper; the hash holds nothing.</p>
+      <p>BARGAIN: fluid reasoning, 13.33% of it, at $0.000035 per task and 30 CPU-seconds. No neural nets; reasoning 100% human-readable; answers an approximate Bayesian distribution.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="65"  y1="6" x2="65"  y2="344"/>
+      <line class="grid" x1="130" y1="6" x2="130" y2="344"/>
+      <line class="grid" x1="195" y1="6" x2="195" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="325" y1="6" x2="325" y2="344"/>
+      <line class="grid" x1="390" y1="6" x2="390" y2="344"/>
+      <line class="grid" x1="455" y1="6" x2="455" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="467" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="289" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="263" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="260" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="174" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="165" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="159" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="155" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="146" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="114" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="65"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="130" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="195" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="325" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="390" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="455" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">Clean-room Rust Nvidia driver</text>
+      <text class="barlabel" x="0" y="52">LLM weights written as code</text>
+      <text class="barlabel" x="0" y="86">Roc 0.1.0, eight years in</text>
+      <text class="barlabel" x="0" y="120">Anthropic paper title leaked &#8224;</text>
+      <text class="barlabel" x="0" y="154">Hidden TCP throttling</text>
+      <text class="barlabel" x="0" y="188">Amodei: pace the frontier</text>
+      <text class="barlabel" x="0" y="222">A 5090 vs. the planet in 1972</text>
+      <text class="barlabel" x="0" y="256">Heretic&rsquo;s developer found dead</text>
+      <text class="barlabel" x="0" y="290">Waffle House salt-based A/C</text>
+      <text class="barlabel" x="0" y="324">AlexNot symbolic ARC solver</text>
+      <!-- values -->
+      <text class="barval" x="474" y="34" font-weight="700">719 &#9733; &middot; 378 cmts</text>
+      <text class="barval" x="296" y="68">444 &middot; 145</text>
+      <text class="barval" x="270" y="102">405 &middot; 101</text>
+      <text class="barval" x="267" y="136">400 &middot; 525</text>
+      <text class="barval" x="181" y="170">268 &middot; 27</text>
+      <text class="barval" x="172" y="204">254 &middot; 471</text>
+      <text class="barval" x="166" y="238">245 &middot; 104</text>
+      <text class="barval" x="162" y="272">238 &middot; 78</text>
+      <text class="barval" x="153" y="306">225 &middot; 136</text>
+      <text class="barval" x="121" y="340">175 &middot; 26</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (no Apple story today)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Monday afternoon&rsquo;s paper is led by QuixiAI&rsquo;s nvdriver &mdash; a clean-room Rust Linux kernel driver for Nvidia GPUs, three days old at 719 points, that claims drop-in parity with the proprietary driver (73 of 73 UVM ioctls, 2,096 of 2,096 RM controls), +26.8% memory bandwidth on eight V100s, and the removal of the closed driver&rsquo;s locks, while its own README concedes only Volta is verified on physical silicon; a weights-as-code paper has an LLM write a compiler that turns 31.8B tokens of corpus statistics into 97% of a language model&rsquo;s stored bytes &mdash; 11% lower perplexity for a 103M-parameter network, and 10,000 post-training fact edits at 12 milliseconds each, no gradient step; the Anthropic cryptanalysis rumor crystallized into a title, leaked when a briefed cryptographer&rsquo;s commitment hash of &ldquo;Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotonic rings&rdquo; was guessed back out by two AI models &mdash; the day&rsquo;s most-discussed thread at 525 comments; Dario Amodei published five principles for frontier AI legislation, including a 60-to-90-day &ldquo;control rod&rdquo; on full recursive self-improvement and audits with the power to block releases; Roc shipped 0.1.0 after eight years, with hot reloading, Hindley-Milner inference and a pure-functional compression library 2.6% off C&rsquo;s median on an M1; CDN77 traced intermittent nginx collapses to a hidden per-cgroup socket throttle triggered by a two-megabyte memory-reclaim window, and landed a counter in Linux 6.19 &mdash; <em>sock_throttled</em> in <em>memory.events</em>; a reader&rsquo;s chart put one RTX 5090&rsquo;s 92.2 billion transistors above the entire planet&rsquo;s cumulative output through 1972, on a curve with honest error bars; Philip Emanuel Weidmann, developer of the 44,095-star Heretic, was found dead days after a 1,162-point farewell; a Macon Waffle House pilot with Blue Frontier&rsquo;s salt-based air conditioner cut cooling energy 40% and peak power 89%, with the thread asking where the accounting ends; and AlexNot, a pure-symbolic ARC-AGI-2 solver, scored 13.33% on the public eval at $0.000035 per task, human-readable throughout.</p>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;More transistors than existed on the planet in 1972&rdquo; is a model, not a census.</b> No series tracks annual global transistor output; the chart itself is log-linear interpolation between five published anchors (1947, 1954, 2002, 2014, 2018) plus extrapolation, carrying roughly &plusmn;0.3 orders of magnitude at the anchors and &plusmn;1.0 after 2018. On the chart&rsquo;s own numbers the 5090&rsquo;s 92.2 billion crosses the cumulative curve between 1972 (&asymp;8.6&times;10<sup>10</sup>) and 1973 &mdash; a headline precision the underlying model says shifts by a year or two.</p>
+      <p><b>&ldquo;On par with the Top 3 Private Eval scores from 2025&rdquo; mixes years and leaderboards.</b> The paper&rsquo;s comparison sets AlexNot&rsquo;s 2026 public-eval score against 2025&rsquo;s private-eval scores, as a thread reader notes &mdash; and ARC&rsquo;s stated point is puzzle types a solver has never seen, which is precisely what specialized solvers do not generalize to.</p>
+      <p><b>&ldquo;Clean-room&rdquo; is doing a lot of work in the nvdriver headline.</b> The thread&rsquo;s top question is how a driver written with LLM assistance qualifies as a clean-room re-implementation, and the README itself separates what is proven from what is claimed: the 43-chip support matrix is &ldquo;verified offline&rdquo; and &ldquo;awaiting physical silicon test&rdquo; everywhere except Volta &mdash; the benchmarks are V100 numbers, not RTX numbers.</p>
+      <p><b>The Waffle House &ldquo;40% less energy&rdquo; is against the building&rsquo;s previous unit, and may exclude the reconcentration heat.</b> The lab release&rsquo;s figures are 40% less energy than the old air conditioner, 65% lower operating cost, &ldquo;in part&rdquo; from an 89% peak-hour cut; a thread reader works out that the system mostly shifts cheap off-peak electricity into stored dehumidification, and finds it &ldquo;not clear&rdquo; that the energy used to boil the salt solution back to strength is inside the accounting &mdash; &ldquo;I kind of doubt they do.&rdquo;</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Monday afternoon&rsquo;s paper is led by a three-day-old kernel driver claiming Nvidia&rsquo;s own job, and closes with the day&rsquo;s hardest news &mdash; the death of Heretic&rsquo;s developer, days after his public farewell, reported straight. All ten stories are fresh: nothing on today&rsquo;s front page was covered in the previous four editions except Sudoku&rsquo;s Hidden Rule, which grew from 335 to 447 points but did not qualify as a Follow-Up and was not needed to fill a slot. Two sources would not load for this fetcher &mdash; the Reddit post behind the obituary and the TechXplore republication of the air-conditioner release, which was instead sourced from its verbatim NLR original &mdash; and one PDF was read by machine. Six images were verified against their magic bytes, and every score above is from the 22:00 UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">&ldquo;nvdriver&rdquo; README, QuixiAI &mdash; <a href="https://github.com/QuixiAI/nvdriver">github.com/QuixiAI/nvdriver</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread on nvdriver, incl. the author&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50698903">news.ycombinator.com/item?id=50698903</a></li>
+    <li data-n="[3]" id="src3">&ldquo;A Language Model Architecture Whose Initial Weights an LLM Can Write as Code,&rdquo; weights-as-code.pages.dev &mdash; <a href="https://weights-as-code.pages.dev/">weights-as-code.pages.dev</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on the weights-as-code model &mdash; <a href="https://news.ycombinator.com/item?id=50699217">news.ycombinator.com/item?id=50699217</a></li>
+    <li data-n="[5]" id="src5">taoki (@justalexoki) on X, naming the paper title, with Nadim Kobeissi&rsquo;s follow-up &mdash; <a href="https://twitter.com/justalexoki/status/2127397764250456277">twitter.com/justalexoki</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on the Anthropic title leak, incl. the account of the hash commitment &mdash; <a href="https://news.ycombinator.com/item?id=50701252">news.ycombinator.com/item?id=50701252</a></li>
+    <li data-n="[7]" id="src7">Dario Amodei, &ldquo;We Must Pace the Frontier, Part 2,&rdquo; November 2026 &mdash; <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">darioamodei.com</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread on the Amodei essay &mdash; <a href="https://news.ycombinator.com/item?id=50699609">news.ycombinator.com/item?id=50699609</a></li>
+    <li data-n="[9]" id="src9">r/LocalLLaMA post reporting the death (bot-walled to this fetcher) &mdash; <a href="https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/">reddit.com</a>; Heretic, github.com/p-e-w/heretic, 44,095 stars at fetch</li>
+    <li data-n="[10]" id="src10">Hacker News thread, incl. the quoted &ldquo;Farewell&rdquo; (Heretic issue #601; the November 28 thread, item 50676672, at 1,162 points) &mdash; <a href="https://news.ycombinator.com/item?id=50704546">news.ycombinator.com/item?id=50704546</a></li>
+    <li data-n="[11]" id="src11">Richard Feldman, &ldquo;Roc version 0.1.0, eight years in the making,&rdquo; Nov. 30, 2026 &mdash; <a href="https://rtfeldman.com/roc-0.1.0">rtfeldman.com</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on the Roc release &mdash; <a href="https://news.ycombinator.com/item?id=50698834">news.ycombinator.com/item?id=50698834</a></li>
+    <li data-n="[13]" id="src13">Daniel Sedlak, &ldquo;Uncovering Hidden TCP Throttling in the Linux Kernel,&rdquo; CDN77 blog &mdash; <a href="https://www.cdn77.com/blog/debugging-nginx-linux-contribution">cdn77.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on the TCP throttling post &mdash; <a href="https://news.ycombinator.com/item?id=50699391">news.ycombinator.com/item?id=50699391</a></li>
+    <li data-n="[15]" id="src15">&ldquo;Cumulative Transistors vs. Personal Devices,&rdquo; by piyh (redirected from transistor-history-vs-flagship-devices) &mdash; <a href="https://piyh.github.io/cumulative-transistors-vs-personal-devices/">piyh.github.io</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on the transistor chart &mdash; <a href="https://news.ycombinator.com/item?id=50703799">news.ycombinator.com/item?id=50703799</a></li>
+    <li data-n="[17]" id="src17">&ldquo;Could a New Kind of Air Conditioner Help Cool Buildings While Cutting Energy and Costs?&rdquo; National Laboratory of the Rockies, Nov. 24, 2026, by Caitlin McDermott-Murphy &mdash; <a href="https://www.nlr.gov/news/detail/program/2026/could-a-new-kind-of-air-conditioner-help-cool-buildings-while-cutting-energy-and-costs">nlr.gov</a> (the TechXplore piece anchoring the thread is its verbatim republication)</li>
+    <li data-n="[18]" id="src18">Hacker News thread on the Waffle House pilot &mdash; <a href="https://news.ycombinator.com/item?id=50701050">news.ycombinator.com/item?id=50701050</a></li>
+    <li data-n="[19]" id="src19">Nicky Case &amp; Nora Danger, &ldquo;Understanding is Compression, Problem-Solving is Search, Intuition is Pattern-Matching,&rdquo; 2026, CC0 &mdash; <a href="https://ncase.me/alexnot-paper/AlexNot2026.pdf">ncase.me</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread on AlexNot &mdash; <a href="https://news.ycombinator.com/item?id=50699057">news.ycombinator.com/item?id=50699057</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 22:00 UTC, Monday, November 30, 2026 (16:00 US Central, Afternoon Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 3,373 points and 1,991 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage): exactly one candidate had been covered &mdash; Sudoku&rsquo;s Hidden Rule, set at 335 points this morning, now 447 &mdash; which did not meet the Follow-Up bar (at least +40% and +150 since coverage) and was not needed to fill a slot, so no Follow-Ups and no digest box were set. With ten fresh stories, no second wire was drawn. Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run &mdash; the nvdriver README via GitHub, the weights, Roc, Amodei and transistor-chart pages directly (the chart&rsquo;s data and error model read from its own page source), the AlexNot paper from its PDF, and the air-conditioner story from the National Laboratory of the Rockies release that TechXplore republished verbatim; the Reddit post and the TechXplore page itself would not load for this fetcher, and the Weidmann story is written from the Hacker News thread, the Heretic repository, and the linked farewell. Image files were verified against their magic bytes and given their true extensions. Scores drift within minutes of any snapshot.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
