@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, November 30, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 4,138 Points &middot; 2,122 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, November 30, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Field Desk &middot; The Lead</span><b>An independent guide for the Google-banned maps 19 service dependencies to exits &mdash; at 729 points, the day&rsquo;s top story</b>
+    bannedfromgoogle.com, built by a reader posting as ondas, walks the locked-out through Tier&nbsp;1 identity first &mdash; email, logins, phone number &mdash; on the premise that &ldquo;an appeal is worth filing, but it is not a continuity plan.&rdquo; The thread swaps migration recipes, from self-hosted mail to Immich. 729 points, 339 comments.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Cryptanalysis &middot; Most-Discussed</span><b>An X thread reports a major Anthropic breakthrough in theoretical cryptanalysis, presented behind closed doors at MIT on November 17</b>
+    A scrubbed workshop schedule line, and a new 21-member review group whose whole site says &ldquo;Forthcoming statement.&rdquo; The 454-comment thread &mdash; the day&rsquo;s biggest &mdash; supplies the missing skepticism. 526 points, 454 comments.</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Reliability</span><b>Failover is a muscle: use it on every deploy, or it may not work when you need it</b>
+    Benjamin Cane&rsquo;s essay extends the backup rule &mdash; only as good as the last restore &mdash; to warm standbys, active-active capacity and the planned-versus-unexpected failure. 469 points, 125 comments.</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Ask HN &middot; Apple</span><b>Apple suspended a developer&rsquo;s account 69 days ago; every channel returns an auto-reply</b>
+    An Argentine iOS developer flagged by an automated screen for Russia and Belarus &mdash; both wrong, he writes &mdash; has had &ldquo;0 decisions, 0 explanations, 0 named contacts&rdquo; since September&nbsp;22. 468 points, 165 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Field Desk &middot; The Lead</div>
+    <h2 class="headline">Banned from Google? A reader-built guide maps all 19 Google dependencies to an exit &mdash; at 729 points, the day&rsquo;s top story</h2>
+    <h3 class="deck">bannedfromgoogle.com starts where lockouts hurt &mdash; identity: Gmail, sign-in, passwords, photos and the phone number &mdash; while the thread reports its own migrations, one dating back a decade</h3>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 729 pts</b> &middot; 339 cmts</span></div>
+    <p class="first">MOUNTAIN VIEW, CALIFORNIA &mdash; The morning paper is led by a single-purpose site that answers a worst-case question with a checklist: what to do when Google bans your account. bannedfromgoogle.com &mdash; &ldquo;an independent guide; no account access needed&rdquo; &mdash; offers step-by-step migration paths for 19 Google services, from Gmail and sign-in to passwords, photos and Drive, &ldquo;whether you are already locked out or planning ahead.&rdquo; Its organizing premise is stated on the front page: &ldquo;An appeal is worth filing, but it is not a continuity plan,&rdquo; because &ldquo;only Google can review an appeal. No recovery service &mdash; including this one &mdash; can guarantee restoration.&rdquo; The guide starts at Tier&nbsp;1, identity first: five dependencies &mdash; control of email, logins, and a phone number among them &mdash; &ldquo;decide whether you keep control&rdquo; of a digital life.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The author, posting to Hacker News as ondas, calls it &ldquo;a quick website for people who were banned from Google, or who are worried about getting banned,&rdquo; and is candid about the asymmetry: &ldquo;Some things are huge lifts and not really feasible (replacing Gmail), but others like replacing Authenticator or Google Photos are easier than you might expect.&rdquo; The thread is readers reporting their own exits. One&rsquo;s advice is dated from experience: &ldquo;Replace gmail today (while you are not banned), and in three or so years your Gmail address will be a historical curiosity.&rdquo; Another traces the fear to action &mdash; the risk of losing the one email account his logins depended on is &ldquo;what pushed me to self-hosting E-mail over a decade ago&rdquo; &mdash; and a third asks why the photo migration list leaves out Immich.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>By the 14:00 UTC snapshot the story stood at 729 points and 339 comments &mdash; the front page&rsquo;s top scorer by 203 points over the day&rsquo;s most-discussed thread. The site&rsquo;s two entry paths, &ldquo;I&rsquo;ve been banned&rdquo; and &ldquo;I&rsquo;m planning ahead,&rdquo; cover both halves of its readership; the same page links Google&rsquo;s own &ldquo;Disabled account&rdquo; and &ldquo;Can&rsquo;t sign in?&rdquo; flows for the appeal it says is worth filing &mdash; but not worth betting an email life on.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50693315">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Cryptanalysis &middot; Most-Discussed</div>
+    <h2 class="headline">A reported Anthropic breakthrough in theoretical cryptanalysis, presented behind closed doors at MIT on November 17 &mdash; 454 comments and counting</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 526 pts</b> &#8224; &middot; 454 cmts</span></div>
+    <figure>
+      <img src="images/claude-cryptanalysis.webp" alt="The image attached to Andrew Curran's post on the Anthropic cryptanalysis results">
+      <figcaption>The image attached to the announcement thread. <span class="cr">x.com</span></figcaption>
+    </figure>
+    <p class="first">The day&rsquo;s most-discussed thread &mdash; 454 comments at snapshot &mdash; began as a thread on X by Andrew Curran reporting that &ldquo;Anthropic has made a major breakthrough in theoretical cryptanalysis.&rdquo; The results were presented, he writes, on November 17 at an invitation-only Lattice Frontier Workshop at MIT CSAIL, with NIST&rsquo;s post-quantum standards specialists sitting on a Day&nbsp;1 panel titled &ldquo;Responsible (Non)Disclosure.&rdquo; On Day&nbsp;2, the schedule listed a thirty-minute noon panel titled &ldquo;Understanding the Anthropic results&rdquo; &mdash; a line Curran reports has since been scrubbed and now reads simply &ldquo;Discussion.&rdquo; A brand-new 21-member body, the Cryptography Incident Review Group, went live with a single placeholder: &ldquo;Forthcoming statement.&rdquo; Every academic organizer, host and speaker named on the MIT schedule &mdash; 14 of 14 &mdash; is a founding member; Anthropic engineer Steve Weis, &ldquo;the same researcher who used Claude in September to factor an 896-bit RSA test key,&rdquo; was among the first to share the site.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>One of the workshop&rsquo;s hosts, Professor Vinod Vaikuntanathan of MIT, posted a thread Curran quotes: cryptography&rsquo;s security evidence &ldquo;relied on the failure of human attempts to break cryptosystems,&rdquo; and &ldquo;the future of cryptography cannot depend solely on the hope that our existing assumptions survive AI.&rdquo; Curran&rsquo;s own read: Claude &ldquo;has found an advance in lattice or related cryptanalysis that shifts the state of the art without yet yielding a practical attack upon deployed systems.&rdquo; The Hacker News thread supplies the skepticism the headline lacks: one reader links Anthropic&rsquo;s July blog on discovering cryptographic weaknesses with Claude &mdash; &ldquo;useful work, but not the end of the world&rdquo; &mdash; and another notes the announcement &ldquo;will not put an upper bound on what they&rsquo;ve actually found,&rdquo; since a result that &ldquo;cheaply breaks RSA would not be disclosed.&rdquo; No Anthropic statement, paper, or named result appears in any source fetched this run.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50691466">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Ask HN &middot; Apple</div>
+    <h2 class="headline">Apple suspended an independent developer&rsquo;s account 69 days ago &mdash; and no human will respond</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 468 pts</b> &middot; 165 cmts</span></div>
+    <p class="first">An Ask HN submission carries the day&rsquo;s biggest developer grievance: an independent iOS developer in Argentina, suspended from the Apple Developer Program on September&nbsp;22, 2026 &mdash; forty-four minutes after an app update finished processing &mdash; has drawn nothing but auto-replies for 69 days. The suspension email said his business &ldquo;might involve dealing with or transacting with digital assets&rdquo; because he is &ldquo;located in the Russian Federation or the Republic of Belarus.&rdquo; Both points are wrong, he writes: his app shows public exchange rates (including USDT) for exchange points in Argentina and &ldquo;does not hold, trade, exchange or advise on any digital assets&rdquo;; and he is an Argentine citizen resident in Argentina, whose account was originally registered years ago with Russian documents &mdash; &ldquo;which I believe is what an automated screening flagged.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>He sent Apple everything it asked for the same day &mdash; written confirmation, Argentine ID, tax registration, citizenship certificate &mdash; and has since logged &ldquo;0 decisions, 0 explanations, 0 named contacts&rdquo;; a formal notice under the Developer Program License Agreement drew no reply after its 14-day deadline; support cases return only auto-replies; phone support is now &ldquo;unavailable&rdquo; for his account; a GDPR data-access request has received only an auto-reply. He closes with his Team&nbsp;ID (5XJCC23FML) and an offer to re-verify his identity &ldquo;today&rdquo;: &ldquo;a developer&rsquo;s livelihood can be switched off by an automated flag, with no human, no timeline and no way to appeal.&rdquo; The thread&rsquo;s top reply runs the duopoly math &mdash; &ldquo;if your only competitor saves money by offering worse service, you know you can get away with it too&rdquo; &mdash; and one reader, hearing that AI agents ought to automate support at this scale, answers: &ldquo;AI agents are not a panacea.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50697631">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Field, Science &amp; Culture Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Reliability</div>
+    <h2 class="headline">If you want failover to work well, use it often &mdash; the backup rule, extended</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 469 pts</b> &middot; 125 cmts</span></div>
+    <figure>
+      <img src="images/failover-often.png" alt="Header image from Benjamin Cane's essay on failover">
+      <figcaption>The essay&rsquo;s header image. <span class="cr">bencane.com</span></figcaption>
+    </figure>
+    <p class="first">An operations essay by Benjamin Cane (bencane.com, November&nbsp;25) extends an old saying to a second system: &ldquo;Your backups are only as good as the last time you restored them&rdquo; &mdash; and an unused failover path may be equally unproven. A warm standby can pass its health checks while its database connections go stale, credentials expire and firewall rules change underneath it, because health checks only reveal what they exercise. Active-active has its own hole: when traffic grows, a failover that leaves one environment carrying everything &ldquo;might not be capable of handling the full volume&rdquo; &mdash; &ldquo;having a plan and having it execute in production are two different things.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The prescription is to make failover boring: shift traffic away on every release, deploy, validate, and shift it back &mdash; a planned failover, exercised &ldquo;as often as you ship.&rdquo; The more frequent the releases, the more incentive to automate, until failover is &ldquo;a nothing-burger.&rdquo; One caveat stands: a planned shift &ldquo;doesn&rsquo;t necessarily validate what happens during an unexpected failure,&rdquo; so detection and recovery still need their own tests. The thread agrees on why this rarely ships: &ldquo;there is no management push to get it done and massive downside in testing causes outages&rdquo; &mdash; though one operator running hot/hot across AWS regions, about 1,500 rollouts this year, calls constant failover &ldquo;a big win&rdquo; that is merely &ldquo;hard to retrofit.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50689816">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Astronomy</div>
+    <h2 class="headline">Claude and I found a dwarf planet candidate: ~590 km, twice as far out as Pluto, and sitting in public archives for 12 years</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 428 pts</b> &middot; 162 cmts</span></div>
+    <figure>
+      <img src="images/dwarf-planet.gif" alt="The animated header image from Joshua Wolk's essay on the dwarf planet candidate">
+      <figcaption>The essay&rsquo;s animated header image. <span class="cr">joshuawolk.com</span></figcaption>
+    </figure>
+    <p class="first">Joshua Wolk reports that he and Claude found a dwarf planet candidate &mdash; &ldquo;the ~50th largest known object in our entire solar system,&rdquo; counting the Sun, planets and moons, and about 590&nbsp;km wide. The find first appeared in 2025 data from the Rubin Observatory, the new Chilean survey with the largest camera ever built, in a crowded strip of the Milky Way; for a week it looked suspicious, because no older survey seemed to have it. Then Fable&nbsp;5.2, a Claude model released during the analysis, &ldquo;spotted a bug in the orbit code.&rdquo; With the code fixed, the team tested 50&nbsp;billion orbits against old public telescope images &mdash; one hit: the object was present in 13 archival images from 2013 to 2019, at the Dark Energy Camera and the Canada-France-Hawaii Telescope, and one orbit fits every position to within 0.08&nbsp;arcseconds.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The object is currently about twice as far out as Pluto, on an eccentric orbit running from 32 to 79&nbsp;au and tilted 12 degrees to the planets, and it takes 410 Earth years to circle the Sun &mdash; sunlight needs 10.9 hours to reach it. It is filed with the Minor Planet Center and has no name yet; next come an official designation, size and shape measurements (a stellar occultation, or ALMA), and a search for moons, whose orbits would reveal its mass and density. The thread&rsquo;s sharpest note reassigns the credit: the star of the show is not Claude but the observatory &mdash; &ldquo;a state-of-the-art telescope scanning the whole sky repeatedly and making the data public&rdquo; &mdash; with one reader observing that at that distance and size, the candidate is &ldquo;probably round, not a potato.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50693649">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Puzzles</div>
+    <h2 class="headline">Sudoku&rsquo;s hidden rule &mdash; &ldquo;this puzzle has exactly one solution&rdquo; &mdash; and the solving techniques that assumption unlocks</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 335 pts</b> &middot; 153 cmts</span></div>
+    <p class="first">An essay by Cyrus Javan names the tool set that &ldquo;some find&hellip; a bit distasteful or at least against the spirit of the solve&rdquo;: using a sudoku&rsquo;s unstated guarantee &mdash; &ldquo;this puzzle has exactly one solution&rdquo; &mdash; to eliminate branches that would imply two. A &ldquo;deadly pattern&rdquo; such as a rectangle of four cells holding only the pair {2,3} would permit two complete solutions, so it can never appear in a valid puzzle; the &ldquo;almost deadly&rdquo; version, where one corner cell also admits a 1, therefore forces that 1. The Bivalue Universal Grave (BUG) is the same argument at grid scale: if every open cell has exactly two candidates, there are exactly two solutions &mdash; so the one cell with three options must take the value that breaks the grave. Javan counts how special uniqueness is: ignoring the rules, the 81 cells admit roughly 10<sup>77</sup> possible fills.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread&rsquo;s veterans set boundaries. One has used the rule &mdash; which he calls &ldquo;No two solutions&rdquo; &mdash; for years, but reaches for it only when a genuinely hard newspaper sudoku leaves no other way. Another reports that the sudoku in his daily paper &ldquo;occasionally breaks that rule and has multiple solutions&rdquo; &mdash; &ldquo;while it&rsquo;s annoying I consider both solutions valid.&rdquo; A third&rsquo;s definition problem with that: a single solution is part of what &ldquo;valid&rdquo; means, &ldquo;of course that doesn&rsquo;t mean you can&rsquo;t enjoy them and play them anyway.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50695539">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, PRACTICAL & HEALTH -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Security Briefing</span></div>
+    <div class="kicker">Security Desk &middot; Data Leaks</div>
+    <h2 class="headline">Nearly 2 billion credentials sat in a publicly accessible database &mdash; session tokens, cookies and device data, thirteen times the researcher&rsquo;s last find</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 273 pts</b> &middot; 149 cmts</span></div>
+    <figure>
+      <img src="images/credentials-exposed.jpg" alt="Header image from the ExpressVPN research report on the exposed credential database">
+      <figcaption>The research report&rsquo;s header image. <span class="cr">expressvpn.com</span></figcaption>
+    </figure>
+    <p class="first">Security researcher Jeremiah Fowler, writing for ExpressVPN (November&nbsp;24), reports a database of approximately 2&nbsp;billion credentials &mdash; email addresses, login names, passwords and more &mdash; that was &ldquo;neither password-protected nor encrypted.&rdquo; It is more than thirteen times the size of a 149-million-login exposure he reported earlier this year, and it goes further than passwords: logs holding &ldquo;saved application credentials, browser passwords, cookies, session tokens, authentication artifacts, device information,&rdquo; in 8,471 plaintext folders, some segmented by country (US, UK, FR, DE, ES, MX). An estimated 400,000 documents came from more advanced malware that kept a folder per victim &mdash; &ldquo;applications, cookies, edge, important files, operating systems,&rdquo; with text files labeled &ldquo;system, process, clipboard, brute force, passwords.&rdquo; Thousands of Tor .onion addresses sat with account names and passwords &mdash; the first time he has seen dark-web accounts in bulk in breached credentials.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>He reported it to the hosting provider, and public access was restricted days later &mdash; but he did not download the files, and his counts are estimates, drawn from queries that &ldquo;may include duplicates&rdquo; and &ldquo;may also overlap across services.&rdquo; The owner and purpose are unknown: an illicit marketplace, a reseller&rsquo;s private archive, or a legitimate research collection. The thread supplies the grain of salt: the &ldquo;MFA details&rdquo; that alarmed the submitter are, for Yubikeys, &ldquo;some public keys &mdash; Google could publish them on a billboard and it would make precisely no difference&rdquo;; and such troves &ldquo;are almost always just repackaged existing credential leaks with a few thousand new ones added from some obscure, insecure forum.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Security Desk &middot; Standards</div>
+    <h2 class="headline">Post-quantum encryption adoption, per Cloudflare Radar &mdash; 28.7% of origins, a number the thread finds surprisingly low</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 348 pts</b> &middot; 178 cmts</span></div>
+    <p class="first">Cloudflare&rsquo;s Radar dashboard for post-quantum encryption adoption holds the security column&rsquo;s second slot at 348 points. The page itself would not render for this newsroom&rsquo;s fetcher &mdash; it is JavaScript-gated &mdash; so figures here are as quoted in the thread from the page: 28.7 percent of origins support post-quantum key exchange, which one reader finds &ldquo;surprisingly low&hellip; pretty much automatic if you&rsquo;re running any modern web server and OS,&rdquo; while another guesses the rest is &ldquo;bog standard corporate crud.&rdquo; Adoption has trended up in North America since early November, per a deep link from the page.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s sharpest turn is on Cloudflare&rsquo;s own origin TLS modes: &ldquo;Flexible&rdquo; sends plain-text HTTP to the origin, &ldquo;Full&rdquo; trusts any certificate presented, and the newer &ldquo;Automatic&rdquo; mode enables strict validation only when it sees a valid certificate &mdash; which one reader argues removes the incentive to upgrade, since the dashboard&rsquo;s own wording blesses Flexible for &ldquo;most production sites.&rdquo; Verdict, from another: &ldquo;It&rsquo;s kind of ridiculous that a web security company has 3 of their 4 SSL options be &lsquo;Allow anyone to MITM me.&rsquo;&rdquo; The rollout has its own long tail: one reader hit macOS clients whose default curl and LibreSSL still lack X25519MLKEM TLS support.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50693569">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Tools &amp; Health Desks</span></div>
+    <div class="kicker">Tools Desk &middot; Self-Hosting</div>
+    <h2 class="headline">A self-hosted software development factory: one refurbished Dell Micro, per-project VMs, and VLAN walls against rogue agents</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 245 pts</b> &middot; 113 cmts</span></div>
+    <figure>
+      <img src="images/self-hosted-factory.png" alt="Cover image from Dmitry Kudryavtsev's article on his self-hosted development factory">
+      <figcaption>The article&rsquo;s cover image. <span class="cr">kudmitry.com</span></figcaption>
+    </figure>
+    <p class="first">Dmitry Kudryavtsev documents a &ldquo;self-hosted software development factory&rdquo;: agentic harnesses like Claude Code moved off his laptop onto an always-on machine at home, reachable by VPN, running one virtual machine per project, with &ldquo;zero setup by hand&rdquo; and no dependency on public services or subscriptions. The core is a refurbished Dell OptiPlex Micro 7010 (13th-gen Core i5-13500T, 32&nbsp;GB of RAM) running Proxmox, joined to a second Lenovo ThinkCentre Tiny host under Proxmox&rsquo;s datacenter manager, with Pulse monitoring both.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The architecture is mostly walls: supporting services (git, CI) live in a <em>srv</em> VLAN separated from the <em>dev</em> machines&rsquo; VLAN, so &ldquo;a rogue AI agent can&rsquo;t scan the entire network and find management ports&rdquo;; the Forgejo CI runner sits in its own isolated VLAN with one hole to register, because it runs downloaded code; and deploys run only from a protected main branch after review &mdash; with no production SSH keys in Forgejo secrets, since an agent in a dev VM could write a workflow that dumps them. His stated reason for writing it down: &ldquo;AI is great for doing risky experiments,&rdquo; but &ldquo;every blog post is scraped a thousand times, shredded into tokens, and fed back to users through &lsquo;AI Overview.&rsquo;&rdquo; The thread replies with the standards joke (xkcd&nbsp;927) &mdash; thirty incompatible tools, &ldquo;a mess no one knows how to manage&rdquo; &mdash; and one reader&rsquo;s defense: this is the original spirit, &ldquo;build stuff and mess with computers.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Health Desk &middot; GLP-1</div>
+    <h2 class="headline">Ozempic indirectly boosts fertility, causing surprise pregnancies &mdash; and weakens oral contraceptives while it does</h2>
+    <div class="byline"><span>Health Desk</span><span class="score"><b>&#9733; 317 pts</b> &middot; 284 cmts</span></div>
+    <figure>
+      <img src="images/ozempic-babies.jpg" alt="Header image from the Cleveland Clinic article on GLP-1 agonists and fertility">
+      <figcaption>The article&rsquo;s header image. <span class="cr">health.clevelandclinic.org</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;It&rsquo;s not an overstatement to say we&rsquo;re seeing an Ozempic baby boom,&rdquo; Cleveland Clinic ob/gyn Deidre McIntosh&nbsp;MD told the clinic&rsquo;s health library (the piece behind the thread&rsquo;s 284 comments). GLP-1 agonists &mdash; Ozempic above all by name recognition &mdash; raise the odds of pregnancy indirectly: &ldquo;each BMI point above 29 decreases female fertility by about 5%,&rdquo; so weight loss restores it; the drugs also keep diabetes managed, and may decrease inflammation, regulate testosterone and encourage ovulation. The effect itself is real but unquantified: &ldquo;researchers haven&rsquo;t yet quantified the exact effect of Ozempic and other GLP-1 agonists on fertility&rdquo; &mdash; and they &ldquo;are not fertility treatments&hellip; not your magic potions for getting pregnant.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The risk half of the story is the contraception interaction: the pills &ldquo;need to be metabolized to work,&rdquo; and GLP-1s slow absorption, so &ldquo;your hormonal birth control pill may not be absorbed as well &mdash; leaving you vulnerable to an unintended pregnancy,&rdquo; with the risk highest during titration weeks; backup contraception is the recommendation. One early study of 168 pregnant women found no harm to fetal development from first-trimester use, but the clinic flags its size and calls for more research, recommending a washout period before pregnancy. The thread argues whether obesity explains falling fertility rates at all &mdash; one reply: the decline &ldquo;still shows&rdquo; when accounting for obesity and other unhealthy states.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50693701">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;Cryptography relies on the assumption that some mathematical problems, such as factoring large numbers, are computationally very hard. Since we had no way to prove that statement, we instead relied on the failure of human attempts to break cryptosystems as a major part of the evidence for their security.&rdquo;
+      <span class="attr">&mdash; Professor Vinod Vaikuntanathan, MIT CSAIL, host of the November 17 workshop, quoted in the day&rsquo;s most-discussed thread<sup class="cite"><a href="#src3">[3]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups returning</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,138</td></tr>
+        <tr><td>Combined comments</td><td>2,122</td></tr>
+        <tr><td>Most-discussed story</td><td>Anthropic cryptanalysis &middot; 454 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s wire</td><td>0</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>GUIDES: one set, 19 services, for the Google-banned and the prudent. Identity first: email, logins, phone number. An appeal is worth filing; it is not a continuity plan. No account access needed.</p>
+      <p>LOST: one Apple Developer account, 69 days, no human contact. Automated flags only. Owner remains ready to re-verify his identity today. Team ID 5XJCC23FML.</p>
+      <p>FOUND: one dwarf planet candidate, ~590 km, in public telescope archives since 2013. Filed with the Minor Planet Center. No name yet; moon search pending.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+        <pattern id="hatchred" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a1f1f" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="65"  y1="6" x2="65"  y2="344"/>
+      <line class="grid" x1="130" y1="6" x2="130" y2="344"/>
+      <line class="grid" x1="195" y1="6" x2="195" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="325" y1="6" x2="325" y2="344"/>
+      <line class="grid" x1="390" y1="6" x2="390" y2="344"/>
+      <line class="grid" x1="455" y1="6" x2="455" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="474" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="342" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="305" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="304" height="15" fill="url(#hatchred)" stroke="#7a1f1f" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="278" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="226" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="218" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="206" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="177" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="159" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="65"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="130" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="195" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="325" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="390" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="455" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">Banned from Google?</text>
+      <text class="barlabel" x="0" y="52">Anthropic cryptanalysis &#8224;</text>
+      <text class="barlabel" x="0" y="86">Failover, used often</text>
+      <text class="barlabel" x="0" y="120">Apple account suspended 69 days</text>
+      <text class="barlabel" x="0" y="154">Claude finds a dwarf planet</text>
+      <text class="barlabel" x="0" y="188">Post-quantum adoption</text>
+      <text class="barlabel" x="0" y="222">Sudoku&rsquo;s hidden rule</text>
+      <text class="barlabel" x="0" y="256">Ozempic boosts fertility</text>
+      <text class="barlabel" x="0" y="290">2B credentials exposed</text>
+      <text class="barlabel" x="0" y="324">Self-hosted dev factory</text>
+      <!-- values -->
+      <text class="barval" x="481" y="34" font-weight="700">729 &#9733; &middot; 339 cmts</text>
+      <text class="barval" x="349" y="68">526 &middot; 454</text>
+      <text class="barval" x="312" y="102">469 &middot; 125</text>
+      <text class="barval" x="311" y="136">468 &middot; 165</text>
+      <text class="barval" x="285" y="170">428 &middot; 162</text>
+      <text class="barval" x="233" y="204">348 &middot; 178</text>
+      <text class="barval" x="225" y="238">335 &middot; 153</text>
+      <text class="barval" x="213" y="272">317 &middot; 284</text>
+      <text class="barval" x="184" y="306">273 &middot; 149</text>
+      <text class="barval" x="166" y="340">245 &middot; 113</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (the suspended developer account)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Monday&rsquo;s paper is led by a practical guide: bannedfromgoogle.com maps the 19 Google services a locked-out account leaves behind &mdash; identity first, &ldquo;an appeal is worth filing, but it is not a continuity plan&rdquo; &mdash; at 729 points and 339 comments; the day&rsquo;s most-discussed thread (454 comments) reports a claimed Anthropic breakthrough in theoretical cryptanalysis, presented November 17 behind closed doors at MIT CSAIL before NIST post-quantum specialists, its schedule line scrubbed to &ldquo;Discussion&rdquo; while a 21-member Cryptography Incident Review Group says only &ldquo;Forthcoming statement&rdquo;; Benjamin Cane&rsquo;s essay argues failover is only as good as its last use &mdash; stale connections and expired credentials hide under passing health checks, so shift traffic on every deploy; an Argentine iOS developer, suspended by Apple 44 minutes after an app update processed and flagged by an automated screen for Russia and Belarus, logs 69 days of &ldquo;0 decisions, 0 explanations, 0 named contacts&rdquo;; Joshua Wolk and Claude found a ~590-km dwarf planet candidate in Rubin Observatory data &mdash; after a Claude model spotted the orbit-code bug, 50 billion orbits against public archives found it waiting there since 2013, on a 410-year loop at 32 to 79 au; Cloudflare&rsquo;s Radar page counts 28.7% of origins supporting post-quantum key exchange, a thread that then turns on Cloudflare&rsquo;s own &ldquo;Flexible&rdquo; and &ldquo;Full&rdquo; TLS modes &mdash; three of four options being &ldquo;Allow anyone to MITM me&rdquo;; a sudoku essay codifies the solvers&rsquo; open secret, uniqueness &mdash; deadly patterns, unique rectangles, and the Bivalue Universal Grave &mdash; while one reader&rsquo;s daily paper occasionally publishes puzzles that break it; Cleveland Clinic explains the Ozempic baby boom &mdash; each BMI point above 29 cuts fertility about 5%, GLP-1s slow the pill&rsquo;s absorption, and the effect itself is unquantified; researcher Jeremiah Fowler reports a 2-billion-credential database, unencrypted, 13 times his last find, with session tokens, device data and thousands of onion addresses &mdash; counts estimated, owner unknown, and the thread betting it is mostly repackaged; and Dmitry Kudryavtsev publishes his self-hosted development factory &mdash; a refurbished Dell Micro on Proxmox, one VM per project, and VLAN walls so a rogue agent &ldquo;can&rsquo;t scan the entire network.&rdquo;</p>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>A &ldquo;breakthrough&rdquo; with nothing yet on the record.</b> The 526-point headline is a report of a report: what is sourced is a closed November&nbsp;17 workshop, a scrubbed schedule line, and a placeholder &mdash; &ldquo;Forthcoming statement&rdquo; &mdash; from a 21-member group. No Anthropic statement, paper, or named result appears in any source fetched this run, and the thread&rsquo;s own ceiling applies: a result that &ldquo;cheaply breaks RSA would not be disclosed.&rdquo; Curran&rsquo;s read &mdash; &ldquo;an advance&hellip; that shifts the state of the art without yet yielding a practical attack&rdquo; &mdash; is explicitly his inference.</p>
+      <p><b>&ldquo;Exposed&rdquo; is not &ldquo;newly leaked.&rdquo;</b> The 2-billion figure is an estimate built from queries of a database the researcher did not download; counts &ldquo;may include duplicates&rdquo; and &ldquo;may also overlap across services,&rdquo; the owner and purpose are unknown (criminal marketplace or research archive), and the thread&rsquo;s caution is that such troves are &ldquo;almost always just repackaged existing credential leaks.&rdquo; The &ldquo;MFA details&rdquo; inside are, for Yubikeys, public keys.</p>
+      <p><b>&ldquo;Boosts fertility&rdquo; is indirect and unquantified.</b> Cleveland Clinic&rsquo;s mechanism is weight loss &mdash; each BMI point above 29 cuts female fertility about 5% &mdash; plus managed diabetes and possible ovulation effects, not a fertility treatment: &ldquo;these are not your magic potions for getting pregnant.&rdquo; The headline&rsquo;s &ldquo;surprise pregnancies&rdquo; rest on a real but unmeasured effect, and on a pill-absorption risk highest in titration weeks.</p>
+      <p><b>The sudoku &ldquo;rule&rdquo; is an assumption, and it occasionally fails.</b> Every technique in the essay requires the puzzle to have exactly one solution; one reader reports his daily paper &ldquo;occasionally breaks that rule,&rdquo; and another notes such puzzles are, by definition, not valid sudokus &mdash; &ldquo;that doesn&rsquo;t mean you can&rsquo;t enjoy them.&rdquo;</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Monday morning&rsquo;s paper is led by a practical guide &mdash; bannedfromgoogle.com at 729 points, 19 services mapped from lockout to exit. All ten stories are fresh: nothing on today&rsquo;s front page was covered in the previous four editions, so there are no Follow-Ups, no digest, and no second wire was needed. One source was degraded &mdash; Cloudflare&rsquo;s Radar page is JavaScript-gated to this fetcher, so its figures are quoted from its thread as such &mdash; and one Ask HN story is its own primary source. All ten primary sources and ten threads were fetched this run, six images were verified against their magic bytes, and every score is from the 14:00 UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">&ldquo;Banned from Google?&rdquo; bannedfromgoogle.com &mdash; <a href="https://bannedfromgoogle.com/">bannedfromgoogle.com</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread on the guide, posted by ondas &mdash; <a href="https://news.ycombinator.com/item?id=50693315">news.ycombinator.com/item?id=50693315</a></li>
+    <li data-n="[3]" id="src3">Andrew Curran on X, &ldquo;Anthropic has made a major breakthrough in theoretical cryptanalysis,&rdquo; quoting Professor Vinod Vaikuntanathan, MIT CSAIL &mdash; <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864">twitter.com/AndrewCurran_</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on the cryptanalysis report &mdash; <a href="https://news.ycombinator.com/item?id=50691466">news.ycombinator.com/item?id=50691466</a></li>
+    <li data-n="[5]" id="src5">Benjamin Cane, &ldquo;If you want failover to work well, use it often,&rdquo; bencane.com, Nov. 25, 2026 &mdash; <a href="https://bencane.com/posts/2026-11-25-failover-often/">bencane.com</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on the failover essay &mdash; <a href="https://news.ycombinator.com/item?id=50689816">news.ycombinator.com/item?id=50689816</a></li>
+    <li data-n="[7]" id="src7">Ask HN submission, &ldquo;Apple suspended my dev account 69 days ago and no human will respond,&rdquo; by spichakovda (the submission is its own primary source; no external link) &mdash; <a href="https://news.ycombinator.com/item?id=50697631">news.ycombinator.com/item?id=50697631</a></li>
+    <li data-n="[8]" id="src8">Hacker News discussion on the Apple suspension &mdash; <a href="https://news.ycombinator.com/item?id=50697631">news.ycombinator.com/item?id=50697631</a></li>
+    <li data-n="[9]" id="src9">Joshua Wolk, &ldquo;Claude and I Found a Dwarf Planet Candidate,&rdquo; joshuawolk.com, Nov. 11, 2026 &mdash; <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">joshuawolk.com</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on the dwarf planet candidate &mdash; <a href="https://news.ycombinator.com/item?id=50693649">news.ycombinator.com/item?id=50693649</a></li>
+    <li data-n="[11]" id="src11">&ldquo;Post-quantum encryption adoption,&rdquo; Cloudflare Radar (page JavaScript-gated to this newsroom&rsquo;s fetcher; figures as quoted from it in the thread) &mdash; <a href="https://radar.cloudflare.com/post-quantum">radar.cloudflare.com/post-quantum</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on post-quantum adoption &mdash; <a href="https://news.ycombinator.com/item?id=50693569">news.ycombinator.com/item?id=50693569</a></li>
+    <li data-n="[13]" id="src13">Cyrus Javan, &ldquo;Sudoku&rsquo;s Hidden Rule,&rdquo; cyrusjavan.com &mdash; <a href="https://cyrusjavan.com/posts/solving-with-uniqueness/">cyrusjavan.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on the sudoku essay &mdash; <a href="https://news.ycombinator.com/item?id=50695539">news.ycombinator.com/item?id=50695539</a></li>
+    <li data-n="[15]" id="src15">Deidre McIntosh, MD, &ldquo;&lsquo;Ozempic Babies&rsquo;: How GLP-1 Agonists Affect Fertility,&rdquo; Cleveland Clinic Health Library &mdash; <a href="https://health.clevelandclinic.org/ozempic-babies">health.clevelandclinic.org</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on the Ozempic-babies piece &mdash; <a href="https://news.ycombinator.com/item?id=50693701">news.ycombinator.com/item?id=50693701</a></li>
+    <li data-n="[17]" id="src17">Jeremiah Fowler, &ldquo;Nearly 2 billion credentials exposed in a publicly accessible database,&rdquo; ExpressVPN Research, Nov. 24, 2026 &mdash; <a href="https://www.expressvpn.com/research/2billion-credentials-exposed">expressvpn.com</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread on the credential exposure &mdash; <a href="https://news.ycombinator.com/item?id=50690043">news.ycombinator.com/item?id=50690043</a></li>
+    <li data-n="[19]" id="src19">Dmitry Kudryavtsev, &ldquo;Self-hosted software development factory,&rdquo; kudmitry.com &mdash; <a href="https://kudmitry.com/articles/self-hosted-software-development-factory/">kudmitry.com</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread on the self-hosted factory &mdash; <a href="https://news.ycombinator.com/item?id=50693617">news.ycombinator.com/item?id=50693617</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 14:00 UTC, Monday, November 30, 2026 (08:00 US Central, Morning Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 4,138 points and 2,122 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage): no candidate had been covered, so all ten stories are fresh, no Follow-Ups qualified, no digest box was needed, and with fresh stories well above eight no second wire was drawn. Comment text comes from the Algolia items API; article text and images were fetched from each story&rsquo;s primary source this run, except the Cloudflare Radar page (JavaScript-gated to this fetcher; its figures are quoted from it via the thread, noted as such) and the Ask HN submission, which is its own primary source. Image files were verified against their magic bytes and given their true extensions. Scores drift within minutes of any snapshot.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
