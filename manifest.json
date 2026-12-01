@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-01-afternoon",
+      "date": "2026-12-01",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50718402,
+          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+          "score": 571,
+          "comments": 254
+        },
+        {
+          "id": 50716305,
+          "title": "Cryptopocalypse",
+          "score": 384,
+          "comments": 216
+        },
+        {
+          "id": 50713342,
+          "title": "Goals don't work. Rely on your values",
+          "score": 363,
+          "comments": 147
+        },
+        {
+          "id": 50717648,
+          "title": "Michael Caine has died",
+          "score": 338,
+          "comments": 141
+        },
+        {
+          "id": 50717444,
+          "title": "Ty 1.0: Fast Python type checker and language server",
+          "score": 309,
+          "comments": 74
+        },
+        {
+          "id": 50712143,
+          "title": "C++ needs to catch up",
+          "score": 281,
+          "comments": 298
+        },
+        {
+          "id": 50717029,
+          "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "score": 280,
+          "comments": 120
+        },
+        {
+          "id": 50715275,
+          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+          "score": 262,
+          "comments": 142
+        },
+        {
+          "id": 50698717,
+          "title": "Advent of Code 2026",
+          "score": 223,
+          "comments": 458
+        },
+        {
+          "id": 50717723,
+          "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+          "score": 214,
+          "comments": 39
+        }
+      ]
+    },
+    {
       "folder": "2026-12-01-morning",
       "date": "2026-12-01",
       "label": "Morning",
@@ -1982,74 +2050,6 @@
           "title": "Claude Whiteboards, Claude Sheets, and Claude Data",
           "score": 253,
           "comments": 188
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-10-afternoon",
-      "date": "2026-11-10",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50442736,
-          "title": ".name Grandfathered",
-          "score": 555,
-          "comments": 118
-        },
-        {
-          "id": 50441707,
-          "title": "Smart home devices should work without the internet",
-          "score": 541,
-          "comments": 190
-        },
-        {
-          "id": 50439193,
-          "title": "AlphaProof Code",
-          "score": 535,
-          "comments": 169
-        },
-        {
-          "id": 50442426,
-          "title": "Blender 5.3 released with Gaussian Splat support",
-          "score": 367,
-          "comments": 52
-        },
-        {
-          "id": 50438318,
-          "title": "AI usage generates a fragile codebase",
-          "score": 288,
-          "comments": 354
-        },
-        {
-          "id": 50439695,
-          "title": "Ableton Live 13",
-          "score": 236,
-          "comments": 255
-        },
-        {
-          "id": 50443427,
-          "title": "Val Town is winding down",
-          "score": 235,
-          "comments": 58
-        },
-        {
-          "id": 50443824,
-          "title": "Synaptics patent claims stop work on DisplayLink drivers",
-          "score": 206,
-          "comments": 89
-        },
-        {
-          "id": 50439284,
-          "title": "What's new in the .NET 11 runtime",
-          "score": 205,
-          "comments": 145
-        },
-        {
-          "id": 50382401,
-          "title": "I deleted all my SSH keys",
-          "score": 197,
-          "comments": 92
         }
       ]
     }

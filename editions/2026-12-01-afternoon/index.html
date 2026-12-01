@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 1, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'%3E%3C/rect%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 3,225 Points &middot; 1,889 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 1, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; Open Weights &middot; The Lead</span><b>Amazon releases Ergo, an open-weights agentic reasoning model &mdash; first among U.S. open-weights models on all seven coding benchmarks it reports</b>
+    On Amazon&rsquo;s own held-out software-engineering bench (65.4 pass@1), Ergo beats every open-weights model tested and the previous generation of closed models (GPT-5.5, Opus 4.8), while trailing today&rsquo;s closed frontier (Opus 5.5 at 85.3). It averages 14.3 minutes and $1.41 per task on that bench &mdash; 50% faster than Kimi K3.1 Pro at about 10% lower cost. 571 points, 254 comments.</div>
+  <div class="cell"><span class="tag">Security Desk &middot; Cryptanalysis</span><b>Ben Recht calls last week&rsquo;s encryption panic a rumor mill: the actual Anthropic result was a &ldquo;galactic&rdquo; quantum algorithm for one proposed scheme</b>
+    The arg&nbsp;min post reconstructs the week hour by hour &mdash; a Thanksgiving blog post, a Friday tweet about &ldquo;cracked 2048-bit RSA,&rdquo; a Guardian story, a Musk endorsement &mdash; and ends at a theory result needing a quantum computer larger than the universe has atoms. 384 points, 216 comments.</div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Obituary</span><b>Sir Michael Caine dies at 93, at home in London &mdash; 160 films, six decades, two supporting-actor Oscars</b>
+    His family said he died peacefully on Tuesday morning &ldquo;as he would have wished; at home, surrounded by his family.&rdquo; He won for <em>Hannah and Her Sisters</em> (1986) and <em>The Cider House Rules</em> (1999), and was nominated as Best Actor for <em>Alfie</em>, <em>Sleuth</em>, <em>Educating Rita</em> and <em>The Quiet American</em>. 338 points, 141 comments.</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Puzzles &middot; Most-Discussed</span><b>Advent of Code 2026 opens on schedule &mdash; the season&rsquo;s largest thread, and its quietest point score</b>
+    Day 1 went live at midnight EST; one reader called it &ldquo;two lines of code,&rdquo; another was surprised the thread sat under 300 points when past years &ldquo;hit 4 digits.&rdquo; The commentariat&rsquo;s own explanation: with LLMs solving puzzles, &ldquo;it just no longer feels satisfying to compete.&rdquo; 223 points, 458 comments &mdash; the day&rsquo;s biggest thread.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Open Weights &middot; The Lead</div>
+    <h2 class="headline">Amazon releases Ergo, an open-weights agentic reasoning model &mdash; first among U.S. open-weights models on every coding benchmark it reports</h2>
+    <h3 class="deck">The 1.0 announcement claims best-among-open-weights scores on internal and public agentic benches, 14.3 minutes and $1.41 per software task, and demos from a chess engine to a 62-invoice accounts-payable run &mdash; all with weights in the open</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 571 pts</b> &middot; 254 cmts</span></div>
+    <figure>
+      <img src="images/ergo.jpg" alt="Amazon Ergo announcement card">
+      <figcaption>The announcement card for Amazon Ergo, published December 1 by Amazon Frontier Model Research. <span class="cr">aboutamazon.com</span></figcaption>
+    </figure>
+    <p class="first">SEATTLE, WASHINGTON &mdash; Amazon today introduced Ergo, an agentic reasoning model released with fully open weights and billed as &ldquo;built for real-world work,&rdquo; designed for enterprise agent and software development tasks and positioned as &ldquo;one of the fastest and lowest-cost models available today.&rdquo; Written by Amazon Frontier Model Research and published December 1, the announcement reports Ergo first among U.S. open-weights models on all seven coding benchmarks it covers, and first or second among all open-weights models compared. On the public DeepSWE bench it scores 74.2 pass@1 &mdash; second only to Kimi K3.1 Pro&rsquo;s 77.9 &mdash; and on AutomationBench-AA it posts 70.0 against Kimi&rsquo;s 73.3.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>On Amazon&rsquo;s own held-out bench, FMR-Bench AI SWE, Ergo scores 65.4 pass@1 &mdash; ahead of every open-weights model tested (Kimi K3.1 Pro 58.6, Inkling&nbsp;2 Small 51.3, GLM&nbsp;5.3 44.3) and of the previous generation of closed models (GPT-5.5 55.3, Opus 4.8 40.8), though behind the current closed frontier (Opus 5.5 85.3, GPT-6 Astra 80.8). The same section prices the model&rsquo;s work: 14.3 minutes and $1.41 per task on average, which Amazon calls 50% faster than Kimi K3.1 Pro at about 10% lower cost. The demos are itemized &mdash; from one prompt each, Ergo wrote a complete chess engine with castling, en passant and all the draw rules, and ran a three-way match over 62 rough invoice scans against purchase orders and a goods-received export, rejecting two disguised duplicates and producing the payment file. The licence has a threshold: anyone making more than $20&nbsp;million offering the model as a service must sign a separate agreement with Amazon.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The thread read the release as a cloud-rental pitch with the weights as the lure. &ldquo;Consider the size of this model. How many people/orgs/etc have the hardware to run it on-prem?&rdquo; asked one reader, answering: &ldquo;Seems like this is a simple (and effective) &lsquo;rent hardware from us&rsquo; play.&rdquo; The 3B-parameter model advertised for local experimentation was corrected in-thread as the DSpark drafter for the larger mixture-of-experts system, not a standalone model; another reader set expectations for the whole class of releases: &ldquo;Looking forward to running this locally in 2028 on a 128GB PC.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50718402">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Cryptanalysis</div>
+    <h2 class="headline">A week of encryption panic, reconstructed: Ben Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo; posts the rumor mill, hour by hour</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 384 pts</b> &middot; 216 cmts</span></div>
+    <p class="first">&ldquo;Cryptopocalypse,&rdquo; posted December 1 on Ben Recht&rsquo;s arg&nbsp;min newsletter, is a reconstruction of last week&rsquo;s encryption scare with the receipts attached. The trigger, per Recht: a Thanksgiving (November 26) post by Scott Aaronson titled &ldquo;HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT,&rdquo; carrying the sentence &ldquo;I&rsquo;m virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells in that area.&rdquo; From there the week ran downhill &mdash; a Friday tweet that rumors said an AI company had cracked 2048-bit RSA; a Saturday Guardian story reporting AI companies were &ldquo;sitting on &lsquo;bombshell&rsquo; revelations that could cause global chaos, experts believe&rdquo;; a Sunday endorsement of the RSA rumor by Elon Musk.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The Monday release, Recht writes, was &ldquo;a galactic quasipolynomial-time quantum algorithm for a very particular proposed post-quantum encryption scheme&rdquo; &mdash; &ldquo;galactic means it would require a computer that uses more bits than atoms in the universe,&rdquo; and quantum computers of that kind don&rsquo;t exist; the largest number ever factored by one, he notes, is 15 (a 2026 claim of 21 &ldquo;cooked the circuit in advance, knowing that 21=3x7&rdquo;). His sharpest lines are aimed at the embargo: &ldquo;Anthropic and their cryptographer friends let the rumors run amok, causing unnecessary panic,&rdquo; and &mdash; &ldquo;Anthropic ran a scare campaign around four useless crypto theory papers while their madman employee Levent Alpoge just casually dropped a proof of the Riemann Hypothesis on Twitter.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread argued hardest over Aaronson&rsquo;s framing &mdash; one reader objected that &ldquo;doomsday preacher&rdquo; misdescribes him &mdash; and over who bears blame for amplification. &ldquo;It&rsquo;s not one dude&rsquo;s fault that it got blown out of proportion,&rdquo; one comment ran. &ldquo;There are thousands of people online who saw a rumor of something scary and amplified the FUD&hellip; There&rsquo;s a reason you shouldn&rsquo;t repeat rumors: it doesn&rsquo;t help.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50716305">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Obituary</div>
+    <h2 class="headline">Sir Michael Caine dies at 93 &mdash; 160 films, six decades, two Oscars, and an Alfred a generation can&rsquo;t uncast</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 338 pts</b> &middot; 141 cmts</span></div>
+    <figure>
+      <img src="images/caine.jpg" alt="Michael Caine obituary photograph" style="max-height:330px;object-fit:cover;object-position:top">
+      <figcaption>Deadline&rsquo;s obituary photograph of Sir Michael Caine. <span class="cr">deadline.com</span></figcaption>
+    </figure>
+    <p class="first">LONDON, ENGLAND &mdash; Sir Michael Caine, who made 160 films across six decades and won two Academy Awards for supporting roles, died Tuesday in London at 93, his family announced. &ldquo;It is with great sadness we share the news of Sir Michael Caine died peacefully this morning as he would have wished; at home, surrounded by his family &mdash; his beloved wife, Shakira, his children and grandchildren, all of whom he loved so very much,&rdquo; the family said in a statement to Deadline. He won Best Supporting Actor for <em>Hannah and Her Sisters</em> (1986) and <em>The Cider House Rules</em> (1999), and was nominated as Best Actor for <em>Alfie</em> (1966), <em>Sleuth</em> (1972), <em>Educating Rita</em> (1983) and <em>The Quiet American</em> (2002).<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>Born Maurice Joseph Micklewhite on March 14, 1933, at St&nbsp;Olave&rsquo;s Hospital in Rotherhithe, London, to a charwoman mother and a fish-market-porter father, he was one of the highest-paid actors of the 1980s &mdash; about $1.5&nbsp;million for the poorly reviewed <em>Jaws: The Revenger</em> (1987), a fee he defended with a line that outlived the film: &ldquo;I&rsquo;ve never seen it, but by all accounts it is terrible. However, I have seen the house that it built, and it is terrific.&rdquo; Christopher Nolan cast him as Alfred Pennyworth in <em>Batman Begins</em> and went on to make eight films with him, through <em>The Prestige</em>, <em>Inception</em>, <em>Interstellar</em> and <em>Dunkirk</em>; younger audiences knew him as Scrooge in <em>The Muppet Christmas Carol</em> (1992). He announced his retirement at 90; his final film was <em>The Great Escaper</em> (2023), with Glenda Jackson in her last role. He is survived by his wife Shakira Baksh, daughters Dominique and Natasha Haleema, and grandchildren.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread kept its tributes small. One reader marked the span &mdash; almost seventy years of movies and two Oscars, &ldquo;but he&rsquo;ll always be Alfred to me&rdquo; &mdash; and another named the film that will run in his house this December: <em>The Muppet Christmas Carol</em>, &ldquo;Still the best Scrooge.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50717648">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Tools &amp; Language Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Working Life</div>
+    <h2 class="headline">&ldquo;Goals don&rsquo;t work,&rdquo; a systems engineer argues &mdash; audit the day, not the destination</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 363 pts</b> &middot; 147 cmts</span></div>
+    <figure>
+      <img src="images/goals.jpg" alt="The Freight Train blog card for Goals don't work" style="max-height:330px;object-fit:cover;object-position:center">
+      <figcaption>The Freight Train&rsquo;s post card for &ldquo;Goals don&rsquo;t work.&rdquo; <span class="cr">adam.ci</span></figcaption>
+    </figure>
+    <p class="first">Adam Arutyunov&rsquo;s essay &ldquo;Goals don&rsquo;t work,&rdquo; published November 12 on his blog The Freight Train, opens with the observation that everyone is obsessed with goals &mdash; earn a million, visit a hundred countries, read thirty books a year &mdash; and locates the failure precisely: &ldquo;setting a goal has nothing to do with actually reaching it.&rdquo; Goals, he argues, are usually set against what we wish we did rather than what we already do, so reaching them means rebuilding the daily routine &mdash; and &ldquo;changing your life&rdquo; is really &ldquo;changing your today, tomorrow, and every day that comes after,&rdquo; which is why the goals get shelved. His alternative: examine the day&rsquo;s content directly, then set a direction instead of a goal.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The system is concrete. Every night he answers four questions &mdash; which life areas he progressed in, what felt deeply pleasurable, what he&rsquo;ll remember the day for, what he&rsquo;s grateful for &mdash; and then outlines the next day, dividing &ldquo;this daily time pie&rdquo; across his areas: work and career, blogging, travel, lifestyle, social connections. The payoff he claims is double: you achieve more, not less, because the values the ritual surfaces keep the ambitions real. The thread tested the claim from both ends &mdash; one reader answered that any value can be restated as a higher-level goal, making the essay &ldquo;Immediate goals don&rsquo;t work; rely on higher-level ones&rdquo;; another replied that values aren&rsquo;t chosen the way goals are: &ldquo;&lsquo;I want to be an astronaut&rsquo; is really a goal. &lsquo;I want to be a kind person&rsquo; is a value.&rdquo; A third located the essay in the literature: it&rsquo;s &ldquo;basically Implementation Intentions.&rdquo;<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50713342">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Python</div>
+    <h2 class="headline">ty reaches 1.0 &mdash; a Rust type checker now OpenAI&rsquo;s default, and fastest on 16 of 18 projects benchmarked</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 309 pts</b> &middot; 74 cmts</span></div>
+    <figure>
+      <img src="images/ty.png" alt="Astral ty 1.0 announcement card" style="max-height:330px;object-fit:cover;object-position:center">
+      <figcaption>The 1.0 announcement card for ty, Astral&rsquo;s Python type checker. <span class="cr">astral.sh</span></figcaption>
+    </figure>
+    <p class="first">Astral announced the 1.0 release of ty, its Python type checker and language server written in Rust, on December 1 &mdash; and led with an adoption number rather than a benchmark: ty is now &ldquo;the default and most widely-deployed type checker at OpenAI,&rdquo; covering &ldquo;many millions of lines of critical Python,&rdquo; with the internal migration producing &ldquo;a median 24x speedup and 73% reduction in peak memory usage.&rdquo; On Astral&rsquo;s benchmarks (M3&nbsp;Max), ty was the fastest checker on 16 of 18 ecosystem projects &mdash; 1.46x faster than Pyrefly and 3.56x faster than Zuban by geometric mean &mdash; and the fastest language server on 14 of 17, at 7.73x faster than Pyrefly. PyPI downloads grew 29x between October 2025 and October 2026, and a November audit of the 25,000 most-downloaded packages found 11.6% of repositories with a type checker used ty, third behind mypy and Pyright.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The 1.0 feature set rides on what Astral calls a gradual, set-theoretic typing core: a new generics solver, bidirectional inference that catches a mistyped dictionary key while accepting the corrected line, built-in support for Pydantic, Django, pytest and attrs, and opt-in return-type inference. On the Python typing conformance suite &mdash; &ldquo;an imperfect proxy for real-world correctness,&rdquo; Astral caveats &mdash; ty now records 14 false positives and 13 false negatives, down from 224 and 405 at beta, against mypy&rsquo;s 190 and 109. The thread took the release for a spin: one reader checked a 10,000-line project that had never been type-checked &mdash; 0.5 seconds, 450 results &mdash; and asked how to type a kwargs dictionary; an Astral engineer answered in-thread: use a TypedDict. Two readers traded opposite migrations, Ty&nbsp;&rarr;&nbsp;Pyrefly and Pyrefly&nbsp;&rarr;&nbsp;Ty, both to re-benchmark against this release.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50717444">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Language Desk &middot; C++</div>
+    <h2 class="headline">The C++ Alliance&rsquo;s president explains why he wrote his new platform in Rust &mdash; the missing ecosystem, not memory safety</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 281 pts</b> &middot; 298 cmts</span></div>
+    <p class="first">&ldquo;C++ Needs to Catch Up, and Fast,&rdquo; published November 30 by Vinnie Falco &mdash; author of Boost.Beast, co-creator of Boost.JSON and Boost.URL, and president of The C++ Alliance, where he employs full-time GCC and Clang compiler engineers &mdash; makes its case autobiographically. On July 28 he sat down to build Runvil, an open-source AI prompt runtime, inference gateway, plugin ABI and desktop IDE, and &ldquo;badly wanted Runvil to be C++&rdquo;; he wrote it in Rust anyway. &ldquo;Borrow checkers and memory safety had nothing to do with that choice&hellip; What forced my hand was the calendar.&rdquo; In fifty days the workspace reached 45 crates, 210,000 lines of Rust and 3,400 tests across Windows, macOS and Linux installers &mdash; most of its capability, he writes, arriving as other people&rsquo;s libraries &ldquo;pulled off the shelf in seconds through Cargo.toml.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The evidence section is the essay&rsquo;s spine: adding current Streamable-HTTP MCP support to Runvil took one line of Cargo, while the most-starred standalone C++ MCP library on GitHub vendors 1.27&nbsp;MB of httplib.h and json.hpp, runs blocking socket threads with TLS off by default, and has its protocol header frozen at 2025-03-26, two spec generations behind. The 2024 ISO C++ survey found 81.9% calling library dependencies a pain point &mdash; 45.4% major pain, ahead of bounds safety (20.5%) and use-after-free (20.0%) &mdash; and JetBrains&rsquo; State of C++ 2025 found 35% of respondents compiling third-party source inside their own build. The AI section answers the &ldquo;agents will write the boilerplate&rdquo; argument with the Zero2Repo benchmark: forced to build target libraries from scratch, 18 frontier agent configurations failed the hidden acceptance suite 56.2% of the time, none solved all 17 tasks. &ldquo;Some people have been to the moon, too,&rdquo; he writes. &ldquo;That does not make a Saturn V a commuter car.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s 298 comments argued the counterposition at length &mdash; that dependency friction is a feature, keeping dependency graphs shallow &mdash; to which the submitter&rsquo;s answer carried the thread&rsquo;s sharpest line: &ldquo;Pious suffering is not a virtue. We&rsquo;re trying to get things done, here.&rdquo; One reader put the legacy case plainly: the &ldquo;deprecated tech&rdquo; is &ldquo;probably powering multiple devices with you in your room right now&rdquo; &mdash; and the Nintendo 3DS and Switch besides.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50712143">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, BIG TECH, SCIENCE & FIELD -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Security Briefing</span></div>
+    <div class="kicker">Security Desk &middot; Privacy</div>
+    <h2 class="headline">Backblaze is sending B2 file names to an ad tracker again, a researcher finds &mdash; base64, then gzip, then a JSON blob with your click</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 214 pts</b> &middot; 39 cmts</span></div>
+    <figure>
+      <img src="images/backblaze.jpg" alt="Screenshot of JSON metadata sent to LinkedIn's tracker, showing a file name">
+      <figcaption>The payload Fondrie-Teitler decoded: a JSON blob whose attributes carry the clicked file&rsquo;s name. <span class="cr">bsky.app</span></figcaption>
+    </figure>
+    <p class="first">Simon Fondrie-Teitler, a privacy researcher, posted a thread on Bluesky with a history lesson attached: in 2021 Backblaze admitted accidentally sending the names of users&rsquo; files to Facebook, and &ldquo;after a bit of a hullabaloo over their new privacy policy I checked their site and they&rsquo;re doing it <em>again</em>, this time sending the data to LinkedIn.&rdquo; The mechanism, per his screenshots and walk-through: the B2 web interface for browsing uploaded files loads multiple trackers, including LinkedIn&rsquo;s pixel; clicking a file&rsquo;s name fires a request to px.ads.linkedin.com whose payload, run through a base64 decode and then gzip decompression, reveals a JSON blob &mdash; with <em>data-file-details-name</em> carrying the clicked filename, path data included when the file sits below the top level, and <em>data-file-details-id</em> carrying upload details. A Backblaze representative had told Reddit, days earlier: &ldquo;The short version: your backed-up data stays private. The files you upload to Backblaze are yours. We never sell them, and we never share them with advertisers or analytics companies.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src15">[15]</a></sup></p>
+    <p>His caveats are as specific as the finding: he could only check B2, the S3-like file-storage system &mdash; the same behavior could exist elsewhere, though the consumer backup product &ldquo;doesn&rsquo;t appear to be affected&rdquo; &mdash; and the privacy-policy language that started the scare is probably just CCPA&rsquo;s wide definition of &ldquo;sell,&rdquo; where better ad placement counts as valuable consideration. The HN thread argued about intent: base64-plus-gzip &ldquo;guess they didn&rsquo;t want anyone to notice that easily,&rdquo; ran one reading, against a reply that compressed analytics payloads are &ldquo;typical behavior of analytics products like posthog&rdquo; &mdash; there is no way to ask a browser to compress a request body, so the tools do it by hand. The day&rsquo;s least charitable reading, from one reader: &ldquo;this is someone in marketing rolling out cookies and js so they can track attribution for ad spend and got carried away applying it all over the site.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50717723">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Big Tech, Science &amp; Field Desks</span></div>
+    <div class="kicker">Big Tech Desk &middot; API Economics</div>
+    <h2 class="headline">Five-minute cache, 30-minute cache: coding-agent traffic loses 23.1% of the Claude bill to coffee breaks</h2>
+    <div class="byline"><span>Big Tech Desk</span><span class="score"><b>&#9733; 280 pts</b> &middot; 120 cmts</span></div>
+    <p class="first">A Requesty analysis of 30 days of coding-agent traffic (October 24 to November 22, 2026, across Claude Code, OpenCode, Codex, Pi and Kilo) prices the pause: 23.1% of the total Claude bill went to rebuilding prompt caches that expired while the developer was away, against 9.3% on GPT models over the same tools and window. The split is the default TTL &mdash; both labs charge the same 0.05x read and 1.25x write multipliers, but Claude&rsquo;s cache expires after 5 minutes where GPT-6.1 Sol holds 30 minutes minimum. Pauses between 5 and 30 minutes cost Claude 15.2% of the bill and GPT 0.8%; past half an hour both caches are gone and the numbers converge (7.8% vs 8.5%). One 8-minute break on a 210,000-token Opus&nbsp;5.5 session turns a $0.04 cache read into a $1.05 cache write at list price &mdash; and that happens on 81% of Opus&nbsp;5.5 pauses in the window.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The smallest slice carries the most: 5-to-10-minute breaks eat 8.0% of the entire Claude coding bill &mdash; more than every break over an hour combined (5.3%). Matched on paper at $2/$10 per million tokens, Sonnet&nbsp;5.5 and GPT-6.1 Sol cost nearly the same per miss ($0.35 vs $0.37) but miss at 81.2% versus 2.3%, making a pause worth $0.28 on one and under a cent on the other &mdash; a 34x gap, about $23 a month per seat on Sonnet and $69 on Opus at four short breaks a day. The tested fixes: adaptive keep-alive pings (re-sending the last request with max_tokens:&nbsp;0) save 8&ndash;9% net, while blanket 1-hour caching costs 87&ndash;89% of sessions more. The thread&rsquo;s first correction came fast: Claude Code subscriptions run a 1-hour cache, so the numbers describe API-billed traffic, not the plans most individuals use &mdash; and its first quarrel was with the prose, one reader finding the piece recognizably machine-written &ldquo;just from the turn of phrase in the title.&rdquo;<sup class="cite"><a href="#src16">[16]</a><a href="#src17">[17]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Science Desk &middot; Risk</div>
+    <h2 class="headline">Micromorts, visualized: 177 ways to compare a one-in-a-million chance of dying, every number sourced</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 262 pts</b> &middot; 142 cmts</span></div>
+    <figure>
+      <img src="images/micromorts.jpg" alt="Micromorts page card" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The page&rsquo;s card: a dot plot of 177 activities, each with its sources. <span class="cr">hugo0.com</span></figcaption>
+    </figure>
+    <p class="first">A new interactive page at hugo0.com puts 177 activities on one scale: the micromort, a one-in-a-million chance of dying, a unit Ronald Howard proposed in the 1970s and David Spiegelhalter later popularized. Every number is computed as 10<sup>6</sup>&nbsp;&times;&nbsp;deaths&nbsp;&divide;&nbsp;exposures from the same population and period, with each source &ldquo;quoted word for word on the row&rdquo; and each estimate carrying a 90% range &mdash; counting noise as an exact Poisson interval (an airliner crash with 260 deaths counts as one event) plus a model-doubt factor for uncertain denominators. Rows with no count, such as a tourist&rsquo;s day on a Bali scooter or a soldier&rsquo;s day in Ukraine, are marked low-confidence and list their assumptions. The yardstick is stated up front: an average U.S. 30-year-old faces 3.48 micromorts a day, from the 2024 U.S. life table.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The boundaries are drawn as carefully as the numbers: acute risk inside a stated window only &mdash; the 311 micromorts for donating a kidney cover the 90 days after the operation and exclude later kidney failure. The thread stress-tested the concept and found a sibling unit, the microlife (the same calculation flipped into time lost), which the author adopted on the spot: &ldquo;the exact same concept but flipped in messaging.&rdquo; The sharpest skepticism came from a reader who worked the data: some rows are correlations presented as causation, and the moderate-drinking numbers may rest on outdated evidence &mdash; a point another reader had just finished checking while updating the Dutch Wikipedia entry on exactly that question.<sup class="cite"><a href="#src18">[18]</a><a href="#src19">[19]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Field Desk &middot; Puzzles &middot; Most-Discussed</div>
+    <h2 class="headline">Advent of Code 2026 opens its first door &mdash; the season&rsquo;s biggest thread, on its quietest front-page score</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 223 pts</b> &#8224; &middot; 458 cmts</span></div>
+    <p class="first">Advent of Code 2026 opened on December 1 with its sponsor line &mdash; Ansys, part of Synopsys &mdash; and day one live on the calendar. The thread that followed, 458 comments and counting, is the largest on today&rsquo;s front page, and much of it is about the thread itself: the submitter opened with &ldquo;About to dive in, writing code with my hand like a caveman,&rdquo; one reader reported day one came to &ldquo;two lines of code,&rdquo; and another was surprised the post sat under 300 points when previous years had &ldquo;hit 4 digits.&rdquo; The explanations offered in-thread: day one is a calibration test by design &mdash; read the input, produce some result &mdash; and &ldquo;with how llm solving there is these days it just no longer feels satisfying to compete.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p>One exchange marked the season&rsquo;s shift: a reader pointed a coding agent at the calendar so it &ldquo;will certainly enjoy the 24 days of coding,&rdquo; was corrected that the calendar ran only 12 days as of last year. The counterargument, also from the thread: &ldquo;You can participate in AoC and solve the puzzles yourself&rdquo; &mdash; which is what 458 comments&rsquo; worth of people appear to be doing anyway.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50698717">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;Anthropic ran a scare campaign around four useless crypto theory papers while their madman employee Levent Alpoge just casually dropped a proof of the Riemann Hypothesis on Twitter.&rdquo;
+      <span class="attr">&mdash; Ben Recht, &ldquo;Cryptopocalypse,&rdquo; arg&nbsp;min, December 1<sup class="cite"><a href="#src3">[3]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups returning</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>3,225</td></tr>
+        <tr><td>Combined comments</td><td>1,889</td></tr>
+        <tr><td>Most-discussed story</td><td>Advent of Code 2026 &middot; 458 cmts</td></tr>
+        <tr><td>Biggest thread left off the page</td><td>FAA outage post-mortem &middot; 174 pts &middot; 158 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>None</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: file names, from the B2 web interface, base64- then gzip-wrapped; path data included when the file is not at the top level. Delivery on click, to px.ads.linkedin.com.</p>
+      <p>COFFEE BREAKS, eight minutes: $0.86 expected cost each on Opus&nbsp;5.5 ($3.09 at the ninetieth percentile); four a day runs ~$1,380 a month across a 20-person team.</p>
+      <p>SHIPPING: one AI prompt runtime &mdash; 210,000 lines of Rust, 45 crates, 3,400 tests, 50 days; dependencies pulled one line of Cargo at a time. C++ enquiries redirected to the calendar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="87"  y1="6" x2="87"  y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="495" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="333" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="315" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="293" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="268" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="244" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="243" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="227" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="193" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="185" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="87"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">Amazon Ergo open-weights release</text>
+      <text class="barlabel" x="0" y="52">Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo;</text>
+      <text class="barlabel" x="0" y="86">&ldquo;Goals don&rsquo;t work&rdquo;</text>
+      <text class="barlabel" x="0" y="120">Michael Caine dies at 93</text>
+      <text class="barlabel" x="0" y="154">ty 1.0 type checker</text>
+      <text class="barlabel" x="0" y="188">C++ needs to catch up</text>
+      <text class="barlabel" x="0" y="222">Claude 5-minute cache cost</text>
+      <text class="barlabel" x="0" y="256">Micromorts visualized</text>
+      <text class="barlabel" x="0" y="290">Advent of Code 2026 &#8224;</text>
+      <text class="barlabel" x="0" y="324">Backblaze file names to tracker</text>
+      <!-- values -->
+      <text class="barval" x="502" y="34" font-weight="700">571 &#9733; &middot; 254 cmts</text>
+      <text class="barval" x="340" y="68">384 &middot; 216</text>
+      <text class="barval" x="322" y="102">363 &middot; 147</text>
+      <text class="barval" x="300" y="136">338 &middot; 141</text>
+      <text class="barval" x="275" y="170">309 &middot; 74</text>
+      <text class="barval" x="251" y="204">281 &middot; 298</text>
+      <text class="barval" x="250" y="238">280 &middot; 120</text>
+      <text class="barval" x="234" y="272">262 &middot; 142</text>
+      <text class="barval" x="200" y="306">223 &middot; 458</text>
+      <text class="barval" x="192" y="340">214 &middot; 39</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (no Apple story today)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Tuesday afternoon&rsquo;s paper is led by Amazon&rsquo;s Ergo, an open-weights agentic reasoning model first among U.S. open-weights models on all seven coding benchmarks its announcement reports &mdash; 65.4 pass@1 on Amazon&rsquo;s held-out AI SWE bench, ahead of every open-weights model and the previous generation of closed models, at 14.3 minutes and $1.41 per task, with a $20&nbsp;million licence threshold for serving it as a service; Ben Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo; reconstructs last week&rsquo;s encryption panic as a rumor mill &mdash; a Thanksgiving blog post, a Friday &ldquo;cracked 2048-bit RSA&rdquo; tweet, a Guardian story, a Musk endorsement &mdash; that ended Monday at a &ldquo;galactic&rdquo; quantum algorithm needing more bits than the universe has atoms; Adam Arutyunov argued that goals don&rsquo;t work and days should be audited for content, four nightly questions and a direction instead of a destination; Sir Michael Caine died at 93 in London, 160 films and two supporting-actor Oscars across six decades, from <em>Alfie</em> to Alfred; Astral&rsquo;s ty hit 1.0 as the default type checker at OpenAI, fastest on 16 of 18 benchmark projects, with conformance false positives down from 224 to 14; Vinnie Falco, president of The C++ Alliance, explained writing his new platform in 210,000 lines of Rust because the C++ library ecosystem &mdash; not memory safety &mdash; is what no longer ships; Requesty measured 23.1% of coding-agent Claude bills lost to five-minute cache expiry on coffee breaks, against 0.8% on GPT&rsquo;s 30-minute default for the same pauses; a micromorts page put 177 ways to die on one sourced scale, 3.48 micromorts to a U.S. 30-year-old&rsquo;s day; Advent of Code 2026 opened with the day&rsquo;s biggest thread and its quietest scores; and Backblaze was found sending B2 file names to LinkedIn&rsquo;s ad pixel again, base64- and gzip-wrapped, four years after the Facebook version of the same mistake.</p>
+
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Open weights&rdquo; is open, and the licence is not unconditional.</b> Amazon&rsquo;s announcement markets &ldquo;the control and flexibility of open-weights&rdquo;; the licence, as read in the thread, requires anyone making more than $20&nbsp;million offering Ergo as a service to sign a separate agreement with Amazon. The 3B model offered for local experimentation is the DSpark drafter for the larger mixture-of-experts system, not a standalone model &mdash; per the thread&rsquo;s correction, not the page&rsquo;s.</p>
+      <p><b>No one claimed to have cracked 2048-bit RSA.</b> The week&rsquo;s loudest rumor was a Friday tweet, endorsed Sunday by Musk; the actual Monday release was a quasi-polynomial quantum algorithm for one proposed post-quantum scheme, needing a quantum computer larger than the universe has atoms &mdash; and quantum computers that size do not exist. The Guardian&rsquo;s &ldquo;global chaos&rdquo; framing rested on the word &ldquo;experts believe.&rdquo;</p>
+      <p><b>The 5-minute cache is the API default, not the product.</b> The Requesty figures describe API-billed coding-agent traffic, October 24 to November 22, across Claude Code, OpenCode, Codex, Pi and Kilo; Claude Code subscriptions run a 1-hour cache, per the thread&rsquo;s first reply. A subscription seat&rsquo;s pauses cost usage, not dollars at list price.</p>
+      <p><b>A micromort is a window, not a verdict.</b> The kidney-donation figure covers the 90 days after surgery and excludes later kidney failure; the Bali-scooter and Ukraine-soldier rows are low-confidence estimates with listed assumptions. And ty&rsquo;s 14 false positives sit on a conformance suite Astral itself calls &ldquo;an imperfect proxy for real-world correctness.&rdquo;</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Tuesday afternoon&rsquo;s edition is led by Amazon&rsquo;s open-weights Ergo, weighs Ben Recht&rsquo;s account of the week&rsquo;s encryption rumor mill, and closes the day with the season&rsquo;s largest thread &mdash; a puzzle calendar that outscores nothing but outcomments everything. All ten stories are fresh: nothing on today&rsquo;s page ran in the previous four editions, so there are no Follow-Ups and no digest, and no second wire was needed. Every article was fetched from its primary source this run &mdash; the Bluesky post was read through the platform&rsquo;s public API where the web page returns no text &mdash; six images were verified against their magic bytes, and every score above is from the 22:00 UTC snapshot. The one number that moved between endpoints: the Algolia item API showed Ergo at 580 points minutes later; the paper keeps the snapshot&rsquo;s 571.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Amazon Frontier Model Research, &ldquo;Introducing Amazon Ergo: A fast, cost-effective open-weights model,&rdquo; December 1, 2026 &mdash; <a href="https://www.aboutamazon.com/amazon-ergo">aboutamazon.com/amazon-ergo</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread on Amazon Ergo &mdash; <a href="https://news.ycombinator.com/item?id=50718402">news.ycombinator.com/item?id=50718402</a></li>
+    <li data-n="[3]" id="src3">Ben Recht, &ldquo;Cryptopocalypse,&rdquo; arg&nbsp;min, December 1, 2026 &mdash; <a href="https://www.argmin.net/p/cryptopocalypse">argmin.net/p/cryptopocalypse</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on &ldquo;Cryptopocalypse&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50716305">news.ycombinator.com/item?id=50716305</a></li>
+    <li data-n="[5]" id="src5">Baz Bamigboye, &ldquo;Michael Caine Dead: Oscar-Winning Actor Of &lsquo;Hannah And Her Sisters&rsquo;, &lsquo;Alfie&rsquo; Was 93,&rdquo; Deadline, December 1, 2026, 8:49am &mdash; <a href="https://deadline.com/2026/12/michael-caine-dead-2-1237237066/">deadline.com</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on Michael Caine &mdash; <a href="https://news.ycombinator.com/item?id=50717648">news.ycombinator.com/item?id=50717648</a></li>
+    <li data-n="[7]" id="src7">Adam Arutyunov, &ldquo;Goals don&rsquo;t work,&rdquo; The Freight Train, November 12, 2026 &mdash; <a href="https://adam.ci/train/goals-do-not-work/">adam.ci/train/goals-do-not-work</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread on &ldquo;Goals don&rsquo;t work,&rdquo; incl. the author&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50713342">news.ycombinator.com/item?id=50713342</a></li>
+    <li data-n="[9]" id="src9">Charlie Marsh, &ldquo;ty 1.0: an extremely fast Python type checker and language server,&rdquo; Astral, December 1, 2026 &mdash; <a href="https://astral.sh/blog/ty-1.0">astral.sh/blog/ty-1.0</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on ty 1.0, incl. Astral engineers&rsquo; replies &mdash; <a href="https://news.ycombinator.com/item?id=50717444">news.ycombinator.com/item?id=50717444</a></li>
+    <li data-n="[11]" id="src11">Vinnie Falco, &ldquo;C++ Needs to Catch Up, and Fast,&rdquo; November 30, 2026 &mdash; <a href="https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast">vinniefalco.com</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on the C++ essay, incl. the submitter&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50712143">news.ycombinator.com/item?id=50712143</a></li>
+    <li data-n="[13]" id="src13">Simon Fondrie-Teitler (@simon.overgrown.garden), Bluesky thread on Backblaze B2 and the LinkedIn ad pixel, incl. screenshots &mdash; <a href="https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b">bsky.app</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on the Backblaze finding &mdash; <a href="https://news.ycombinator.com/item?id=50717723">news.ycombinator.com/item?id=50717723</a></li>
+    <li data-n="[15]" id="src15">&ldquo;Backblaze mistakenly shared backup metadata with Facebook,&rdquo; BleepingComputer, 2021, as linked in the thread &mdash; <a href="https://www.bleepingcomputer.com/news/security/backblaze-mistakenly-shared-backup-metadata-with-facebook/">bleepingcomputer.com</a></li>
+    <li data-n="[16]" id="src16">&ldquo;Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses,&rdquo; Requesty blog &mdash; <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">requesty.ai</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread on the cache-cost analysis &mdash; <a href="https://news.ycombinator.com/item?id=50717029">news.ycombinator.com/item?id=50717029</a></li>
+    <li data-n="[18]" id="src18">&ldquo;Micromorts: how likely is this to kill you?,&rdquo; hugo0.com &mdash; <a href="https://hugo0.com/micromorts">hugo0.com/micromorts</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread on the micromorts page, incl. the author&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50715275">news.ycombinator.com/item?id=50715275</a></li>
+    <li data-n="[20]" id="src20">&ldquo;Advent of Code 2026,&rdquo; adventofcode.com &mdash; <a href="https://adventofcode.com/">adventofcode.com</a>; and the Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=50698717">news.ycombinator.com/item?id=50698717</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 22:00 UTC, Tuesday, December 1, 2026 (16:00 U.S. Central, Afternoon Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 3,225 points and 1,889 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, November 27&ndash;December 1): no candidate had been covered, so all ten stories are fresh, there are no Follow-Ups, no &ldquo;Still Making the Rounds&rdquo; digest, and no second wire was drawn. The day&rsquo;s largest thread on the whole candidate pool &mdash; the FAA-outage post-mortem at 158 comments &mdash; ranked twelfth by points and did not make the page; the Advent of Code thread, 458 comments on 223 points, is the most-discussed story that did. Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run &mdash; the Bluesky post was read through the platform&rsquo;s public API, since the web client renders no body text to a plain fetch, and the 2021 BleepingComputer item is cited as linked within that thread. Image files were verified against their magic bytes and given their true extensions. Scores drift within minutes of any snapshot; the figures above are the 22:00 UTC values throughout.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>

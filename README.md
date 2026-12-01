@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| 2026-12-01 · Afternoon | 2026-12-01 ≈22:00 | Amazon releases Ergo, an open-weights agentic reasoning model — first among U.S. open-weights models on every coding benchmark it reports | 571 | 254 | [editions/2026-12-01-afternoon/](editions/2026-12-01-afternoon/) |
 | 2026-12-01 · Morning | 2026-12-01 ≈14:00 | Twenty-one cryptographers size up Anthropic's lattice break: asymptotically real, practically "galactic" — and no reason to slow the post-quantum transition | 723 | 371 | [editions/2026-12-01-morning/](editions/2026-12-01-morning/) |
 | 2026-11-30 · Afternoon | 2026-11-30 ≈22:00 | A clean-room Rust driver claims Nvidia's kernel seat at 719 points — three days old, lock-free, and V100-verified | 719 | 378 | [editions/2026-11-30-afternoon/](editions/2026-11-30-afternoon/) |
 | 2026-11-30 · Morning | 2026-11-30 ≈14:00 | Banned from Google? — a reader-built guide maps all 19 Google dependencies to an exit, at 729 points | 729 | 339 | [editions/2026-11-30-morning/](editions/2026-11-30-morning/) |
