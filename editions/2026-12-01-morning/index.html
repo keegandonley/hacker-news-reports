@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 1, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 3,917 Points &middot; 1,874 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 1, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; Cryptanalysis &middot; The Lead</span><b>Twenty-one cryptographers assess Anthropic&rsquo;s lattice result: real, asymptotic, &ldquo;galactic&rdquo; in cost &mdash; and no reason to slow the post-quantum transition</b>
+    The Cryptography Incident Review Group&rsquo;s first statement, dated November 30, sizes up the quasi-polynomial quantum attack on module lattices: applied to ML-KEM and ML-DSA it costs &ldquo;vastly more&rdquo; than attacks already far beyond reach, and no classical attack on any mainstream lattice system improved at all. 723 points, 371 comments.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Distributed Training</span><b>CrowdGPT proposes a &ldquo;$0, datacenterless, 100% open&rdquo; model trained on volunteers&rsquo; idle GPUs &mdash; currently a 1-billion-parameter transformer</b>
+    A single human-readable Python client streams 10&thinsp;MB chunks from a public HuggingFace dataset and uploads only model updates, which the server checks for size, NaNs and norm bounds before peers cross-validate them. The thread&rsquo;s verdict on the &ldquo;more ecological&rdquo; claim: contested. 524 points, 199 comments.</div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Physical Media &middot; Most-Discussed</span><b>Best Buy reverses course and puts 4K Ultra HD discs back on shelves &mdash; three years after phasing them out</b>
+    CEO Jason Bonfig confirmed the reversal on the Nov. 24 earnings call; Christopher Nolan&rsquo;s <em>The Odyssey</em> was the first title back, November 17. About 15 titles are now marked &ldquo;Sold by Best Buy&rdquo;; U.S. 4K spending grew 12% last year, its first growth since 2018. 523 points, 378 comments &mdash; the day&rsquo;s biggest thread on the page.</div>
+  <div class="cell"><span class="tag">Security Desk &middot; Linux Kernel</span><b>usb2shell: a crafted USB device makes the Linux kernel run an attacker&rsquo;s command as root &mdash; no login, no mount, no click</b>
+    The bug fires during the automatic device scan on Linux 6.5 and later without the fix (CVE-2026-98232), via unchecked mode-page lengths in <em>scsi_cdl_enable()</em>: a 64-byte kernel-stack leak plus one cleared byte at an offset the device picks. Fixed in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3. 317 points, 138 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Cryptanalysis &middot; The Lead</div>
+    <h2 class="headline">Twenty-one cryptographers size up Anthropic&rsquo;s lattice break: asymptotically real, practically &ldquo;galactic&rdquo; &mdash; and no reason to slow the post-quantum transition</h2>
+    <h3 class="deck">The Cryptography Incident Review Group&rsquo;s first statement finds no improved classical attack on any mainstream lattice cryptosystem, and recommends hybrids, crypto-agility, and new NIST standards &ldquo;based on diverse designs, even at some cost in efficiency&rdquo;</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 723 pts</b> &middot; 371 cmts</span></div>
+    <p class="first">SAN FRANCISCO, CALIFORNIA &mdash; Anthropic&rsquo;s cryptanalytic findings on lattice cryptography, shared privately with cryptographers on November 16 and published this week, now have their first formal outside assessment: a November 30 statement from the Cryptography Incident Review Group (CIRG), a body of twenty-one academic cryptographers &mdash; Dan Boneh (Stanford), Nadia Heninger (UC San Diego and Inria Saclay), Yael Tauman Kalai (MIT) and Vinod Vaikuntanathan (MIT) among them &mdash; who state they serve in a personal capacity and aim &ldquo;to review and help navigate cryptanalytic advances.&rdquo; Their reading of Anthropic&rsquo;s most prominent claim, a quantum quasi-polynomial-time algorithm attacking certain module-lattice problems including some versions of Ring- and Module-LWE: real, but asymptotic &mdash; and when applied to NIST&rsquo;s structured-lattice standards ML-KEM and ML-DSA, it requires &ldquo;vastly more computation than the best previously known attacks,&rdquo; attacks that are already far beyond practical reach. The statement&rsquo;s own scale word for the new attack is &ldquo;galactic.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The assessment is specific about what did not happen. Anthropic reported no improvement in classical &mdash; non-quantum &mdash; attacks on any mainstream lattice cryptosystem of either flavor, structured or unstructured, and no improvement in quantum attacks on the unstructured ones; its other findings actually strengthen the theoretical foundation for unstructured-lattice cryptography, which the CIRG calls &ldquo;meaningful evidence&rdquo; for the post-quantum security of those systems. The new algorithm&rsquo;s significance is that security grows &ldquo;much more slowly than previously believed&rdquo; if the standards were scaled up in a certain way &mdash; by increasing the degree <em>n</em> of each structured component, which is not how ML-KEM and ML-DSA raise security levels; they increase the number of components at a fixed <em>n</em>&thinsp;=&thinsp;256. For scale: even 2<sup>1000</sup> quantum operations would be &ldquo;far below its cost&rdquo; for the smallest parameter sets, ML-KEM-512 and ML-DSA-44. The recommendations are to continue the post-quantum transition without delay &mdash; delaying would prolong reliance on systems breakable with far fewer quantum resources &mdash; to choose the highest security level each application can support, to prefer hybrid schemes, to build crypto-agile systems, and for NIST to standardize more public-key cryptosystems from diverse mathematical foundations &ldquo;even at some cost in efficiency.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread stress-tested the practical reading. One reader noted that TLS &ldquo;is glaringly lacking in pq options&rdquo; &mdash; and was corrected by tptacek, who holds that &ldquo;the industry standard modern TLS ciphersuite is an MLKEM hybrid&rdquo;; another pointed to SSH&rsquo;s sntrup761x25519-sha512 (RFC 9941), built on NTRU Prime, a design &ldquo;anticipated&rdquo; to resist exactly this class of attack more than a decade ago. On scale, one reader separated this week&rsquo;s result from the HAWK break: &ldquo;the hawk attack was practical though. This attack is &lsquo;galactic.&rsquo;&hellip; For practical attacks, it is utterly uncompetitive.&rdquo; And one summarized the week for the doomsday-watchers: the end result of all the alarm is &ldquo;a theoretical breakthrough in something that no one can break anyway&hellip; existing algorithms have held up to AI attempts at breaking them.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50707834">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Distributed Training</div>
+    <h2 class="headline">CrowdGPT trains one shared model on volunteers&rsquo; idle GPUs &mdash; a 1-billion-parameter transformer, one Python file per client</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 524 pts</b> &middot; 199 cmts</span></div>
+    <p class="first">CrowdGPT, a project billing itself &ldquo;the world&rsquo;s first $0, datacenterless, 100% open AI,&rdquo; wants to train a language model on the computers people already own: a desktop client for Windows, Linux and macOS showing live model predictions, loss history and training stats, or a headless client that runs on any terminal or server, with CUDA, ROCm, MPS, XPU or CPU support. The client is &ldquo;a single, human-readable Python file&rdquo;; it streams 10&thinsp;MB data chunks from a public dataset on HuggingFace that anyone can inspect, and uploads only the model update. The server checks every update for size, NaN values and norm bounds before peers cross-validate it, and repeat offenders are banned. Install needs about 6&thinsp;GB of disk; the model&rsquo;s weights are downloadable and open on HuggingFace.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The scale is deliberately modest. Asked in the thread what model is actually being trained, the project&rsquo;s author answered plainly: &ldquo;we&rsquo;re not close at all of reaching that level of intelligence with CrowdGPT, we&rsquo;re training a 1B parameters transformer.&rdquo; The thread&rsquo;s skepticism ran on two lines: governance &mdash; one reader wrote that the idea &ldquo;needs a solid (academic) team and foundation behind, which it seemingly lacks&rdquo; &mdash; and the project&rsquo;s own &ldquo;more ecological&rdquo; billing, on which one reader was blunt: &ldquo;concentrating the training to dedicated devices saves power compared to distributing it,&rdquo; extra coordination and networking aside; another countered that which grid your GPU sits on matters far more than where the compute is concentrated. Nobody disputed the one-line summary offered lower down: &ldquo;Twitch plays LLM.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50705136">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Physical Media &middot; Most-Discussed</div>
+    <h2 class="headline">Best Buy puts 4K Ultra HD discs back on shelves, three years after showing them the door</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 523 pts</b> &#8224; &middot; 378 cmts</span></div>
+    <figure>
+      <img src="images/bestbuy.jpg" alt="A Best Buy storefront">
+      <figcaption>A Best Buy storefront; 4K UHD discs return to most of the chain&rsquo;s stores. <span class="cr">mediaplaynews.com</span></figcaption>
+    </figure>
+    <p class="first">Three years after announcing it would phase out DVD and Blu-ray sales, Best Buy is selling 4K Ultra HD discs again. CEO Jason Bonfig confirmed the reversal on the chain&rsquo;s November 24 earnings call: &ldquo;Growing collector interest in physical media led us to launch new immersive music shops in 14 stores this month and bring in 4K UHD new release movies back to most of our stores.&rdquo; The first title back was Christopher Nolan&rsquo;s <em>The Odyssey</em>, on shelves November 17 from Universal Pictures Home Entertainment, displayed on cardboard stands near store entrances. Roughly 15 titles are now marked &ldquo;Sold by Best Buy&rdquo; rather than listed through the third-party marketplace the chain opened in August 2025 &mdash; among them <em>Project Hail Mary</em>, <em>The Super Mario Galaxy Movie</em>, <em>Supergirl</em>, <em>Masters of the Universe</em>, <em>The Godfather</em>, <em>Saving Private Ryan</em> and <em>Interstellar</em>. Most remain available online-only.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The economics behind the reversal are quantified: U.S. consumer spending on DVD, Blu-ray and 4K UHD reached roughly $870&thinsp;million in 2025, down about 9% &mdash; less than half the 23.4% drop recorded between 2023 and 2024 &mdash; while spending on 4K UHD alone rose about 12%, the format&rsquo;s first year of growth since 2018. Eddie Cunningham, president of disc distributor Studio Distribution Services, called the return &ldquo;good for consumers and great for the physical media category.&rdquo; The thread&rsquo;s own reading: commodity DVDs no longer earn their floor space, but premium 4K releases can function like vinyl &mdash; a collector&rsquo;s product. On the inevitable Redbox comparison, one reader drew the line precisely: &ldquo;Redbox was killed by private equity and dividend recapitalization. It wasn&rsquo;t a growth business, but it could have survived.&rdquo;<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50707866">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Tools, Big Tech &amp; Culture Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Agents</div>
+    <h2 class="headline">A visual guide puts one LLM inside four agent harnesses &mdash; and gets four different agents</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 365 pts</b> &middot; 62 cmts</span></div>
+    <figure>
+      <img src="images/harnesses.jpg" alt="Header image from A Visual Guide to Agent Harnesses" style="max-height:330px;object-fit:cover;object-position:top">
+      <figcaption>The guide&rsquo;s header: the same model, four harnesses. <span class="cr">newsletter.maartengrootendorst.com</span></figcaption>
+    </figure>
+    <p class="first">Maarten Grootendorst&rsquo;s &ldquo;A Visual Guide to Agent Harnesses,&rdquo; published on his Exploring Language Models newsletter, takes the reader through more than 30 custom diagrams of four open-source harnesses &mdash; the educational TinyAgent v0.1.1 (from his book <em>An Illustrated Guide to AI Agents</em>), pi v1.2.0, OpenCode v2.0.29, Hermes 0e427d7 and OpenClaw v2026.10.3. The framing is exact: a model alone is &ldquo;nothing more than a text-in &rarr; text-out machine,&rdquo; stateless; the harness is everything around it that creates prompts, executes tools, stores sessions and enforces guardrails. The punchline is the headline&rsquo;s: &ldquo;if we place the exact same LLM inside each of them, we get four completely different agents&rdquo; &mdash; pi minimalistic, OpenCode built on a shared server handling different clients, Hermes looping skills back into its memory, OpenClaw running more than 30 chat channels.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread took the guide at its word and argued with one snapshot: a reader was surprised to see pi&rsquo;s core at about 100,000 lines of code &mdash; &ldquo;I thought it was supposed to be minimal?&rdquo; &mdash; and the replies located the design: pi ships no skills and expects the user to build the harness around the core, subagents and MCP only recently added, with OpenClaw the largest thing built on it. The guide&rsquo;s own warning, that harness choice can matter as much as model choice, got a practitioner&rsquo;s endorsement: one reader who gave an agent full debugger access to a tablet over USB reported it deploying and testing Android apps with the same tools a human would use.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50702171">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Big Tech Desk &middot; Cloud</div>
+    <h2 class="headline">Hetzner opens an OpenAI-compatible inference API &mdash; GDPR-compliant, ISO 27001-certified, and nothing stored or trained on</h2>
+    <div class="byline"><span>Big Tech Desk</span><span class="score"><b>&#9733; 309 pts</b> &middot; 113 cmts</span></div>
+    <p class="first">Hetzner, the German cloud and bare-metal host, has launched an inference API compatible with both the OpenAI and Anthropic client formats, so existing projects can move &ldquo;without rewriting your code from scratch.&rdquo; The data handling is the pitch: no chat histories or generated output stored, nothing used for training, and all models running in Hetzner&rsquo;s own data centers &mdash; &ldquo;GDPR-compliant and ISO 27001-certified.&rdquo; Users can watch costs live and set their own spending caps. At launch the lineup is zai&rsquo;s GLM 5.3 Flash (320&thinsp;billion parameters, 1,048,576-token context, text and image input) and GLM 5.3 (753&thinsp;billion parameters), plus Aleph Alpha&rsquo;s Kolibri 1 (78&thinsp;billion parameters, 262,144-token context); billing counts everything sent to the model &mdash; prompts, attachments, chat history &mdash; as input tokens, per million tokens, with a lower rate for cached input.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread read the launch as European-infrastructure news. One reader called it &ldquo;a no brainer&rdquo; over OpenRouter for anyone who wants EU-only inference &mdash; while another answered that OpenRouter is &ldquo;almost unusable&rdquo; anyway, &ldquo;hit[ting] rate limits constantly,&rdquo; and advertising &ldquo;endpoint success rates at 99% when actually using them can fail over 50% of the requests.&rdquo; A Hetzner-affect skeptic conceded the host is &ldquo;ok&rdquo; but reported more server downtime than anywhere else, with very short maintenance notices. On the roadmap, the most upvoted want was &ldquo;bring your own model&rdquo; &mdash; pointing at a HuggingFace repository &mdash; which one reply priced honestly: that is dedicated-hardware economics, not shared. Others noted Hetzner is one of very few providers offering Kolibri 1 without upfront commitments, and listed the EU competition it just joined: Mistral, OVHcloud, Scaleway, Infomaniak, IONOS and more.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50712416">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Small Business</div>
+    <h2 class="headline">Armin Ronacher tells Bob&rsquo;s story: 16 engineers, then three, then the agent that fills the review queue</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 286 pts</b> &middot; 153 cmts</span></div>
+    <figure>
+      <img src="images/bob.png" alt="Header image from the Bob's Company essay" style="max-height:330px;object-fit:cover;object-position:top">
+      <figcaption>The essay&rsquo;s header card. <span class="cr">lucumr.pocoo.org</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;Bob&rsquo;s Company,&rdquo; posted November 28 by Armin Ronacher, is a parable with numbers. Bob is 21 in 1999, builds a shareware &ldquo;thingamabob,&rdquo; and spends the next 27 years running a 16-engineer company selling niche software to car enthusiasts and mechanics &mdash; a niche &ldquo;too small for anyone else to bother.&rdquo; In the last nine months Bob grows obsessed with Claude and Codex, looks over the books, finds revenue per employee &ldquo;not doing all that well,&rdquo; and fires all but three engineers. The skeleton crew now spends its days reviewing PRs Bob dictates into his agent on the weekend: &ldquo;engineers wake up to an avalanche of slop on Monday.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The turn of the parable is Ronacher&rsquo;s own: &ldquo;The same tools that Bob thinks are going to replace engineers for him are now also making it possible for Bob&rsquo;s business to be replaced entirely by others&rdquo; &mdash; the models already know most of what once took years to reverse-engineer, and the three remaining engineers know it too. The thread tested both halves. One reader held the line that software was never the moat: a niche company that stays &ldquo;competitive and hungry&rdquo; keeps its customers, relationships included. Another sketched the on-call reality the parable skips: another agent tells Bob the code is fine and he &ldquo;pushes straight to trunk,&rdquo; so the engineers &ldquo;wake up at any point around the clock when the alerts fire.&rdquo; Ronacher&rsquo;s closing sentence is left standing either way: Bob might end up leaner &mdash; or alone, with fewer customers and no business at all.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50712373">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, LANGUAGE, FIELD & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Security Briefing</span></div>
+    <div class="kicker">Security Desk &middot; Linux Kernel</div>
+    <h2 class="headline">usb2shell: root on Linux from a USB plug-in &mdash; a stack leak and one cleared byte, chained into code execution as root</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 317 pts</b> &middot; 138 cmts</span></div>
+    <p class="first">A malicious USB device can make the Linux kernel run a command of its choice as root &mdash; nobody logs in, mounts anything, or clicks anything &mdash; per usb2shell.com, published November 30 by Drivesec researchers posting as Z3r0n37 and Alberto247 and catalogued as CVE-2026-98232. Three conditions expose a system: Linux 6.5 or later without the fix, USB mass-storage support built in or auto-loaded, and a port a stranger can reach &mdash; the named victims are car infotainment and telematics units, EV chargers, point-of-sale terminals, kiosks, in-flight entertainment, industrial HMIs and smart-home hubs. The bug fires during the automatic device scan, before userspace ever sees a disk. Fixed kernels are 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3; the upstream fix is commit 3d676e458fe0, &ldquo;scsi: core: Validate MODE SENSE lengths in scsi_cdl_enable().&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The mechanism is exact. Command Duration Limits support, added in Linux 6.5, makes the kernel call <em>scsi_cdl_enable()</em> when a new SCSI device reports being an ATA device with CDL support; that function reads a mode page into a 64-byte stack buffer and writes it back using lengths taken from the device&rsquo;s reply without checks &mdash; lengths that can wrap. A crafted device can thus receive up to 64 bytes of kernel stack and clear one stack byte at an offset it chooses. The proof of concept &mdash; a Cynthion USB device against a stock Debian 6.12.22+bpo kernel &mdash; uses the leak to break KASLR and builds a chain from there. On Android, the researchers found only the leak: the kernels checked (Android GKI and the Samsung Galaxy A16 shipping kernel) use compiler bounds checks that keep the write inside the buffer.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread&rsquo;s sharpest reply notes the whole class, not the bug: Linux considers physically connected devices &ldquo;trusted,&rdquo; and unless USB authorization is set to default-deny with something like USBGuard, &ldquo;any USB device can pretend to be any other USB device&rdquo; &mdash; no mass-storage exploit needed when a device can &ldquo;just pretend to be a keyboard and open a terminal,&rdquo; possibly timed for when the system is idle and nobody is watching.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Cryptanalysis Desk &middot; The Paper Itself</div>
+    <h2 class="headline">Anthropic&rsquo;s lattice paper lands in the open &mdash; &ldquo;galactic&rdquo; in its own abstract, and not quite the title the hash promised</h2>
+    <div class="byline"><span>Cryptanalysis Desk</span><span class="score"><b>&#9733; 285 pts</b> &middot; 152 cmts</span></div>
+    <p class="first">The paper behind the week&rsquo;s cryptanalysis story is now public: &ldquo;Galactic quasi-polynomial quantum algorithms for integral and module lattices,&rdquo; posted to the anthropics/formal-math repository on GitHub. Its abstract is blunt about scope, in the words one reader quoted: &ldquo;The algorithms are galactic: the bounds on their running times are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.&rdquo; A thread member also noticed the file&rsquo;s title no longer matches the one a cryptographer had committed to as a hash before publication &mdash; &ldquo;Huh, doesn&rsquo;t match the hash anymore :).&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread split between caution and fatigue. On caution, one reader&rsquo;s summary ran: it is &ldquo;a complete break of the top 2 post-quantum NIST standards in the asymptotic regime with a quasi-polynomial solution (not subexponential!). That&rsquo;s a strong signal for caution,&rdquo; with the paper itself clear that the result was checked for adaptability to real-world encryption. On fatigue, one reader called it &ldquo;a gigantic ad stunt on absolutely nothing&hellip; the attacks they discovered are orders of magnitude higher than the existing, well known ones,&rdquo; to which the reply was one line: &ldquo;I mean it worked, it&rsquo;s definitely up today.&rdquo; A more generous reading of the pre-release choreography came from another: &ldquo;a dress rehearsal for future responsible disclosure&rdquo; of a more dangerous result &mdash; &ldquo;a test of the cryptographic emergency broadcast system.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50707904">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Language &amp; Field Desks</span></div>
+    <div class="kicker">Language Desk &middot; Scholarly Publishing</div>
+    <h2 class="headline">A journal editor says AI has made writing a paper nearly free &mdash; so the paper can&rsquo;t signal ability anymore</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 300 pts</b> &middot; 244 cmts</span></div>
+    <figure>
+      <img src="images/lemire.jpg" alt="Header image from Daniel Lemire's blog post" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The post&rsquo;s header, tracking weekly manuscript counts. <span class="cr">lemire.me</span></figcaption>
+    </figure>
+    <p class="first">Daniel Lemire, a computer science professor at the University of Quebec (TELUQ) and an editor of what he calls &ldquo;a well-established journal,&rdquo; published a short post on November 30 with a long claim: writing a serious-looking scientific paper is now nearly free, so it no longer signals ability, and the prestige will follow. His evidence is his own workflow &mdash; where a productive professor might once have produced &ldquo;5 solid manuscripts a year,&rdquo; he can now have his AI agents draft &ldquo;an entire paper: a PDF with plots, tables, and discussion&hellip; every other day. Or more.&rdquo; The same, he writes, goes for PhD theses; the norms are slower than the reality, but &ldquo;the current research process has been disrupted. It is a done deal.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>His prescription is one sentence: academics should &ldquo;work on solving actual problems. There may not be much of a signal left to writing a paper on cancer, but curing cancer remains a challenge.&rdquo; The thread argued first with his title &mdash; one reader claimed it &ldquo;was clearly written by AI. These LLMs absolutely LOVE the word signal&rdquo; &mdash; and then with the claim: another answered that &ldquo;signal&rdquo; is ordinary economics jargon, used aptly, like em dashes &mdash; overused by LLMs, still a word with a meaning. On substance, one researcher&rsquo;s counterpoint drew agreement: &ldquo;We are nowhere near AI writing serious papers,&rdquo; though another allowed that AI is &ldquo;a lot faster&rdquo; at proofs, formatting and experiments in the meantime.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Field Desk &middot; Diversions</div>
+    <h2 class="headline">Advent of Puzzles opens its 25 doors &mdash; one logic puzzle a day, no coding, straight from the browser</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 285 pts</b> &middot; 64 cmts</span></div>
+    <figure>
+      <img src="images/puzzles.jpg" alt="Preview image for Advent of Puzzles" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The calendar&rsquo;s preview card: 25 doors, one mechanic a day. <span class="cr">adventofpuzzles.io</span></figcaption>
+    </figure>
+    <p class="first">Advent of Puzzles, a new calendar at adventofpuzzles.io, opened today with its own twist on December: 25 interactive logic puzzles, one released each day from December 1 to 25, each day introducing &ldquo;one new mechanic,&rdquo; free and playable in the browser with no coding required. The site&rsquo;s author, posting in the thread as ruslan5t, set expectations plainly: &ldquo;The idea is that puzzles should be a bit difficult, there is just one per day.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread graded the first door against the season&rsquo;s incumbent. One reader found day one underwhelming &mdash; &ldquo;I felt like an animal in the zoo. We went from complex puzzles in advent of code to finger puzzles&rdquo; &mdash; and drew two corrections: both calendars coexist, and Advent of Code&rsquo;s own first days are easy by design, with this calendar expected to grow harder as the mechanics stack. One confession travelled well regardless: &ldquo;I was stuck on step 8 of day 1 for a while and then &lsquo;solved&rsquo; it without really understanding how.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50708657">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;The industry standard modern TLS ciphersuite is an MLKEM hybrid.&rdquo;
+      <span class="attr">&mdash; tptacek, in the day&rsquo;s leading thread on the lattice assessment<sup class="cite"><a href="#src2">[2]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups returning</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>3,917</td></tr>
+        <tr><td>Combined comments</td><td>1,874</td></tr>
+        <tr><td>Most-discussed story</td><td>Best Buy&rsquo;s 4K return &middot; 378 cmts</td></tr>
+        <tr><td>Biggest thread left off the page</td><td>OpenAI&rsquo;s control essay &middot; 420 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>None</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>WANTED: idle consumer GPUs, any of CUDA, ROCm, MPS or XPU. One shared 1B-parameter model; data in 10MB chunks from a public HuggingFace set; no datacenters manufactured; client one human-readable Python file.</p>
+      <p>FOR SALE: 4K Ultra HD discs, back on shelves three years after removal; ~15 titles marked &ldquo;Sold by Best Buy&rdquo;; The Odyssey led the return, November 17; most titles online-only.</p>
+      <p>HELP WANTED: three of sixteen engineer seats, niche software for car enthusiasts; duties include reviewing PRs dictated to an agent over the weekend. Motivation low; may leave.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="65"  y1="6" x2="65"  y2="344"/>
+      <line class="grid" x1="130" y1="6" x2="130" y2="344"/>
+      <line class="grid" x1="195" y1="6" x2="195" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="325" y1="6" x2="325" y2="344"/>
+      <line class="grid" x1="390" y1="6" x2="390" y2="344"/>
+      <line class="grid" x1="455" y1="6" x2="455" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="470" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="341" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="340" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="237" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="206" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="201" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="195" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="186" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="185" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="185" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="65"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="130" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="195" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="325" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="390" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="455" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">CIRG assesses Anthropic lattice break</text>
+      <text class="barlabel" x="0" y="52">CrowdGPT trains on idle GPUs</text>
+      <text class="barlabel" x="0" y="86">Best Buy reinstates 4K discs &#8224;</text>
+      <text class="barlabel" x="0" y="120">Visual guide to agent harnesses</text>
+      <text class="barlabel" x="0" y="154">usb2shell root from USB</text>
+      <text class="barlabel" x="0" y="188">Hetzner Inference API</text>
+      <text class="barlabel" x="0" y="222">Papers no longer signal ability</text>
+      <text class="barlabel" x="0" y="256">Bob&rsquo;s Company</text>
+      <text class="barlabel" x="0" y="290">Galactic lattice paper released</text>
+      <text class="barlabel" x="0" y="324">Advent of Puzzles opens</text>
+      <!-- values -->
+      <text class="barval" x="477" y="34" font-weight="700">723 &#9733; &middot; 371 cmts</text>
+      <text class="barval" x="348" y="68">524 &middot; 199</text>
+      <text class="barval" x="347" y="102">523 &middot; 378</text>
+      <text class="barval" x="244" y="136">365 &middot; 62</text>
+      <text class="barval" x="213" y="170">317 &middot; 138</text>
+      <text class="barval" x="208" y="204">309 &middot; 113</text>
+      <text class="barval" x="202" y="238">300 &middot; 244</text>
+      <text class="barval" x="193" y="272">286 &middot; 153</text>
+      <text class="barval" x="192" y="306">285 &middot; 152</text>
+      <text class="barval" x="192" y="340">285 &middot; 64</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (no Apple story today)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Tuesday morning&rsquo;s paper is led by the Cryptography Incident Review Group&rsquo;s first statement &mdash; twenty-one academic cryptographers assessing Anthropic&rsquo;s lattice-cryptanalysis findings: a real quasi-polynomial quantum algorithm for certain module-lattice problems, but one that against ML-KEM and ML-DSA costs &ldquo;vastly more&rdquo; than attacks already far beyond reach (&ldquo;galactic,&rdquo; in the statement&rsquo;s word), with no classical attack on any mainstream lattice system improved and the post-quantum transition recommended to continue, with hybrids, agility and new NIST standards from diverse designs; CrowdGPT proposes training a shared 1-billion-parameter model on volunteers&rsquo; idle GPUs &mdash; a single human-readable Python client, 10MB chunks from a public HuggingFace dataset, updates checked for size, NaNs and norm bounds before peer cross-validation &mdash; with the thread contesting the project&rsquo;s &ldquo;more ecological&rdquo; billing; Best Buy, three years after phasing out discs, put 4K Ultra HD back on shelves, starting with <em>The Odyssey</em> on November 17, as U.S. 4K spending posted its first growth year (12%) since 2018; a visual guide put the same LLM inside four harnesses &mdash; pi, OpenCode, Hermes, OpenClaw &mdash; and got four different agents; usb2shell showed root on Linux from a crafted USB stick (CVE-2026-98232), a 64-byte kernel-stack leak plus one cleared byte in <em>scsi_cdl_enable()</em>, fired during the automatic device scan on 6.5+, fixed in 6.6.158 through 7.3, Android exposed to the leak only; Hetzner opened an OpenAI- and Anthropic-compatible inference API &mdash; nothing stored, nothing trained on, GDPR-compliant and ISO 27001-certified &mdash; with GLM 5.3 Flash (320B parameters), GLM 5.3 (753B) and Aleph Alpha&rsquo;s Kolibri 1; Daniel Lemire, a journal editor, wrote that AI has made paper-writing nearly free, so &ldquo;writing a paper is no longer a signal&rdquo; &mdash; solve actual problems instead; Armin Ronacher told Bob&rsquo;s story, a 16-engineer company cut to three engineers who review an agent&rsquo;s PRs, with the same tools making Bob&rsquo;s business replaceable; Anthropic&rsquo;s paper itself landed in the open, &ldquo;galactic&rdquo; in its own abstract and no longer matching the committed title hash; and Advent of Puzzles opened 25 days of browser logic puzzles, one mechanic at a time.</p>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Root on Linux from a USB plug-in&rdquo; compresses a chain, not a one-liner.</b> The bug&rsquo;s primitive is a 64-byte kernel-stack leak plus one cleared stack byte at an offset the device picks; root comes from breaking KASLR and building an exploit chain, per the researchers&rsquo; own account. Exposure also needs all three of Linux 6.5+, USB mass-storage support, and a reachable port &mdash; and on the Android kernels checked, the write stays inside the buffer, leaving a leak only.</p>
+      <p><b>Hetzner&rsquo;s advertised euro figures are the cached-input prices.</b> The &euro;0.0250 and &euro;0.1580 rates on the launch page are per million <em>cached</em> input tokens for GLM 5.3 Flash and GLM 5.3, under the page&rsquo;s &ldquo;price optimization&rdquo; heading &mdash; not the general input rate, and not output; input also counts attachments and chat history, not just the prompt.</p>
+      <p><b>CrowdGPT&rsquo;s &ldquo;more ecological&rdquo; and &ldquo;100% open AI&rdquo; are the project&rsquo;s own billing, twice contested in the thread.</b> One reader&rsquo;s arithmetic: concentrating training on dedicated devices saves power compared to distributing it, coordination and networking aside; and the model in training is a 1-billion-parameter transformer by the author&rsquo;s own description &mdash; &ldquo;$0, datacenterless&rdquo; describes the funding and hardware model, not the model&rsquo;s standing against frontier systems.</p>
+      <p><b>&ldquo;Galactic&rdquo; is the sources&rsquo; own word, and it cuts against the week&rsquo;s alarm.</b> The paper&rsquo;s abstract says the algorithms &ldquo;are not practical for the parameter sets of ML-KEM and ML-DSA&rdquo;; the CIRG statement adds that even 2<sup>1000</sup> quantum operations would fall &ldquo;far below&rdquo; the attack&rsquo;s cost for the smallest parameter sets. The result is a genuine asymptotic break &mdash; security scaling slower than believed under one scaling direction &mdash; not a working decryption of today&rsquo;s standards.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Tuesday morning&rsquo;s paper is led by the first outside reading of Anthropic&rsquo;s lattice-cryptanalysis week: twenty-one cryptographers who found a real result, a galactic price tag, and no reason to slow down. All ten stories are fresh &mdash; nothing on today&rsquo;s front page ran in the previous four editions, so there are no follow-ups and no digest box, and no second wire was needed. The Anthropic paper itself was read as a PDF by machine; five images were verified against their magic bytes; and every score above is from the 14:00 UTC snapshot. The season&rsquo;s other calendar, meanwhile, opened its first door this morning with a logic puzzle &mdash; one mechanic a day, no coding required.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Cryptography Incident Review Group, &ldquo;Initial Assessment of Anthropic&rsquo;s Findings on Lattice Cryptography,&rdquo; Nov. 30, 2026 &mdash; <a href="https://cirg.org/statements/1/">cirg.org/statements/1</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread on the CIRG statement &mdash; <a href="https://news.ycombinator.com/item?id=50707834">news.ycombinator.com/item?id=50707834</a></li>
+    <li data-n="[3]" id="src3">CrowdGPT project page &mdash; <a href="https://www.crowdgpt.net/">crowdgpt.net</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on CrowdGPT, incl. the author&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50705136">news.ycombinator.com/item?id=50705136</a></li>
+    <li data-n="[5]" id="src5">Erik Gruenwedel, &ldquo;&lsquo;The Odyssey&rsquo; Was Not a One-Off; Best Buy Putting 4K UHD Discs Back on Store Shelves,&rdquo; MediaPlayNews, Nov. 30, 2026 &mdash; <a href="https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/">mediaplaynews.com</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on the Best Buy reversal &mdash; <a href="https://news.ycombinator.com/item?id=50707866">news.ycombinator.com/item?id=50707866</a></li>
+    <li data-n="[7]" id="src7">Maarten Grootendorst, &ldquo;A Visual Guide to Agent Harnesses,&rdquo; Exploring Language Models &mdash; <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">newsletter.maartengrootendorst.com</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread on the harness guide &mdash; <a href="https://news.ycombinator.com/item?id=50702171">news.ycombinator.com/item?id=50702171</a></li>
+    <li data-n="[9]" id="src9">Hetzner Inference API product page &mdash; <a href="https://www.hetzner.com/ai/inference-api/">hetzner.com</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on the Hetzner launch &mdash; <a href="https://news.ycombinator.com/item?id=50712416">news.ycombinator.com/item?id=50712416</a></li>
+    <li data-n="[11]" id="src11">Armin Ronacher, &ldquo;Bob&rsquo;s Company,&rdquo; Nov. 28, 2026 &mdash; <a href="https://lucumr.pocoo.org/2026/11/28/bob/">lucumr.pocoo.org</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on Bob&rsquo;s Company &mdash; <a href="https://news.ycombinator.com/item?id=50712373">news.ycombinator.com/item?id=50712373</a></li>
+    <li data-n="[13]" id="src13">Z3r0n37 and Alberto247 (Drivesec), &ldquo;usb2shell: Root on Linux from a USB Plug-In,&rdquo; Nov. 30, 2026, CVE-2026-98232 &mdash; <a href="https://usb2shell.com/">usb2shell.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on usb2shell &mdash; <a href="https://news.ycombinator.com/item?id=50706614">news.ycombinator.com/item?id=50706614</a></li>
+    <li data-n="[15]" id="src15">&ldquo;Galactic quasi-polynomial quantum algorithms for integral and module lattices,&rdquo; anthropics/formal-math, paper 01 (PDF) &mdash; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">github.com/anthropics/formal-math</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on the Anthropic paper &mdash; <a href="https://news.ycombinator.com/item?id=50707904">news.ycombinator.com/item?id=50707904</a></li>
+    <li data-n="[17]" id="src17">Daniel Lemire, &ldquo;Writing a paper is no longer a signal,&rdquo; Nov. 30, 2026 &mdash; <a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/">lemire.me</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread on the Lemire post &mdash; <a href="https://news.ycombinator.com/item?id=50706635">news.ycombinator.com/item?id=50706635</a></li>
+    <li data-n="[19]" id="src19">Advent of Puzzles, advent calendar of 25 interactive logic puzzles &mdash; <a href="https://adventofpuzzles.io/">adventofpuzzles.io</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread on Advent of Puzzles, incl. the author&rsquo;s replies &mdash; <a href="https://news.ycombinator.com/item?id=50708657">news.ycombinator.com/item?id=50708657</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 14:00 UTC, Tuesday, December 1, 2026 (08:00 US Central, Morning Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 3,917 points and 1,874 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, November 26&ndash;30): no candidate had been covered, so all ten stories are fresh, there are no Follow-Ups, no &ldquo;Still Making the Rounds&rdquo; digest, and no second wire was drawn. The day&rsquo;s largest thread &mdash; OpenAI&rsquo;s &ldquo;People must remain in control of the future,&rdquo; at 279 points and 420 comments &mdash; ranked eleventh by points and did not make the page. Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run &mdash; the Anthropic lattice paper as a PDF by machine, the rest as web pages. Image files were verified against their magic bytes and given their true extensions. Scores drift within minutes of any snapshot.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
