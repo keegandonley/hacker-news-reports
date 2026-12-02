@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-02-afternoon",
+      "date": "2026-12-02",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50730738,
+          "title": "NSA advises immediate transition to post-quantum cryptography",
+          "score": 1297,
+          "comments": 757
+        },
+        {
+          "id": 50728302,
+          "title": "Don't Trust People Who Talk Like This",
+          "score": 845,
+          "comments": 388
+        },
+        {
+          "id": 50726701,
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
+          "score": 554,
+          "comments": 108
+        },
+        {
+          "id": 50734452,
+          "title": "What to Make of the NSA Advisory",
+          "score": 281,
+          "comments": 88
+        },
+        {
+          "id": 50732263,
+          "title": "Apple honors Warren Buffett on their homepage",
+          "score": 255,
+          "comments": 79
+        },
+        {
+          "id": 50735572,
+          "title": "Anthropic and OpenAI should release their secret internal models",
+          "score": 231,
+          "comments": 80
+        },
+        {
+          "id": 50732864,
+          "title": "The end of freelance web development",
+          "score": 221,
+          "comments": 205
+        },
+        {
+          "id": 50730556,
+          "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+          "score": 200,
+          "comments": 579
+        },
+        {
+          "id": 50732593,
+          "title": "Fortnite is now available on Linux through Proton",
+          "score": 160,
+          "comments": 82
+        },
+        {
+          "id": 50716606,
+          "title": "Ask HN: Who is hiring? (December 2026)",
+          "score": 135,
+          "comments": 186
+        }
+      ]
+    },
+    {
       "folder": "2026-12-02-morning",
       "date": "2026-12-02",
       "label": "Morning",
@@ -1982,74 +2050,6 @@
           "title": "Faster Retrieval for Better, More Efficient RAG",
           "score": 221,
           "comments": 38
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-11-afternoon",
-      "date": "2026-11-11",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50452455,
-          "title": "My AI agents found an unmapped Maya site",
-          "score": 880,
-          "comments": 318
-        },
-        {
-          "id": 50450488,
-          "title": "Tim Peters has died",
-          "score": 653,
-          "comments": 64
-        },
-        {
-          "id": 50456631,
-          "title": "AWS emulator",
-          "score": 480,
-          "comments": 162
-        },
-        {
-          "id": 50455394,
-          "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
-          "score": 334,
-          "comments": 166
-        },
-        {
-          "id": 50453288,
-          "title": "Hyper-Realistic Sand with WebGL2",
-          "score": 255,
-          "comments": 57
-        },
-        {
-          "id": 50451903,
-          "title": "Using voltage glitching to unleash the A100 in my mining card",
-          "score": 238,
-          "comments": 98
-        },
-        {
-          "id": 50452655,
-          "title": "Can a Linear Program Do Weight-Space Programming?",
-          "score": 219,
-          "comments": 33
-        },
-        {
-          "id": 50452652,
-          "title": "We need more goat sacrifices",
-          "score": 168,
-          "comments": 99
-        },
-        {
-          "id": 50453637,
-          "title": "Atuin Threads: All your agent sessions on every machine",
-          "score": 168,
-          "comments": 62
-        },
-        {
-          "id": 50456791,
-          "title": "Gemini Decisions API",
-          "score": 141,
-          "comments": 45
         }
       ]
     }

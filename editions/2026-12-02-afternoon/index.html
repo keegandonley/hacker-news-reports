@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 2, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 4,179 Points &middot; 2,552 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 2, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Security Desk &middot; Cryptography &middot; The Lead</span><b>The NSA tells National Security Systems owners to move to post-quantum cryptography &ldquo;immediately&rdquo;</b>
+    &ldquo;Organizations must prioritize the transition to PQC before outdated systems can be exploited,&rdquo; the advisory reads &mdash; 1,297 points and 757 comments, the day&rsquo;s biggest thread. The same day&rsquo;s joint statement says recent superintelligence advances &ldquo;do not present an immediate and widespread threat&rdquo;; the rush, cryptography engineers read, is harvest-now-decrypt-later.</div>
+  <div class="cell"><span class="tag">Culture Desk &middot; The Business of Art</span><b>Ted Gioia can&rsquo;t trust the new Hollywood bosses&rsquo; language &mdash; 845 points for the case against &ldquo;verticals&rdquo;</b>
+    Warner Bros chief David Ellison, on CNBC: &ldquo;We are positioned to win in every single vertical that we operate in.&rdquo; Gioia&rsquo;s rejoinder: did Picasso win in every vertical, did Shakespeare brag about his content engine, did Beethoven run a profitable linear portfolio. 388 comments.</div>
+  <div class="cell"><span class="tag">Science Desk &middot; AI for Biology &middot; Follow-Up</span><b>CellGemma climbs 79 percent in a day &mdash; back on the front page at 554 points, up 244 since morning</b>
+    Google DeepMind&rsquo;s open model of cellular response &mdash; Gemma 4 E4B underneath, nearly 20,000 dedicated tokens for human genes &mdash; was covered in this paper&rsquo;s morning edition at 310 points. 108 comments.</div>
+  <div class="cell"><span class="tag">Big Tech Desk &middot; In Memoriam</span><b>Apple replaces its homepage hero with a memorial to Warren Buffett, 1930&mdash;2026</b>
+    A photograph of Buffett smiling in a snowy field, wearing a Nebraska varsity jacket, now opens apple.com. Berkshire Hathaway has held Apple as its largest position since 2018 &mdash; at one point about half the portfolio. 255 points, 79 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; Cryptography &middot; The Lead</div>
+    <h2 class="headline">The NSA calls for an immediate move to post-quantum cryptography &mdash; while assuring the public there is no immediate, widespread threat</h2>
+    <h3 class="deck">A rare &ldquo;immediate&rdquo; advisory to National Security Systems owners: get to ML-DSA and ML-KEM ahead of schedule, treat 256-bit elliptic curves as the thing to leave behind, use RSA and P-384 only as stopgaps &mdash; and read the urgency as harvest-now-decrypt-later</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1297 pts</b> &#8224; &middot; 757 cmts</span></div>
+    <p class="first">FORT MEADE, MARYLAND &mdash; The National Security Agency on Wednesday advised owners, operators and vendors of National Security Systems to &ldquo;immediately accelerate the transition to post-quantum cryptography,&rdquo; warning that &ldquo;organizations must prioritize the transition to PQC before outdated systems can be exploited.&rdquo; The agency&rsquo;s release further states that &ldquo;frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use&rdquo; &mdash; and, in a same-day joint statement with ONCD and CISA, that &ldquo;recent SI advances do not present an immediate and widespread threat to that cryptography.&rdquo; The NSA&rsquo;s own site returned &ldquo;Access Denied&rdquo; to this paper&rsquo;s fetch, so the quoted release text is as carried in Filippo Valsorda&rsquo;s same-day analysis and the thread.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>What the NSA means by PQC, per its CNSA 2.0 guidelines, is ML-DSA and ML-KEM &mdash; at the largest parameters, ML-DSA-87 and ML-KEM-1024, because CNSA 2.0 uniformly targets the 256-bit security level. The advisory&rsquo;s tell, as cryptography engineers read it, is an inventory list: operators are told to record which algorithms each system uses for key establishment, signatures and certificates, &ldquo;particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0&rdquo; &mdash; naming DSA, &ldquo;elliptic curves other than P-384 or P-521,&rdquo; EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, and conspicuously not naming RSA. Against its own earlier position, the agency endorses the X25519MLKEM768 hybrid key exchange, per IETF RFC 10024, &ldquo;since it&rsquo;s the most widely available solution.&rdquo; The warning that &ldquo;adversaries are already collecting encrypted information to decrypt once the capabilities become available&rdquo; is the reason to move now.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread &mdash; 757 comments, the day&rsquo;s biggest &mdash; went first to the hybrid question: why not double or triple encrypt, &ldquo;signatures with three or four algorithms?&rdquo; The answers ran practical: CNSA 2.0, one reader noted, &ldquo;is intended for national security operators only and not the general public&rdquo; and uses post-quantum algorithms without classical hybrids; another warned that hybrids &ldquo;badly/na&iuml;vely applied, can make it easier to break&rdquo;; a third argued ML-KEM and its kin &ldquo;have not been subject to the same kinds of rigorous review as existing SOTA crypto.&rdquo; One reader&rsquo;s claim that &ldquo;the NSA recommends against hybrid&rdquo; drew an immediate correction &mdash; &ldquo;They don&rsquo;t&rdquo; &mdash; the advisory itself now names the hybrid construction. The waiting game is explicit: one reader doubted &ldquo;we&rsquo;ll see the evidence you are seeking for a while,&rdquo; since a responsible disclosure of a break in elliptic curves can only ever say, beyond itself, that everyone must move now.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50730738">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; The Business of Art</div>
+    <h2 class="headline">Ted Gioia can&rsquo;t trust the new Hollywood bosses&rsquo; language &mdash; &ldquo;positioned to win in every single vertical&rdquo;</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 845 pts</b> &middot; 388 cmts</span></div>
+    <figure>
+      <img src="images/honest-broker.jpg" alt="The card image for Ted Gioia's post" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>The card image for Ted Gioia&rsquo;s &ldquo;Don&rsquo;t Trust People Who Talk Like This,&rdquo; posted October 14 on The Honest Broker. <span class="cr">honest-broker.com</span></figcaption>
+    </figure>
+    <p class="first">Ted Gioia, writing at The Honest Broker on October 14, opens with David Ellison &mdash; who took control of Warner Bros in a $111&nbsp;billion deal and is merging it into Paramount, with personal guarantees of $40&nbsp;billion from his father, Larry Ellison &mdash; appearing on CNBC: &ldquo;We are positioned to win in every single vertical that we operate in&hellip;. We have the greatest content engine with marquee intellectual properties,&rdquo; and an &ldquo;incredibly profitable linear portfolio.&rdquo; Ellison&rsquo;s own memory of the deal, from the same interview: &ldquo;We launched the hostile on your show.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>Gioia&rsquo;s test is blunt: &ldquo;Did Picasso win in every vertical? Did Shakespeare brag about his &lsquo;content engine&rsquo;? Did Beethoven ever achieve a &lsquo;profitable linear portfolio&rsquo;?&rdquo; The vocabulary he indicts runs from a Warner music chief calling AI &ldquo;an incredible value creation opportunity&rdquo; to a chief executive praising AI&rsquo;s ability to &ldquo;eliminate lower-value human capital&rdquo; &mdash; and to Barbara Broccoli, who walked out on Amazon executives who described the Bond films as &ldquo;content&rdquo; (&ldquo;these people are fucking idiots,&rdquo; she said, before selling control anyway). His remedy is Confucius: &ldquo;The beginning of wisdom is calling things by their right names.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread split on whether artists talk like this too. One reader answered the essay&rsquo;s rhetorical question by pointing at art-gallery &ldquo;word-salad&rdquo; copy; another drew the line &mdash; &ldquo;artists writing about their art in artistic terms is not the same thing at all as a corporate shark talking like a shark among other sharks.&rdquo; One reader read the piece economically: what is ending is &ldquo;the slow death of unions in media&rdquo; and of stable creative work; another argued the post-war mass-media deal for artists was ending either way, with or without the bosses&rsquo; vocabulary.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50728302">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Science Desk &middot; AI for Biology &middot; Follow-Up</div>
+    <h2 class="headline">CellGemma climbs 79 percent in a day &mdash; DeepMind&rsquo;s open model of cellular response, back at 554 points</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 554 pts</b> &middot; 108 cmts &middot; <b>&#9650; +244</b> since the last edition</span></div>
+    <figure>
+      <img src="images/cellgemma.webp" alt="The CellGemma model page card" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>The card for Google DeepMind&rsquo;s CellGemma model page, released December 1. <span class="cr">deepmind.google</span></figcaption>
+    </figure>
+    <p class="first">CellGemma &mdash; Google DeepMind&rsquo;s biological foundation model for predicting how human cells react to medicine, released December 1 and covered in this paper&rsquo;s morning edition at 310 points &mdash; returned Wednesday afternoon at 554 points and 108 comments, up 244 points, or 79 percent, in eight hours. Built on the Gemma&nbsp;4 E4B architecture, it is designed to let researchers test thousands of treatment strategies virtually, &ldquo;accelerating the discovery of promising new cancer therapies before a drug ever enters a physical lab,&rdquo; and it runs on a single modern workstation GPU.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The design choices are itemized on the model page: nearly 20,000 dedicated tokens for human genes, so each gene is one whole unit rather than split pieces; each cell represented as a &ldquo;cell sentence,&rdquo; an ordered sequence of its active genes; molecular structure read for chemical drugs and local protein networks for gene and cytokine targets; and output limited to the genes that shift up or down relative to the expected average response, rather than thousands of unchanged background genes. That makes CellGemma, in DeepMind&rsquo;s own phrasing, &ldquo;the only model in our study to beat the population average across all 32 benchmark evaluations.&rdquo; The weights are downloadable from Hugging Face, with Colabs and Google AI Edge access alongside.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread put the benchmark claim in scale, as it did this morning: predicting the average shift scores 33 percent, none of the seven published models compared clears that on average (the best, txpert, reaches 31), and CellGemma reaches 49 &mdash; &ldquo;wait, the &lsquo;beat the population average&rsquo; thing isn&rsquo;t as low a bar as it sounds,&rdquo; one reader wrote. Another cautioned that biology is full of &ldquo;stupid baselines&rdquo; that models exploit &ldquo;without really learning anything that could be called interesting.&rdquo; The top comment of the afternoon was the simplest: &ldquo;this is what ai was meant to do.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50726701">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Big Tech, Hardware &amp; Field Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Big Tech Desk &middot; In Memoriam</div>
+    <h2 class="headline">Apple replaces its homepage hero with a memorial to Warren Buffett, 1930&mdash;2026</h2>
+    <div class="byline"><span>Big Tech Desk</span><span class="score"><b>&#9733; 255 pts</b> &middot; 79 cmts</span></div>
+    <figure>
+      <img src="images/warren-buffett.jpg" alt="Warren Buffett smiling in a snowy field, wearing a Nebraska varsity jacket" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The memorial Apple placed on its homepage Wednesday: Warren Buffett smiling in a snowy field, wearing a Nebraska varsity jacket, under the dates 1930&mdash;2026. <span class="cr">apple.com</span></figcaption>
+    </figure>
+    <p class="first">Apple&rsquo;s homepage hero on Wednesday is a memorial: a photograph of Warren Buffett, 1930&mdash;2026, smiling in a snowy field, wearing a Nebraska varsity jacket. The gesture is unusual for the company &mdash; one reader noted Apple has done this only for a handful of figures, including Jimmy Carter in 2024, always in black and white, in the style of its &ldquo;Crazy Ones&rdquo; campaign; another read it as &ldquo;the impact that WB (and his investment) must have had on Apple.&rdquo;<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The relationship ran both directions. Berkshire Hathaway has held Apple as its largest position since 2018 &mdash; before that, mostly Coca-Cola from 1989 to 2011 &mdash; and at one point Apple was about half of Berkshire&rsquo;s portfolio, now about a quarter. Tim Cook attended Berkshire&rsquo;s most recent annual meeting, where Buffett praised him at length; Buffett&rsquo;s own line, quoted in the thread: &ldquo;I&rsquo;m somewhat embarrassed to say that Tim Cook has made Berkshire a lot more money than I&rsquo;ve ever made Berkshire Hathaway.&rdquo; Several readers marked the death plainly, and one pointed past both companies to Buffett&rsquo;s co-founding of The Giving Pledge.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50732263">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Orbital Compute</div>
+    <h2 class="headline">Nvidia will launch a one-third-size Vera Rubin rack into orbit next year, built with SpaceX</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 200 pts</b> &middot; 579 cmts</span></div>
+    <figure>
+      <img src="images/kyber-galaxy.jpg" alt="The lead image of The Next Platform's Kyber Galaxy story" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The lead image of The Next Platform&rsquo;s December 2 story on Kyber Galaxy, Nvidia&rsquo;s orbital Vera Rubin system. <span class="cr">nextplatform.com</span></figcaption>
+    </figure>
+    <p class="first">Nvidia used its GTC DC conference in Washington on Wednesday to announce Kyber Galaxy, a space-qualified, roughly one-third-size version of its Vera Rubin NVL72 rack &mdash; 72 Rubin GPUs and 32 Vera CPUs, at the same density as the full-size system &mdash; designed with Elon Musk&rsquo;s SpaceX and expected to reach orbit next year. &ldquo;This industrial revolution is transforming every industry on Earth, and now we are taking accelerated computing to the next frontier, space,&rdquo; Ian Buck, the company&rsquo;s vice president for hyperscale and HPC, told journalists before the show opened: &ldquo;With unlimited solar power and unlimited room to scale, space is not constrained by the limits of terrestrial datacenters.&rdquo; Kyber Galaxy is the foundation of a new Space Computing Platform, with a GeoNeMo toolkit and cuGeo and cuRF libraries for satellite data.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The context is the rest of the story: PwC puts AI-infrastructure investment at roughly $800&nbsp;billion this year; SpaceX plans the system for its solar-powered Starmind satellites; and last month the FCC approved Musk&rsquo;s plan to put a million AI datacenters in orbit, with 2033 the deadline for the first satellites and 2040 for all of them. Jensen Huang &mdash; described by the trade paper as &ldquo;newly reinstalled chief executive officer&rdquo; &mdash; is in Washington this week for three Congressional hearings, on Chinese espionage, on Nvidia&rsquo;s most powerful GPUs reaching China, and on the President&rsquo;s role in his return. The U.S. Government Accountability Office, quoted in the same article, counts cooling among the hurdles: &ldquo;outer space doesn&rsquo;t efficiently cool systems.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread went to that hurdle first &mdash; 579 comments, the second-biggest of the day. One reader pictured low-earth-orbit satellites that &ldquo;follow the sun,&rdquo; with &ldquo;ample electricity&rdquo; and &ldquo;a 10&nbsp;ms connection to the Earth&rdquo;; the replies were physical: &ldquo;Doesn&rsquo;t matter how cool the environment is if you can&rsquo;t dissipate heat. This is mentioned in the article you didn&rsquo;t read&rdquo;; cooling in space &ldquo;is actually one of the biggest obstacles to overcome&rdquo;; and the counter, that you need only radiator mass, radiating at T<sup>4</sup> &mdash; &ldquo;so the hotter the better.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50730556">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Working Software</div>
+    <h2 class="headline">A 17-year freelance web developer writes his trade&rsquo;s obituary &mdash; &ldquo;as long as tokens remain this cheap, my business is no longer sustainable&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 221 pts</b> &middot; 205 cmts</span></div>
+    <p class="first">Marc, a freelance web developer of seventeen years writing at marcarea.com (&ldquo;AI and me,&rdquo; November 4), says he is about to shut down his web development business: a customer &ldquo;can get better results with just a couple of tokens at a fraction of the price,&rdquo; and &ldquo;as long as tokens remain this cheap, my business is no longer sustainable.&rdquo; The job now, he writes, is managing coding agents &mdash; &ldquo;but anyone who has ever been in a management position knows that this is actually micromanagement rather than management. You need to read absolutely everything LLMs produce to avoid mistakes.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The line the thread kept quoting: &ldquo;The day managing coding agents stops being micromanagement and actually becomes management will be the day coding is solved.&rdquo; Until then, he still rates knowing how to program as an advantage, for &ldquo;validating that what gets produced isn&rsquo;t bullshit&rdquo; &mdash; the development process now feeling like &ldquo;one endless code review.&rdquo; The same post catalogs what he built with LLMs instead: a Japanese&ndash;French macOS dictionary from the free Jibiki data in a couple of days; the 2011 Petit&nbsp;Robert revived as a native macOS dictionary by reverse-engineering the old application&rsquo;s .DAT files; Japanese subtitles generated with WhisperX and Demucs in a couple of hours. His close: &ldquo;I don&rsquo;t really know what my professional future looks like anymore. But I&rsquo;ve rarely had so much fun experimenting with technology and building things.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread &mdash; 205 comments &mdash; split on the obituary. One developer agreed the need to micromanage &ldquo;is certainly moving that way,&rdquo; though not all the way to zero, and framed the remaining work as &ldquo;taste&rdquo;; another answered that businesses pay for service, not code &mdash; &ldquo;if people are paying you to build and maintain something, I disagree&rdquo; that you are obsolete; a third put it on the curve: &ldquo;the very bottom is being eaten by AI. The top end is more in need than ever.&rdquo; One reader found the opportunity where the work went: optimizing business websites &ldquo;for the agentic web.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50732864">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Security Briefing &amp; Practical Tech</span></div>
+    <div class="kicker">Security Desk &middot; Cryptography</div>
+    <h2 class="headline">Valsorda reads between the NSA&rsquo;s lines: 256-bit elliptic curves are the thing to leave, and to leave now</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 281 pts</b> &middot; 88 cmts</span></div>
+    <figure>
+      <img src="images/filippo.jpg" alt="The card image for Filippo Valsorda's post" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;What to Make of the NSA Advisory,&rdquo; Filippo Valsorda&rsquo;s same-day analysis, published December 2. <span class="cr">words.filippo.io</span></figcaption>
+    </figure>
+    <p class="first">Filippo Valsorda, posting &ldquo;hastily drafted, sorry&rdquo; within hours of the NSA release, reads the advisory&rsquo;s message as &ldquo;pretty clear reading between the lines, and it is important and urgent&rdquo;: ML-DSA and ML-KEM are fine and the industry must move to them &ldquo;much quicker than we had planned&rdquo;; 256-bit elliptic curves &mdash; P-256 and Curve25519/X25519/Ed25519 &mdash; are &ldquo;likely broken or significantly weaker than we thought&rdquo;; and RSA and P-384 &ldquo;might be fine as an interim solution,&rdquo; but only a stopgap, &ldquo;because attacks only get better and quantum computers are still coming.&rdquo; His evidence is the advisory&rsquo;s inventory list of algorithms to check for: &ldquo;This is a &lsquo;get off 256-bit elliptic curves&rsquo; advisory.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The practical reading, for operators: &ldquo;as usual, make sure you can update things.&rdquo; Valsorda&rsquo;s own list &mdash; get TLS connections to X25519MLKEM768, get private PKIs to ML-DSA (or RSA&nbsp;3072/P-384 where that is impossible), rotate WebPKI certificates, and &ldquo;update OpenSSH to 10.6 and rotate to ssh-mldsa44-ed25519 keys.&rdquo; He closes on the NSA&rsquo;s new endorsement of the X25519MLKEM768 hybrid &mdash; against the agency&rsquo;s previous anti-hybrid position &mdash; as the strongest signal in the whole release, and notes yesterday&rsquo;s lattice result is &ldquo;completely theoretical and should not have gotten as much attention as it did&rdquo;; if anything, it shows what the labs found when they went looking at ML-DSA and ML-KEM.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread pressed on the inference. Is a classical break of 256-bit ECC readable &ldquo;purely from what the NSA left off its inventory list&rdquo;? One reader answered that P-256 has been off the U.S. national-security cryptography list since 2015&ndash;2016, when Suite&nbsp;B gave way to CNSA &mdash; so &ldquo;the whole message is a lot less alarming&rdquo;; another countered that &ldquo;the timing, the &lsquo;Immediate&rsquo; tone, and explicit omission of 256&nbsp;bit ECC is a strong signal that something is up.&rdquo; The cost side got its own exchange: ML-KEM hybrids add &ldquo;2&ndash;4KB to all of your request headers, which at scale is a meaningful problem,&rdquo; in high-volume environments that &ldquo;were dragged kicking and screaming&rdquo; into doing key exchange at all.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50734452">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Practical Tech Corner &middot; Linux Gaming</div>
+    <h2 class="headline">Fortnite reaches Linux in beta through Proton &mdash; Secure Boot and a TPM 2.0 required, no kernel module installed</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 160 pts</b> &middot; 82 cmts</span></div>
+    <figure>
+      <img src="images/fortnite-linux.jpg" alt="The card image for Epic's EAC Linux v2 announcement" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for Epic Online Services&rsquo; &ldquo;EAC Linux v2 Brings Fortnite to Linux in Beta,&rdquo; published December 2. <span class="cr">onlineservices.epicgames.com</span></figcaption>
+    </figure>
+    <p class="first">Epic Online Services announced Wednesday that the Windows version of Fortnite is now available on Linux through the Proton compatibility layer, &ldquo;possible thanks to the maintainers of Bazzite, CachyOS, Fedora, Nobara, Omarchy, and Ubuntu, who provided valuable feedback&rdquo; &mdash; the distros Epic names as tested to date. The mechanism is Easy Anti-Cheat for Linux&nbsp;v2, and the FAQ is precise about what it does not do: it &ldquo;doesn&rsquo;t install or load a kernel module,&rdquo; relying &ldquo;entirely on security features already built into the mainline Linux kernel, together with our own eBPF logic and an anti-cheat system service that runs only while Fortnite is running.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The door list, as one reader itemized from the docs: games start only when the boot chain can be verified &mdash; Secure Boot enabled with a key Epic recognizes, a TPM&nbsp;2.0 recording every boot step, lockdown integrity mode with signed modules only, IOMMU enabled, kexec disabled, and the BPF LSM active, with systemd-boot in use. Two exclusions stand: Steam Deck and Steam Machine are not supported, because they &ldquo;do not currently support the Secure Boot features that Easy Anti-Cheat v2 relies on&rdquo; (&ldquo;The ball is in Valve&rsquo;s court,&rdquo; Epic writes), and tournaments are not supported, for integrity requirements &ldquo;that are not yet supported.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread took the trust question seriously. One reader hopes v2 does not replace the current EAC, &ldquo;which already works for most games,&rdquo; objecting to the idea &ldquo;that some kernels are more trusted than others&rdquo; as &ldquo;very dangerous and fundamentally anti-user&rdquo;; another called it &ldquo;a massive improvement&rdquo; over dual-booting, since the signed kernels remain fully open source; a third asked how far the pattern travels: &ldquo;How long until Chrome requires signed kernels with TPM?&hellip; It could be a Pyrrhic victory.&rdquo; One reader checked his own Debian box and found every requirement already on, save one sysctl.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50732593">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>AI &amp; Field Desks</span></div>
+    <div class="kicker">AI Desk &middot; Policy</div>
+    <h2 class="headline">Dwarkesh Patel&rsquo;s amendment to Amodei&rsquo;s pacing essay: no model builds its successor until the public has had it for 90 days</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 231 pts</b> &middot; 80 cmts</span></div>
+    <figure>
+      <img src="images/dwarkesh.jpg" alt="The card image for Dwarkesh Patel's essay" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for Dwarkesh Patel&rsquo;s December 2 essay on the internal/external model gap. <span class="cr">dwarkesh.com</span></figcaption>
+    </figure>
+    <p class="first">Dwarkesh Patel, responding to Dario Amodei&rsquo;s new essay on pacing (published December 2), takes Amodei&rsquo;s proposed waiting period &mdash; 60 to 90 days, initially, in which a lab may not use a freshly trained model to help develop a more capable one &mdash; and proposes one amendment he thinks makes it stronger: &ldquo;the model has to be externally deployed to the public during this waiting period. No model can be used to build its successor until it has been publicly deployed to users for at least 90 days.&rdquo; The point, he writes, is that the alignment and monitoring you need before trusting a model with the public are a subset of what you need before trusting it to build its successor.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>His sharpest formulation: &ldquo;It&rsquo;s like saying your pit bull is too dangerous to bring along to the park, so you&rsquo;re leaving it home alone with your baby&rdquo; &mdash; and, in the same register, that &ldquo;the data center where you&rsquo;re making the successor AI is by far the most dangerous place in the world to deploy these potentially untrustworthy and uncontrolled agent swarms.&rdquo; The essay also carries the market&rsquo;s tell: per the leaked Situational&nbsp;Awareness letter he cites, roughly a third of all Claude usage is Anthropic&rsquo;s own internal usage, up from less than 10 percent &mdash; and he predicts that by default the gap between the best internal and external models will grow as the intelligence explosion speeds up.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread pushed back from both ends. The opening objection &mdash; &ldquo;AI people need to get outside touch grass. Or go bowling and talk to actual people&rdquo; &mdash; drew the sharpest reply: if the doomers&rsquo; FOOM scenario ever happens, building full recursive self-improvement &ldquo;is one of the very last things we will ever do from our own volition.&rdquo; Another reader went at the premise sociologically: the people who worry about meeting something smarter have &ldquo;never met anything smarter than them,&rdquo; or have used their intelligence &ldquo;to trick/dominate people stupider than them,&rdquo; and so assume anything smarter would do the same. And one reader filed the whole essay under: &ldquo;Lol. Bro just want to play with shiny toys.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50735572">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Field Desk &middot; The Job Board</div>
+    <h2 class="headline">December&rsquo;s &ldquo;Who is hiring?&rdquo; thread: 186 comments of openings, from QEMU internals to kinetic art</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 135 pts</b> &middot; 186 cmts</span></div>
+    <p class="first">The monthly Ask&nbsp;HN thread for December is open, and its 186 comments are the job board working as designed. Among the postings: Shepherd, a Series&nbsp;B commercial-insurance platform in San Francisco and New York pursuing &ldquo;fully autonomous underwriting&rdquo;; Qualcomm, hiring in Canada for QEMU work on the Hexagon DSP &mdash; entry-level, C, C++ or Rust; WireScreen, a Sequoia-backed Series&nbsp;A in New York building supply-chain intelligence, at $180,000&ndash;$225,000 plus equity; and BREAKFAST Studio, a kinetic-art studio at the Brooklyn Navy Yard whose sculptures are &ldquo;thousands of motors moving in sync, fed by live data,&rdquo; at $170,000&ndash;$200,000 base plus profit share.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>Remote and contract work is on the board too: We&nbsp;The&nbsp;Flywheel wants an &ldquo;Agentic QA Engineer,&rdquo; worldwide, 10&ndash;20 hours a week, checking &ldquo;that what the agents ship actually works and feels right&rdquo; across a portfolio of 500-plus sites; Coveo is hiring a Senior Applied Scientist (NLP) in Montreal; Pensa, building &ldquo;AI that turns hardware designs into clear instructions,&rdquo; wants a founding AI/ML lead in San Francisco; and Tasig, pre-revenue and pre-funding, is looking for two engineers &ldquo;as owners,&rdquo; with cash pay below market &ldquo;the gap driving your ownership.&rdquo; Read against the freelance developer&rsquo;s farewell up the page, the thread is the other half of the same market.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50716606">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;The data center where you&rsquo;re making the successor AI is by far the most dangerous place in the world to deploy these potentially untrustworthy and uncontrolled agent swarms.&rdquo;
+      <span class="attr">&mdash; Dwarkesh Patel, &ldquo;Anthropic &amp; OpenAI should release their secret internal models,&rdquo; December 2, 2026<sup class="cite"><a href="#src11">[11]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups returning</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,179</td></tr>
+        <tr><td>Combined comments</td><td>2,552</td></tr>
+        <tr><td>Most-discussed story</td><td>NSA post-quantum advisory &middot; 757 cmts</td></tr>
+        <tr><td>Biggest thread left off the page</td><td>Ask&nbsp;HN: Who wants to be hired? &middot; 65 pts &middot; 418 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>1 &mdash; CellGemma, as a Follow-Up</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>WANTED: readers for absolutely everything coding agents produce; the position is called managing, but the duties are micromanagement. Post closes the day managing stops being one.</p>
+      <p>NOT YET: Fortnite tournaments on Linux &mdash; integrity requirements not yet supported; Steam Deck owners wait on Secure Boot. &ldquo;The ball is in Valve&rsquo;s court,&rdquo; Epic says.</p>
+      <p>FOR HIRE (December): QEMU hands in Canada, a Sequoia-backed backend in NYC at $180k&ndash;$225k, and a Brooklyn kinetic-art studio paying $170k&ndash;$200k plus profit share &mdash; 186 comments and counting.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+        <pattern id="hatchred" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a1f1f" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="80"  y1="6" x2="80"  y2="344"/>
+      <line class="grid" x1="160" y1="6" x2="160" y2="344"/>
+      <line class="grid" x1="240" y1="6" x2="240" y2="344"/>
+      <line class="grid" x1="320" y1="6" x2="320" y2="344"/>
+      <line class="grid" x1="400" y1="6" x2="400" y2="344"/>
+      <line class="grid" x1="480" y1="6" x2="480" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="519" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="338" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="222" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="112" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="102" height="15" fill="url(#hatchred)" stroke="#7a1f1f" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="92"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="88"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="80"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="64"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="54"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="80"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="160" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="240" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="320" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="400" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="480" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1300</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">NSA post-quantum advisory &#8224;</text>
+      <text class="barlabel" x="0" y="52">Gioia on Hollywood&rsquo;s &ldquo;verticals&rdquo;</text>
+      <text class="barlabel" x="0" y="86">CellGemma open model (Follow-Up)</text>
+      <text class="barlabel" x="0" y="120">Valsorda&rsquo;s NSA advisory reading</text>
+      <text class="barlabel" x="0" y="154">Apple honors Warren Buffett</text>
+      <text class="barlabel" x="0" y="188">Dwarkesh on internal models</text>
+      <text class="barlabel" x="0" y="222">End of freelance web development</text>
+      <text class="barlabel" x="0" y="256">Nvidia&rsquo;s orbital Kyber Galaxy</text>
+      <text class="barlabel" x="0" y="290">Fortnite on Linux via Proton</text>
+      <text class="barlabel" x="0" y="324">Ask&nbsp;HN: Who is hiring?</text>
+      <!-- values -->
+      <text class="barval" x="526" y="34" font-weight="700">1297 &#9733; &middot; 757 cmts</text>
+      <text class="barval" x="345" y="68">845 &middot; 388</text>
+      <text class="barval" x="229" y="102">554 &middot; 108</text>
+      <text class="barval" x="119" y="136">281 &middot; 88</text>
+      <text class="barval" x="109" y="170">255 &middot; 79</text>
+      <text class="barval" x="99"  y="204">231 &middot; 80</text>
+      <text class="barval" x="95"  y="238">221 &middot; 205</text>
+      <text class="barval" x="87"  y="272">200 &middot; 579</text>
+      <text class="barval" x="71"  y="306">160 &middot; 82</text>
+      <text class="barval" x="61"  y="340">135 &middot; 186</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (the homepage memorial)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Wednesday afternoon&rsquo;s paper is led by the NSA&rsquo;s advisory that National Security Systems owners move to post-quantum cryptography &ldquo;immediately&rdquo; &mdash; 1,297 points and 757 comments, the day&rsquo;s biggest thread &mdash; even as the government&rsquo;s own joint statement says recent superintelligence advances pose no immediate, widespread threat, with Filippo Valsorda reading the same release as a &ldquo;get off 256-bit elliptic curves&rdquo; advisory that endorses ML-DSA, ML-KEM and, for the first time, the X25519MLKEM768 hybrid; Ted Gioia indicts the new Hollywood bosses&rsquo; vocabulary &mdash; David Ellison &ldquo;positioned to win in every single vertical&rdquo; &mdash; while the thread debates whether artists talk the same way; CellGemma returns as the Follow-Up at 554 points, up 244 since the morning edition, its 20,000 gene tokens and its 49-percent score against a 33-percent population average; Apple replaced its homepage hero with a memorial to Warren Buffett, 1930&mdash;2026, Berkshire&rsquo;s largest holding since 2018; Dwarkesh Patel amends Dario Amodei&rsquo;s pacing essay &mdash; no model builds its successor until the public has had it for 90 days; Nvidia announced Kyber Galaxy, a one-third-size Vera Rubin NVL72 built with SpaceX for launch next year, at a Washington conference where Jensen Huang is also testifying; a 17-year freelance web developer wrote his trade&rsquo;s obituary &mdash; &ldquo;as long as tokens remain this cheap, my business is no longer sustainable&rdquo;; Fortnite reached Linux in beta through Proton, with Secure Boot, a TPM&nbsp;2.0, no kernel module, and no Steam Deck; and December&rsquo;s Who-is-hiring thread carries 186 comments of openings, from Qualcomm&rsquo;s QEMU team to a Brooklyn kinetic-art studio.</p>
+
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Immediate&rdquo; is the NSA&rsquo;s word; so is &ldquo;immediate and widespread threat.&rdquo;</b> The advisory says to move to post-quantum cryptography immediately; the joint ONCD/NSA/CIA statement says recent SI advances &ldquo;do not present an immediate and widespread threat to that cryptography.&rdquo; Both are official. Per Valsorda, the second sentence is addressed to the general public, and may mean the attack is practical but resource-heavy: immediate, for now, but not widespread &mdash; and possibly widespread later, if the attack improves.</p>
+      <p><b>CellGemma&rsquo;s &ldquo;only model to beat the population average&rdquo; is a bar set at 33 percent.</b> Per the report as quoted in the thread: predicting the average shift scores 33 percent, none of the seven published models compared clears that on average (the best, txpert, reaches 31), and CellGemma reaches 49. A real margin &mdash; against a baseline the model page does not itself state.</p>
+      <p><b>Fortnite on Linux is a beta with a door list.</b> The headline says the game is &ldquo;available on Linux&rdquo;; the FAQ names the distros tested to date &mdash; Bazzite, CachyOS, Fedora, Omarchy and Ubuntu &mdash; says Steam Deck and Steam Machine are unsupported for lacking the Secure Boot features EAC&nbsp;v2 relies on, and that tournament play is &ldquo;not yet supported.&rdquo;</p>
+      <p><b>Nvidia&rsquo;s &ldquo;unlimited&rdquo; orbital power omits the cooling.</b> Ian Buck pitched space as &ldquo;not constrained by the limits of terrestrial datacenters,&rdquo; with &ldquo;unlimited solar power and unlimited room to scale&rdquo;; the GAO assessment quoted in the same article counts &ldquo;finding ways to cool the space-based data centers&rdquo; among the hurdles &mdash; &ldquo;outer space doesn&rsquo;t efficiently cool systems.&rdquo; The thread&rsquo;s first reply made the same point in fewer words.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Wednesday afternoon&rsquo;s edition is led by the NSA&rsquo;s call for an immediate move to post-quantum cryptography, with Filippo Valsorda&rsquo;s same-day reading of the same release set alongside it, and with CellGemma returning as the one Follow-Up, up 244 points since the morning edition &mdash; the other nine stories are fresh, so there is no digest and no second wire. One sourcing note, stated plainly: nsa.gov denied this paper&rsquo;s fetch, so the lead is set from the release text quoted in Valsorda&rsquo;s post and the thread, and it carries no image; the Box Score&rsquo;s red hatch marks Apple&rsquo;s coverage. Every other article was fetched from its primary source this run, six images were verified against their magic bytes, and every figure above is from the 22:00&nbsp;UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">National Security Agency, &ldquo;NSA Advises Immediate Transition to Post-Quantum Cryptography,&rdquo; December 2, 2026 &mdash; <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3919417/nsa-advises-immediate-transition-to-post-quantum-cryptography/">nsa.gov</a> (page denied this paper&rsquo;s fetch at press time; quoted text as carried in [7] and [2])</li>
+    <li data-n="[2]" id="src2">Hacker News thread on the NSA advisory &mdash; <a href="https://news.ycombinator.com/item?id=50730738">news.ycombinator.com/item?id=50730738</a></li>
+    <li data-n="[3]" id="src3">Ted Gioia, &ldquo;Don&rsquo;t Trust People Who Talk Like This,&rdquo; The Honest Broker, October 14, 2026 &mdash; <a href="https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this">honest-broker.com</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on the Gioia essay &mdash; <a href="https://news.ycombinator.com/item?id=50728302">news.ycombinator.com/item?id=50728302</a></li>
+    <li data-n="[5]" id="src5">&ldquo;CellGemma,&rdquo; Google DeepMind model page, released December 1, 2026 &mdash; <a href="https://deepmind.google/models/gemma/cellgemma/">deepmind.google</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on CellGemma &mdash; <a href="https://news.ycombinator.com/item?id=50726701">news.ycombinator.com/item?id=50726701</a></li>
+    <li data-n="[7]" id="src7">Filippo Valsorda, &ldquo;What to Make of the NSA Advisory,&rdquo; December 2, 2026 &mdash; <a href="https://words.filippo.io/nsa-advisory/">words.filippo.io</a>, quoting the NSA press release, the ONCD/NSA/CISA joint statement and the NSA advisory</li>
+    <li data-n="[8]" id="src8">Hacker News thread on Valsorda&rsquo;s analysis &mdash; <a href="https://news.ycombinator.com/item?id=50734452">news.ycombinator.com/item?id=50734452</a></li>
+    <li data-n="[9]" id="src9">Apple homepage in-memoriam for Warren Buffett, December 2, 2026 &mdash; <a href="https://www.apple.com">apple.com</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on Apple&rsquo;s Buffett memorial &mdash; <a href="https://news.ycombinator.com/item?id=50732263">news.ycombinator.com/item?id=50732263</a></li>
+    <li data-n="[11]" id="src11">Dwarkesh Patel, &ldquo;Anthropic &amp; OpenAI should release their secret internal models,&rdquo; December 2, 2026 &mdash; <a href="https://www.dwarkesh.com/p/no-internal-external-gap">dwarkesh.com</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on the Dwarkesh essay &mdash; <a href="https://news.ycombinator.com/item?id=50735572">news.ycombinator.com/item?id=50735572</a></li>
+    <li data-n="[13]" id="src13">Marc, &ldquo;AI and me,&rdquo; marcarea.com weblog, November 4, 2026 &mdash; <a href="https://marcarea.com/weblog/2026/11/04/ai-and-me">marcarea.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on &ldquo;The end of freelance web development&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50732864">news.ycombinator.com/item?id=50732864</a></li>
+    <li data-n="[15]" id="src15">Jeff Burt, &ldquo;Nvidia Partners With SpaceX To Launch Datacenters Into Space,&rdquo; The Next Platform, December 2, 2026 &mdash; <a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880">nextplatform.com</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on the Nvidia/SpaceX announcement &mdash; <a href="https://news.ycombinator.com/item?id=50730556">news.ycombinator.com/item?id=50730556</a></li>
+    <li data-n="[17]" id="src17">&ldquo;EAC Linux v2 Brings Fortnite to Linux in Beta,&rdquo; Epic Online Services News, December 2, 2026 &mdash; <a href="https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta">onlineservices.epicgames.com</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread on Fortnite on Linux &mdash; <a href="https://news.ycombinator.com/item?id=50732593">news.ycombinator.com/item?id=50732593</a></li>
+    <li data-n="[19]" id="src19">Ask&nbsp;HN: Who is hiring? (December 2026) &mdash; <a href="https://news.ycombinator.com/item?id=50716606">news.ycombinator.com/item?id=50716606</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 22:00 UTC, Wednesday, December 2, 2026 (16:00 U.S. Central, Afternoon Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 4,179 points and 2,552 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, November 30 &ndash; December 2): exactly one candidate had been covered &mdash; CellGemma, in this morning&rsquo;s edition at 310 points &mdash; and it returned as the Follow-Up (310 &rarr; 554, +244 or +79%, clearing the +40% and +150-point bar). Twenty-nine fresh candidates meant no &ldquo;Still Making the Rounds&rdquo; digest and no second wire were needed. The largest thread left off the page &mdash; Ask&nbsp;HN: Who wants to be hired?, 418 comments on 65 points &mdash; ranked twenty-second by points among fresh candidates. Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run, except the NSA press release, whose page denied the fetch and whose quoted text comes via [7] and [2]. Six image files were verified against their magic bytes and given their true extensions (one WebP among five JPEGs); the lead carries no image for the same reason as the quoted text. Scores drift within minutes of any snapshot &mdash; the NSA thread showed 1,294 points on refetch &mdash; and the figures above are the 22:00&nbsp;UTC values throughout.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
