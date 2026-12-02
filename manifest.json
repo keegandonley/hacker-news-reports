@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-02-morning",
+      "date": "2026-12-02",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50718402,
+          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+          "score": 1604,
+          "comments": 631
+        },
+        {
+          "id": 50716305,
+          "title": "Cryptopocalypse",
+          "score": 680,
+          "comments": 371
+        },
+        {
+          "id": 50719485,
+          "title": "ATProto's private data protocol is now in beta",
+          "score": 355,
+          "comments": 150
+        },
+        {
+          "id": 50724017,
+          "title": "Code-driven AI illustrations are more useful than images from image models",
+          "score": 312,
+          "comments": 160
+        },
+        {
+          "id": 50720734,
+          "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+          "score": 312,
+          "comments": 108
+        },
+        {
+          "id": 50726701,
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
+          "score": 310,
+          "comments": 71
+        },
+        {
+          "id": 50724381,
+          "title": "OpenMono: The open-source mono font",
+          "score": 256,
+          "comments": 79
+        },
+        {
+          "id": 50724771,
+          "title": "TinyGo 0.45.0",
+          "score": 231,
+          "comments": 29
+        },
+        {
+          "id": 50718594,
+          "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
+          "score": 230,
+          "comments": 170
+        },
+        {
+          "id": 50695740,
+          "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+          "score": 229,
+          "comments": 60
+        }
+      ]
+    },
+    {
       "folder": "2026-12-01-afternoon",
       "date": "2026-12-01",
       "label": "Afternoon",
@@ -51,7 +119,7 @@
         },
         {
           "id": 50715275,
-          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+          "title": "Micromorts \u2013 visualizing your chances of dying doing everyday activities",
           "score": 262,
           "comments": 142
         },
@@ -83,7 +151,7 @@
         },
         {
           "id": 50705136,
-          "title": "CrowdGPT – A Collaboratively Trained AI",
+          "title": "CrowdGPT \u2013 A Collaboratively Trained AI",
           "score": 524,
           "comments": 199
         },
@@ -131,7 +199,7 @@
         },
         {
           "id": 50708657,
-          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
+          "title": "Advent of Puzzles \u2013 An advent calendar with 25 logic puzzles",
           "score": 285,
           "comments": 64
         }
@@ -299,7 +367,7 @@
         },
         {
           "id": 50667726,
-          "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
+          "title": "Show HN: bouncemarket \u2013 a live prediction market game for a bouncing ball",
           "score": 299,
           "comments": 92
         },
@@ -355,13 +423,13 @@
         },
         {
           "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
+          "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
           "score": 451,
           "comments": 535
         },
         {
           "id": 50659640,
-          "title": "Company Culture = Slack Emoji ÷ √Headcount",
+          "title": "Company Culture = Slack Emoji \u00f7 \u221aHeadcount",
           "score": 436,
           "comments": 213
         },
@@ -465,7 +533,7 @@
         },
         {
           "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
+          "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
           "score": 161,
           "comments": 228
         },
@@ -485,7 +553,7 @@
       "items": [
         {
           "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
+          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
           "score": 1718,
           "comments": 1554
         },
@@ -559,13 +627,13 @@
         },
         {
           "id": 50638032,
-          "title": "Button Sounds – collection of professionally-recorded button clicks and presses",
+          "title": "Button Sounds \u2013 collection of professionally-recorded button clicks and presses",
           "score": 805,
           "comments": 127
         },
         {
           "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
+          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
           "score": 583,
           "comments": 422
         },
@@ -621,13 +689,13 @@
       "items": [
         {
           "id": 50637220,
-          "title": "Matrix Multiplication is Θ(n^2.25) [pdf]",
+          "title": "Matrix Multiplication is \u0398(n^2.25) [pdf]",
           "score": 774,
           "comments": 441
         },
         {
           "id": 50638032,
-          "title": "Button Sounds – collection of professionally-recorded button clicks and presses",
+          "title": "Button Sounds \u2013 collection of professionally-recorded button clicks and presses",
           "score": 547,
           "comments": 81
         },
@@ -867,7 +935,7 @@
         },
         {
           "id": 50610318,
-          "title": "Nospeaker ─ Make your MacBook's trackpad talk using its haptic motor",
+          "title": "Nospeaker \u2500 Make your MacBook's trackpad talk using its haptic motor",
           "score": 245,
           "comments": 149
         },
@@ -961,7 +1029,7 @@
       "items": [
         {
           "id": 50574968,
-          "title": "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]",
+          "title": "Levent Alp\u00f6ge claims proof of the Generalized Riemann Hypothesis [pdf]",
           "score": 2132,
           "comments": 1457
         },
@@ -1009,7 +1077,7 @@
         },
         {
           "id": 50576232,
-          "title": "Finite-time blow-up for the Navier–Stokes equations",
+          "title": "Finite-time blow-up for the Navier\u2013Stokes equations",
           "score": 221,
           "comments": 71
         },
@@ -1201,13 +1269,13 @@
         },
         {
           "id": 50556533,
-          "title": "15M web servers on one VM – smoltcp, DPDK, AF_XDP",
+          "title": "15M web servers on one VM \u2013 smoltcp, DPDK, AF_XDP",
           "score": 246,
           "comments": 28
         },
         {
           "id": 50556287,
-          "title": "Ruby2ßhell: Pre-authentication RCE on stock Rails",
+          "title": "Ruby2\u00dfhell: Pre-authentication RCE on stock Rails",
           "score": 237,
           "comments": 92
         },
@@ -1269,7 +1337,7 @@
         },
         {
           "id": 50546914,
-          "title": "The Cambridge Dictionary has named ‘human’ as the Word of the Year 2026",
+          "title": "The Cambridge Dictionary has named \u2018human\u2019 as the Word of the Year 2026",
           "score": 203,
           "comments": 156
         },
@@ -1301,7 +1369,7 @@
       "items": [
         {
           "id": 50535230,
-          "title": "GPT‑6.2 Astra and Sol",
+          "title": "GPT\u20116.2 Astra and Sol",
           "score": 1302,
           "comments": 813
         },
@@ -1343,7 +1411,7 @@
         },
         {
           "id": 50536813,
-          "title": "350 years ago, Ole Rømer discovered that light has a finite speed",
+          "title": "350 years ago, Ole R\u00f8mer discovered that light has a finite speed",
           "score": 362,
           "comments": 119
         },
@@ -1375,7 +1443,7 @@
         },
         {
           "id": 50535230,
-          "title": "GPT‑6.2 Astra and Sol",
+          "title": "GPT\u20116.2 Astra and Sol",
           "score": 906,
           "comments": 545
         },
@@ -1449,7 +1517,7 @@
         },
         {
           "id": 50519354,
-          "title": "Frame – 31.5\" color ePaper display",
+          "title": "Frame \u2013 31.5\" color ePaper display",
           "score": 469,
           "comments": 322
         },
@@ -1523,7 +1591,7 @@
         },
         {
           "id": 50517488,
-          "title": "Many of Amazon’s Black Friday and Cyber Monday “deals” offered no savings",
+          "title": "Many of Amazon\u2019s Black Friday and Cyber Monday \u201cdeals\u201d offered no savings",
           "score": 744,
           "comments": 460
         },
@@ -1553,7 +1621,7 @@
         },
         {
           "id": 50519354,
-          "title": "Frame – 31.5\" color ePaper display",
+          "title": "Frame \u2013 31.5\" color ePaper display",
           "score": 221,
           "comments": 135
         },
@@ -1633,7 +1701,7 @@
         },
         {
           "id": 50509308,
-          "title": "A short explainer on how El Niño works [video]",
+          "title": "A short explainer on how El Ni\u00f1o works [video]",
           "score": 263,
           "comments": 141
         },
@@ -1677,7 +1745,7 @@
         },
         {
           "id": 50486748,
-          "title": "AI unlocks Gödel's notebooks, said to contain hundreds of proved theorems",
+          "title": "AI unlocks G\u00f6del's notebooks, said to contain hundreds of proved theorems",
           "score": 258,
           "comments": 75
         },
@@ -1982,74 +2050,6 @@
           "title": "Gemini Decisions API",
           "score": 141,
           "comments": 45
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-11-morning",
-      "date": "2026-11-11",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50441707,
-          "title": "Smart home devices should work without the internet",
-          "score": 1070,
-          "comments": 380
-        },
-        {
-          "id": 50442736,
-          "title": ".name Grandfathered",
-          "score": 895,
-          "comments": 193
-        },
-        {
-          "id": 50445401,
-          "title": "Scion is back and is going to sell a kei truck in America",
-          "score": 510,
-          "comments": 331
-        },
-        {
-          "id": 50444129,
-          "title": "Starlink Mini 2",
-          "score": 454,
-          "comments": 489
-        },
-        {
-          "id": 50447074,
-          "title": "Tracking Anthropic-discovered vulnerabilities",
-          "score": 429,
-          "comments": 203
-        },
-        {
-          "id": 50443812,
-          "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
-          "score": 401,
-          "comments": 131
-        },
-        {
-          "id": 50446520,
-          "title": "Apple has new Mac app coming to make running local AI models easy",
-          "score": 359,
-          "comments": 354
-        },
-        {
-          "id": 50446246,
-          "title": "Six Math Essentials",
-          "score": 285,
-          "comments": 56
-        },
-        {
-          "id": 50449748,
-          "title": "Protecting SSH Keys with macOS Secure Enclave",
-          "score": 283,
-          "comments": 102
-        },
-        {
-          "id": 50443716,
-          "title": "Claude Whiteboards, Claude Sheets, and Claude Data",
-          "score": 253,
-          "comments": 188
         }
       ]
     }

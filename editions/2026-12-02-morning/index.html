@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 2, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4', serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 4,519 Points &middot; 1,829 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 2, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; Open Weights &middot; The Lead &middot; Follow-Up</span><b>Amazon&rsquo;s Ergo closes its first day at 1,604 points &mdash; up 1,033 since yesterday afternoon&rsquo;s edition</b>
+    The open-weights mixture-of-experts model &mdash; 1.1 trillion parameters, 55 billion active per token, a one-million-token context &mdash; runs at over 400 output tokens per second on Bedrock at $1 and $3 per million input and output tokens, with a 2,200-tokens-per-second turbo mode in limited preview. The thread, 631 comments, is the day&rsquo;s biggest. 1,604 points.</div>
+  <div class="cell"><span class="tag">Security Desk &middot; Cryptanalysis &middot; Follow-Up</span><b>Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo; nearly doubles since the morning edition &mdash; 680 points, up 296</b>
+    The post reconstructs last week&rsquo;s encryption panic hour by hour &mdash; a Thanksgiving blog post, a &ldquo;cracked 2048-bit RSA&rdquo; rumor tweet, a Guardian story, a Musk endorsement &mdash; and ends at a &ldquo;galactic&rdquo; quantum algorithm that would need more bits than the universe has atoms. 371 comments.</div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Open Social Internet</span><b>AT Protocol ships spaces &mdash; applications that share with groups instead of the whole public internet</b>
+    The public beta went live across the network, with over 1,300 personal data server hosts enabling support within 24 hours; a space defines who has access, data still lives in PDS hosts, and Atmosphere Groups is the first spec built on it. 355 points, 150 comments.</div>
+  <div class="cell"><span class="tag">Science Desk &middot; Microbiome</span><b>AI trained on Borderlands Science data identifies two microbial signatures of inflammatory bowel disease</b>
+    UC San Diego and McGill linked the disease to gut levels of Alistipes and Pseudoruminococcus, at a scale larger than most microbiome studies &mdash; and the thread&rsquo;s first correction was that the ~20,000 gamers supplied puzzle solutions, not diagnoses. 312 points, 108 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Open Weights &middot; Follow-Up &middot; The Lead</div>
+    <h2 class="headline">Amazon&rsquo;s Ergo nearly triples overnight &mdash; 1,604 points for an open-weights mixture-of-experts model priced at a fraction of the frontier</h2>
+    <h3 class="deck">Day two of the Ergo thread: 1.1 trillion parameters with 55 billion active per token, $1 and $3 per million input and output tokens on Bedrock, a 2,200-tokens-per-second turbo mode in limited preview &mdash; and a commentariat pricing the hardware, the licence and the 128-gigabyte future</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1604 pts</b> &#8224; &middot; 631 cmts &middot; <b>&#9650; +1033</b> since the last edition</span></div>
+    <figure>
+      <img src="images/ergo.jpg" alt="Amazon Ergo announcement card">
+      <figcaption>The announcement card for Amazon Ergo, published December 1 by Amazon Frontier Model Research. <span class="cr">aboutamazon.com</span></figcaption>
+    </figure>
+    <p class="first">SEATTLE, WASHINGTON &mdash; Amazon&rsquo;s Ergo, the open-weights model released December 1 by Amazon Frontier Model Research, closed its first full day on the front page at 1,604 points and 631 comments &mdash; up 1,033 points, or 181 percent, since yesterday afternoon&rsquo;s edition, when it led this paper at 571. The release is a mixture-of-experts transformer with 1.1 trillion total parameters and 55 billion active per token, a one-million-token context window and 128,000 tokens of maximum output. On Amazon Bedrock it runs at over 400 output tokens per second, served on AWS Trainium3, at $1 per million input tokens, $0.03 per million cached input and $3 per million output.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The announcement itemizes the demos, each from one prompt: a chess engine with castling, en passant and every draw rule; a black-hole ray tracer whose photon sphere sits at 1.5 Schwarzschild radii; a rate-limiting library with 48 of 48 hidden tests passing; a 62-invoice accounts-payable run that rejected two disguised duplicates; and a support inbox triaged into 60 categories with 7 urgent flags, reply drafts in English, German and Spanish. A turbo mode pairs Trainium3 with an SRAM-based chip &mdash; Trainium3SR, announced the same week at re:Invent &mdash; and reaches 2,200 output tokens per second, nearly five times the standard speed, in limited preview with pricing to be announced later. The weights sit under the Amazon Ergo Open-Weights License: free of charge, with running, fine-tuning, modifying and redistributing permitted, commercial products included, under an acceptable-use policy.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s growth &mdash; 254 comments at yesterday afternoon&rsquo;s snapshot, 631 this morning &mdash; is the story&rsquo;s second day. &ldquo;Very cheap. Benchmarks look excellent (beating GLM 5.3 just about everywhere),&rdquo; wrote one reader, adding that at over 400 output tokens per second on Bedrock &ldquo;this could be very very useful.&rdquo; Another quoted the turbo figure &mdash; &ldquo;That&rsquo;s a nice turbo mode&hellip; Real competitor to cerebras/etched if price is reasonable.&rdquo; The dissent ran practical: one reader appreciated the small model offered for local use but wanted &ldquo;a more functional ~27B class model,&rdquo; and another set the date the rest of us are waiting for: &ldquo;Looking forward to running this locally in 2028 on a 128GB PC.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50718402">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Cryptanalysis &middot; Follow-Up</div>
+    <h2 class="headline">&ldquo;Cryptopocalypse&rdquo; returns at nearly double &mdash; Recht&rsquo;s receipts on the week&rsquo;s encryption panic, still angry and still sourced</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 680 pts</b> &middot; 371 cmts &middot; <b>&#9650; +296</b> since the last edition</span></div>
+    <figure>
+      <img src="images/cryptopocalypse.jpg" alt="The Cryptopocalypse post card on arg min" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>The card for &ldquo;Cryptopocalypse,&rdquo; Ben Recht&rsquo;s December 1 post on arg&nbsp;min. <span class="cr">argmin.net</span></figcaption>
+    </figure>
+    <p class="first">Ben Recht&rsquo;s &ldquo;Cryptopocalypse,&rdquo; posted December 1 on his arg&nbsp;min newsletter and covered in this paper&rsquo;s last two editions, stands this morning at 680 points &mdash; up 296, or 77 percent, since the morning edition, when it led the page at 384. The reconstruction runs hour by hour: a Thanksgiving (November 26) post by Scott Aaronson titled &ldquo;HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT,&rdquo; carrying the sentence &ldquo;I&rsquo;m virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells in that area&rdquo;; a Friday tweet that rumors said an AI company had cracked 2048-bit RSA; a Saturday Guardian story on &ldquo;bombshell&rdquo; revelations that could &ldquo;cause global chaos, experts believe&rdquo;; a Sunday endorsement of the RSA rumor by Elon Musk.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The Monday release, Recht writes, was &ldquo;a galactic quasipolynomial-time quantum algorithm for a very particular proposed post-quantum encryption scheme&rdquo; &mdash; galactic meaning a computer using more bits than the universe has atoms, and quantum computers that size do not exist; the largest number ever factored by one, he notes, is 15 (a 2026 claim of 21 &ldquo;cooked the circuit in advance, knowing that 21=3&times;7&rdquo;). His sharpest lines are aimed at the embargo: &ldquo;Anthropic and their cryptographer friends let the rumors run amok, causing unnecessary panic&rdquo; &mdash; and &mdash; &ldquo;Anthropic ran a scare campaign around four useless crypto theory papers while their madman employee Levent Alpoge just casually dropped a proof of the Riemann Hypothesis on Twitter.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread keeps arguing over who amplified what. One reader objected that &ldquo;doomsday preacher&rdquo; misdescribes Aaronson; another answered that &ldquo;it&rsquo;s not one dude&rsquo;s fault that it got blown out of proportion&hellip; There&rsquo;s a reason you shouldn&rsquo;t repeat rumors: it doesn&rsquo;t help.&rdquo; The counterpoint also ran: one reader argued that calling crypto worry fearmongering &ldquo;falls back on the same fallacy of looking at what&rsquo;s happening now, instead of observing the rate of change.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50716305">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Open Social Internet</div>
+    <h2 class="headline">AT Protocol ships spaces &mdash; a public beta for sharing with groups instead of the entire public internet</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 355 pts</b> &middot; 150 cmts</span></div>
+    <figure>
+      <img src="images/atproto.png" alt="The atproto spaces announcement card" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>The announcement card for the atproto spaces public beta. <span class="cr">atproto.com</span></figcaption>
+    </figure>
+    <p class="first">AT Protocol announced what it calls &ldquo;the biggest expansion to atproto since its inception&rdquo;: spaces, now in public beta, a way to build applications that let anyone share data with any group of people rather than with the entire public internet &mdash; a space can be &ldquo;as personal as a journal or as large as a community of thousands or even millions of people.&rdquo; A space is a &ldquo;lightweight, low-overhead, miniature version of the global atproto network&rdquo;: data still lives in an individual&rsquo;s personal data server, is defined by lexicons and displayed by apps &mdash; but a space draws a boundary that defines who has access, and access to a space means access to all the data within it.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The beta went live with support enabled across the network &mdash; Bluesky, Self Hosted Social, Eurosky, Blacksky, Northsky and other providers &mdash; and over 1,300 PDS hosts enabled spaces within 24 hours of the release. The alpha shipped in August; today&rsquo;s beta carries docs, tutorials, sample apps, SDKs in TypeScript and Go, a Jetstream utility and a reference PDS with spaces built in. The first showpiece is Atmosphere Groups, an ecosystem spec for open social groups on spaces, demonstrated in the Grain photo-sharing app &mdash; with accounts portable across the Atmosphere, groups are meant to show up together across apps.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread split on reach and on the boundary itself. One reader predicted spaces will &ldquo;remain a Bluesky-only thing, which in turn makes it pointless,&rdquo; doubting Threads or Mastodon would ever adopt them. Another sketched the boundary in practice &mdash; a kids&rsquo; football club might grant the fixture calendar access to kickoff times without letting it browse the team-photo album, since &ldquo;I&rsquo;d have a harder time explaining to the parents why it should get to browse the photo album too.&rdquo; A third asked why the protocol does not go further: encrypt the data, keep the keys locally, store the box anywhere &mdash; &ldquo;I&rsquo;m thinking Tahoe LAFS or similar.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50719485">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Tools &amp; Science Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; LLMs &amp; Illustration</div>
+    <h2 class="headline">Simon Willison&rsquo;s case for code-driven AI illustrations &mdash; everything editable, nothing weird, macrons included</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 312 pts</b> &middot; 160 cmts</span></div>
+    <figure>
+      <img src="images/willison.webp" alt="The kakapo recovery project poster card" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The kakapo-recovery poster at the center of the post, rendered from Gemini 4 Neon&rsquo;s SVG. <span class="cr">simonwillison.net</span></figcaption>
+    </figure>
+    <p class="first">Simon Willison argues, in a November 28 post, that frontier LLMs released in the second half of 2026 are much better at visual reasoning and creative design &mdash; and that images those text-output models define in code are more useful than images from dedicated image models, because &ldquo;you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model.&rdquo; His test case: asking Gemini 4 Neon in AI Studio for an SVG poster promoting the Kakapo recovery project, &ldquo;research details first,&rdquo; in 1970s graphic design.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The iterations were concrete &mdash; &ldquo;make the kakapo a bit more realistic, especially the face,&rdquo; then &ldquo;the text here doesn&rsquo;t fit the pill, fix it&rdquo; &mdash; partly because AI Studio doesn&rsquo;t render SVGs, so the model can&rsquo;t spot its own visual mistakes without help. AI Studio ran Google searches for the poster&rsquo;s numbers, which Willison checked and found all correct; he notes the red rimu fruit on the branch, essential for kakapo breeding season. Code-driven images generalize past SVG &mdash; HTML and CSS, Canvas, Blender scripts, WebGPU shaders, PDF, &ldquo;any image mechanism that can be represented by a file on disk or the output of a script&rdquo; &mdash; and code-built game assets are, in his telling, why vibe game development has exploded.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread&rsquo;s best catch: the model added macrons to k&#257;k&#257;p&#333; that Willison&rsquo;s prompt lacked &mdash; and in M&#257;ori, without the macron, &ldquo;kaka&rdquo; means dress or clothing, not the bird. The sharpest dissent found the poster itself wanting (&ldquo;the kakapo is deformed&hellip; it has whiskers coming out of its beak&rdquo;); the considered position, from a reader whose agent-drawn flowcharts still read &ldquo;quite AI-ish&rdquo; to colleagues, was the one the post argues for: &ldquo;the graphic is programmatically defined so you can do the final polishing.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50724017">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Microbiome</div>
+    <h2 class="headline">Gut-bacteria signatures of inflammatory bowel disease, found with help from Borderlands 3 players&rsquo; puzzle solutions</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 312 pts</b> &middot; 108 cmts</span></div>
+    <figure>
+      <img src="images/ucsd.png" alt="Stock illustration of a person playing a video game" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>UC San Diego Today&rsquo;s card for the study. <span class="cr">today.ucsd.edu</span></figcaption>
+    </figure>
+    <p class="first">Using an AI system trained on citizen-science data from about 20,000 Borderlands 3 players, researchers at UC San Diego and McGill University have identified two microbial signatures of inflammatory bowel disease: associations between the disease and levels of Alistipes and Pseudoruminococcus bacteria in the gut. &ldquo;They add to our understanding of which gut bacteria are associated with inflammatory bowel disease and suggest follow-up experiments in mice and people,&rdquo; said co-corresponding author Rob Knight of UC San Diego, faculty director of its Center for Microbiome Innovation.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The data came through Borderlands Science, a citizen-science minigame embedded in Borderlands 3 that helps map the human gut microbiome, and the study&rsquo;s scale runs substantially larger than most previous microbiome work. Previous studies had linked Alistipes to inflammatory conditions, with inconsistent results &mdash; both protective and pro-inflammatory effects appear in the literature. Pseudoruminococcus is a recently described genus whose members were classified differently before, which may be why its potential role in inflammatory disease went unnoticed in earlier analyses.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread&rsquo;s corrections arrived before the ink dried. One reader, citing the paper itself, objected that &ldquo;it wasn&rsquo;t 20,000 gamers, it was data from 20,000 stool samples&rdquo;; another set out the mechanism in full &mdash; the gamers solved DNA-alignment puzzles embedded in the game, and those solutions served as the labels the AI was trained on; the bacteria were identified by the model, not the players. A reader living with irritable bowel syndrome added the practical edge of the distinction: ask for a faecal calprotectin test, because IBD and IBS present similarly and unchecked inflammation scars intestines.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50720734">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; AI for Biology</div>
+    <h2 class="headline">Google DeepMind open-sources CellGemma &mdash; 4B parameters trained on 564 million cell states, and a lab-verified CAR T result</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 310 pts</b> &middot; 71 cmts</span></div>
+    <figure>
+      <img src="images/cellgemma.png" alt="CellGemma announcement card" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The announcement card for CellGemma. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google DeepMind released CellGemma on December 1, an open foundation model for predicting how human cells respond to candidate treatments &mdash; built on the Gemma 4 E4B architecture and trained on more than 564 million cell states, predicting reactions across small-molecule drugs, immune-signaling cytokines, CRISPR perturbations and real-world treatments from patient tumor datasets. Because it is small, it runs large-scale virtual screens &ldquo;quickly, privately and affordably&rdquo; on a single workstation GPU; the weights ship under Apache 2.0 on Hugging Face, with a preprint and Colabs to match.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The design choices are itemized: nearly 20,000 dedicated tokens for human genes, so each gene is one whole unit rather than split pieces; each cell becomes a &ldquo;cell sentence,&rdquo; an ordered sequence of its active genes, paired with molecular structure for drugs and local protein networks for gene and cytokine targets; and the model emits only the genes that shift relative to the average response &mdash; making it, per the announcement, &ldquo;the only model in our study to beat the population average across all 32 benchmark evaluations.&rdquo; The lab test followed: over a million virtual simulations across a genome-wide screen of nearly 20,000 genes and a chemical screen of 15,000 drugs to raise GPNMB expression on tumor cells &mdash; and the prioritized drugs pretreated thyroid cancer lines so that human GPNMB CAR T cells eliminated tumor cells the CAR T cells alone could not.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread put the benchmark claim in scale. One reader, quoting the report: predicting the average shift scores 33 percent, none of the seven published models compared clears that on average (the best, txpert, reaches 31), and CellGemma gets 49 &mdash; &ldquo;isn&rsquo;t as low a bar as it sounds.&rdquo; Others weighed the tradeoffs of virtual screens &mdash; false positives waste bench time, false negatives bury discoveries &mdash; and a second thread on the identical announcement, submitted via blog.google, sits at 275 points.<sup class="cite"><a href="#src12">[12]</a><a href="#src21">[21]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50726701">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. TOOLS, HARDWARE, SCIENCE & BIG TECH -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>Tools Desk &mdash; Typography</span></div>
+    <div class="kicker">Tools Desk &middot; Type</div>
+    <h2 class="headline">OpenMono &mdash; a free monospace typeface from the OpenCode people, nine weights deep and built on Iosevka</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 256 pts</b> &middot; 79 cmts</span></div>
+    <figure>
+      <img src="images/openmono.png" alt="OpenMono specimen card" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>OpenMono&rsquo;s own specimen card. <span class="cr">openmono.com</span></figcaption>
+    </figure>
+    <p class="first">OpenMono, a new monospace typeface released by Anomaly &mdash; the studio behind OpenCode, the open source coding agent &mdash; is, per its page, &ldquo;100% free for anyone&rdquo;: nine weights from Thin to Black, each drawn on its own; five widths, the character cell narrowing from 600 to 450 units; 3,527 characters across six scripts; 55 code ligatures on by default and four optional alternate letters off by default. It is built on Iosevka, and says so.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread took the family tree seriously. One reader: if you like this, build your own custom Iosevka &mdash; &ldquo;it is very easy and fun&rdquo;; another agreed more bluntly, that OpenMono &ldquo;just looks like Iosevka, needlessly stretched and widened.&rdquo; One reader had already lost a battle with ligatures &mdash; &ldquo;I had no idea what !=== was until I copy-pasted it&rdquo; &mdash; and the page&rsquo;s definite article (&ldquo;The open-source mono font&rdquo;) drew its own correction, that DejaVu Sans Mono &ldquo;has existed for ages.&rdquo; Requests in: a variable version, and Google Fonts.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50724381">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Hardware, Science &amp; Big Tech Desks</span></div>
+    <div class="kicker">Hardware Desk &middot; Embedded</div>
+    <h2 class="headline">TinyGo 0.45.0 &mdash; &ldquo;our biggest release so far,&rdquo; 560 commits, and Go 1.26 as the new floor</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 231 pts</b> &middot; 29 cmts</span></div>
+    <figure>
+      <img src="images/tinygo.png" alt="TinyGo 0.45.0 release card" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The 0.45.0 release card. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">TinyGo 0.45.0 is &ldquo;our biggest release so far&rdquo; &mdash; more than 560 commits to the main repository since 0.44.0, with one breaking requirement: Go 1.26 or newer. The reflect package is much more complete: build new types at run time with StructOf, FuncOf and MapOf, call functions and methods through Value.Call and MakeFunc, and use channels. On Linux, os starts processes with posix_spawn, bringing Process.Wait, Kill and Signal; the compiler builds faster and better escape analysis keeps more values on the stack; the runtime adds Pinner, keeps timers in a min-heap and grows the heap more smartly.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>Hardware moves the most: initial ESP32-P4 support, the cores scheduler running on the original ESP32, PSRAM working on the ESP32 WROVER, ESP32-S3 Octal and Pimoroni Pico Plus 2, a new machine/watchdog package, capacitive touch on ESP32 and ESP32-S3, WiFi plus PWM, SPI and flash on the ESP32-C6, and new boards including the Waveshare ESP32-P4-NANO and Arduino Nano R4. The thread&rsquo;s users run it on Pi Picos and as a wasm target to dual-serve Go services as Cloudflare Workers &mdash; &ldquo;works beautifully&rdquo; &mdash; with one contributor reporting macOS and JS/WASM support, and BubbleTea compatibility, merged this week; one wish left open: an easier way to tell a Go project from a TinyGo one.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Science Desk &middot; Theoretical Biology</div>
+    <h2 class="headline">Levin&rsquo;s &ldquo;Platonic space&rdquo; &mdash; behavior from beyond the physical world, and a neuroscientist&rsquo;s one-world wager against it</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 230 pts</b> &middot; 170 cmts</span></div>
+    <figure>
+      <img src="images/levin.webp" alt="Illustration for Quanta's Platonic space essay" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>Quanta&rsquo;s card for the November 30 essay. <span class="cr">quantamagazine.org</span></figcaption>
+    </figure>
+    <p class="first">Michael Levin, the Tufts synthetic biologist, argues in Quanta (November 30) that the behaviors of cells, organisms and AI agents spring from a nonphysical realm he calls Platonic space &mdash; where mathematicians already keep numbers, perfect circles and the digits of e &mdash; and that it holds more than static &ldquo;rocks&rdquo;: the forms of living things and the goal-directed, problem-solving patterns we recognize as minds, which &ldquo;predate living things&rdquo; and &ldquo;ingress&rdquo; into physical embodiments. His September paper, in the journal Philosophies, drew by his own description the most pushback of any position he has taken in decades: &ldquo;Time will tell if this pans out or not; I&rsquo;ve placed my bets.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The experimental record behind the hypothesis is real, whatever the hypothesis is: anthrobots &mdash; human-cell clusters that swim and spontaneously repair damaged neural tissue; planaria bathed into two-headedness that stays two-headed for generations until a different chemical makes them &ldquo;forget&rdquo;; a tadpole with a working eyeball on its tail; a salamander&rsquo;s tail implanted where a leg was, reshaping itself into a leg, toes included. Reception splits cleanly: the Not Boring newsletter predicts Levin will be &ldquo;the most important scientist of this era&rdquo;; neuroscientist Elliot Murphy, on a podcast, stakes the other side &mdash; &ldquo;I think there is at most one world.&rdquo; Levin is now running an experimental program to map Platonic space&rsquo;s structure.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The commentariat reached mostly for philosophy&rsquo;s standard objections: &ldquo;classic mistaking the map for the territory&rdquo;; calling it a &ldquo;realm&rdquo; muddles things, since any complex system already encodes latent possibilities; one reader who likes the hidden-algorithms framing thinks the &ldquo;mutable Platonic space&rdquo; extension reaches &ldquo;towards mysticism&rdquo;; and another files it as the actual-versus-virtual divide under a new name &mdash; &ldquo;it&rsquo;s not a literal place; that&rsquo;s the point.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+
+    <div class="kicker" style="margin-top:8px">Big Tech Desk &middot; Cloud Storage</div>
+    <h2 class="headline">S3 will now read each part of a multipart upload as it arrives &mdash; no more waiting for the last byte</h2>
+    <div class="byline"><span>Big Tech Desk</span><span class="score"><b>&#9733; 229 pts</b> &middot; 60 cmts</span></div>
+    <p class="first">Amazon S3 now makes each part of a multipart upload readable as soon as it arrives, before the object&rsquo;s upload completes. &ldquo;Your applications can begin downstream processing as each part lands, and run uploads and processing in parallel,&rdquo; the announcement reads, helping &ldquo;accelerate processing pipelines such as media ingest, transcoding, analytics, and AI transcription.&rdquo; The What&rsquo;s New page itself returned 404 at press time; the quoted text is the announcement&rsquo;s, as carried in the thread.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread worked out what it unlocks at once: one reader described multi-terabyte user uploads that could be &ldquo;fully processed by the time the upload was complete,&rdquo; instead of waiting for the whole object before starting; another pointed at S3-triggered media and streaming pipelines starting sooner. The caution ran the usual direction &mdash; one reader avoids &ldquo;snowflake S3 calls&rdquo; that lock an application to one vendor &mdash; and the thread&rsquo;s most ambitious reader asked whether compute-storage-separated systems might now benefit too.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50695740">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;By solving puzzles in a computer game, they can build resources that let us solve the puzzle of how our gut microbes contribute to disease.&rdquo;
+      <span class="attr">&mdash; J&eacute;r&ocirc;me Waldisp&uuml;hl, McGill University, senior study author<sup class="cite"><a href="#src9">[9]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups returning</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,519</td></tr>
+        <tr><td>Combined comments</td><td>1,829</td></tr>
+        <tr><td>Most-discussed story</td><td>Amazon Ergo &middot; 631 cmts</td></tr>
+        <tr><td>Biggest thread left off the page</td><td>The Moat Is Sinking &middot; 175 pts &middot; 202 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>2 &mdash; both as Follow-Ups</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: nothing &mdash; OpenMono is free. Nine weights, five widths, 3,527 characters in six scripts, 55 code ligatures; ask about the family name, Iosevka.</p>
+      <p>TURBO MODE: 2,200 output tokens per second, nearly 5&times; the already-industry-leading standard speed &mdash; hardware SRAM-paired, availability limited preview, pricing announced later.</p>
+      <p>WANTED: readers for half-finished uploads. Each multipart part now readable on arrival; media ingest, transcoding, analytics and AI transcription may begin before the object completes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="61"  y1="6" x2="61"  y2="344"/>
+      <line class="grid" x1="122" y1="6" x2="122" y2="344"/>
+      <line class="grid" x1="184" y1="6" x2="184" y2="344"/>
+      <line class="grid" x1="245" y1="6" x2="245" y2="344"/>
+      <line class="grid" x1="306" y1="6" x2="306" y2="344"/>
+      <line class="grid" x1="367" y1="6" x2="367" y2="344"/>
+      <line class="grid" x1="428" y1="6" x2="428" y2="344"/>
+      <line class="grid" x1="490" y1="6" x2="490" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="490" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="208" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="109" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="95"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="95"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="95"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="78"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="71"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="70"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="70"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="61"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="122" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="184" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="245" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="306" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="367" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="428" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="490" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1700</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">Amazon Ergo open-weights release &#8224;</text>
+      <text class="barlabel" x="0" y="52">Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo;</text>
+      <text class="barlabel" x="0" y="86">atproto spaces public beta</text>
+      <text class="barlabel" x="0" y="120">Code-driven AI illustrations</text>
+      <text class="barlabel" x="0" y="154">Gamers vs. IBD bacteria</text>
+      <text class="barlabel" x="0" y="188">CellGemma open model</text>
+      <text class="barlabel" x="0" y="222">OpenMono mono font</text>
+      <text class="barlabel" x="0" y="256">TinyGo 0.45.0</text>
+      <text class="barlabel" x="0" y="290">Levin&rsquo;s Platonic space</text>
+      <text class="barlabel" x="0" y="324">S3 multipart part-reads</text>
+      <!-- values -->
+      <text class="barval" x="497" y="34" font-weight="700">1604 &#9733; &middot; 631 cmts</text>
+      <text class="barval" x="215" y="68">680 &middot; 371</text>
+      <text class="barval" x="116" y="102">355 &middot; 150</text>
+      <text class="barval" x="102" y="136">312 &middot; 160</text>
+      <text class="barval" x="102" y="170">312 &middot; 108</text>
+      <text class="barval" x="102" y="204">310 &middot; 71</text>
+      <text class="barval" x="85"  y="238">256 &middot; 79</text>
+      <text class="barval" x="78"  y="272">231 &middot; 29</text>
+      <text class="barval" x="77"  y="306">230 &middot; 170</text>
+      <text class="barval" x="77"  y="340">229 &middot; 60</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (no Apple story today)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Wednesday morning&rsquo;s paper is led by Amazon&rsquo;s Ergo, the open-weights mixture-of-experts model &mdash; 1.1 trillion parameters, 55 billion active per token, $1 and $3 per million input and output tokens on Bedrock, 400-plus output tokens per second and a 2,200-per-second turbo mode in limited preview &mdash; nearly tripling overnight to 1,604 points, up 1,033 since yesterday afternoon; Ben Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo; returns at 680 points, up 296, still angry that a &ldquo;galactic&rdquo; quantum algorithm needing more bits than the universe has atoms was ever embargoed; AT Protocol shipped spaces &mdash; share with groups instead of the whole public internet &mdash; into public beta, with 1,300-plus data-server hosts enabled inside 24 hours; Simon Willison argued that code-driven AI illustrations beat dedicated image models because everything stays editable, and the thread caught Gemini adding macrons to k&#257;k&#257;p&#333;; UC San Diego and McGill identified two gut-microbial signatures of inflammatory bowel disease using AI trained on Borderlands Science data from about 20,000 players &mdash; whose puzzle solutions, the thread noted, were labels, not diagnoses; Google DeepMind open-sourced CellGemma, a 4-billion-parameter model of cellular response trained on 564 million cell states, scoring 49 percent against a 33 percent average-prediction baseline and a lab-verified way to sensitize resistant tumor cells to CAR T therapy; OpenMono put a free Iosevka-built monospace font into the world &mdash; nine weights, five widths, 3,527 characters; TinyGo shipped 0.45.0, its biggest release, 560 commits, ESP32-P4 support and a Go 1.26 floor; Michael Levin told Quanta that behavior springs from a nonphysical &ldquo;Platonic space,&rdquo; against which a neuroscientist staked the position that there is at most one world; and Amazon S3 will now read each part of a multipart upload before the upload finishes &mdash; though the announcement&rsquo;s own page 404s, the one part not yet readable on arrival.</p>
+
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>The gamers did not identify the bacteria.</b> The UC San Diego headline credits &ldquo;millions of gamers&rdquo;; the study trained its AI on data from roughly 20,000 Borderlands Science players &mdash; which one reader, citing the paper, restates as 20,000 stool samples. Per the thread&rsquo;s own clarification: players solved DNA-alignment puzzles embedded in the game, those solutions served as training labels, and the model did the identifying.</p>
+      <p><b>&ldquo;Private&rdquo; in atproto spaces means scoped, not encrypted.</b> The HN title calls it a &ldquo;private data protocol&rdquo;; the announcement describes a boundary that defines who has access to a space, with data still stored in personal data servers. No cryptography is specified &mdash; and one reader asked why not: encrypt the box, keep the keys locally, store it anywhere.</p>
+      <p><b>CellGemma&rsquo;s &ldquo;only model to beat the population average&rdquo; is a relative bar.</b> Per the report as quoted in the thread: predicting the average shift scores 33 percent, none of the seven published models compared clears that on average (the best reaches 31), and CellGemma scores 49. A real margin &mdash; against a baseline the announcement leaves unpriced.</p>
+      <p><b>Ergo&rsquo;s headline speeds are two different things.</b> The 400-plus output tokens per second is the standard Bedrock figure on Trainium3, at $1 and $3 per million input and output tokens; the 2,200-per-second &ldquo;turbo mode&rdquo; runs on Trainium3SR hardware in limited preview, with pricing &ldquo;announced later.&rdquo; The model is 1.1 trillion parameters total &mdash; 55 billion active per token.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Wednesday morning&rsquo;s edition is led by the return of Amazon&rsquo;s Ergo, up 1,033 points since yesterday afternoon, with Ben Recht&rsquo;s &ldquo;Cryptopocalypse&rdquo; back as the second Follow-Up &mdash; the other eight stories are fresh, so there is no digest and no second wire. One sourcing note, stated plainly: the S3 announcement&rsquo;s own page returned 404 at press time, so that story is set from the announcement text quoted in the thread and the item&rsquo;s data. Every other article was fetched from its primary source this run, nine images were verified against their magic bytes, and every figure above is from the 14:00 UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Amazon Frontier Model Research, &ldquo;Introducing Amazon Ergo: A fast, cost-effective open-weights model,&rdquo; December 1, 2026 &mdash; <a href="https://www.aboutamazon.com/amazon-ergo">aboutamazon.com/amazon-ergo</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread on Amazon Ergo &mdash; <a href="https://news.ycombinator.com/item?id=50718402">news.ycombinator.com/item?id=50718402</a></li>
+    <li data-n="[3]" id="src3">Ben Recht, &ldquo;Cryptopocalypse,&rdquo; arg&nbsp;min, December 1, 2026 &mdash; <a href="https://www.argmin.net/p/cryptopocalypse">argmin.net/p/cryptopocalypse</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on &ldquo;Cryptopocalypse&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50716305">news.ycombinator.com/item?id=50716305</a></li>
+    <li data-n="[5]" id="src5">&ldquo;The Spaces Public Beta is Now Live,&rdquo; atproto.com blog, December 1, 2026 &mdash; <a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">atproto.com/blog/the-spaces-public-beta-is-now-live</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on the atproto spaces beta &mdash; <a href="https://news.ycombinator.com/item?id=50719485">news.ycombinator.com/item?id=50719485</a></li>
+    <li data-n="[7]" id="src7">Simon Willison, &ldquo;Code-driven AI illustrations are more useful than images from dedicated image models,&rdquo; November 28, 2026 &mdash; <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">simonwillison.net</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread on the illustrations post &mdash; <a href="https://news.ycombinator.com/item?id=50724017">news.ycombinator.com/item?id=50724017</a></li>
+    <li data-n="[9]" id="src9">Miles Martin, &ldquo;Bacteria Linked to Inflammatory Bowel Disease Identified With Help From Millions of Gamers,&rdquo; UC San Diego Today &mdash; <a href="https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers">today.ucsd.edu</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on the IBD study, incl. the paper as linked there &mdash; <a href="https://news.ycombinator.com/item?id=50720734">news.ycombinator.com/item?id=50720734</a></li>
+    <li data-n="[11]" id="src11">Shekoofeh Azizi and Joelle Barral, &ldquo;CellGemma: Predicting cell responses to help accelerate cancer research,&rdquo; Google DeepMind, December 1, 2026 &mdash; <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">blog.google</a>; model page &mdash; <a href="https://deepmind.google/models/gemma/cellgemma/">deepmind.google</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on CellGemma &mdash; <a href="https://news.ycombinator.com/item?id=50726701">news.ycombinator.com/item?id=50726701</a></li>
+    <li data-n="[13]" id="src13">OpenMono &mdash; <a href="https://openmono.com/">openmono.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on OpenMono &mdash; <a href="https://news.ycombinator.com/item?id=50724381">news.ycombinator.com/item?id=50724381</a></li>
+    <li data-n="[15]" id="src15">&ldquo;TinyGo 0.45.0,&rdquo; release notes &mdash; <a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0">github.com/tinygo-org/tinygo</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on TinyGo 0.45.0 &mdash; <a href="https://news.ycombinator.com/item?id=50724771">news.ycombinator.com/item?id=50724771</a></li>
+    <li data-n="[17]" id="src17">&ldquo;Does Behavior Emerge From Beyond the Physical World?&rdquo; Quanta Magazine, November 30, 2026 &mdash; <a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/">quantamagazine.org</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread on Levin&rsquo;s Platonic space hypothesis &mdash; <a href="https://news.ycombinator.com/item?id=50718594">news.ycombinator.com/item?id=50718594</a></li>
+    <li data-n="[19]" id="src19">&ldquo;Amazon S3 now supports reading parts of multipart uploads in progress,&rdquo; AWS What&rsquo;s New, November 2026 &mdash; <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-of-multipart-uploads/">aws.amazon.com</a> (page returns 404 at press time; text quoted via the thread)</li>
+    <li data-n="[20]" id="src20">Hacker News thread on the S3 feature &mdash; <a href="https://news.ycombinator.com/item?id=50695740">news.ycombinator.com/item?id=50695740</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread on the same CellGemma announcement, submitted via blog.google &mdash; <a href="https://news.ycombinator.com/item?id=50717614">news.ycombinator.com/item?id=50717614</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 14:00 UTC, Wednesday, December 2, 2026 (08:00 U.S. Central, Morning Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 4,519 points and 1,829 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, November 30 &ndash; December 1): six candidates had been covered, two returned as Follow-Ups &mdash; Amazon Ergo (571 &rarr; 1,604, +1,033 or +181%) and &ldquo;Cryptopocalypse&rdquo; (384 &rarr; 680, +296 or +77%), both clearing the +40% and +150-point bar &mdash; and the other four repeats (ty 1.0, Advent of Code, the Claude cache analysis, Micromorts) were passed over, as twenty fresh candidates meant no &ldquo;Still Making the Rounds&rdquo; digest and no second wire were needed. The largest thread left off the page &mdash; &ldquo;The Moat Is Sinking,&rdquo; 202 comments on 175 points &mdash; ranked thirteenth by points among fresh candidates. Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run, except the S3 announcement, whose page returned 404 and whose quoted text comes from the thread. Image files were verified against their magic bytes and given their true extensions. Scores drift within minutes of any snapshot; the figures above are the 14:00 UTC values throughout.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
