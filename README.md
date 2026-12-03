@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| 2026-12-03 · Morning | 2026-12-03 ≈14:00 | NSA's post-quantum advisory nearly doubles to 2,448 points and holds the front page a second day — with Valsorda's reading of it up 733, WireGuard v2, and an eight-company joint statement | 2,448 | 1,193 | [editions/2026-12-03-morning/](editions/2026-12-03-morning/) |
 | 2026-12-02 · Afternoon | 2026-12-02 ≈22:00 | NSA calls for an immediate move to post-quantum cryptography — 1,297 points and 757 comments, the day's biggest thread | 1,297 | 757 | [editions/2026-12-02-afternoon/](editions/2026-12-02-afternoon/) |
 | 2026-12-02 · Morning | 2026-12-02 ≈14:00 | Amazon's Ergo nearly triples overnight to 1,604 points, an open-weights MoE model priced at a fraction of the frontier | 1,604 | 631 | [editions/2026-12-02-morning/](editions/2026-12-02-morning/) |
 | 2026-12-01 · Afternoon | 2026-12-01 ≈22:00 | Amazon releases Ergo, an open-weights agentic reasoning model — first among U.S. open-weights models on every coding benchmark it reports | 571 | 254 | [editions/2026-12-01-afternoon/](editions/2026-12-01-afternoon/) |

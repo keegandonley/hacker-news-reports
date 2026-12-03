@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 3, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 6,469 Points &middot; 3,321 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Thursday, December 3, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Security Desk &middot; Cryptography &middot; The Lead &middot; Follow-Up</span><b>The NSA&rsquo;s call to move to post-quantum cryptography &ldquo;immediately&rdquo; nearly doubles to 2,448 points</b>
+    Up 1,151 points since this paper&rsquo;s afternoon edition, the advisory remains the front page&rsquo;s biggest thread at 1,193 comments &mdash; alongside a same-day joint statement from eight companies and a second government release saying recent advances &ldquo;do not present an immediate and widespread threat.&rdquo;</div>
+  <div class="cell"><span class="tag">Tools Desk &middot; Networking</span><b>WireGuard&rsquo;s author begins work on a v2 protocol and points worried users at the 256-bit pre-shared key</b>
+    Jason A. Donenfeld, posting to the WireGuard mailing list: &ldquo;Cryptanalytic progress moves forward, and so will WireGuard.&rdquo; 895 points, 201 comments &mdash; the biggest fresh story of the day.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Drug Discovery</span><b>Derek Lowe tells AI executives to stop promising cancer cures &mdash; &ldquo;Stop It. Just Stop It&rdquo;</b>
+    The science.org post stands at 326 points; the thread catalogs a decade of unmet predictions, from a 2003 pledge to eliminate cancer death by 2015 to this year&rsquo;s talk of cures within a decade. 130 comments.</div>
+  <div class="cell"><span class="tag">Tools Desk &middot; Web Frameworks</span><b>Laravel ships a full-stack framework for Go &mdash; and one for Rust the same day</b>
+    The laravel/go repository carries routing, validation, migrations, background jobs and Inertia front ends to 267 points and 1.1k stars; the thread asks what porting a framework between languages is for. 193 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; Cryptography &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">The NSA&rsquo;s post-quantum advisory nearly doubles overnight and holds the front page &mdash; 2,448 points for the year&rsquo;s biggest cryptography story</h2>
+    <h3 class="deck">Covered in yesterday afternoon&rsquo;s edition at 1,297 points, the advisory returns up 1,151 points &mdash; while a same-day joint statement from eight companies and a second government release both tell the public there is nothing immediate and widespread to panic about</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 2448 pts</b> <b>&#8224;</b> &middot; 1193 cmts &middot; <b>&#9650; +1151</b> since the last edition</span></div>
+    <p class="first">FORT MEADE, MARYLAND &mdash; The National Security Agency&rsquo;s advisory telling National Security Systems owners, operators and vendors to &ldquo;immediately accelerate the transition to post-quantum cryptography (PQC),&rdquo; because &ldquo;organizations must prioritize the transition to PQC before outdated systems can be exploited,&rdquo; stood Thursday morning at 2,448 points and 1,193 comments &mdash; up from 1,297 points at this paper&rsquo;s afternoon snapshot, a rise of 1,151 points, or 89 percent, in sixteen hours. The advisory&rsquo;s own text says &ldquo;frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use,&rdquo; and warns that &ldquo;adversaries are already collecting encrypted information to decrypt once the capabilities become available.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>What the NSA means by PQC, per its CNSA 2.0 guidelines, is ML-DSA and ML-KEM &mdash; at their largest parameters, ML-DSA-87 and ML-KEM-1024, because CNSA 2.0 uniformly targets the 256-bit security level. The advisory&rsquo;s telling detail is an inventory instruction: record which algorithms each system uses for key establishment, signatures and certificates, &ldquo;particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)&rdquo; &mdash; a list that names 256-bit elliptic curves by exclusion and conspicuously does not name RSA, which the advisory allows as a stopgap alongside P-384. Against its own previous position, the agency endorses the X25519MLKEM768 hybrid key exchange, per IETF RFC 10024, &ldquo;since it&rsquo;s the most widely available solution.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The thread pressed hardest on where the urgency comes from. One reader read the disclosure language and asked whether &ldquo;this is separate to the quantum lattice stuff?&rdquo;; another, in the most-upvoted practical comment, argued that &ldquo;the hardest part of this migration usually isn&rsquo;t TLS key exchange; it&rsquo;s the firmware signatures and hardware roots of trust the advisory calls out,&rdquo; since immutable BootROMs and small embedded processors &ldquo;were built around 64-byte ECDSA signatures&rdquo; rather than multi-kilobyte post-quantum ones. A third quoted the same-day government release in full: &ldquo;Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography. However, with the rapid evolution of SI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50730738">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Cryptography &middot; Follow-Up</div>
+    <h2 class="headline">Valsorda&rsquo;s reading of the NSA advisory nearly quadruples to 1,014 points: &ldquo;a get-off-256-bit-elliptic-curves advisory&rdquo;</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1014 pts</b> &middot; 289 cmts &middot; <b>&#9650; +733</b> since the last edition</span></div>
+    <figure>
+      <img src="images/valsorda-nsa-advisory.jpg" alt="The card image for Filippo Valsorda's NSA advisory analysis" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;What to Make of the NSA Advisory,&rdquo; Filippo Valsorda&rsquo;s same-day analysis, published December 2. <span class="cr">words.filippo.io</span></figcaption>
+    </figure>
+    <p class="first">Filippo Valsorda&rsquo;s hastily drafted analysis of the advisory &mdash; covered in yesterday afternoon&rsquo;s edition at 281 points &mdash; returned Thursday at 1,014 points and 289 comments, up 733, or 261 percent, in sixteen hours. His reading stands: 256-bit elliptic curves &ldquo;are likely broken or significantly weaker than we thought&rdquo;; RSA and P-384 &ldquo;might be fine as an interim solution&rdquo; but only as a stopgap; ML-DSA and ML-KEM &ldquo;are doing fine and it&rsquo;s what we need to move to ASAP, much quicker than we had planned.&rdquo; His sharpest inference, drawn from the disclosure&rsquo;s wording: &ldquo;The news is specifically something disclosed by AI companies. This, to me, says this is a classical attack, because no quantum algorithm would &lsquo;present a significant threat to cryptographic systems&rsquo; without also a big progress in CRQC development, which is not mentioned anywhere.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>His practical list for operators, as posted: get TLS connections to X25519MLKEM768, get private PKIs to ML-DSA (or RSA 3072/P-384 where that is impossible), rotate WebPKI certificates, and &ldquo;update OpenSSH to 10.6 and rotate to ssh-mldsa44-ed25519 keys.&rdquo; The thread tested the inference against history &mdash; one reader noted P-256 has been off the U.S. national-security list since Suite&nbsp;B gave way to CNSA in 2015&ndash;2016, so &ldquo;the whole message is a lot less alarming,&rdquo; while another in quantum cryptography offered a &ldquo;baseless guess&rdquo; that undisclosed results point to &ldquo;a reduction of resources required for quantum attacks&rdquo; on elliptic-curve or discrete-log problems. One reader tried the OpenSSH recommendation and reported that neither GitHub nor Forgejo supports the new key type yet.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50734452">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Tools Desk &middot; Networking</div>
+    <h2 class="headline">WireGuard&rsquo;s author begins work on a v2 protocol and points the worried at the 256-bit pre-shared key</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 895 pts</b> &middot; 201 cmts</span></div>
+    <p class="first">Jason A. Donenfeld, writing to the WireGuard mailing list on Wednesday, addressed &ldquo;the recent chatter about mathematical advances via AI that might impact cryptographic security&rdquo; with two immediate answers and one long-term one. The first: WireGuard&rsquo;s existing 256-bit pre-shared key option, which reduces the protocol&rsquo;s security to &ldquo;breaking that 256-bit ChaCha20 key, which isn&rsquo;t going to happen, rather than any asymmetric primitive&rdquo; &mdash; if the key can be shared over a secure offline channel. The second, for those who cannot: run post-quantum key exchanges &mdash; which, he writes, now implicitly stands for &ldquo;primitives that are not yet broken by AI&rdquo; &mdash; through an established WireGuard tunnel and put the result in the pre-shared key slot; some VPN providers already do this. The long-term one: &ldquo;I&rsquo;ve already begun investigating updating the protocol for a WireGuard v2.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>He was blunt about the constraint: &ldquo;It is certainly challenging (though hopefully not impossible) to come up with something really elegant that preserves all the properties we know and love about WireGuard, using the current crop of PQ crypto primitives.&rdquo; The design stays &ldquo;versioned crypto,&rdquo; so new primitives roll out as version increments, &ldquo;just like every other software issue that gets fixed.&rdquo; The thread, 201 comments, was notably warm for a cryptography panic &mdash; readers thanked the author for the pre-shared-key reminder and the plain tone (&ldquo;a lovely update from a real human&rdquo;), one asked for limited cipher agility so peers with hardware AES-256 could use it instead of ChaCha20, and one reader who has moved to iroh&rsquo;s post-quantum handshakes linked the design writeup.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="pullquote">&ldquo;ECC was really in an ergonomic sweet spot, which we&rsquo;ll have to move on from. But so it goes.&rdquo;
+      <span class="attr">&mdash; Jason A. Donenfeld, WireGuard mailing list, December 2, 2026<sup class="cite"><a href="#src5">[5]</a></sup></span>
+    </div>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50736464">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Big Tech, AI &amp; Practical Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Big Tech Desk &middot; Industry</div>
+    <h2 class="headline">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly back the U.S. push to post-quantum cryptography</h2>
+    <div class="byline"><span>Big Tech Desk</span><span class="score"><b>&#9733; 409 pts</b> &middot; 383 cmts</span></div>
+    <figure>
+      <img src="images/joint-statement-pqc.png" alt="The card image for OpenAI's joint statement on post-quantum cryptography" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the joint statement on the transition to post-quantum cryptography, published December 2. <span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="first">Eight companies &mdash; Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle &mdash; signed a joint statement dated December 2, 2026: &ldquo;We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.&rdquo; The statement carries no technical detail beyond that endorsement &mdash; and, read against the NSA advisory and Donenfeld&rsquo;s post, its timing is the story: eight competitors coordinating behind a government push, two days after a lattice result and one day after the advisory.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread read the coordination as the signal. &ldquo;8 companies? That&rsquo;s a lot of behind the scenes coordination. Motivated by not yet disclosed discoveries, perhaps?&rdquo; one reader wrote; another quoted Cloudflare&rsquo;s chief executive, posting the same day: &ldquo;Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it&rsquo;s a big deal. No, we can&rsquo;t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.&rdquo; Matthew Prince&rsquo;s posts, linked from the thread, imply RSA and elliptic curves are both affected. The rest of the 383 comments ran from skepticism &mdash; &ldquo;like announce what result you have like adults&rdquo; &mdash; to a reader joking about &ldquo;the GOOMAACA companies,&rdquo; and one asking who goes to jail if the global cryptographic apparatus breaks.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50740554">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Software Factories</div>
+    <h2 class="headline">Steve Yegge, on his sixth &ldquo;software factory&rdquo; after burning down five, says the last constraint left is human attention</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 266 pts</b> &middot; 330 cmts</span></div>
+    <figure>
+      <img src="images/yegge-factory.jpg" alt="Steve Yegge's profile image on X" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>Steve Yegge&rsquo;s profile image on X, where the post was published. <span class="cr">twitter.com</span></figcaption>
+    </figure>
+    <p class="first">Steve Yegge, posting a year after launching what he calls &ldquo;Gas Town, arguably the first software factory in the world&rdquo; on January 1, reports that his sixth factory &ldquo;is finally running smoothly&rdquo; &mdash; the previous five burned down &mdash; after &ldquo;over half a trillion tokens&rdquo; of compute. He has shut off half of his 22 Claude Ultra &ldquo;tanks,&rdquo; down to 11, and says the factory is &ldquo;still more productive than ever.&rdquo; It runs &ldquo;dozens of Fable-class agents&rdquo; on a real-world legacy video game with a 20-year-old community, whose agents &ldquo;interact with my players, and with other humans, every day.&rdquo; His forecast: as models get smarter, the machinery &mdash; merge queues, tickets, workflows, deployments, wikis, &ldquo;the whole SDLC&rdquo; &mdash; disappears into the agents, and &ldquo;factories are converging into being just a staff, a team, an entourage. It&rsquo;s your private army.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The conclusion he draws is about attention: &ldquo;When all other constraints disappear, the only constraint remaining is human attention&hellip; As your factory gets better and better at implementing whatever you ask for, counterintuitively it gets blocked more and more often. On you.&rdquo; His backlog holds &ldquo;several hundred&rdquo; items blocked on him; a cluster analysis shows what needs his hands, and he closes &ldquo;maybe 20 of them a day.&rdquo; &ldquo;The more agents I add, the more humans I seem to need,&rdquo; he writes. The thread put numbers on the enterprise: at a dollar per million tokens, half a trillion tokens is at least $500,000; another reader reported the game the factory runs has &ldquo;between 5 and 10 active players&rdquo;; others questioned the wisdom of letting agents OK prod releases and send email on your behalf.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50736864">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Practical Tech Corner &middot; Road Design</div>
+    <h2 class="headline">The Michigan Left: a right turn, a median crossover, and a 54 percent cut in fatal and injury crashes</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 250 pts</b> &middot; 302 cmts</span></div>
+    <figure>
+      <img src="images/michigan-left.jpg" alt="A green road sign marking a Michigan left median crossover turn" style="max-height:230px;object-fit:cover;object-position:center">
+      <figcaption>A sign marking the median-crossover turn at a Michigan left, as illustrated in Jalopnik&rsquo;s explainer. <span class="cr">jalopnik.com</span></figcaption>
+    </figure>
+    <p class="first">The Michigan left bans the direct left turn where a road crosses a divided highway: the driver turns right, merges to the leftmost lane, then crosses the median to a stop sign facing oncoming traffic, completing the turn from there. The Federal Highway Administration, as cited by Jalopnik, has found this design reduces fatal and injury crashes at two-way-stop intersections by 54 percent; Michigan&rsquo;s Department of Transportation puts the reduction at 30 to 60 percent. The stakes: MDOT says 30 percent of the state&rsquo;s crashes happen at regular intersections, and 58 percent of those are head-on, left-turn or angle crashes.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The design is as old as it is local: first introduced in 1960 to relieve Detroit-area congestion, so successfully that the state installed 700 more crossovers; studies since show 30 percent better traffic efficiency and 40 percent less travel time through an intersection. The thread&rsquo;s 302 comments ran geographic before anything else &mdash; an Indiana driver described his state installing and then removing them because &ldquo;occasional and new users routinely screw it up&rdquo;; a Boston-area reader noted the crossovers there lack the lane width and medians the design needs; and one reader answered the whole thing with &ldquo;wait, this looks a lot like a roundabout.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50719276">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>AI &amp; Science Desks</span></div>
+    <div class="kicker">AI Desk &middot; Drug Discovery</div>
+    <h2 class="headline">Derek Lowe&rsquo;s science.org post on a decade of AI cancer-cure promises: &ldquo;Stop It. Just Stop It&rdquo;</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 326 pts</b> &middot; 130 cmts</span></div>
+    <p class="first">The day&rsquo;s 326-point thread sends readers to a science.org blog post &mdash; a bot wall to this paper&rsquo;s fetch, so this story is set from the thread &mdash; whose title is its thesis: &ldquo;Stop It. Just Stop It.&rdquo; The author, identifiable from the thread as drug-discovery writer Derek Lowe, has blogged at science.org for over a decade, and the post as quoted in the thread answers recent industry claims that AI will cure cancer within five to ten years by reaching back: &ldquo;Here&rsquo;s a response to Microsoft talking about curing cancer in five to ten years, in 2016. I have of course had an awful lot to say about AI in drug discovery, much of it linked in this post from 2025 about similar statements made by Demis Hassabis of DeepMind. Those extensive links go back to 2007.&rdquo; Readers also cited the piece&rsquo;s mention of a 2003 statement from the then-head of the FDA about wanting to &ldquo;eliminate suffering and death&rdquo; due to cancer by 2015.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>The thread took the moral question seriously, as the post does. One reader called the promises &ldquo;the most morally corrupt thing&rdquo; about them &mdash; &ldquo;giving people that actually have cancer fake hope&rdquo;; another, who works in life sciences, argued the field&rsquo;s own literature is the deeper problem, since &ldquo;most if not the majority of life sciences research is actually invalid and often flat out wrong&hellip; there is extraordinarily little penalty for being wrong.&rdquo; A third put the hype in market terms: the people who &ldquo;just shut up and work on it&rdquo; don&rsquo;t become famous chief executives &mdash; and a fourth noted that this week&rsquo;s Anthropic advertisement is &ldquo;a full on montage of amazing things they have NOT done.&rdquo; One dissent ran the other way: &ldquo;I wish we&rsquo;d also stop standing in the way of medicine because we&rsquo;re so afraid of making any mistake.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50744748">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Science Desk &middot; Military AI</div>
+    <h2 class="headline">Airwars maps an &ldquo;AI kill chain&rdquo; in six stages &mdash; a fictional attack built from real technology in use in Ukraine, Gaza and Iran</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 332 pts</b> &middot; 240 cmts</span></div>
+    <figure>
+      <img src="images/ai-kill-chain.png" alt="The card image for Airwars' Anatomy of an AI Kill Chain" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Anatomy of an AI Kill Chain,&rdquo; Airwars&rsquo; interactive explainer, published this week. <span class="cr">ai-killchain.airwars.org</span></figcaption>
+    </figure>
+    <p class="first">Airwars, the conflict-monitoring group, published an interactive walkthrough of what it calls an AI kill chain: six stages &mdash; sensor and data, surveillance, intelligence and identification, selection, strike, and post-strike assessment. The scenario follows two neighboring nations at war, a decision support system flagging anomalies in satellite imagery (twelve sites in a month), a geofenced community center, and a threat score handed to a human at the end. The site is explicit about its method: &ldquo;This story portrays a fictional, and simplified, account of an AI-enabled attack&rdquo; &mdash; and equally explicit that &ldquo;while the story is fictional, the technology is not. The AI described here is in use by advanced militaries today, including in Ukraine, Gaza and Iran.&rdquo; Tech explainers along the way cover the anomaly-detection models, their noisy inputs, and &ldquo;how their breakneck adoption risks deadly errors.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread split on the fiction&rsquo;s plausibility. One reader called it &ldquo;a great visualization&rdquo; and said public discourse on autonomous weapons &ldquo;is direly needed&rdquo;; another argued the story actually understates the systems&rsquo; flaws, since a real pipeline would need &ldquo;repeated categorization/hallucination mistakes&rdquo; across phone calls, translations, social media and movement logs to assign a high threat score to a volunteer who helps war victims, which &ldquo;sounds very unlikely.&rdquo; Another reader, against the piece&rsquo;s framing, reached for the historical comparison: the Dresden firebombing is estimated to have killed 25,000 civilians in 1945, and &ldquo;for all the crying and gnashing of teeth over modern tools of war, human lives are substantially more valued today.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50742477">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Tools &amp; Language Desks</span></div>
+    <div class="kicker">Tools Desk &middot; Web Frameworks</div>
+    <h2 class="headline">Laravel ports its full-stack framework to Go &mdash; and posts one for Rust the same day</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 267 pts</b> &middot; 193 cmts</span></div>
+    <figure>
+      <img src="images/laravel-go.png" alt="The repository card for laravel/go on GitHub" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The repository card for laravel/go, the Go port of the Laravel framework. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">Laravel, the PHP framework Taylor Otwell has run since 2011, has released &ldquo;Laravel for Go&rdquo; &mdash; a full-stack web framework for ambitious applications,&rdquo; per its readme, carrying the house style across languages: a routing engine, expressive request validation, multiple session and cache back-ends, a database ORM, schema migrations, background job processing, concurrent task management, &ldquo;durable, fault-tolerant workflows,&rdquo; event broadcasting, and Inertia for front ends. The repository stood Thursday at 137 commits, 1.1k stars and 38 forks under an MIT license; the announcement post went up at laravel.com, and a sibling framework in Rust appeared the same day at laravel/rust-framework.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread&rsquo;s question was what a framework ported out of its home language is for. One reader argued frameworks &ldquo;end up tied to their implementation language because they should be taking maximum advantage of whatever the language provides&rdquo; &mdash; and that a port either loses what cannot cross over or deviates to suit the new language, so you can &ldquo;split the difference and get the worst of both worlds.&rdquo; Others were more taken with the move: a long-time Go web developer called it &ldquo;a very viable option&rdquo; for the same out-of-the-box productivity PHP always offered, and one commenter connected the ports to Laravel&rsquo;s recent takeover of Inertia, the front-end glue that now binds all of it.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50733083">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Language Desk &middot; Standard Library</div>
+    <h2 class="headline">Zig merges a new float parser and formatter: about twice as fast as ryu at formatting, and f128 parsing cut from roughly 1.1 milliseconds to 120 nanoseconds</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 262 pts</b> &middot; 60 cmts</span></div>
+    <figure>
+      <img src="images/zig-float-pr.png" alt="The summary card for Zig pull request 37793 on Codeberg" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The summary card for pull request #37793, &ldquo;std.fmt.float: new floating-point formatting/parsing algorithm,&rdquo; merged December 2. <span class="cr">codeberg.org</span></figcaption>
+    </figure>
+    <p class="first">Zig&rsquo;s standard library merged pull request #37793 on Wednesday &mdash; 13 commits from contributor tiehuis, merged into master by Andrew Kelley &mdash; replacing std.fmt.float with an implementation of the algorithms from Russ Cox&rsquo;s floating-point writeup at research.swtch.com/fp. The measured gains, run on a Ryzen 5 5600X: roughly twice as fast as ryu at formatting f64 (14.49ns versus 28.64ns in the old standard library), 10&ndash;20 percent faster than eisel-lemire at parsing, and about even with zmij, generally considered the fastest formatter; the author prefers the new primitives for reusing the same machinery on both sides of the operation.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The striking number is for floats larger than 64 bits: the old library always parsed f128 through a slow big-integer fallback &mdash; measured at 1,117,267.61 nanoseconds, just over a millisecond &mdash; where the new 128-bit engine parses in 120.47ns. The merge is the largest change in the set: +2,777 and &minus;4,465 lines across 20 files, with API-breaking changes deliberately deferred. The thread, 60 comments, was mostly a reading list &mdash; one reader called Cox&rsquo;s post &ldquo;a must read,&rdquo; and another implored anyone who cares about software engineering &ldquo;to read everything Russ Cox writes.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50733624">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;It is certainly challenging (though hopefully not impossible) to come up with something really elegant that preserves all the properties we know and love about WireGuard, using the current crop of PQ crypto primitives.&rdquo;
+      <span class="attr">&mdash; Jason A. Donenfeld, &ldquo;Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth,&rdquo; December 2, 2026<sup class="cite"><a href="#src5">[5]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups returning</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,469</td></tr>
+        <tr><td>Combined comments</td><td>3,321</td></tr>
+        <tr><td>Most-discussed story</td><td>NSA post-quantum advisory &middot; 1,193 cmts</td></tr>
+        <tr><td>Biggest thread left off the page</td><td>Nvidia&ndash;SpaceX orbital datacenters &middot; 509 pts &middot; 1,453 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>2 &mdash; NSA advisory &amp; Valsorda, as Follow-Ups</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR HIRE: your entourage. Steve Yegge&rsquo;s factory agents handle his game, his taxes, his home network and his landscaper&rsquo;s proposals &mdash; output of 11 Claude Ultra tanks, half the former fleet.</p>
+      <p>SEEKING: pre-shared keys, hand-carried. WireGuard&rsquo;s guidance for the worried: a 256-bit pre-shared key beats any asymmetric primitive you no longer trust.</p>
+      <p>NOTICE: Direct left turns across divided highways unavailable in Michigan; use the median turnaround &mdash; 700 installed since 1960, fatal and injury crashes down 54 percent.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+        <pattern id="hatchred" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a1f1f" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="42"  y1="6" x2="42"  y2="344"/>
+      <line class="grid" x1="83"  y1="6" x2="83"  y2="344"/>
+      <line class="grid" x1="125" y1="6" x2="125" y2="344"/>
+      <line class="grid" x1="166" y1="6" x2="166" y2="344"/>
+      <line class="grid" x1="208" y1="6" x2="208" y2="344"/>
+      <line class="grid" x1="250" y1="6" x2="250" y2="344"/>
+      <line class="grid" x1="291" y1="6" x2="291" y2="344"/>
+      <line class="grid" x1="333" y1="6" x2="333" y2="344"/>
+      <line class="grid" x1="374" y1="6" x2="374" y2="344"/>
+      <line class="grid" x1="416" y1="6" x2="416" y2="344"/>
+      <line class="grid" x1="458" y1="6" x2="458" y2="344"/>
+      <line class="grid" x1="499" y1="6" x2="499" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="509" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="211" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="186" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="85"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="69"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="68"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="56"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="55"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="54"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="52"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="42"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="83"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="125" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="166" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="208" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="250" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="291" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="333" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <text x="374" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1800</text>
+      <text x="416" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2000</text>
+      <text x="458" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2200</text>
+      <text x="499" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2400</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2500</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">NSA post-quantum advisory &#8224;</text>
+      <text class="barlabel" x="0" y="52">Valsorda&rsquo;s NSA advisory reading</text>
+      <text class="barlabel" x="0" y="86">WireGuard v2 announcement</text>
+      <text class="barlabel" x="0" y="120">8-company PQC joint statement</text>
+      <text class="barlabel" x="0" y="154">Airwars AI kill chain</text>
+      <text class="barlabel" x="0" y="188">Lowe: &ldquo;Stop It. Just Stop It&rdquo;</text>
+      <text class="barlabel" x="0" y="222">Laravel for Go</text>
+      <text class="barlabel" x="0" y="256">Yegge&rsquo;s software factory</text>
+      <text class="barlabel" x="0" y="290">Zig float parser rewrite</text>
+      <text class="barlabel" x="0" y="324">The Michigan Left</text>
+      <!-- values -->
+      <text class="barval" x="516" y="34" font-weight="700">2448 &#9733; &middot; 1193 cmts</text>
+      <text class="barval" x="218" y="68">1014 &middot; 289</text>
+      <text class="barval" x="193" y="102">895 &middot; 201</text>
+      <text class="barval" x="92"  y="136">409 &middot; 383</text>
+      <text class="barval" x="76"  y="170">332 &middot; 240</text>
+      <text class="barval" x="75"  y="204">326 &middot; 130</text>
+      <text class="barval" x="63"  y="238">267 &middot; 193</text>
+      <text class="barval" x="62"  y="272">266 &middot; 330</text>
+      <text class="barval" x="61"  y="306">262 &middot; 60</text>
+      <text class="barval" x="59"  y="340">250 &middot; 302</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Thursday morning&rsquo;s paper is led, for a second day, by the NSA&rsquo;s advisory to move National Security Systems to post-quantum cryptography &ldquo;immediately&rdquo; &mdash; 2,448 points and 1,193 comments, up 1,151 since the last edition &mdash; with Filippo Valsorda&rsquo;s reading of it returning as the second Follow-Up at 1,014 points, up 733: a &ldquo;get-off-256-bit-elliptic-curves advisory&rdquo; whose disclosed break, he argues, is classical, not quantum; WireGuard&rsquo;s Jason A. Donenfeld answered the same news with a 256-bit pre-shared key, PQ-key-exchange guidance, and the announcement that a WireGuard v2 is being investigated &mdash; &ldquo;cryptanalytic progress moves forward, and so will WireGuard&rdquo;; eight companies from Amazon to Oracle jointly endorsed the U.S. push; Derek Lowe told AI executives, in a science.org post this paper could not fetch past its bot wall, to stop promising cancer cures; Airwars published a six-stage anatomy of an AI kill chain, fictional in scenario but built from technology in use in Ukraine, Gaza and Iran; Laravel shipped full-stack frameworks for both Go and Rust in one day, 1.1k stars on the Go port; Zig merged a float parser/formatter rewrite after Russ Cox&rsquo;s algorithms, about twice as fast as ryu at f64 formatting and about 9,000 times faster at f128 parsing; Steve Yegge reported his sixth &ldquo;software factory&rdquo; &mdash; half a trillion tokens in, half his 22 Claude Ultra tanks switched off, human attention as the last constraint &mdash; and Jalopnik explained the Michigan Left, where a right turn, a median crossover and a 54 percent cut in fatal crashes have been Detroit-area practice since 1960.</p>
+
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Post-quantum&rdquo; is the label; the disclosed break, as Valsorda reads it, is classical.</b> The advisory&rsquo;s urgency follows a discovery &ldquo;disclosed by AI companies&rdquo; &mdash; and, he writes, &ldquo;no quantum algorithm would &lsquo;present a significant threat to cryptographic systems&rsquo; without also a big progress in CRQC development, which is not mentioned anywhere.&rdquo; Quantum computers are, in his summary, &ldquo;still coming.&rdquo; The rush is about what AI companies found in today&rsquo;s elliptic curves, not tomorrow&rsquo;s quantum machines.</p>
+      <p><b>&ldquo;Immediate and widespread&rdquo; is the government&rsquo;s hedge, not an all-clear.</b> The joint statement says recent SI advances &ldquo;do not present an immediate and widespread threat to that cryptography&rdquo;; Valsorda reads that sentence as addressed to the general public, and as allowing that the attack is &ldquo;barely practical&rdquo; &mdash; immediate, perhaps, but not widespread yet, &ldquo;and might become widespread in the future (if the attack improves).&rdquo;</p>
+      <p><b>The Airwars kill chain is a fiction by design.</b> The site states it plainly: &ldquo;This story portrays a fictional, and simplified, account of an AI-enabled attack,&rdquo; and the six stages are the site&rsquo;s own schema, not a state&rsquo;s formal doctrine. What the piece documents as real is the technology &mdash; &ldquo;in use by advanced militaries today, including in Ukraine, Gaza and Iran.&rdquo;</p>
+      <p><b>A factory of half a trillion tokens ships a game with, per one reader in the thread, &ldquo;between 5 and 10 active players.&rdquo;</b> Both figures are real and from this run&rsquo;s sources: the scale of the machinery and the scale of its product are separate facts, and the thread prices the machinery at no less than $500,000 in tokens.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Thursday morning&rsquo;s edition is led for a second day by the NSA&rsquo;s post-quantum advisory, which returns as a Follow-Up nearly doubled at 2,448 points, with Filippo Valsorda&rsquo;s reading of the same release as the second Follow-Up at 1,014; the other eight stories are fresh, from WireGuard&rsquo;s v2 announcement and the eight-company joint statement to Laravel&rsquo;s two new frameworks, Zig&rsquo;s float rewrite, Yegge&rsquo;s factories, the Airwars kill chain, Derek Lowe&rsquo;s post, and the Michigan Left &mdash; so there is no digest and no second wire. Two sourcing notes, stated plainly: nsa.gov again denied this paper&rsquo;s fetch, so the lead quotes the release as carried in Valsorda&rsquo;s post and the thread, and science.org&rsquo;s bot wall kept this paper from Lowe&rsquo;s text, so that story is set from the thread&rsquo;s quotations of it and carries no image; both degradations are marked in the sources. Every other article was fetched from its primary source this run, seven images were verified against their magic bytes, and every figure above is from the 14:00&nbsp;UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">National Security Agency, &ldquo;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation,&rdquo; December 2, 2026 &mdash; <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">nsa.gov</a> (page denied this paper&rsquo;s fetch at press time; quoted text as carried in [3] and [2])</li>
+    <li data-n="[2]" id="src2">Hacker News thread on the NSA advisory &mdash; <a href="https://news.ycombinator.com/item?id=50730738">news.ycombinator.com/item?id=50730738</a></li>
+    <li data-n="[3]" id="src3">Filippo Valsorda, &ldquo;What to Make of the NSA Advisory,&rdquo; December 2, 2026 &mdash; <a href="https://words.filippo.io/nsa-advisory/">words.filippo.io</a>, quoting the NSA press release, the ONCD/NSA/CISA joint statement and the NSA advisory</li>
+    <li data-n="[4]" id="src4">Hacker News thread on Valsorda&rsquo;s analysis &mdash; <a href="https://news.ycombinator.com/item?id=50734452">news.ycombinator.com/item?id=50734452</a></li>
+    <li data-n="[5]" id="src5">Jason A. Donenfeld, &ldquo;Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth,&rdquo; WireGuard mailing list, December 2, 2026 &mdash; <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">lists.zx2c4.com</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on the WireGuard post &mdash; <a href="https://news.ycombinator.com/item?id=50736464">news.ycombinator.com/item?id=50736464</a></li>
+    <li data-n="[7]" id="src7">&ldquo;Joint statement on transition to post-quantum cryptography,&rdquo; OpenAI, December 2, 2026 &mdash; <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">openai.com</a>, signed by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle</li>
+    <li data-n="[8]" id="src8">Hacker News thread on the joint statement &mdash; <a href="https://news.ycombinator.com/item?id=50740554">news.ycombinator.com/item?id=50740554</a>, quoting Matthew Prince, Cloudflare, on X</li>
+    <li data-n="[9]" id="src9">Steve Yegge, post on X, December 2026 &mdash; <a href="https://twitter.com/Steve_Yegge/status/2127977854944288923">twitter.com/Steve_Yegge</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on Yegge&rsquo;s factory post &mdash; <a href="https://news.ycombinator.com/item?id=50736864">news.ycombinator.com/item?id=50736864</a></li>
+    <li data-n="[11]" id="src11">Lalita Chemello, &ldquo;The Michigan Left Is A Clever Highway Fix For Cutting Left-Turn Crashes,&rdquo; Jalopnik, November 30, 2026 &mdash; <a href="https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/">jalopnik.com</a>, citing the Federal Highway Administration and Michigan DOT</li>
+    <li data-n="[12]" id="src12">Hacker News thread on the Michigan Left &mdash; <a href="https://news.ycombinator.com/item?id=50719276">news.ycombinator.com/item?id=50719276</a></li>
+    <li data-n="[13]" id="src13">Derek Lowe, &ldquo;Stop It. Just Stop It,&rdquo; science.org, December 2026 &mdash; <a href="https://www.science.org/content/blog-post/stop-it-just-stop-it">science.org</a> (page bot-walled to this paper&rsquo;s fetch at press time; quoted text as carried in [14])</li>
+    <li data-n="[14]" id="src14">Hacker News thread on Lowe&rsquo;s post &mdash; <a href="https://news.ycombinator.com/item?id=50744748">news.ycombinator.com/item?id=50744748</a></li>
+    <li data-n="[15]" id="src15">&ldquo;Anatomy of an AI Kill Chain,&rdquo; Airwars, December 2026 &mdash; <a href="https://ai-killchain.airwars.org">ai-killchain.airwars.org</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread on the AI kill chain &mdash; <a href="https://news.ycombinator.com/item?id=50742477">news.ycombinator.com/item?id=50742477</a></li>
+    <li data-n="[17]" id="src17">laravel/go repository readme and announcement &mdash; <a href="https://github.com/laravel/go">github.com/laravel/go</a> and <a href="https://laravel.com/blog/introducing-laravel-for-go">laravel.com</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread on Laravel for Go &mdash; <a href="https://news.ycombinator.com/item?id=50733083">news.ycombinator.com/item?id=50733083</a>, citing laravel/rust-framework</li>
+    <li data-n="[19]" id="src19">tiehuis, &ldquo;std.fmt.float: new floating-point formatting/parsing algorithm,&rdquo; Zig pull request #37793, merged December 2, 2026 &mdash; <a href="https://codeberg.org/ziglang/zig/pulls/37793">codeberg.org/ziglang/zig</a>, implementing algorithms from <a href="https://research.swtch.com/fp">research.swtch.com/fp</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread on the Zig merge &mdash; <a href="https://news.ycombinator.com/item?id=50733624">news.ycombinator.com/item?id=50733624</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 14:00 UTC, Thursday, December 3, 2026 (08:00 U.S. Central, Morning Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 6,469 points and 3,321 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, December 1&ndash;2): four candidates had been covered &mdash; the NSA advisory, Valsorda&rsquo;s analysis, &ldquo;The end of freelance web development,&rdquo; and the Nvidia&ndash;SpaceX datacenter story &mdash; and the first two returned as Follow-Ups, both clearing the +40-percent-and-+150-point bar (NSA 1,297 &rarr; 2,448, +1,151 or +89%; Valsorda 281 &rarr; 1,014, +733 or +261%). The other two repeats also cleared that bar but the Follow-Up quota is two, and both ranked below the NSA pair; the paper chose eight fresh stories instead, so no &ldquo;Still Making the Rounds&rdquo; digest ran and no second wire was drawn. The largest fresh candidates left off the page were &ldquo;Agent harnesses need their eBPF&rdquo; (215 points) and Cloudflare&rsquo;s post-quantum commitment (204 points). Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run, except the NSA press release (page denied; quoted as carried in [3] and [2]) and Derek Lowe&rsquo;s science.org post (bot-walled; set from [14], which quotes it). Seven image files were verified against their magic bytes and given their true extensions; the lead and the Lowe story carry no image for the same reasons as the text. Scores drift within minutes of any snapshot &mdash; the NSA thread showed 2,447 points on refetch &mdash; and the figures above are the 14:00&nbsp;UTC values throughout.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>
