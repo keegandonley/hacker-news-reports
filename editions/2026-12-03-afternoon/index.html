@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 3, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 4,968 Points &middot; 2,380 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Thursday, December 3, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; Drug Discovery &middot; The Lead &middot; Follow-Up</span><b>The cancer-cure promises thread nearly quadruples to 1,205 points and 714 comments</b>
+    Up 879 points since this paper&rsquo;s morning edition, the science.org post behind it is also the day&rsquo;s most-discussed story &mdash; retitled on the wire from &ldquo;Stop It. Just Stop It&rdquo; to &ldquo;I wish we&rsquo;d stop talking about how we&rsquo;re going to cure cancer.&rdquo;</div>
+  <div class="cell"><span class="tag">Security Desk &middot; Cryptography</span><b>Cloudflare accelerates its full post-quantum deadline from 2029 to 2027</b>
+    73 percent of browser-generated connections to its network are post-quantum encrypted today, the company says; the remaining work &mdash; authentication &mdash; gets Merkle Tree Certificates in Q1 2027 and a vendor mandate by year&rsquo;s end. 683 points, 382 comments.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Open Models</span><b>OpenEuroLLM&rsquo;s first model ships fully open end to end: weights, checkpoints, data and logs</b>
+    Prelude 9B, a dense text-only base model trained on the Leonardo supercomputer on roughly 10 trillion tokens across 35 languages, carries all of it &mdash; including the training data &mdash; under Apache 2.0. 589 points, 143 comments.</div>
+  <div class="cell"><span class="tag">Science Desk &middot; Environment</span><b>Bayer&rsquo;s &ldquo;Feed a Bee&rdquo; campaign was built to &ldquo;combat anti-Ag laws&rdquo; and cast neonicotinoid science as &ldquo;junk science&rdquo;</b>
+    Award submissions obtained by GRILLED and DeSmog put the bee-care PR budget at $1.6 million in 2017 &mdash; against less than $400,000 in flower-planting grants. 466 points, 146 comments.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Drug Discovery &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">The thread against AI cancer-cure promises nearly quadruples to 1,205 points &mdash; retitled on the wire since the morning edition, and the day&rsquo;s biggest story again</h2>
+    <h3 class="deck">Covered this morning at 326 points under the headline &ldquo;Stop It. Just Stop It,&rdquo; the science.org post behind the thread now carries the title &ldquo;I wish we&rsquo;d stop talking about how we&rsquo;re going to cure cancer&rdquo; &mdash; bot-walled to this paper&rsquo;s fetch, so the story is set from the thread</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1205 pts</b> <b>&#8224;</b> &middot; 714 cmts &middot; <b>&#9650; +879</b> since the last edition</span></div>
+    <p class="first">WASHINGTON, D.C. &mdash; The front page&rsquo;s biggest thread, for a second edition in one day, is the one telling the AI industry to stop promising cancer cures: 1,205 points and 714 comments at this paper&rsquo;s 22:00&nbsp;UTC snapshot, up 879 points, or 270 percent, since the morning edition, where the same submission stood at 326 points. The post itself lives at science.org under the URL slug &ldquo;stop-it-just-stop-it,&rdquo; behind a bot wall that refused this paper&rsquo;s fetch, so the story here is set from the thread. The headline has changed with the audience: &ldquo;Stop It. Just Stop It&rdquo; at this morning&rsquo;s snapshot, &ldquo;I wish we&rsquo;d stop talking about how we&rsquo;re going to cure cancer&rdquo; by tonight &mdash; a rewrite that swaps the author&rsquo;s exasperation for the commentariat&rsquo;s wish.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The commentariat spent those 714 comments mostly on what the new title claims. &ldquo;&lsquo;Curing cancer&rsquo; seems to be something of a misnomer, however, since it is not a typical disease in this sense,&rdquo; one reader wrote, arguing that &ldquo;the stance of &lsquo;curing it&rsquo; misses the point and is, to me at least, just clickbait.&rdquo; Another put the industry habit in household terms: &ldquo;Telling me my teeth will be 10% whiter isn&rsquo;t the same as &lsquo;we are definitely going to solve the thing you hate and fear ever since it took away your mom.&rsquo;&rdquo; A third found the pile-on useful anyway &mdash; &ldquo;Dark, but could actually be useful in holding those saying such things accountable. So much is lost in the constant deluge.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>Underneath, the thread is an argument about how much hype norms have moved. &ldquo;Yeah, but somewhere along the line the norms moved past &lsquo;ding in the universe&rsquo; to outright lying,&rdquo; one reader wrote; another answered that the past decade&rsquo;s genuine surprises cut both ways: &ldquo;Go back five years and explain to programmers what they&rsquo;ll be doing in the future and you would be lucky not to be considered utterly insane.&rdquo; The pushback on extrapolation came from a reader who reached for history instead of forecasts: extraordinary outcomes past don&rsquo;t guarantee the same pace ahead &mdash; &ldquo;things are getting better at a glacial pace, compared to what is actually possible.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50744748">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Cryptography</div>
+    <h2 class="headline">Cloudflare pulls its own full post-quantum deadline from 2029 to 2027</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 683 pts</b> &middot; 382 cmts</span></div>
+    <figure>
+      <img src="images/cloudflare-pqc-2027.png" alt="The card image for Cloudflare's post-quantum 2027 announcement" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Cloudflare will be fully post-quantum in 2027,&rdquo; published December 3. <span class="cr">blog.cloudflare.com</span></figcaption>
+    </figure>
+    <p class="first">Cloudflare committed Thursday to being fully post-quantum by the end of 2027, pulling forward by two years a 2029 plan it announced last year. The company dates its post-quantum work to 2016 &mdash; its first blog post and open-source post-quantum code came in 2017 &mdash; and says 73 percent of browser-generated connections to its network are post-quantum encrypted today. What moved the date, the post says, is &ldquo;our own analysis of the risk over recent months, and yesterday&rsquo;s joint statement&rdquo; from the NSA, CISA and the Office of the National Cyber Director, which found that new discoveries &ldquo;impact the security of some cryptography currently in use.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The posted timeline: all key system components, including the internal certificate authority, support post-quantum cryptography by the end of 2026; ready to issue post-quantum Merkle Tree Certificates in the first quarter of 2027; post-quantum JWT tokens and post-quantum encrypted and authenticated TLS and SSH on internal and customer-facing interfaces by the second quarter; and every product fully post-quantum by the end of 2027, with critical vendors then required to use it. The reasoning for the order of work: &ldquo;Encryption protects what you send. Authentication proves who you&rsquo;re talking to&rdquo; &mdash; recorded traffic can be stored until it can be broken, but breaking authentication later exposes nothing already said.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread&rsquo;s 382 comments pressed less on the date than on the concentration. &ldquo;It&rsquo;s great to see vendors taking this seriously, but I&rsquo;m worried about too much centralization,&rdquo; one reader wrote &mdash; if Cloudflare issues the certificates, proxies the traffic and runs the DNS, &ldquo;then they are the biggest threat to your security.&rdquo; Another found the chief executive&rsquo;s cryptography posts on X &ldquo;scaring people as a marketing move&rdquo;; a third answered that Cloudflare &ldquo;is in the DDoS protection business. Their main business has always been making money off people&rsquo;s fears. Whether that&rsquo;s good or bad is up for debate.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50744609">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Open Models</div>
+    <h2 class="headline">Prelude 9B, the first OpenEuroLLM model, is fully open end to end &mdash; training data included</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 589 pts</b> &middot; 143 cmts</span></div>
+    <figure>
+      <img src="images/prelude-9b.jpg" alt="The card image for the Prelude 9B announcement" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Prelude 9B: the first open model from OpenEuroLLM.&rdquo; <span class="cr">openeurollm.eu</span></figcaption>
+    </figure>
+    <p class="first">OpenEuroLLM&rsquo;s first official model is a dense, text-only base model, and its release includes the weights, pre- and post-anneal checkpoints, intermediate checkpoints, the training data, the training configuration and code, W&amp;B training logs and evaluation results &mdash; all under Apache 2.0. Prelude 9B follows the Qwen&nbsp;3 architecture (36 layers, dense decoder-only, untied embeddings, RoPE), was trained on the European supercomputer Leonardo at CINECA on 1,024 GPUs over roughly 10 trillion tokens, and carries a 256k SentencePiece tokenizer built for European languages, with a 128k variant available. The data mix spans 35 languages &mdash; 80 percent English, math and code &mdash; and the 4K training context extends to 256k tokens.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The release is explicit about what it is not: &ldquo;Prelude has not been instruction-tuned, aligned, or safety-filtered&hellip; has no refusal behaviour or conversational ability, and should not be deployed as a chatbot without further fine-tuning and safety mitigations.&rdquo; It has a knowledge cutoff at the end of 2025 and no tool use; a post-trained version is promised within weeks. The thread put the openness in scale &mdash; one reader linked the training-data catalogue and noted the 9B model &ldquo;was trained on 10 trillion tokens from 55 terabytes of data&rdquo; &mdash; and welcomed a release where &ldquo;open weights&rdquo; has not quietly become &ldquo;open source&rdquo; in the discussion. The consortium is co-funded by the EU&rsquo;s Digital Europe Programme, grant No&nbsp;101195233.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50749376">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Science, Tools &amp; AI Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Environment &middot; Agriculture</div>
+    <h2 class="headline">Bayer&rsquo;s &ldquo;Feed a Bee&rdquo; flower campaign was built to &ldquo;combat anti-Ag laws&rdquo; and cast neonicotinoid science as &ldquo;junk science&rdquo;</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 466 pts</b> &middot; 146 cmts</span></div>
+    <figure>
+      <img src="images/bayer-feed-a-bee.png" alt="Bayer's Feed a Bee campaign imagery, as used in the GRILLED investigation" style="max-height:200px;object-fit:cover;object-position:center">
+      <figcaption>Campaign imagery from Bayer&rsquo;s &ldquo;feed a bee&rdquo; push, which ran from 2012 to 2019, as obtained by GRILLED and DeSmog. <span class="cr">grilled.media</span></figcaption>
+    </figure>
+    <p class="first">Documents obtained by GRILLED and DeSmog &mdash; principally submissions to the SABRE awards, which bills itself as the world&rsquo;s largest PR prize &mdash; show Bayer&rsquo;s bee health program, including the public &ldquo;feed a bee&rdquo; campaign that asked people to pledge to plant flowers, was crafted with the PR firms Porter Novelli, BBDO and Mastermind Marketing to protect the company&rsquo;s &ldquo;license to operate&rdquo; and &ldquo;court and neutralize&rdquo; critics of pesticides. The consultants, the documents say, aimed to &ldquo;shift the conversation from defending neonicotinoids&rdquo; and &ldquo;own the conversation online&rdquo; with &ldquo;a steady stream of &lsquo;good news&rsquo;&rdquo; &mdash; and to &ldquo;combat anti-Ag laws&rdquo; in multiple states, casting evidence on the harms of neonics as &ldquo;junk science.&rdquo; Gary Ruskin of U.S. Right to Know called it &ldquo;a cynical public relations effort to keep the profits flowing from neonicotinoids and to beat back legislative efforts to restrict them.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The numbers come from the same award submissions: a PR budget of $1.6 million in 2017, of which less than $400,000 went to grants for planting bee-friendly flowers; 8.7 million &ldquo;social impressions&rdquo; in 2015 alone; a campaign that ran from 2012 to 2019 and won the SABRE issues-management category four consecutive years from 2015. The context is the story&rsquo;s own: the EU banned most uses of three neonicotinoids in 2013, U.S. states were weighing restrictions, and last year American beekeepers reported record winter losses &mdash; more than half their colonies. Bayer, the world&rsquo;s second-largest pesticide company by revenue, pioneered neonics in the 1990s; it denies the allegations in the lawsuits it faces over its products.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread reached for the parallel: &ldquo;Very similar to recycling ads and programs in the US,&rdquo; one reader wrote &mdash; corporate campaigns that turn waste and pollution &ldquo;from being a corporate problem to being a consumer/municipal problem,&rdquo; and away from new regulation.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50746447">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Terminals</div>
+    <h2 class="headline">Superlogical removes Rex&rsquo;s waitlist: the free terminal and multiplexer is now open to everyone, no account required</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 459 pts</b> &middot; 185 cmts</span></div>
+    <figure>
+      <img src="images/rex-terminal.webp" alt="The card image for the Rex public release announcement" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Rex is now available to everyone,&rdquo; published December 3. <span class="cr">superlogical.com</span></figcaption>
+    </figure>
+    <p class="first">Rex, the terminal Superlogical calls &ldquo;magical&rdquo; &mdash; a terminal frontend over a multiplexer backend &mdash; left its two-month public beta on Wednesday: invitations went to just under 140,000 people who had signed up since testing opened on October 5, after roughly 50 people used it daily in private before that, and the company now calls it &ldquo;a daily driver for tens of thousands.&rdquo; The release spans a native macOS app, clients for iPhone, iPhone Duo and iPad, and Rex Server for Linux, Windows and FreeBSD, connected over SSH, Unix sockets or Tailscale. It costs nothing &mdash; &ldquo;free and always will be&rdquo; &mdash; with no account, and &ldquo;no telemetry, no analytics and no tracking of any kind.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The design pitch is persistence plus agents: sessions run on the server and survive disconnects, crashes and reboots (&ldquo;your editor, REPL or agent comes back exactly where it left off&rdquo;); Activity Mode sorts running processes into working, waiting on you and done; and a CLI gives agents and scripts programmatic access &mdash; start a command in a pane on any host, wait on it, read its screen and scrollback, or stream every event &mdash; with open protocols for programs to report their own state. Rex for Windows remains in alpha as a native app, with a public release expected early in 2027. The thread&rsquo;s most-repeated complaints: no Android client, and hope that the Mac app will be open-sourced &mdash; it already uses the open-source libghostty underneath.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50749139">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Benchmarks</div>
+    <h2 class="headline">Raschka measures the open-weight lag: Kimi K3.1 Pro matches a proprietary model 93 days old, Amazon Ergo one 177 days old</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 394 pts</b> &middot; 322 cmts</span></div>
+    <figure>
+      <img src="images/open-weight-lag.webp" alt="Raschka's chart of the open-weight lag from May 2024 to December 2026" style="max-height:220px;object-fit:cover;object-position:center">
+      <figcaption>Sebastian Raschka&rsquo;s plot of the open-weight lag, May 2024 to December 2026, on the Artificial Analysis Progress Index v1. <span class="cr">sebastianraschka.com</span></figcaption>
+    </figure>
+    <p class="first">Prompted by this week&rsquo;s cryptography announcements, Sebastian Raschka plotted how far open-weight releases sit behind the proprietary frontier, using the Artificial Analysis Progress Index v1 to keep scores comparable across model versions. The method: take the day an open model&rsquo;s weights became public, then look back to the first day a publicly available proprietary model matched or exceeded that score &mdash; the gap is the lag. As of December 3, Claude Fable 5.2 led the proprietary frontier at 368; Kimi K3.1 Pro led open-weight models at 337, a level Claude Fable 5.1 had reached 93 days earlier; Amazon Ergo led U.S. open-weight models at 323, a level Claude Fable 5 had reached 177 days earlier.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>Measured at release, the flagship lags run from roughly two to six months: Llama&nbsp;3.1&nbsp;405B was 71 days behind at launch, DeepSeek-R1 130, Kimi K3 95, Amazon Ergo 175. Kimi&rsquo;s own gap has widened from 64 days when its weights went public on November 4 to 93 as of December 3 &mdash; the lag grows as the frontier moves. Raschka&rsquo;s printed caveat: labs may have reached these scores earlier with private models. The 322 comments ran mostly on whether the open tier is &ldquo;enough&rdquo; &mdash; one reader argued most work &ldquo;can be comfortably done&rdquo; with an open model running on a gaming GPU two generations old; another answered, &ldquo;Can be done? Perhaps. Comfortably? Definitely not.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50748168">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <div class="section-label"><span>AI &amp; Tools Desks</span></div>
+    <div class="kicker">AI Desk &middot; Open Models</div>
+    <h2 class="headline">MiniMax announces M4 &mdash; 2.74 trillion parameters, 66 billion active per token, a one-million-token context &mdash; with weights still to come</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 348 pts</b> &middot; 119 cmts</span></div>
+    <figure>
+      <img src="images/minimax-m4.png" alt="The repository card for MiniMax-AI/MiniMax-M4 on GitHub" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The repository card for MiniMax-AI/MiniMax-M4, whose release status line reads &ldquo;We will release the weights soon.&rdquo; <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">The M4 technical report describes an open-weight, natively multimodal Mixture-of-Experts model: 2.74 trillion total parameters, 66 billion active per token, a one-million-token context window. Its two named systems are memory machinery: MiniMax Sparse Attention 2, paired with MFlashKV, lets runtime KV caches be offloaded directly to SSDs &ldquo;without compromising latency,&rdquo; working around HBM capacity limits across diverse hardware, while hardware-aware design pushes training and inference &ldquo;to the hardware power wall.&rdquo; For reinforcement learning, the report describes a &ldquo;scale-out-then-scale-in&rdquo; strategy: specialized models trained in parallel across clusters with domain experts, then consolidated into one model by multi-teacher on-policy distillation. On Ascend 950DT accelerators, it claims higher throughput and lower latency than many smaller open-weight models running on a GB300.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>One detail the HN title doesn&rsquo;t carry: the repository&rsquo;s release status line reads &ldquo;We will release the weights soon&rdquo; &mdash; at the snapshot the repo carried 290 stars, 8 commits and no weights. The thread took M4 as evidence of the open-weight pack closing on the frontier: one reader noted the field &ldquo;releasing models that hit that GLM 5.3, Deepseek 4.1 range,&rdquo; with only &ldquo;Google, Openai, Anthropic&rdquo; a tier above; another answered that only one of those companies runs on its own chips; a third argued the binding constraint on Chinese labs is hardware, not distillation &mdash; &ldquo;it&rsquo;s the export controls that&rsquo;re the real kicker.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50747624">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Tools Desk &middot; Compression</div>
+    <h2 class="headline">misa77 spends its cycles on the way out: on Silesia, level 13 decompresses at 2,633 MB/s where zstd &minus;19 does 870</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 241 pts</b> &middot; 74 cmts</span></div>
+    <figure>
+      <img src="images/misa77.png" alt="The repository card for misa77 on GitHub" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The repository card for misa77, &ldquo;a compression library that ruthlessly prioritises decode throughput.&rdquo; <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">misa77 0.9.0 is an LZ-based compressor &ldquo;for the write-once, read-many niche&rdquo;: extremely high decompression throughput, good ratios relative to that throughput, constant memory during compression, and decompression guaranteed to terminate safely on corrupt or malicious input. On the 212&nbsp;MB Silesia corpus, single-threaded on a pinned i7-14650HX: level 6 decodes at 5,334 MB/s to 32.34 percent of original size, against lz4&rsquo;s 2,551 MB/s at 47.32; the entropic levels 11&ndash;13 land at 24.82&ndash;27.38 percent and decode at 2,445&ndash;2,633 MB/s, where zstd&rsquo;s levels 11&ndash;22 decode at 813&ndash;976 MB/s. The stated tradeoff is on the write side: level 13 encodes at 1.39 MB/s.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread met the headline with compression&rsquo;s usual skepticism. One reader asked the hard implicit question &mdash; whether a compress-decompress cycle round-trips for every input and setting &mdash; and found the repository&rsquo;s tests &ldquo;fairly extensive,&rdquo; if not provably exhaustive on every setting; the author answered that correctness failing only on rare data while keeping the speed &ldquo;seem[s] quite hard/weird to do.&rdquo; Another flagged the ordinary caveat for any single-developer project at a few hundred stars challenging zstd, and a third dismissed &ldquo;optics&rdquo; as the wrong lens: essence is &ldquo;actual software used by millions of people in production workloads.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50742379">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Language Desk &amp; Practical Tech Corner</span></div>
+    <div class="kicker">Language Desk &middot; Web Frameworks</div>
+    <h2 class="headline">Laravel for COBOL: the satirical full-stack port with 72 fixed columns, uppercase keywords and &ldquo;context for your AI agent&rdquo;</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 327 pts</b> &middot; 107 cmts</span></div>
+    <figure>
+      <img src="images/laravel-cobol.png" alt="The repository card for pihedy/laravel-cobol on GitHub" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The repository card for pihedy/laravel-cobol, &ldquo;the COBOL framework for ambitious applications.&rdquo; <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">Laravel for COBOL describes itself as &ldquo;a modern, AI-first, full-stack web framework built on over six decades of proven enterprise technology&rdquo; &mdash; and, a few lines lower, as &ldquo;an unofficial, satirical project&hellip; not affiliated with, endorsed by, or connected to Laravel,&rdquo; listed in a sibling collection titled &ldquo;Laravel for Laravel Ports, the collection of Laravel ports nobody asked for.&rdquo; The comparison table is the joke, played straight: PHP first shipped in 1995 and COBOL in 1959; PHP &ldquo;occasionally&rdquo; runs the world&rsquo;s banks, COBOL does; line length is unlimited versus &ldquo;72 columns, as nature intended&rdquo;; lines of code per route run about 1 against about 40 &mdash; with COBOL&rsquo;s verbosity rebranded as &ldquo;context for your AI agent.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The README&rsquo;s pitch is that AI agents make the implementation language optional: &ldquo;You focus on your ideas. Your agent focuses on the implementation. Someone else can focus on maintaining it.&rdquo; Routes are declared in the PROCEDURE DIVISION, the CLI is called cobtisan, and the benchmark&rsquo;s stated test bed is a $5 VPS with 1&nbsp;vCPU and 1&nbsp;GB of RAM. The thread played along in kind: one reader who started a career on mainframe COBOL said the code alone made 90 percent of a program&rsquo;s behavior trivially readable; another called it &ldquo;poetic for T.&nbsp;Otwell&rsquo;s creation to come full circle back to Cobol.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50748433">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:8px">Practical Tech Corner &middot; Software Licensing</div>
+    <h2 class="headline">Acrobat Pro 2020 perpetual licenses have stopped activating; Adobe support calls them &ldquo;no longer supported&rdquo; and offers no remedy</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 256 pts</b> &middot; 188 cmts</span></div>
+    <p class="first">A thread opened Wednesday on Adobe&rsquo;s community forum &mdash; 68 replies and 8,971 views by this paper&rsquo;s snapshot &mdash; reports that a perpetual Acrobat Pro 2020 license bought in January 2025 stopped activating that morning: the app demands a serial number, and activation fails even with the number retrieved from the buyer&rsquo;s Adobe account. On Hacker News, a user with &ldquo;a few&rdquo; such licenses quotes Adobe support&rsquo;s official response &mdash; &ldquo;These perpetual licenses are no longer supported&rdquo; &mdash; with no remedy offered. End of support for Acrobat 2020 was scheduled for November 30, 2025, per Adobe&rsquo;s own help page, and that page, as the thread notes, doesn&rsquo;t mention deactivating valid perpetual licenses.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>Other forum posters hit a different wall: a nonprofit holding 2020 licenses via TechSoup reported the same failure, and one user&rsquo;s Adobe account page declared &ldquo;Your Adobe subscription is being cancelled &mdash; Our Fraud Prevention specialists have detected that your redemption code or license was associated with misuse,&rdquo; with phone support unable to override it. A post timed 21:29&nbsp;UTC tonight says Adobe is &ldquo;aware and implementing a fix.&rdquo; The HN thread&rsquo;s sharpest question, from its original poster: &ldquo;Did someone at Adobe just forget the distinction between product support and product activation?&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50747415">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="section-label"><span>Quote of the Day</span></div>
+    <div class="pullquote">&ldquo;Did someone at Adobe just forget the distinction between product support and product activation?&rdquo;
+      <span class="attr">&mdash; JamesHist, on the Acrobat 2020 activations, Hacker News<sup class="cite"><a href="#src18">[18]</a></sup></span>
+    </div>
+
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups returning</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,968</td></tr>
+        <tr><td>Combined comments</td><td>2,380</td></tr>
+        <tr><td>Most-discussed story</td><td>Cancer-cure promises thread &middot; 714 cmts</td></tr>
+        <tr><td>Biggest candidate left off the page</td><td>NixOS 26.11 &middot; 216 pts &middot; 82 cmts</td></tr>
+        <tr><td>Recently covered on today&rsquo;s page</td><td>1 &mdash; the science.org cancer-cure post, as a Follow-Up</td></tr>
+        <tr><td>Second wire drawn (lobste.rs)</td><td>Not needed</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>SEEKING: maintainers, understanding optional. Laravel for COBOL offers roughly 40 lines per route, 72 columns &ldquo;as nature intended,&rdquo; and a listing among &ldquo;Laravel ports nobody asked for.&rdquo;</p>
+      <p>FREE TO GOOD HOMES: one terminal, multiplexer included &mdash; no invite, no account, no telemetry; the Windows client asks only that you wait until early 2027.</p>
+      <p>TRADE: encode slow, decode fast &mdash; misa77&rsquo;s level 13 turns 1.39 MB/s on the way in into 2,633 MB/s on the way out.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>The Day&rsquo;s Box Score</span></div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of the ten chosen stories by points">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.2"/>
+        </pattern>
+        <pattern id="hatchred" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a1f1f" stroke-width="2.2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="80"  y1="6" x2="80"  y2="344"/>
+      <line class="grid" x1="160" y1="6" x2="160" y2="344"/>
+      <line class="grid" x1="240" y1="6" x2="240" y2="344"/>
+      <line class="grid" x1="320" y1="6" x2="320" y2="344"/>
+      <line class="grid" x1="400" y1="6" x2="400" y2="344"/>
+      <line class="grid" x1="480" y1="6" x2="480" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- bars -->
+      <rect x="0.5" y="22"  width="482" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="56"  width="273" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="90"  width="236" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="124" width="186" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="158" width="184" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="192" width="158" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="226" width="139" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="260" width="131" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="294" width="102" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <rect x="0.5" y="328" width="96"  height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0"   y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="80"  y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="160" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="240" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="320" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="400" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="480" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1300</text>
+      <!-- labels -->
+      <text class="barlabel" x="0" y="18">Cancer-cure promises thread &#8224;</text>
+      <text class="barlabel" x="0" y="52">Cloudflare&rsquo;s 2027 post-quantum deadline</text>
+      <text class="barlabel" x="0" y="86">Prelude 9B, open European model</text>
+      <text class="barlabel" x="0" y="120">Bayer &lsquo;Feed a Bee&rsquo; campaign</text>
+      <text class="barlabel" x="0" y="154">Rex terminal public release</text>
+      <text class="barlabel" x="0" y="188">The open-weight lag, measured</text>
+      <text class="barlabel" x="0" y="222">MiniMax M4 announcement</text>
+      <text class="barlabel" x="0" y="256">Laravel for COBOL</text>
+      <text class="barlabel" x="0" y="290">Acrobat 2020 activation outage</text>
+      <text class="barlabel" x="0" y="324">misa77 decompression</text>
+      <!-- values -->
+      <text class="barval" x="489" y="34" font-weight="700">1205 &#9733; &middot; 714 cmts</text>
+      <text class="barval" x="280" y="68">683 &middot; 382</text>
+      <text class="barval" x="243" y="102">589 &middot; 143</text>
+      <text class="barval" x="193" y="136">466 &middot; 146</text>
+      <text class="barval" x="191" y="170">459 &middot; 185</text>
+      <text class="barval" x="165" y="204">394 &middot; 322</text>
+      <text class="barval" x="146" y="238">348 &middot; 119</text>
+      <text class="barval" x="138" y="272">327 &middot; 107</text>
+      <text class="barval" x="109" y="306">256 &middot; 188</text>
+      <text class="barval" x="103" y="340">241 &middot; 74</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="section-label"><span>The Day in One Line</span></div>
+    <p class="first">Thursday afternoon&rsquo;s paper is led for a second edition by the thread against AI cancer-cure promises &mdash; 1,205 points and 714 comments, up 879 since morning, and retitled on the wire from &ldquo;Stop It. Just Stop It&rdquo; to &ldquo;I wish we&rsquo;d stop talking about how we&rsquo;re going to cure cancer&rdquo;; Cloudflare accelerated its own full post-quantum deadline from 2029 to 2027, with 73 percent of browser connections already post-quantum encrypted, Merkle Tree Certificates due in Q1, and a vendor mandate by year&rsquo;s end; OpenEuroLLM shipped Prelude 9B fully open end to end &mdash; weights, checkpoints, training data and logs under Apache 2.0, trained on the Leonardo supercomputer across 35 languages; documents obtained by GRILLED and DeSmog show Bayer&rsquo;s &ldquo;Feed a Bee&rdquo; campaign was built to &ldquo;combat anti-Ag laws&rdquo; on a $1.6 million 2017 PR budget against under $400,000 in flower grants; Superlogical removed Rex&rsquo;s waitlist after 140,000 beta invitations &mdash; a free terminal with no telemetry, persistent sessions and an agent CLI; Sebastian Raschka measured the open-weight lag at 93 days for Kimi K3.1 Pro and 177 for Amazon Ergo against Claude Fable 5.2&rsquo;s frontier score; MiniMax announced M4 at 2.74 trillion parameters and 66 billion active per token, weights unreleased at press time; Laravel for COBOL shipped as satire &mdash; 72-column routes, uppercase keywords and &ldquo;context for your AI agent&rdquo;; Adobe Acrobat Pro 2020 perpetual licenses stopped activating, with support calling them &ldquo;no longer supported&rdquo; and a forum post tonight saying a fix is being implemented; and misa77 offered up to three times zstd&rsquo;s decompression speed at similar ratios, paid for at 1.39 MB/s on the encode.</p>
+
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;An open-weight model&rdquo; that is not yet open-weight.</b> The thread&rsquo;s title presents MiniMax-M4 as an open-weight model; the repository&rsquo;s own release status line reads &ldquo;We will release the weights soon,&rdquo; and at the snapshot it carried 290 stars, 8 commits and no weights. What was published Thursday is a technical report about an open-weight model; the openness begins when the weights do.</p>
+      <p><b>&ldquo;No longer supported&rdquo; answers a different question from the one Adobe&rsquo;s customers are asking.</b> End of support for Acrobat 2020 was scheduled for November 30, 2025, on Adobe&rsquo;s own help page, which does not mention deactivating licenses. The activations broke on Wednesday, per the forum thread &mdash; unscheduled &mdash; and the support reply quoted on Hacker News (&ldquo;these perpetual licenses are no longer supported&rdquo;) conflates a product Adobe stopped patching a year ago with one it has now, apparently, stopped turning on. A post timed 21:29&nbsp;UTC tonight says a fix is being implemented.</p>
+      <p><b>The open-weight lag depends on the day you measure it.</b> Raschka&rsquo;s chart plots each model&rsquo;s lag on the day its weights went public &mdash; 64 days for Kimi K3.1 Pro on November 4. Ask again on December 3, as his table does, and the same model is 93 days behind, because the frontier moved. Both numbers are printed in the source; the headline figure is the older one.</p>
+      <p><b>&ldquo;Up to 3x faster decompression than zstd, with better ratios&rdquo; is decode-side and level-specific.</b> On the repository&rsquo;s own Silesia table, misa77&rsquo;s entropic level 13 decodes 3.0 times faster than zstd &minus;19 (2,633 against 870 MB/s) at a slightly better ratio (24.82 against 24.93 percent) &mdash; but zstd &minus;22 compresses further still (24.67), and the speed is bought at 1.39 MB/s on the encode, against zstd &minus;19&rsquo;s 2.32.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Thursday afternoon&rsquo;s edition is led for a second time by the thread against AI cancer-cure promises, which returns as the paper&rsquo;s only Follow-Up at 1,205 points &mdash; up 879 since morning, and retitled on the wire since this paper last saw it; the other nine stories are fresh, from Cloudflare&rsquo;s accelerated 2027 deadline and OpenEuroLLM&rsquo;s fully open 9B to Bayer&rsquo;s bee-care papers, Rex&rsquo;s waitlist-free release, the open-weight lag, MiniMax&rsquo;s not-yet-released weights, COBOL Laravel, Acrobat&rsquo;s dead activations, and a compressor that spends its cycles on the way out. One sourcing note, stated plainly: science.org&rsquo;s bot wall again refused the fetch behind the lead, so that story is set from the thread, which quotes it, and it and the Adobe item run without images &mdash; the Adobe page&rsquo;s only image is a 2.9-kilobyte sticker. Every other article was fetched from its primary source this run, eight images were verified against their magic bytes, and every figure above is from the 22:00&nbsp;UTC snapshot.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Derek Lowe, &ldquo;Stop It. Just Stop It,&rdquo; science.org blog post, December 2026 &mdash; <a href="https://www.science.org/content/blog-post/stop-it-just-stop-it">science.org</a> (page bot-walled to this paper&rsquo;s fetch at press time; the story is set from [2], and the post&rsquo;s title is taken from its URL slug)</li>
+    <li data-n="[2]" id="src2">Hacker News thread on the cancer-cure promises post, retitled &ldquo;I wish we&rsquo;d stop talking about how we&rsquo;re going to cure cancer&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50744748">news.ycombinator.com/item?id=50744748</a></li>
+    <li data-n="[3]" id="src3">&ldquo;Cloudflare will be fully post-quantum in 2027,&rdquo; Cloudflare Blog, December 3, 2026 &mdash; <a href="https://blog.cloudflare.com/project-quantum-leap/">blog.cloudflare.com</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread on the Cloudflare announcement &mdash; <a href="https://news.ycombinator.com/item?id=50744609">news.ycombinator.com/item?id=50744609</a></li>
+    <li data-n="[5]" id="src5">&ldquo;Prelude 9B: the first open model from OpenEuroLLM,&rdquo; OpenEuroLLM, December 2026 &mdash; <a href="https://openeurollm.eu/blog/prelude-announcement">openeurollm.eu</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread on Prelude 9B &mdash; <a href="https://news.ycombinator.com/item?id=50749376">news.ycombinator.com/item?id=50749376</a>, citing the OpenEuroLLM training-data catalogue</li>
+    <li data-n="[7]" id="src7">&ldquo;Bayer&rsquo;s &lsquo;Feed a Bee&rsquo; campaign was used to fight bee protections,&rdquo; GRILLED with DeSmog, December 2026 &mdash; <a href="https://www.grilled.media/feed-a-bee/">grilled.media</a>, built on SABRE award submissions by Porter Novelli</li>
+    <li data-n="[8]" id="src8">Hacker News thread on the Bayer investigation &mdash; <a href="https://news.ycombinator.com/item?id=50746447">news.ycombinator.com/item?id=50746447</a></li>
+    <li data-n="[9]" id="src9">&ldquo;Rex is now available to everyone,&rdquo; Superlogical, December 3, 2026 &mdash; <a href="https://www.superlogical.com/updates/rex-available-to-everyone">superlogical.com</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on Rex&rsquo;s public release &mdash; <a href="https://news.ycombinator.com/item?id=50749139">news.ycombinator.com/item?id=50749139</a></li>
+    <li data-n="[11]" id="src11">Sebastian Raschka, &ldquo;How Far Behind Are Open-Weight Models?,&rdquo; December 3, 2026 &mdash; <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">sebastianraschka.com</a>, using the Artificial Analysis Progress Index v1</li>
+    <li data-n="[12]" id="src12">Hacker News thread on the open-weight lag &mdash; <a href="https://news.ycombinator.com/item?id=50748168">news.ycombinator.com/item?id=50748168</a></li>
+    <li data-n="[13]" id="src13">MiniMax-AI, MiniMax-M4 technical report and repository, December 2026 &mdash; <a href="https://github.com/MiniMax-AI/MiniMax-M4">github.com/MiniMax-AI/MiniMax-M4</a> (release status: &ldquo;We will release the weights soon&rdquo;)</li>
+    <li data-n="[14]" id="src14">Hacker News thread on MiniMax-M4 &mdash; <a href="https://news.ycombinator.com/item?id=50747624">news.ycombinator.com/item?id=50747624</a></li>
+    <li data-n="[15]" id="src15">pihedy, laravel-cobol repository README, December 2026 &mdash; <a href="https://github.com/pihedy/laravel-cobol">github.com/pihedy/laravel-cobol</a>, a satirical project not affiliated with Laravel</li>
+    <li data-n="[16]" id="src16">Hacker News thread on Laravel for COBOL &mdash; <a href="https://news.ycombinator.com/item?id=50748433">news.ycombinator.com/item?id=50748433</a></li>
+    <li data-n="[17]" id="src17">&ldquo;Adobe Acrobat Pro 2020 Perpetual License won&rsquo;t active since today,&rdquo; Adobe Community forum, opened December 2, 2026 &mdash; <a href="https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778">community.adobe.com</a>, citing Adobe&rsquo;s end-of-support help page</li>
+    <li data-n="[18]" id="src18">Hacker News thread on the Acrobat 2020 activations &mdash; <a href="https://news.ycombinator.com/item?id=50747415">news.ycombinator.com/item?id=50747415</a>, quoting Adobe support and the forum thread</li>
+    <li data-n="[19]" id="src19">welcome-to-the-sunny-side, misa77 0.9.0 repository and benchmarks, December 2026 &mdash; <a href="https://github.com/welcome-to-the-sunny-side/misa77">github.com/welcome-to-the-sunny-side/misa77</a>, Silesia results via lzbench</li>
+    <li data-n="[20]" id="src20">Hacker News thread on misa77 &mdash; <a href="https://news.ycombinator.com/item?id=50742379">news.ycombinator.com/item?id=50742379</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot taken 22:00&nbsp;UTC, Thursday, December 3, 2026 (16:00 U.S. Central, Afternoon Edition). Candidates were drawn from the Hacker News front page via the Algolia front-page endpoint (50 requested, 30 returned) and ranked by points; the ten chosen stories carry 4,968 points and 2,380 comments between them. Deduplication ran against the previous four editions (about 48 hours of coverage, December 1&ndash;3): one candidate had been covered &mdash; the science.org cancer-cure post, HN item 50744748, covered this morning at 326 points &mdash; and it returned as the day&rsquo;s only Follow-Up, clearing the +40-percent-and-+150-point bar (326&nbsp;&rarr;&nbsp;1,205, +879 or +270%). The other nine stories are fresh, so no &ldquo;Still Making the Rounds&rdquo; digest ran and no second wire was drawn; the largest candidates left off the page were NixOS 26.11 (216 points, 82 comments) and Tailscale&rsquo;s post-quantum key exchange (196 points, 32 comments). Comment text comes from the Algolia items API; article text was fetched from each story&rsquo;s primary source this run, except the science.org post behind the lead (bot-walled; set from its thread). Eight image files were verified against their magic bytes and given their true extensions; the science.org and Adobe stories carry no image &mdash; the Adobe page&rsquo;s only image is a 2.9-kilobyte sticker. The &dagger; marks the most-discussed story of the day (714 comments). Scores drift within minutes of any snapshot &mdash; refetches minutes later showed the Prelude thread at 600 points and the Raschka thread at 396 &mdash; and the figures above are the 22:00&nbsp;UTC search-snapshot values throughout.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+</body>
+</html>

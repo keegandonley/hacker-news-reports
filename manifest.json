@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-03-afternoon",
+      "date": "2026-12-03",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50744748,
+          "title": "I wish we’d stop talking about how we’re going to cure cancer",
+          "score": 1205,
+          "comments": 714
+        },
+        {
+          "id": 50744609,
+          "title": "Cloudflare will be fully post-quantum in 2027",
+          "score": 683,
+          "comments": 382
+        },
+        {
+          "id": 50749376,
+          "title": "Prelude 9B open European model",
+          "score": 589,
+          "comments": 143
+        },
+        {
+          "id": 50746447,
+          "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
+          "score": 466,
+          "comments": 146
+        },
+        {
+          "id": 50749139,
+          "title": "Rex is now available to everyone",
+          "score": 459,
+          "comments": 185
+        },
+        {
+          "id": 50748168,
+          "title": "How Far Behind Are Open-Weight Models?",
+          "score": 394,
+          "comments": 322
+        },
+        {
+          "id": 50747624,
+          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+          "score": 348,
+          "comments": 119
+        },
+        {
+          "id": 50748433,
+          "title": "Laravel for COBOL",
+          "score": 327,
+          "comments": 107
+        },
+        {
+          "id": 50747415,
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "score": 256,
+          "comments": 188
+        },
+        {
+          "id": 50742379,
+          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+          "score": 241,
+          "comments": 74
+        }
+      ]
+    },
+    {
       "folder": "2026-12-03-morning",
       "date": "2026-12-03",
       "label": "Morning",
@@ -1982,74 +2050,6 @@
           "title": "Edge0-145B: Frontier AI Capabilities on Your Own Computer",
           "score": 290,
           "comments": 85
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-12-afternoon",
-      "date": "2026-11-12",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50467087,
-          "title": "Jensen Huang resigns",
-          "score": 2488,
-          "comments": 2410
-        },
-        {
-          "id": 50465829,
-          "title": "Anthropic IPO",
-          "score": 735,
-          "comments": 745
-        },
-        {
-          "id": 50438261,
-          "title": "Socratic Tutor",
-          "score": 635,
-          "comments": 146
-        },
-        {
-          "id": 50471431,
-          "title": "Gemini 4 Hydrogen",
-          "score": 385,
-          "comments": 251
-        },
-        {
-          "id": 50465352,
-          "title": "Why Writing Correct Software Is Hard",
-          "score": 336,
-          "comments": 150
-        },
-        {
-          "id": 50425017,
-          "title": "A live tree of systemd jobs on the boot console",
-          "score": 336,
-          "comments": 129
-        },
-        {
-          "id": 50471731,
-          "title": "Service degradation on Microsoft 365",
-          "score": 285,
-          "comments": 311
-        },
-        {
-          "id": 50468888,
-          "title": "I'm making LLMs work on small and old devices",
-          "score": 229,
-          "comments": 80
-        },
-        {
-          "id": 50469994,
-          "title": "Nintendo Takes Down Emulators and Firmware in Massive GitHub DMCA Sweep",
-          "score": 226,
-          "comments": 151
-        },
-        {
-          "id": 50467618,
-          "title": "Abandoned Quake 4 expansion finished by modders and now playable",
-          "score": 214,
-          "comments": 76
         }
       ]
     }
