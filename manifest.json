@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-04-afternoon",
+      "date": "2026-12-04",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50762585,
+          "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+          "score": 612,
+          "comments": 424
+        },
+        {
+          "id": 50759957,
+          "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+          "score": 591,
+          "comments": 231
+        },
+        {
+          "id": 50760520,
+          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+          "score": 528,
+          "comments": 303
+        },
+        {
+          "id": 50758376,
+          "title": "How I almost found the eMudhra d=4 Private Key",
+          "score": 328,
+          "comments": 65
+        },
+        {
+          "id": 50762368,
+          "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+          "score": 286,
+          "comments": 119
+        },
+        {
+          "id": 50759568,
+          "title": "Got PQC?",
+          "score": 277,
+          "comments": 146
+        },
+        {
+          "id": 50758542,
+          "title": "An OS with no threads: The Actor Model",
+          "score": 265,
+          "comments": 139
+        },
+        {
+          "id": 50762554,
+          "title": "HN Jobs Trends",
+          "score": 258,
+          "comments": 153
+        },
+        {
+          "id": 50764235,
+          "title": "Into which trinitarian heresy hath ye fallen?",
+          "score": 226,
+          "comments": 141
+        },
+        {
+          "id": 50764475,
+          "title": "Claude still falls for old jailbreak exploits",
+          "score": 206,
+          "comments": 101
+        }
+      ]
+    },
+    {
       "folder": "2026-12-04-morning",
       "date": "2026-12-04",
       "label": "Morning",
@@ -1982,74 +2050,6 @@
           "title": "WebGL Flight Simulator with seed generated terrain",
           "score": 183,
           "comments": 44
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-13-afternoon",
-      "date": "2026-11-13",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50486482,
-          "title": "LibreOffice actually works 365 days a year",
-          "score": 752,
-          "comments": 237
-        },
-        {
-          "id": 50474959,
-          "title": "Reverse engineering my Coway air purifier to ditch the cloud",
-          "score": 615,
-          "comments": 182
-        },
-        {
-          "id": 50489641,
-          "title": "FAA Issues National Ground Stop",
-          "score": 453,
-          "comments": 182
-        },
-        {
-          "id": 50482379,
-          "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
-          "score": 407,
-          "comments": 283
-        },
-        {
-          "id": 50486748,
-          "title": "AI unlocks Gödel's notebooks, said to contain hundreds of proved theorems",
-          "score": 258,
-          "comments": 75
-        },
-        {
-          "id": 50487522,
-          "title": "It Takes 16 Clicks for a Student to Open a PowerPoint on an iPad",
-          "score": 188,
-          "comments": 94
-        },
-        {
-          "id": 50487864,
-          "title": "$11.4M in Nvidia hardware vanishes during shipment from CA to TX",
-          "score": 173,
-          "comments": 98
-        },
-        {
-          "id": 50487185,
-          "title": "After 600 experiments, here's what I discovered about JEPA world models",
-          "score": 169,
-          "comments": 30
-        },
-        {
-          "id": 50484235,
-          "title": "A technical vision for the Haskell ecosystem",
-          "score": 153,
-          "comments": 73
-        },
-        {
-          "id": 50489083,
-          "title": "Big tech is here to let us down",
-          "score": 128,
-          "comments": 100
         }
       ]
     }
