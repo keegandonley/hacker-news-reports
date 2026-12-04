@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| 2026-12-04 · Morning | 2026-12-04 ≈14:00 | Rex drops its waitlist and opens to everyone — free, no account, no telemetry — at 944 points, up 485 since yesterday's paper, as OpenEuroLLM's Prelude 9B follows up 339 points stronger and Chrome and Tailscale pick up post-quantum deadlines | 944 | 326 | [editions/2026-12-04-morning/](editions/2026-12-04-morning/) |
 | 2026-12-03 · Afternoon | 2026-12-03 ≈22:00 | The cancer-cure promises thread nearly quadruples to 1,205 points, retitled on the wire — as Cloudflare pulls its post-quantum deadline to 2027 and OpenEuroLLM ships Prelude 9B | 1,205 | 714 | [editions/2026-12-03-afternoon/](editions/2026-12-03-afternoon/) |
 | 2026-12-03 · Morning | 2026-12-03 ≈14:00 | NSA's post-quantum advisory nearly doubles to 2,448 points and holds the front page a second day — with Valsorda's reading of it up 733, WireGuard v2, and an eight-company joint statement | 2,448 | 1,193 | [editions/2026-12-03-morning/](editions/2026-12-03-morning/) |
 | 2026-12-02 · Afternoon | 2026-12-02 ≈22:00 | NSA calls for an immediate move to post-quantum cryptography — 1,297 points and 757 comments, the day's biggest thread | 1,297 | 757 | [editions/2026-12-02-afternoon/](editions/2026-12-02-afternoon/) |

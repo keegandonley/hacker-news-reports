@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 4, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 5,388 Points &middot; 2,717 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Friday, December 4, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Tools Desk &middot; The Lead &middot; Follow-Up</span><b>Rex drops its waitlist and opens to everyone &mdash; 944 points, up 485 since yesterday&rsquo;s paper</b>
+    The terminal is free, needs no account and can be self-hosted; two months of public beta sent invitations to just under 140,000 testers. 326 comments.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Open Models &middot; Follow-Up</span><b>Prelude 9B, Europe&rsquo;s first OpenEuroLLM model, ships with weights, checkpoints, training data and logs &mdash; 928 points, up 339</b>
+    Trained on the Leonardo supercomputer on roughly 10 trillion tokens across 35 languages. A base model, not an assistant; the post-trained version is promised within weeks.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Open Models</span><b>Qwen4-35B-A3B activates 3 of its 35 billion parameters a token, over a native one-million-token context</b>
+    Hybrid linear and sparse attention, 256 experts of which 8 route per token, and a 10-million-entry n-gram embedding streamed from storage. 811 points, 192 comments.</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Most-Discussed</span><b>Jensen Huang&rsquo;s Senate-committee appearance is the day&rsquo;s most-discussed thread: 767 comments at 269 points</b>
+    Politico&rsquo;s page sits behind an automated challenge, so the account is drawn from the thread: readers counted the chief executive&rsquo;s &ldquo;I do not recall&rdquo; answers.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Tools Desk &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">Rex drops its waitlist: Superlogical&rsquo;s terminal is now free to everyone, no account needed</h2>
+    <h3 class="deck">Covered in yesterday&rsquo;s afternoon edition at 459 points; the score has since grown by 485, to 944 &mdash; and the beta&rsquo;s 140,000 invited testers are now the whole public</h3>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 944 pts</b> &middot; 326 cmts &middot; <b>&#9650; +485</b> since the last edition</span></div>
+    <figure>
+      <img src="images/rex.webp" alt="The card image for the Rex general-availability announcement" style="max-height:300px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Rex is now available to everyone,&rdquo; published December 4. <span class="cr">superlogical.com</span></figcaption>
+    </figure>
+    <p class="first">CHICAGO &mdash; Superlogical opened Rex, the terminal it calls &ldquo;magical,&rdquo; to everyone today, removing the waitlist it had run since public testing began on October 5. The price is stated in one word: &ldquo;Nothing. Rex is free and always will be. You don&rsquo;t need an account. You can self-host it.&rdquo; The company says it sent invitations to just under 140,000 people who signed up for early access over the two-month beta &mdash; before which about 50 people used Rex daily in private &mdash; and that their bug reports produced &ldquo;hundreds of improvements.&rdquo; At this paper&rsquo;s 14:00&nbsp;UTC snapshot the story stands at 944 points and 326 comments, up 485 points since yesterday afternoon&rsquo;s edition.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>Rex pairs a terminal frontend with a multiplexer backend: sessions run on a Rex server, so they survive disconnects, server updates and reboots, and any device picks them up where they left off. The release spans a flagship native macOS client (macOS 15 or later), iPhone and iPad clients (iOS 26 or later), and Rex Server for Linux, FreeBSD and Windows; connections run over SSH, Unix sockets or Tailscale, and text or images copied on one machine can be pasted on another. An Activity Mode sorts a dozen concurrent processes into working, waiting-on-you and done, and a command-line interface &mdash; <em>rex run</em>, <em>rex wait</em>, <em>rex capture</em> &mdash; lets agents and scripts drive the terminal through proper APIs instead of screen-scraping. The Windows client remains in alpha, with a public release expected early in 2027 and a native Linux client to follow.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s argument is about the source code, not the price. &ldquo;It being closed source means I won&rsquo;t be using it and I strongly discourage anyone else from using it,&rdquo; one reader wrote; the rejoinder, repeated across the 326 comments, is that no vendor is obliged to open anything &mdash; &ldquo;You are free to choose an open source alternative.&rdquo; One tester who has run it on Mac, Linux and iOS called it &ldquo;super slick&rdquo; and worth a look &ldquo;if you have even minimal interest.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50749139">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Open Models &middot; Follow-Up</div>
+    <h2 class="headline">Prelude 9B ships open end to end &mdash; training data and logs included</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 928 pts</b> &middot; 246 cmts &middot; <b>&#9650; +339</b></span></div>
+    <figure>
+      <img src="images/prelude.jpg" alt="The card image for the Prelude 9B announcement" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Prelude 9B: the first open model from OpenEuroLLM.&rdquo; <span class="cr">openeurollm.eu</span></figcaption>
+    </figure>
+    <p class="first">The OpenEuroLLM consortium&rsquo;s first official model, covered here yesterday afternoon at 589 points, has grown to 928. Prelude 9B is a dense, text-only base model, and the release carries the lot under Apache&nbsp;2.0: base weights, pre- and post-anneal checkpoints (the instruct checkpoint is pending), intermediate checkpoints, the training data, the training configuration and code, W&amp;B training logs, and evaluation results. It follows the Qwen&nbsp;3 architecture &mdash; 36 layers, dense decoder-only, untied embeddings, RoPE &mdash; and was trained on the European supercomputer Leonardo at CINECA on 1,024 GPUs over roughly 10 trillion tokens, with a 256k SentencePiece tokenizer built for European languages (a 128k variant also ships).<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The data mix spans 35 languages &mdash; 80 percent English, math and code &mdash; drawn from DCLM, Nemotron-CC, FinePDFs, HPLT&nbsp;3.0, MultiSynt/MT, Starcoder, Olmo-mix, MegaMath and FineMath, and the 4K training context extends to 256k tokens. The release is explicit about what it is not: not instruction-tuned, aligned or safety-filtered, with &ldquo;no refusal behaviour or conversational ability,&rdquo; a knowledge cutoff at the end of 2025, and no tool use &mdash; &ldquo;should not be deployed as a chatbot without further fine-tuning and safety mitigations.&rdquo; The consortium is co-funded by the EU&rsquo;s Digital Europe Programme, grant No&nbsp;101195233.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread turned on why more releases don&rsquo;t ship their data. &ldquo;It&rsquo;s often acquired legally, but that doesn&rsquo;t mean it can be legally distributed,&rdquo; one reader wrote &mdash; and another pointed to the funding line in the announcement&rsquo;s footer: EU money came with the disclosure, and &ldquo;it&rsquo;s part of the deal.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50749376">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Open Models</div>
+    <h2 class="headline">Qwen4-35B-A3B: 35 billion parameters, 3 billion active, one million tokens of context</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 811 pts</b> &middot; 192 cmts</span></div>
+    <figure>
+      <img src="images/qwen.png" alt="The card image for the Qwen4-35B-A3B model card" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Qwen4-35B-A3B model card on Hugging Face. <span class="cr">huggingface.co</span></figcaption>
+    </figure>
+    <p class="first">Qwen&rsquo;s post-trained Qwen4-35B-A3B carries 35 billion parameters with 3 billion activated per token, plus a 20-billion-parameter n-gram embedding table and 2 billion of multi-token prediction. The architecture mixes linear attention (Gated DeltaNet) with Qwen sparse attention across 40 layers, routes 8 of 256 experts per token plus one shared expert, includes a vision encoder, and holds a native context of 1,048,576 tokens. The weights ship in Hugging Face Transformers format, run on vLLM, SGLang and TokenSpeed, and are served on Qwen Cloud as <em>qwen4-35b-a3b</em>.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread&rsquo;s focus is the 10-million-entry bigram-and-trigram embedding at layer 2, streamed from storage rather than held in accelerator memory. One reader likened it to &ldquo;bolting a turbo on to an old engine&rdquo; &mdash; almost-free performance that lowers hallucination rates &mdash; while another asked the practical question: &ldquo;More importantly, how quickly does it nuke your SSD?&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50755448">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Language &amp; Science Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Language Desk &middot; Knowledge</div>
+    <h2 class="headline">Generative AI has made &ldquo;intellectual debt&rdquo; routine in knowledge work, a Noema essay argues</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 257 pts</b> &middot; 217 cmts</span></div>
+    <figure>
+      <img src="images/inteldebt.jpg" alt="The card image for the Noema essay on intellectual debt" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Intellectual Debt After Generative AI,&rdquo; by James O&rsquo;Sullivan. <span class="cr">noemamag.com</span></figcaption>
+    </figure>
+    <p class="first">Writing in Noema, James O&rsquo;Sullivan of University College Cork traces &ldquo;intellectual debt&rdquo; &mdash; Ward Cunningham&rsquo;s 1992 &ldquo;technical debt&rdquo; metaphor, extended by Jonathan Zittrain to systems that work without anyone understanding them &mdash; and argues that generative AI has moved it &ldquo;beyond hospitals and credit bureaus to how culture is consumed and, more significantly, produced.&rdquo; The evidence he stacks up: a June 2025 MIT Media Lab preprint recording &ldquo;cognitive debt&rdquo; in EEG during essay writing with an AI assistant; an analysis of more than 15 million biomedical abstracts finding an abrupt post-2022 rise in language-model-favored words; and a study of Turkish high-school students where those given ChatGPT scored 48 percent better in exam practice &mdash; then 17 percent <em>worse</em> than the control group on the exam itself, without it.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The professional version of the same finding sits in The Lancet: nineteen experienced specialists at four Polish endoscopy centers began using an AI polyp flagger, and their adenoma detection rate fell from 28.4 percent to 22.4 percent when they worked without it. METR&rsquo;s early-2025 study supplies the workplace numbers: developers expected AI to cut their working time by about 24 percent and instead finished 19 percent slower. The essay closes on the definition: this is &ldquo;an age in which understanding is no longer reliably located where its signs appear.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread took the decoupling point to business. &ldquo;The problem is that those intangibles used to correlate with an increased number of profit-driving shipped features, which is what business leaders were actually rewarding,&rdquo; one reader wrote; &ldquo;AI has decoupled the two.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50757517">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Most-Discussed &middot; †</div>
+    <h2 class="headline">Jensen Huang goes before a Senate committee, and the thread counts the times he does not recall</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 269 pts</b> <b>&#8224;</b> &middot; 767 cmts</span></div>
+    <p class="first">WASHINGTON, D.C. &mdash; Nvidia&rsquo;s Jensen Huang &mdash; reinstated as chief executive by the board last month, per this paper&rsquo;s November 24 edition &mdash; appeared before a Senate committee on December 3, in a Politico account titled &ldquo;Jensen Huang&rsquo;s defiant approach during appearance before Senate committee.&rdquo; The article itself sits behind an automated challenge that refused this paper&rsquo;s fetch, so the story here is set from the thread &mdash; which is the day&rsquo;s most-discussed, at 767 comments against 269 points.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>What the readers report: Huang answered &ldquo;I do not recall&rdquo; repeatedly, to many questions. &ldquo;Jensen dropped that phrase repeatedly to many questions today,&rdquo; one wrote &mdash; &ldquo;After today, I am convinced he needs to be gone,&rdquo; with the board that brought him back included. Another contrasted the two days of testimony: yesterday&rsquo;s closed-door hearing with Huang&rsquo;s main counsel &ldquo;actually didn&rsquo;t use the &lsquo;do not recall&rsquo; strategy&rdquo; and &ldquo;was direct and answering questions.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>One reader noted the obvious &mdash; &ldquo;the standard answer in congressional hearings is &lsquo;I do not recall&rsquo;&rdquo; &mdash; while another sketched the legal edge now facing whoever advised the answers: if lawyers told him to say it, they &ldquo;should face serious sanctions or be disbarred&rdquo;; if they did not, &ldquo;he&rsquo;s looking at perjury charges for lying to Congress.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50753804">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Big-Tech Desk &middot; Finance</div>
+    <h2 class="headline">OpenAI cuts its raise from $30 billion to $20 billion &mdash; and still can&rsquo;t close it, the FT reports</h2>
+    <div class="byline"><span>Big-Tech Desk</span><span class="score"><b>&#9733; 299 pts</b> &middot; 255 cmts</span></div>
+    <p class="first">OpenAI has been struggling to close a $20&nbsp;billion funding round even after lowering its target, the Financial Times reports, having set out in September to raise $30&nbsp;billion at a valuation north of $1.4&nbsp;trillion. Investors are described as frustrated with the opacity of the company&rsquo;s financials and concerned about how fast it burns cash. The comparison pressing on it: Anthropic raised a record $81&nbsp;billion in its IPO, at a lower-than-anticipated $1.5&nbsp;trillion valuation. &ldquo;The biggest loser from Anthropic&rsquo;s IPO is OpenAI,&rdquo; one investor in both companies told the FT.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The spending number underneath: $13.5&nbsp;billion in operating losses last quarter, which the FT notes is more than all of Anthropic&rsquo;s operating losses in its lifetime &mdash; and in September, the FT adds, OpenAI told investors its annualized revenue would be $50&nbsp;billion, some $20&nbsp;billion below the figure it had given them a month earlier. One adviser to high-net-worth investors told the paper that not a single client was interested in the round. In the thread, one reader&rsquo;s reading of the endgame: &ldquo;some sort of structured implosion that wipes out employee equity and most shareholders, with Microsoft absorbing whatever IP is left to salvage.&rdquo;<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50756365">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science &amp; Hardware Desk &middot; Benchmark</div>
+    <h2 class="headline">One RTX 4090 runs the unmodified 748-billion-parameter DeepSeek-V4.1-Flash &mdash; with 468 GiB of RAM standing behind it</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 363 pts</b> &middot; 88 cmts</span></div>
+    <figure>
+      <img src="images/deepseek.jpg" alt="The card image for the Axel Labs DeepSeek-on-one-4090 run" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Axel Labs run of DeepSeek-V4.1-Flash on a single RTX 4090. <span class="cr">axel-labs.com</span></figcaption>
+    </figure>
+    <p class="first">Axel Labs reports running the full, unmodified DeepSeek-V4.1-Flash &mdash; 748 billion parameters, official release 510.3&nbsp;GB &mdash; on a single machine built around one active 24&nbsp;GB RTX 4090 and one AMD EPYC 9534 socket. All 52 files in the pinned release manifest passed SHA-256 verification, and the run used the official FP8&nbsp;+&nbsp;MXFP4 weights without re-quantization; the weights stream from host memory, and the run took 468.1&nbsp;GiB of host RAM.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>Asked for an animated SVG of a pelican riding a bicycle with an RTX 4090 strapped to its back, the model generated 6,862 output tokens in 91.61 seconds &mdash; a 78.76&nbsp;tok/s decode rate. A second benchmark of 18 shorter prose and coding requests, each capped at 256 output tokens, averaged 42.81&nbsp;tok/s in aggregate; a long-context test over a synthetic 127,993-token engineering log returned all three requested values exactly, with thinking enabled, after a 196.90-second wait for the first token. A 5&nbsp;KB proof packet with prompt, SVG, receipt and checksums is published alongside.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread&rsquo;s arithmetic is the expensive part: one reader totted up the 12-channel registered DDR5, the EPYC, the board and an SSD, and priced the whole box at $30,000&ndash;35,000 &mdash; with the GPU the cheapest component of the machine.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50751970">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security &amp; Practical Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Cryptography</div>
+    <h2 class="headline">Two post-quantum moves in one morning, both citing the NSA&rsquo;s December 2 advisory</h2>
+    <p style="font-size:13px"><em>On December 2 the NSA told operators and vendors of US national security systems to accelerate their move to post-quantum cryptography, saying frontier AI labs had privately disclosed &ldquo;recent discoveries that impact the security of some cryptographic systems currently in use&rdquo; &mdash; without saying which. Yesterday&rsquo;s paper covered the advisory at 2,448 points; today the transition picks up deadlines.</em><sup class="cite"><a href="#src15">[15]</a><a href="#src17">[17]</a></sup></p>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; WireGuard</div>
+    <h2 class="headline">Tailscale v1.106 adds a hybrid ML-KEM-768 key exchange to its tunnels</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 465 pts</b> &middot; 87 cmts</span></div>
+    <figure>
+      <img src="images/tailscale.png" alt="The card image for the Tailscale v1.106 post-quantum announcement" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Post-quantum key exchange in Tailscale v1.106.&rdquo; <span class="cr">tailscale.com</span></figcaption>
+    </figure>
+    <p class="first">This week&rsquo;s Tailscale client release, v1.106, introduces the first step of the company&rsquo;s PQC transition: two devices running 1.106 or later automatically establish tunnels with a hybrid handshake that adds an ephemeral ML-KEM-768 key agreement to standard WireGuard, protecting recorded traffic against &ldquo;harvest now, decrypt later&rdquo; attacks. An attacker would have to break both WireGuard and ML-KEM-768 to recover keys from recorded traffic; older versions fall back to the standard handshake. The protocol change was reviewed with cryptographer Deirdre Connolly, and more PQC work is promised into next year.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread ran the comparison to the other rolling deadline &mdash; the year-2038 problem &mdash; with one reader noting it &ldquo;has been solved for a long time for the things that can upgrade&rdquo; and another hoping this migration, too, ends with the important things fixed in time.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; The Browser</div>
+    <h2 class="headline">Chrome will stop trusting CA keys using ECDSA P-256 as of March 15, 2027</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 355 pts</b> &middot; 189 cmts</span></div>
+    <p class="first">The Chrome Security Team announced that as of March 15, 2027, Chrome intends to stop trusting certification authority keys using ECDSA P-256 (secp256r1): sites whose certificates chain to a P-256 CA will need a new certificate &mdash; ideally CNSA&nbsp;1.0 compliant &mdash; or visitors will see a full-page interstitial. The team says it has contacted every affected CA, and urges operators to adopt hybrid ML-KEM key agreement (X25519MLKEM768) on their own servers. Full PQC for the web will require post-quantum authentication via Merkle Tree Certificates, which Chrome says it will support with CA availability &ldquo;very early next year&rdquo; and interop testing already underway.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread&rsquo;s note of caution: March 15, 2027 is about three months out, which one reader called &ldquo;an unusually aggressive deprecation window for CA keys&rdquo; &mdash; and it lands on roots and intermediates, not just leaf certificates. &ldquo;They often set tight deadlines and then push them,&rdquo; another wrote, citing Manifest V2 and h.264.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50756729">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Practical Tech Corner &middot; Field Notes</div>
+    <h2 class="headline">Five months and 300,000 lines in: one engineer&rsquo;s ledger of building with AI</h2>
+    <div class="byline"><span>Practical Desk</span><span class="score"><b>&#9733; 697 pts</b> &middot; 350 cmts</span></div>
+    <p class="first">James Stryker, a product design engineer of 23 years and an ex-Apple founder-CEO of DrawSolve, resigned a secure big-tech job in April to find out &ldquo;how much useful work a person can actually do with AI.&rdquo; Five months of 100-plus-hour weeks and more than 300,000 lines of code later &mdash; with a test suite three-quarters the size of the product &mdash; he has launched DrawSolve, an engineering-calculator platform. His verdict: &ldquo;AI will not take most jobs.&rdquo; Agents &ldquo;effortlessly propose complex classifiers and schemas I can barely comprehend, then skip right past the basic quality checks&rdquo; &mdash; constant in the novel core logic, rare in the derivative work of websites, logins and payments.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The ledger&rsquo;s other entries: the agents &ldquo;did not make the hard part easier. They made it the only part&rdquo;; managing them felt not like leading a team but like having routine tasks removed and being left with nothing but hard decisions; and in his second week live a new model obsoleted the 89-step stateless pipeline he had spent five months benchmarking, so he rebuilt it as 15 steps with agentic loops where they outperformed his deterministic checks. His rule for anyone building the same way: &ldquo;assume the models will eat your clever workarounds every six months.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread added a wrinkle the author did not: the site&rsquo;s moderator told him some of his own comments had been killed by software that classifies text as machine-generated &mdash; not allowed on Hacker News &mdash; while other readers argued over whether the essay itself read that way.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50754860">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;The agents did not make the hard part easier. They made it the only part.&rdquo;
+      <span class="attr">James Stryker, founder of DrawSolve, in &ldquo;I quit big tech to build with AI&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></span>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>FOR SALE:</b> one RTX 4090, 24&nbsp;GB. Host RAM sold separately &mdash; 468.1&nbsp;GiB, registered DIMMs only. Inquire at Axel Labs.</p>
+      <p><b>MISSING:</b> one 89-step stateless pipeline, five months in the making, outperformed by a newer model in week two. Owner has rebuilt it as 15 steps and moved on.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 4, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="104" y1="6" x2="104" y2="344"/>
+      <line class="grid" x1="208" y1="6" x2="208" y2="344"/>
+      <line class="grid" x1="312" y1="6" x2="312" y2="344"/>
+      <line class="grid" x1="416" y1="6" x2="416" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="104" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="208" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="312" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="416" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Rex is now available to everyone</text>
+      <rect x="0.5" y="22" width="491" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="498" y="34" class="barval" fill="#191510" font-weight="bold">944 &#9733; &middot; 326 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Prelude 9B open European model</text>
+      <rect x="0.5" y="56" width="483" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="490" y="68" class="barval" fill="#191510">928 &middot; 246</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Qwen4-35B-A3B</text>
+      <rect x="0.5" y="90" width="422" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="429" y="102" class="barval" fill="#191510">811 &middot; 192</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">I quit big tech to build with AI</text>
+      <rect x="0.5" y="124" width="362" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="369" y="136" class="barval" fill="#191510">697 &middot; 350</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Post-quantum key exchange in Tailscale v1.106</text>
+      <rect x="0.5" y="158" width="242" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="249" y="170" class="barval" fill="#191510">465 &middot; 87</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</text>
+      <rect x="0.5" y="192" width="189" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="196" y="204" class="barval" fill="#191510">363 &middot; 88</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Keeping HTTPS Connections Safe in Chrome</text>
+      <rect x="0.5" y="226" width="185" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="192" y="238" class="barval" fill="#191510">355 &middot; 189</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">OpenAI Is Struggling to Raise Capital</text>
+      <rect x="0.5" y="260" width="155" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="162" y="272" class="barval" fill="#191510">299 &middot; 255</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Jensen Huang&rsquo;s Senate committee appearance &#8224;</text>
+      <rect x="0.5" y="294" width="140" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="147" y="306" class="barval" fill="#191510">269 &middot; 767</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Intellectual Debt After Generative AI</text>
+      <rect x="0.5" y="328" width="134" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="141" y="340" class="barval" fill="#191510">257 &middot; 217</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,000 points; bar length is points &times; 0.52; rows sorted by points, snapshot 14:00&nbsp;UTC, December 4, 2026. The longest value label ends well inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">Rex drops its waitlist and its price at once; Europe&rsquo;s first open model ships with its training data attached; the NSA&rsquo;s warning picks up deadlines in Chrome and Tailscale; and one RTX 4090 runs a 748-billion-parameter model &mdash; with 468.1&nbsp;GiB of RAM standing behind it.</p>
+    </div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2 &mdash; Rex (+485), Prelude 9B (+339)</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,388</td></tr>
+        <tr><td>Combined comments</td><td>2,717</td></tr>
+        <tr><td>Most-discussed thread</td><td>Jensen Huang before the Senate &mdash; 767 cmts</td></tr>
+        <tr><td>Top story</td><td>Rex &mdash; 944 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>One RTX 4090, two-thirds of a server.</b> The headline &ldquo;Unmodified 748B DeepSeek&hellip; on one RTX 4090&rdquo; names the GPU, not the machine: the run also required an AMD EPYC 9534 socket and 468.1&nbsp;GiB of registered DDR5, which a reader prices at $30,000&ndash;35,000 for the full box. The 4090 is the cheap part.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+      <p><b>&ldquo;Struggling to raise&rdquo; is a lower bar than a failed round.</b> The FT report behind the thread says OpenAI cut its own target from $30&nbsp;billion to $20&nbsp;billion after lackluster demand &mdash; the round is still open, not lost. The company&rsquo;s September restatement of annualized revenue, $50&nbsp;billion against a higher figure a month earlier, is the report&rsquo;s harder number.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+      <p><b>A decade of progress, a three-month deadline.</b> Chrome&rsquo;s post frames PQC as &ldquo;over a decade&rdquo; of work, and its single dated action &mdash; distrusting ECDSA P-256 CA keys &mdash; lands March 15, 2027, roughly three months out, on roots and intermediates, not just leaf certificates. Readers note Chrome&rsquo;s record includes pushing dates it has set.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+      <p><b>Prelude&rsquo;s &ldquo;open European model&rdquo; is a base model.</b> The 9B release is not instruction-tuned, aligned or safety-filtered, has no refusal behavior or conversational ability, and the instruct checkpoint is still pending. Anyone deploying it as a chatbot today is deploying a next-token predictor.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Rex returns as the lead &mdash; waitlist gone, price none, and up 485 points since yesterday afternoon&rsquo;s edition &mdash; with Prelude 9B up 339 beside it; eight fresh stories fill out the field, one of them, the Senate thread, set from the wire alone where Politico&rsquo;s front door would not open to this paper&rsquo;s fetch.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]"><a href="https://www.superlogical.com/updates/rex-available-to-everyone">&ldquo;Rex is now available to everyone&rdquo; &mdash; Superlogical, superlogical.com</a></li>
+    <li data-n="[2]"><a href="https://news.ycombinator.com/item?id=50749139">Rex thread &mdash; Hacker News, item 50749139</a></li>
+    <li data-n="[3]"><a href="https://openeurollm.eu/blog/prelude-announcement">&ldquo;Prelude 9B: the first open model from OpenEuroLLM&rdquo; &mdash; openeurollm.eu</a></li>
+    <li data-n="[4]"><a href="https://news.ycombinator.com/item?id=50749376">Prelude 9B thread &mdash; Hacker News, item 50749376</a></li>
+    <li data-n="[5]"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B model card &mdash; Hugging Face</a></li>
+    <li data-n="[6]"><a href="https://news.ycombinator.com/item?id=50755448">Qwen4-35B-A3B thread &mdash; Hacker News, item 50755448</a></li>
+    <li data-n="[7]"><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/">&ldquo;Intellectual Debt After Generative AI&rdquo; &mdash; James O&rsquo;Sullivan, Noema</a></li>
+    <li data-n="[8]"><a href="https://news.ycombinator.com/item?id=50757517">Intellectual-debt thread &mdash; Hacker News, item 50757517</a></li>
+    <li data-n="[9]"><a href="https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031">&ldquo;Jensen Huang&rsquo;s defiant approach during appearance before Senate committee&rdquo; &mdash; Politico (returned an automated challenge to this paper&rsquo;s fetch)</a></li>
+    <li data-n="[10]"><a href="https://news.ycombinator.com/item?id=50753804">Senate-appearance thread &mdash; Hacker News, item 50753804</a></li>
+    <li data-n="[11]"><a href="https://futurism.com/artificial-intelligence/openai-financial-trouble">&ldquo;OpenAI Is Struggling to Raise Capital&rdquo; (after FT reporting) &mdash; Futurism</a></li>
+    <li data-n="[12]"><a href="https://news.ycombinator.com/item?id=50756365">OpenAI fundraising thread &mdash; Hacker News, item 50756365</a></li>
+    <li data-n="[13]"><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">&ldquo;Unmodified 748B DeepSeek-V4.1-Flash on one RTX 4090&rdquo; &mdash; Axel Labs</a></li>
+    <li data-n="[14]"><a href="https://news.ycombinator.com/item?id=50751970">DeepSeek-on-4090 thread &mdash; Hacker News, item 50751970</a></li>
+    <li data-n="[15]"><a href="https://tailscale.com/blog/pqc-key-exchange">&ldquo;Post-quantum key exchange in Tailscale v1.106&rdquo; &mdash; Tailscale</a></li>
+    <li data-n="[16]"><a href="https://news.ycombinator.com/item?id=50750276">Tailscale v1.106 thread &mdash; Hacker News, item 50750276</a></li>
+    <li data-n="[17]"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">&ldquo;Keeping HTTPS Connections Safe in Chrome&rdquo; &mdash; Chrome Security Team, blog.google</a></li>
+    <li data-n="[18]"><a href="https://news.ycombinator.com/item?id=50756729">Chrome HTTPS thread &mdash; Hacker News, item 50756729</a></li>
+    <li data-n="[19]"><a href="https://drawsolve.com/blog/building-with-ai">&ldquo;I quit big tech to build with AI&rdquo; &mdash; James Stryker, DrawSolve</a></li>
+    <li data-n="[20]"><a href="https://news.ycombinator.com/item?id=50754860">Big-tech essay thread &mdash; Hacker News, item 50754860</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Friday, December 4, 2026, 14:00&nbsp;UTC (08:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed, 50 candidates considered. Scores and comment counts are as of the snapshot. Every story was checked against the previous four editions in the archive manifest (about 48 hours); stories covered in that window returned only as Follow-Ups, and only where their score had grown at least 40&nbsp;percent and 150&nbsp;points since coverage &mdash; Rex and Prelude 9B qualified; Cloudflare, How Far Behind Are Open-Weight Models?, MiniMax-M4 and Laravel for COBOL did not, and were left off. Politico&rsquo;s Senate-hearing story is set from its Hacker News thread after an automated challenge refused this paper&rsquo;s fetch. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>

@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-04-morning",
+      "date": "2026-12-04",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50749139,
+          "title": "Rex is now available to everyone",
+          "score": 944,
+          "comments": 326
+        },
+        {
+          "id": 50749376,
+          "title": "Prelude 9B open European model",
+          "score": 928,
+          "comments": 246
+        },
+        {
+          "id": 50755448,
+          "title": "Qwen4-35B-A3B",
+          "score": 811,
+          "comments": 192
+        },
+        {
+          "id": 50754860,
+          "title": "I quit big tech to build with AI",
+          "score": 697,
+          "comments": 350
+        },
+        {
+          "id": 50750276,
+          "title": "Post-quantum key exchange in Tailscale v1.106",
+          "score": 465,
+          "comments": 87
+        },
+        {
+          "id": 50751970,
+          "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+          "score": 363,
+          "comments": 88
+        },
+        {
+          "id": 50756729,
+          "title": "Keeping HTTPS Connections Safe in Chrome",
+          "score": 355,
+          "comments": 189
+        },
+        {
+          "id": 50756365,
+          "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+          "score": 299,
+          "comments": 255
+        },
+        {
+          "id": 50753804,
+          "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
+          "score": 269,
+          "comments": 767
+        },
+        {
+          "id": 50757517,
+          "title": "Intellectual Debt After Generative AI",
+          "score": 257,
+          "comments": 217
+        }
+      ]
+    },
+    {
       "folder": "2026-12-03-afternoon",
       "date": "2026-12-03",
       "label": "Afternoon",
@@ -1982,74 +2050,6 @@
           "title": "Big tech is here to let us down",
           "score": 128,
           "comments": 100
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-13-morning",
-      "date": "2026-11-13",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50467087,
-          "title": "Jensen Huang resigns",
-          "score": 3728,
-          "comments": 3241
-        },
-        {
-          "id": 50471731,
-          "title": "Service degradation on Microsoft 365",
-          "score": 1042,
-          "comments": 871
-        },
-        {
-          "id": 50472038,
-          "title": "Rust 1.100",
-          "score": 761,
-          "comments": 280
-        },
-        {
-          "id": 50477231,
-          "title": "Nvidia employees petition to bring back Jensen Huang",
-          "score": 704,
-          "comments": 555
-        },
-        {
-          "id": 50470488,
-          "title": "Show HN: My $300 embroidery machine needed a subscription, so I built my own app",
-          "score": 603,
-          "comments": 203
-        },
-        {
-          "id": 50472260,
-          "title": "Gemini 4 Hydrogen and Orchestrator",
-          "score": 451,
-          "comments": 137
-        },
-        {
-          "id": 50473190,
-          "title": "Former Nvidia CEO Huang had a relationship with a second employee, sources say",
-          "score": 339,
-          "comments": 372
-        },
-        {
-          "id": 50472490,
-          "title": "Dwarf planet candidate appears which takes roughly 280 years to orbit our sun",
-          "score": 339,
-          "comments": 145
-        },
-        {
-          "id": 50481187,
-          "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
-          "score": 321,
-          "comments": 271
-        },
-        {
-          "id": 50475713,
-          "title": "Edge0-145B: Frontier AI Capabilities on Your Own Computer",
-          "score": 290,
-          "comments": 85
         }
       ]
     }
