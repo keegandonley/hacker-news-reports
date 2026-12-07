@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| 2026-12-07 · Morning | 2026-12-07 ≈14:00 | Tencent Hy's open-weight models clear 65 of 140 curated open math problems — 52 by Hy4 alone, 13 more with the open-sourced HyProver — as the day's top story at 946 points | 4,401 | 1,791 | [editions/2026-12-07-morning/](editions/2026-12-07-morning/) |
 | 2026-12-04 · Afternoon | 2026-12-04 ≈22:00 | An essay argues the NSA's elliptic-curve emergency is a 2015 secret that language models forced into the open — 612 points and the day's most-discussed thread at 424 comments, with eight banks hashing SSNs to X and Reddit before Submit, a $76K GCP bill in collections, and eMudhra's d=4 key | 612 | 424 | [editions/2026-12-04-afternoon/](editions/2026-12-04-afternoon/) |
 | 2026-12-04 · Morning | 2026-12-04 ≈14:00 | Rex drops its waitlist and opens to everyone — free, no account, no telemetry — at 944 points, up 485 since yesterday's paper, as OpenEuroLLM's Prelude 9B follows up 339 points stronger and Chrome and Tailscale pick up post-quantum deadlines | 944 | 326 | [editions/2026-12-04-morning/](editions/2026-12-04-morning/) |
 | 2026-12-03 · Afternoon | 2026-12-03 ≈22:00 | The cancer-cure promises thread nearly quadruples to 1,205 points, retitled on the wire — as Cloudflare pulls its post-quantum deadline to 2027 and OpenEuroLLM ships Prelude 9B | 1,205 | 714 | [editions/2026-12-03-afternoon/](editions/2026-12-03-afternoon/) |

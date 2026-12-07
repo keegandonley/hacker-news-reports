@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 7, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 4,401 Points &middot; 1,791 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 7, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; The Lead</span><b>Tencent&rsquo;s open-weight Hy4 solves 52 of 140 curated open math problems &mdash; 65 with HyProver &mdash; at 946 points, the day&rsquo;s top story</b>
+    Every raw chain-of-thought trajectory across the 52 problems is published, failures included, and the multi-agent prover is open-sourced. Proofs were graded by a competitor&rsquo;s model with human verification. 327 comments.</div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Machines</span><b>A 3D ASCII pelican on a bicycle, raymarched into a single &lt;pre&gt; &mdash; 595 points</b>
+    One 48-kilobyte HTML file, no canvas, no bundle: every pixel on the page is an ASCII glyph, with spokes and chain drawn as depth-tested line glyphs. 135 comments.</div>
+  <div class="cell"><span class="tag">Language Desk &middot; Z&uuml;rich</span><b>The cryptogram in a Z&uuml;rich law firm&rsquo;s window turns out to be Ovid, in Latin &mdash; 576 points</b>
+    Six panels of cut-out symbols at the H&ouml;schgasse tram stop are a substitution cipher of Metamorphoses Book&nbsp;1; the artist is a Swiss &ldquo;geometry engineer,&rdquo; and the piece has sat there 11 years. 95 comments.</div>
+  <div class="cell"><span class="tag">Security Desk &middot; Most-Discussed</span><b>The NSA weighs restrictions on AI-powered cryptography work, and the thread argues back &mdash; 387 points, 392 comments</b>
+    Reuters&rsquo; page would not open to this paper&rsquo;s fetch; the thread supplies the readings, from 1990s export controls to what a blocklist itself would reveal. TeamViewer, meanwhile, patches a CVSS 10.0 code-execution chain. 211 points.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; The Lead &middot; Open Weights</div>
+    <h2 class="headline">Tencent&rsquo;s open-weight Hy4 clears 52 of 140 curated open math problems &mdash; 65 once HyProver rides along</h2>
+    <h3 class="deck">Hunyuan&rsquo;s report card for open-source models as research assistants publishes every chain-of-thought trace, open-sources its multi-agent prover &mdash; and hands the grading to a competitor&rsquo;s model</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 946 pts</b> &middot; 327 cmts</span></div>
+    <p class="first">SHENZHEN &mdash; Tencent&rsquo;s Hunyuan lab, publishing at hy.tencent.ai, curated 140 explicitly posed, unsolved open problems drawn from the research literature and consultations with domain experts, and set open-weight models to work on them. Its own Hy4 model solved 52 of the 140 standalone; paired with HyProver, the lab&rsquo;s multi-agent theorem-proving system, it solved 13 more &mdash; 65 in all. The release is unusually transparent about process: all raw chain-of-thought trajectories of Hy4 across the 52 problems it solved are published, both successful runs and failed attempts, and HyProver&rsquo;s code is open-sourced. At this paper&rsquo;s 14:00&nbsp;UTC snapshot the story stands at 946 points and 327 comments, the day&rsquo;s top story by 351 points.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The methodology, as quoted across the thread from the report: the Chinese models &mdash; Hy4, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Qwen4-Max and GLM-5.4 &mdash; ran under the Claude Code harness, while the GPT models ran under Codex; each problem was run independently at least twice; and final proofs were graded by GPT-6 Astra (max) as the judge model, supplemented by human expert verification. Hy4 is an 800-billion-parameter model with 50 billion active, scores 35 on the Artificial Analysis Intelligence index, and, per the report, achieved a major breakthrough on a 65-year-old problem in geometric tomography. The solutions themselves are posted at github.com/Tencent-Hunyuan/Hyra-results &mdash; one reader counted among them sparse Fourier recovery, space-efficient junta testing, private vector release and ground-energy estimation for fixed two-qubit Hamiltonians.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The thread worked over what the honesty is worth. &ldquo;I feel that this &lsquo;study&rsquo; has a level of honesty rarely seen in major LLM labs,&rdquo; one reader wrote &mdash; &ldquo;and IMHO it also shows how much open-weight models are actually benchmaxxed.&rdquo; Another ran the report&rsquo;s own setup against its headline: using a competitor&rsquo;s harness and a competitor&rsquo;s model as judge, &ldquo;and then also post results where your model is half the pass rate of the competitor&rsquo;s second best?!?!&rdquo; A third noted that nearly 60 percent of the same 140 problems fall to a one-shot by Sol 6.1, which is not a frontier model &mdash; evidence, that reader argued, that most of the problems are open mainly because nobody had asked. Hy&rsquo;s research page is a single-page application that renders no static text to this paper&rsquo;s fetch, so the account above is set from the thread&rsquo;s quotations of the report.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50784883">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Machines</div>
+    <h2 class="headline">A pelican on a bicycle, raymarched into one &lt;pre&gt; &mdash; every pixel an ASCII glyph</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 595 pts</b> &middot; 135 cmts</span></div>
+    <p class="first">Pelican Ride, published by chetaslua at chetaslua.github.io/pelican-ride/, renders a three-dimensional pelican riding a bicycle inside a single &lt;pre&gt; tag &mdash; a 48-kilobyte HTML file with no canvas fallback and no JavaScript bundle beyond itself. The pelican and bicycle are built from signed-distance shapes, raymarched once per text cell, shaded, textured with glyph patterns, outlined with slope glyphs and coloured per material; the thin wire parts &mdash; spokes, chain, cables &mdash; are projected as line glyphs with a depth test. The world around them (road, grass, mountains, sun, clouds, birds) is analytic.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread checked the source before believing it: &ldquo;viewed source expecting a canvas fallback or a huge JS bundle, nope, it&rsquo;s one 48KB HTML file raymarching SDFs straight into a single &lt;pre&gt; tag. Depth-testing the projected spokes and chain in ASCII is wild,&rdquo; one reader wrote. The feature request on file: the rider should fall over &ldquo;if the cadence is too low for too long.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50790743">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Language Desk &middot; Cryptanalysis</div>
+    <h2 class="headline">The cryptogram in a Z&uuml;rich law firm&rsquo;s window is Ovid &mdash; in Latin, read from inside the building</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 576 pts</b> &middot; 95 cmts</span></div>
+    <figure>
+      <img src="images/zurich.jpg" alt="The card image for the cryptogram write-up" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;Cracking the cryptogram in a Z&uuml;rich law firm&rsquo;s window.&rdquo; <span class="cr">dogatekin.com</span></figcaption>
+    </figure>
+    <p class="first">Six panels of strange symbols hang in the window of the office of Swiss law firm Walder Wyss beside the H&ouml;schgasse tram stop in Z&uuml;rich &mdash; right-justified text, punctuation, 22 unique symbols, letters cut as 3D shapes visible from both sides. A blogger at dogatekin.com transcribed them and treated the text as a simple substitution cipher, attacking it with simulated annealing scored on quadgram statistics; English candidates wouldn&rsquo;t converge, but the runs kept throwing out Latin suffixes, so the language switch was made and every run converged to the same plaintext: Ovid&rsquo;s <em>Metamorphoses</em>, Book&nbsp;1, verses 126&ndash;150. The mysterious vertical bars on panels 2&ndash;6 mark verse endings; one extra bar in panel&nbsp;3 emphasizes the poem&rsquo;s transition from the Bronze Age to the Iron Age.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>Cracking the first panel gave the artist&rsquo;s name: Urs Beat Roth, a Swiss architect and artist who describes himself as a &ldquo;geometry engineer.&rdquo; The piece is titled <em>Jali</em>, after the Indian architectural element, and has hung at the tram stop for 11 years; a 2025 book, <em>Die Liebe zur Geometrie</em>, covers Roth&rsquo;s works. The symbol system has its own order &mdash; letters sorted by corner and by height pairs, with no symbols spanning heights 4&ndash;1 in either direction &mdash; and the author credits Claude Opus&nbsp;5.5 with teaching the computational decryption techniques, including downloading Wikipedia pages for quadgram statistics. The thread&rsquo;s rueful aside: another reader linked a chatbot one-shotting the same puzzle with a tidy presentation of the answer.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50785014">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Hardware &amp; Science Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Food</div>
+    <h2 class="headline">Why the good coconut water is pink: one drinker&rsquo;s 40-bottle spreadsheet</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 509 pts</b> &middot; 322 cmts</span></div>
+    <figure>
+      <img src="images/coconut.jpg" alt="The card image for the coconut-water review post" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;How I randomly started caring about coconut water.&rdquo; <span class="cr">natewooding.com</span></figcaption>
+    </figure>
+    <p class="first">Nate Wooding was 26 when a small bottle of pink liquid in a Trader Joe&rsquo;s fridge turned out to contain one ingredient &mdash; coconut water &mdash; and no dye. The pink, he explains, is oxidation: unpasteurized coconut water browns like a cut apple, and pasteurization is precisely what destroys it. Coconut water is botanically a fruit juice, and like orange juice its aroma compounds break down under heat; until 2011 virtually all supermarket coconut water in America was pasteurized, when Harmless Harvest debuted a &ldquo;raw&rdquo; version sanitized by high-pressure processing, confined to the refrigerated section because it was not shelf-stable. Fifteen years later only a handful of large companies sell the unpasteurized kind, at roughly twice the price of standard options.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The personal part is a spreadsheet: Wooding ranked every brand he drank, then built a public database of reviews from it &mdash; 40-plus coconut waters from 30 brands so far, with the pasteurized options almost universally scoring below the unpasteurized ones. His top three as of writing: Harmless Harvest, Nana&rsquo;s Farms, and Kirkland, the Costco brand. &ldquo;I only get a few dozen visitors per week, but hopefully web-crawling bots will pick up my reviews and subtly nudge the public toward trying unpasteurized coconut water,&rdquo; he writes. The thread concurred on the taste and added recipes &mdash; agar-agar coconut jelly, ratios included &mdash; and one reader queried the premise that apple juice never needs the fridge.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50716851">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Practice</div>
+    <h2 class="headline">Twenty-one hardware rules: connectors on one edge, watchdogs on, and never roll your own AC-to-DC</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 392 pts</b> &middot; 112 cmts</span></div>
+    <p class="first">A guide at predictabledesigns.com, published December 2, lists 21 hardware design rules across schematic, PCB layout, power supply, firmware and enclosure &mdash; and prices the stakes plainly: breaking one can mean a failed certification test, &ldquo;a pile of returns, or a battery fire in a customer&rsquo;s home.&rdquo; Among them: never put cable connectors on opposite edges of the board, because a few millivolts of ground-plane difference will drive the two cables like rabbit-ear antennas and can push a product over the radiated-emissions limit; never ship with the watchdog timer off, and never pet it from a timer interrupt that keeps firing while the main loop is stuck; never design a board without test points, or production testing means probing every board by hand.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>Some rules read small and are not: a 10&micro;F ceramic capacitor rated 6.3&nbsp;V can lose well over half its capacitance at 5&nbsp;V, leaving &ldquo;something closer to 3&micro;F.&rdquo; One rule is now against the law in parts of the world, and the last three can hurt somebody; the author ships a free checklist covering all 21. The thread pushed back where the rules were too rigid &mdash; designing your own AC-to-DC supply is hard but &ldquo;sometimes justified, also $10k in R&amp;D is usually nothing&rdquo; &mdash; and added the low-hanging fruit rule 2 missed: use LiFePO4 cells instead of NMC, whose near-flat charge curve sits just below 3.3&nbsp;V at 25&nbsp;&deg;C.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50753954">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Silicon</div>
+    <h2 class="headline">Intel documents a hyper-threading erratum across Alder Lake and Raptor Lake &mdash; marked No Fix</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 357 pts</b> &middot; 160 cmts</span></div>
+    <figure>
+      <img src="images/intel.jpg" alt="The card image for TechPowerUp's hyper-threading report" style="max-height:170px;object-fit:cover;object-position:center">
+      <figcaption>The card image for TechPowerUp&rsquo;s report on the hyper-threading erratum. <span class="cr">techpowerup.com</span></figcaption>
+    </figure>
+    <p class="first">Intel&rsquo;s documentation, reported by TechPowerUp on December 5, describes erratum RPL081: with hyper-threading enabled, one logical thread may experience delayed instruction execution when the other thread on the same core executes long-latency instructions under certain microarchitectural conditions, and system software &ldquo;may not behave as expected&rdquo; as a result. The affected list runs from 12th- and 13th-generation Core desktop and mobile chips through 14th-generation S Refresh and HX Refresh, non-Ultra Core &ldquo;Series&nbsp;1&rdquo; and &ldquo;Series&nbsp;2,&rdquo; Xeon E-2400 and Xeon 6300 &mdash; every Alder Lake and Raptor Lake product. Every line is marked &ldquo;No Fix&rdquo;: no silicon fix is planned, though a BIOS mitigation implying microcode may come. Systems with hyper-threading off are unaffected.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>RPL081 joins a crowded errata sheet &mdash; most notably RPL063, the &ldquo;Incorrect Internal Voltage Request&rdquo; erratum from October 2024 behind the 13th- and 14th-gen desktop instability. The context for the design decision: Arrow Lake&rsquo;s Lion Cove P-core physically removed the on-core SMT hardware to shrink the core, and Intel plans hyper-threading&rsquo;s return only in 2028, with the &ldquo;Coral Rapids&rdquo; Xeons &mdash; after the no-SMT Xeon&nbsp;7 &ldquo;Diamond Rapids&rdquo; expected in 2027. The thread&rsquo;s complaint is about the document, not the chip: Intel names no workloads and no frequency for the delay, and one reader, recalling the FDIV debacle Intel&rsquo;s own onboarding materials use as a candor case study, asked what the impact actually is.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50781892">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security &amp; Practical Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Cryptography &middot; Most-Discussed</div>
+    <h2 class="headline">The NSA weighs restrictions on AI-powered cryptography work &mdash; and the thread argues the case both ways</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 387 pts</b> <b>&#8224;</b> &middot; 392 cmts</span></div>
+    <p class="first">Reuters reported on December 6 that the National Security Agency is weighing restrictions on AI-powered cryptography work. Reuters&rsquo; page returned an automated challenge to this paper&rsquo;s fetch, so the account here is drawn from the thread &mdash; which, at 392 comments against 387 points, is the day&rsquo;s most-discussed story. The sharpest reading in it: that the move suggests NSA believes major classical cryptanalytic weaknesses exist in popular schemes &mdash; &ldquo;beyond or more broadly applicable than e.g. the n^1/3 algorithm discussed for ECC&rdquo; &mdash; and that restrictions on US-based researchers might buy a few extra months to transition to post-quantum cryptography, whatever researchers outside the USA do in the meantime.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>The counterarguments ran ahead of the reporting. One reader pointed at the 1990s encryption export controls; another noted that blocking third-party use of models would itself create an oracle &mdash; &ldquo;if you suddenly get a rejection for certain probabilistic algorithms&hellip; wouldn&rsquo;t that be an interesting piece of information in its own right?&rdquo; A third wrote that the NSA &ldquo;has no power to do this,&rdquo; and looked forward to the constitutional challenge. A fourth, reading the same tea leaves darkly, put it as: &ldquo;We know of major flaws in current state of the art cryptography, but we want to remain the only ones with knowledge of those flaws.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; Remote Access</div>
+    <h2 class="headline">TeamViewer patches a CVSS 10.0 remote-code-execution chain, withholds the details</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 211 pts</b> &middot; 50 cmts</span></div>
+    <figure>
+      <img src="images/teamviewer.png" alt="The card image served by TeamViewer's security-bulletin page" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image served by TeamViewer&rsquo;s security-bulletin page. <span class="cr">teamviewer.com</span></figcaption>
+    </figure>
+    <p class="first">Bulletin TV-2026-1017, dated December 7, describes a critical vulnerability chain in TeamViewer clients, reported through the company&rsquo;s bug bounty program, that could let an attacker execute code on affected devices over a network. The chain scores CVSS&nbsp;3.1 base 10.0 &mdash; network vector, low complexity, no privileges, no user interaction, with high impact on confidentiality, integrity and availability &mdash; and is assigned CVE-2026-125690. There is no indication of exploitation and, to the company&rsquo;s knowledge, it was not publicly known before the bulletin; technical details are withheld until users have had the opportunity to update.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>Two measures accompany the fix. Fixed versions are out for all supported platforms, including legacy clients back to v13.2, v14.7 and v15.64 on Windows&nbsp;7 and 8; and a server-side precaution now has affected devices accepting connections only from partners that had successfully connected before, with new connections possible only after updating. TeamViewer DEX, Frontline and Engage are unaffected. One reader in the thread kept the score in proportion: TeamViewer&rsquo;s stock was up 1.45&nbsp;percent on the Frankfurt exchange on the day the bulletin ran.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50793983">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Release</div>
+    <h2 class="headline">FreeCAD 26.3 is the first release on the three-a-year calendar &mdash; nothing skipped from 1.1</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 223 pts</b> &middot; 127 cmts</span></div>
+    <figure>
+      <img src="images/freecad.png" alt="The card image for the FreeCAD 26.3 release" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the FreeCAD 26.3 release on GitHub. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">FreeCAD 26.3, released December 7 on GitHub, is the first release on the project&rsquo;s new schedule of three releases a year with calendar-based version numbers &mdash; so 26.3 follows 1.1, &ldquo;nothing was skipped and nothing was renamed,&rdquo; and the next release will be 27.1. The headline changes: multiple documents can be edited at once, each with its own tasks and undo/redo stack, with fine-grained recomputes running in the background so large models stay responsive; a new Mass Properties command reports volume, mass, density, centre of gravity and inertia with material-aware results; and Part Design gains parametric defeaturing, cosmetic threads on holes, and start offsets for Pad, Pocket, Hole, Revolution and Groove.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The workbenches move with it: the Assembly bench adds snapshots, rigid-group joints, link arrays and video export for simulations; CAM gains 3+2 indexed machining on tilted work planes and a machine library with machine-based post-processing; FEM gets automatic hexahedral meshing through Gmsh and the refactored CalculiX solver by default; BIM adds a Report tool with an SQL-like query language; and TechDraw is much faster. The build targets OpenCASCADE&nbsp;8 while keeping version&nbsp;7 compatibility, and the release notes carry hundreds of bugfixes. The thread argued over whether smaller releases beat a big yearly one &mdash; one reader: &ldquo;solidworks &gt; fusion360 &gt; freecad &gt; sketchup&rdquo; &mdash; and noted the larger moment: an explosion of CAD tools built around prompting models directly.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50790663">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Hardware Desk &middot; Firmware</div>
+    <h2 class="headline">Open-source firmware for MediaTek MT7601U USB WiFi cards &mdash; 32,808 bytes, built with GCC 16</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 205 pts</b> &middot; 71 cmts</span></div>
+    <figure>
+      <img src="images/mt7601u.png" alt="The card image for the open-mt7601u-fw repository" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the open-mt7601u-fw repository on GitHub. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">A repository published by matu6968, open-mt7601u-fw, replaces the RAM firmware for MediaTek MT7601U USB 802.11n adapters with an open build targeting station operation under Linux&rsquo;s in-tree mt7601u driver. The split of labour is stated exactly: Linux handles association, key installation, channel selection and rate control; the MAC handles hardware cipher processing; the firmware handles device startup, USB and DMA, eFuse reads and radio calibration. The build bootstraps its own cross-compiler &mdash; GCC&nbsp;16.2.1 and binutils&nbsp;2.47 for nds32be-elf, built from local source trees, nothing downloaded &mdash; and the quiet image comes in at 32,808 bytes with LTO against 52,968 bytes for the previous layout. Both images include in-firmware WPA/RSN group rekey during wake-on-wireless, and builds are reproducible via SOURCE_DATE_EPOCH.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread took the wider point: that reverse-engineering assisted by models is changing what firmware can be &mdash; &ldquo;I don&rsquo;t think we should expect much closed firmware in the future, unless signed, with keys fused in the silicon&rdquo; &mdash; and one reader pointed to the same author&rsquo;s reverse-engineered DOOM port for a children&rsquo;s action camera. The immediate feature wish: wake-on-WLAN with the host asleep the whole time, the dongle listening for an HMAC-authenticated knock.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50788025">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;Math proofs haven&rsquo;t been a pure reasoning exercise in centuries. They&rsquo;re also a search problem now.&rdquo;
+      <span class="attr">A reader in the Tencent Hy thread, on why model-driven search reaches open problems<sup class="cite"><a href="#src2">[2]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">Open-weight models clear 65 of 140 curated open math problems with every chain-of-thought trace published; a Z&uuml;rich window gives up Ovid in Latin; Intel writes up a no-fix hyper-threading erratum; TeamViewer patches a CVSS 10.0 code-execution chain and withholds the how; and 40 coconut waters get ranked in a public spreadsheet.</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>FOR SALE:</b> coconut water, unpasteurized, pink from oxidation, roughly twice the price of the shelf-stable kind. Forty bottles ranked; web-crawling bots explicitly invited.</p>
+      <p><b>WITHHELD:</b> technical details of one CVSS 10.0 remote-code-execution chain in TeamViewer clients. Enquire again once your version is updated.</p>
+      <p><b>FOUND:</b> one hyper-threading erratum, RPL081, affecting every Alder Lake and Raptor Lake product. No fix planned; disabling hyper-threading to claim.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 7, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="104" y1="6" x2="104" y2="344"/>
+      <line class="grid" x1="208" y1="6" x2="208" y2="344"/>
+      <line class="grid" x1="312" y1="6" x2="312" y2="344"/>
+      <line class="grid" x1="416" y1="6" x2="416" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="104" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="208" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="312" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="416" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Tencent Hy: open models for mathematicians</text>
+      <rect x="0.5" y="22" width="492" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="499" y="34" class="barval" fill="#191510" font-weight="bold">946 &#9733; &middot; 327 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Pelican Ride, one &lt;pre&gt;</text>
+      <rect x="0.5" y="56" width="309" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="316" y="68" class="barval" fill="#191510">595 &middot; 135</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Z&uuml;rich cryptogram is Ovid</text>
+      <rect x="0.5" y="90" width="300" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="307" y="102" class="barval" fill="#191510">576 &middot; 95</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Coconut water, unpasteurized</text>
+      <rect x="0.5" y="124" width="265" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="272" y="136" class="barval" fill="#191510">509 &middot; 322</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">21 hardware design rules</text>
+      <rect x="0.5" y="158" width="204" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="211" y="170" class="barval" fill="#191510">392 &middot; 112</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">NSA weighs AI-crypto restrictions &#8224;</text>
+      <rect x="0.5" y="192" width="201" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="208" y="204" class="barval" fill="#191510">387 &middot; 392</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Intel hyper-threading flaw, No Fix</text>
+      <rect x="0.5" y="226" width="186" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="193" y="238" class="barval" fill="#191510">357 &middot; 160</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">FreeCAD 26.3, three a year</text>
+      <rect x="0.5" y="260" width="116" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="123" y="272" class="barval" fill="#191510">223 &middot; 127</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">TeamViewer RCE, CVSS 10.0</text>
+      <rect x="0.5" y="294" width="110" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="117" y="306" class="barval" fill="#191510">211 &middot; 50</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Open firmware for MT7601U WiFi</text>
+      <rect x="0.5" y="328" width="107" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="114" y="340" class="barval" fill="#191510">205 &middot; 71</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,000 points; bar length is points &times; 0.52; rows sorted by points, snapshot 14:00&nbsp;UTC, December 7, 2026. The longest value label ends well inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,401</td></tr>
+        <tr><td>Combined comments</td><td>1,791</td></tr>
+        <tr><td>Most-discussed thread</td><td>NSA on AI cryptography &mdash; 392 cmts</td></tr>
+        <tr><td>Top story</td><td>Tencent Hy math report &mdash; 946 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+351 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Two different 65s.</b> The thread&rsquo;s arithmetic: 52 problems solved by Hy4 standalone plus 13 more with HyProver makes 65 of 140 &mdash; while the report&rsquo;s other &ldquo;65,&rdquo; a &ldquo;major breakthrough on a 65-year-old problem in geometric tomography,&rdquo; is the age of one problem, not a count of solutions. Readers untangled this in the comments; the submission title at one point read &ldquo;Tencent solves 65 unsolved math problems,&rdquo; which is true only the first way.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;No Fix&rdquo; is not &ldquo;no mitigation.&rdquo;</b> Intel marks every affected processor line &ldquo;No Fix&rdquo; &mdash; meaning no silicon fix &mdash; while the same document allows that a BIOS mitigation may be possible. And the &ldquo;flaw&rdquo; is delayed instruction execution, which Intel says may make system software misbehave; it names no workloads, no frequency, and no security impact. A performance erratum and a security hole are different documents, and this is the first kind.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+      <p><b>10.0 is a rating, not a demonstration.</b> TeamViewer&rsquo;s bulletin scores its chain 10.0 on CVSS&nbsp;3.1 and then withholds the technical details until users update &mdash; so the severity is the vendor&rsquo;s own, and the mechanics behind it cannot yet be checked by anyone outside. The company says there is no indication of exploitation, which is a claim, not a measurement.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+      <p><b>FreeCAD&rsquo;s &ldquo;26.3&rdquo; is a calendar, not a jump.</b> The version number is year-and-release: 26.3 is the third release of 2026, and it follows 1.1 because, per the release notes, nothing was skipped and nothing renamed. Nothing in the release is 26 major versions ahead of FreeCAD&nbsp;1.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>All ten stories on today&rsquo;s page are fresh &mdash; no follow-ups, no digests &mdash; with Tencent&rsquo;s open-model math report leading at 946 points and the NSA thread, the day&rsquo;s most-discussed at 392 comments, set from the wire where Reuters&rsquo; page declined this paper&rsquo;s fetch; the Hy report&rsquo;s own page renders nothing to a plain fetch, so it is set from the thread&rsquo;s quotations of it.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]"><a href="https://hy.tencent.ai/research/hymath?langVersion=en">&ldquo;Making open-source models reliable research assistants for mathematicians&rdquo; &mdash; Tencent Hunyuan, hy.tencent.ai (a single-page application; this paper&rsquo;s fetch rendered no static text)</a></li>
+    <li data-n="[2]"><a href="https://news.ycombinator.com/item?id=50784883">Tencent Hy math thread &mdash; Hacker News, item 50784883</a></li>
+    <li data-n="[3]"><a href="https://chetaslua.github.io/pelican-ride/">Pelican Ride &mdash; chetaslua, chetaslua.github.io</a></li>
+    <li data-n="[4]"><a href="https://news.ycombinator.com/item?id=50790743">Pelican Ride thread &mdash; Hacker News, item 50790743</a></li>
+    <li data-n="[5]"><a href="https://www.dogatekin.com/blog/zurich-cryptogram/">&ldquo;Cracking the cryptogram in a Z&uuml;rich law firm&rsquo;s window&rdquo; &mdash; dogatekin.com</a></li>
+    <li data-n="[6]"><a href="https://news.ycombinator.com/item?id=50785014">Z&uuml;rich cryptogram thread &mdash; Hacker News, item 50785014</a></li>
+    <li data-n="[7]"><a href="https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html">&ldquo;How I randomly started caring about coconut water&rdquo; &mdash; Nate Wooding, natewooding.com</a></li>
+    <li data-n="[8]"><a href="https://news.ycombinator.com/item?id=50716851">Coconut water thread &mdash; Hacker News, item 50716851</a></li>
+    <li data-n="[9]"><a href="https://predictabledesigns.com/hardware-design-rules-never-break/">&ldquo;21 Hardware Design Rules You Should NEVER Break&rdquo; &mdash; predictabledesigns.com</a></li>
+    <li data-n="[10]"><a href="https://news.ycombinator.com/item?id=50753954">Hardware-rules thread &mdash; Hacker News, item 50753954</a></li>
+    <li data-n="[11]"><a href="https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations">&ldquo;Intel Confirms Hyper-Threading Flaw Across Multiple CPU Generations, No Fix Planned&rdquo; &mdash; TechPowerUp</a></li>
+    <li data-n="[12]"><a href="https://news.ycombinator.com/item?id=50781892">Intel hyper-threading thread &mdash; Hacker News, item 50781892</a></li>
+    <li data-n="[13]"><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/">&ldquo;NSA weighing restrictions on AI-powered cryptography work&rdquo; &mdash; Reuters (returned an automated challenge to this paper&rsquo;s fetch)</a></li>
+    <li data-n="[14]"><a href="https://news.ycombinator.com/item?id=50787397">NSA AI-cryptography thread &mdash; Hacker News, item 50787397</a></li>
+    <li data-n="[15]"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">Security bulletin TV-2026-1017 &mdash; TeamViewer</a></li>
+    <li data-n="[16]"><a href="https://news.ycombinator.com/item?id=50793983">TeamViewer RCE thread &mdash; Hacker News, item 50793983</a></li>
+    <li data-n="[17]"><a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3">Release 26.3 &mdash; FreeCAD, GitHub</a></li>
+    <li data-n="[18]"><a href="https://news.ycombinator.com/item?id=50790663">FreeCAD 26.3 thread &mdash; Hacker News, item 50790663</a></li>
+    <li data-n="[19]"><a href="https://github.com/matu6968/open-mt7601u-fw">open-mt7601u-fw &mdash; matu6968, GitHub</a></li>
+    <li data-n="[20]"><a href="https://news.ycombinator.com/item?id=50788025">Open MT7601U firmware thread &mdash; Hacker News, item 50788025</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Monday, December 7, 2026, 14:00&nbsp;UTC (08:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): no top-ten story had been covered in that window, so all ten ran fresh &mdash; no follow-ups qualified, and no digest or second wire was needed. The Reuters report sits behind an automated challenge that refused this paper&rsquo;s fetch, so it is set from its Hacker News thread; the Hunyuan report&rsquo;s page is a JavaScript application that returns no static text, so it is likewise set from the thread&rsquo;s quotations of it. Images are the linked pages&rsquo; own card images; there was none for the Hunyuan or Pelican Ride pages, so none is shown. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>

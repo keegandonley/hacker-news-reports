@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-07-morning",
+      "date": "2026-12-07",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50784883,
+          "title": "Making open-source models reliable research assistants for mathematicians",
+          "score": 946,
+          "comments": 327
+        },
+        {
+          "id": 50790743,
+          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+          "score": 595,
+          "comments": 135
+        },
+        {
+          "id": 50785014,
+          "title": "Cracking the cryptogram in a Zürich law firm's window",
+          "score": 576,
+          "comments": 95
+        },
+        {
+          "id": 50716851,
+          "title": "I randomly started caring about coconut water",
+          "score": 509,
+          "comments": 322
+        },
+        {
+          "id": 50753954,
+          "title": "Hardware design rules you should never break",
+          "score": 392,
+          "comments": 112
+        },
+        {
+          "id": 50787397,
+          "title": "NSA weighing restrictions on AI-powered cryptography work",
+          "score": 387,
+          "comments": 392
+        },
+        {
+          "id": 50781892,
+          "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
+          "score": 357,
+          "comments": 160
+        },
+        {
+          "id": 50790663,
+          "title": "FreeCAD 26.3 released, moving to three releases a year",
+          "score": 223,
+          "comments": 127
+        },
+        {
+          "id": 50793983,
+          "title": "RCE Exploit in TeamViewer",
+          "score": 211,
+          "comments": 50
+        },
+        {
+          "id": 50788025,
+          "title": "Open source firmware for MediaTek MT7601U USB WiFi cards",
+          "score": 205,
+          "comments": 71
+        }
+      ]
+    },
+    {
       "folder": "2026-12-04-afternoon",
       "date": "2026-12-04",
       "label": "Afternoon",
@@ -1982,74 +2050,6 @@
           "title": "Grazing sheep in fields with solar arrays",
           "score": 166,
           "comments": 135
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-16-morning",
-      "date": "2026-11-16",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50513215,
-          "title": "Qwen4-Max",
-          "score": 665,
-          "comments": 310
-        },
-        {
-          "id": 50513160,
-          "title": "Universal XSS in uBlock Origin from website-driven element picker",
-          "score": 471,
-          "comments": 137
-        },
-        {
-          "id": 50514470,
-          "title": "How to make almost anything",
-          "score": 467,
-          "comments": 86
-        },
-        {
-          "id": 50509837,
-          "title": "Protomaps: Self-hosting map tiles has gotten cheap and easy",
-          "score": 394,
-          "comments": 67
-        },
-        {
-          "id": 50509972,
-          "title": "Handwriting, as a Font",
-          "score": 354,
-          "comments": 62
-        },
-        {
-          "id": 50512235,
-          "title": "What's Next for Nvidia?",
-          "score": 337,
-          "comments": 414
-        },
-        {
-          "id": 50511395,
-          "title": "Old Bitly links are being hijacked",
-          "score": 328,
-          "comments": 164
-        },
-        {
-          "id": 50509023,
-          "title": "Crows make decisions faster than we can",
-          "score": 264,
-          "comments": 178
-        },
-        {
-          "id": 50509308,
-          "title": "A short explainer on how El Niño works [video]",
-          "score": 263,
-          "comments": 141
-        },
-        {
-          "id": 50510296,
-          "title": "WebGL Flight Simulator with seed generated terrain",
-          "score": 183,
-          "comments": 44
         }
       ]
     }
