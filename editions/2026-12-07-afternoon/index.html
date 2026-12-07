@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 7, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 3,772 Points &middot; 1,724 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 7, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Culture Desk &middot; The Lead</span><b>Final Fantasy VII&rsquo;s 1997 menus return as 45 React 19 components &mdash; 666 points, the day&rsquo;s top story</b>
+    A fan-built library with six classic window colour themes and bundled Web Audio menu sounds, MIT-licensed with a Square Enix trademark disclaimer &mdash; and a thread that files real bug reports. 134 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src3">[3]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Follow-Up</span><b>The TeamViewer CVSS 10.0 chain comes back &mdash; &#9650; +283 points since the morning edition, now 494</b>
+    The submission was retitled &ldquo;Critical Vulnerability Chain in TeamViewer Clients&rdquo; between editions; technical details stay withheld until users update, and a server-side measure now restricts affected devices to partners who had connected before. 133 comments.<sup class="cite"><a href="#src20">[20]</a><a href="#src21">[21]</a></sup></div>
+  <div class="cell"><span class="tag">Big-Tech Desk &middot; Most-Discussed</span><b>Tesla and SpaceX end talks over a merger; Tesla slumps 9 percent pre-market</b>
+    The Financial Times&rsquo; page would not open to this paper&rsquo;s fetch, so the account is set from the thread, where 436 comments &mdash; the day&rsquo;s biggest &mdash; argue the sticking point was the price.<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></div>
+  <div class="cell"><span class="tag">Hardware Desk &middot; Field Telemetry</span><b>LoRa carries sensor readings 3 km across the Alps to an off-grid hut &mdash; 457 points</b>
+    An EBYTE E32 868&#8201;MHz module and an ESP32-C3 bridge a digital-elevation-model-verified sightline; test pings every five minutes worked indoors, near windows, on both ends. 160 comments.<sup class="cite"><a href="#src4">[4]</a><a href="#src5">[5]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Culture Desk &middot; The Lead</div>
+    <h2 class="headline">Final Fantasy VII&rsquo;s 1997 menus, rebuilt as 45 React 19 components</h2>
+    <h3 class="deck">Bruce Blay&rsquo;s materia-ui ships six classic window colour themes, bundled Web Audio menu sound effects, and a Square Enix trademark disclaimer &mdash; and its thread files real bug reports</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 666 pts</b> &middot; 134 cmts</span></div>
+    <figure>
+      <img src="images/materia.png" alt="The card image for the materia-ui documentation site">
+      <figcaption>The card image for materia-ui&rsquo;s documentation and playground site. <span class="cr">materia-ui.com</span></figcaption>
+    </figure>
+    <p class="first">Bruce Blay has published @bruceblay/materia-ui, a Final Fantasy VII UI component library for React 19 &mdash; 45 shadcn-style components, six classic window colour themes, and bundled Web Audio menu sound effects, with accessible keyboard interactions and a companion framework-free CSS package. The MIT licence carries a disclaimer naming Final Fantasy VII as a Square Enix Holdings trademark; the repository was created December 6, and the live playground at materia-ui.com reproduces the 1997 PlayStation menus down to the pointer hands and the Prelude playing under them. At this paper&rsquo;s 22:00&nbsp;UTC snapshot the story stands at 666 points and 134 comments, the day&rsquo;s top story by 172 points.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a><a href="#src3">[3]</a></sup></p>
+    <p>The thread treated it as working software rather than a nostalgia piece. Bug reports came in with reproduction steps &mdash; clicking a date changes the calendar&rsquo;s width; the sliders will not drag on mobile; chart bars misalign in Firefox &mdash; alongside copy corrections (the Breadcrumb demo promises &ldquo;cyan chevron separators&rdquo; and the separators are not cyan) and feature requests, from the end-of-mission countdown timer to the slot machine. One reader noted the initial commit includes an agent skill, extract-taste, that turns a visual reference into a coded style canvas; Blay&rsquo;s own summary of the project, posted in the thread: &ldquo;just goofing around. hope somebody enjoys this.&rdquo; The autoplaying Prelude was flagged and fixed mid-discussion.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50795676">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Hardware Desk &middot; Field Telemetry</div>
+    <h2 class="headline">Three kilometres of Alps, bridged by one LoRa module and a Python script</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 457 pts</b> &middot; 160 cmts</span></div>
+    <figure>
+      <img src="images/lora-alps.webp" alt="The card image for the off-grid LoRa write-up" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;No Internet, No Problem: LoRa for an Off-Grid Alpine Hut.&rdquo; <span class="cr">jakobmaier.at</span></figcaption>
+    </figure>
+    <p class="first">THE AUSTRIAN ALPS &mdash; Jakob Maier&rsquo;s family hut runs on solar panels and has no internet; his parents&rsquo; house, the nearest link to one, is about 3&nbsp;km away in a straight line. A small Python script over a digital elevation model confirmed direct line of sight between the two, and an EBYTE E32 868&nbsp;MHz LoRa module &mdash; rated for about 3&nbsp;km by its manufacturer &mdash; now carries the link, paired with an ESP32-C3 Super Mini. The plan: sensors at the hut speak ESP-NOW to a hub node, which forwards over LoRa to the ESP32 at his parents&rsquo; house, which publishes over Wi-Fi to an MQTT broker for a dashboard.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The reliability test sent pings between the two nodes every five minutes &mdash; and both worked indoors, near windows along the sightline, with clear sky over the hut and dense cloud over the valley. The thread added the engineering scale: one Munich LoRaWAN operator regularly sees messages arrive via gateways in the middle of the Alps (&ldquo;never underestimate the effect of clear line of sight and Fresnel zone&rdquo;); spreading factor SF12 buys roughly 20&nbsp;dB more link budget than SF7 but stretches time-on-air from about 50&nbsp;ms to about 2.5&nbsp;s a packet; and one reader notes that at 3&nbsp;km of clear line of sight, a microwave link would simply put full internet at the hut. Maier&rsquo;s use case is telemetry, not bandwidth.<sup class="cite"><a href="#src4">[4]</a><a href="#src5">[5]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50793627">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Big-Tech Desk &middot; Money &middot; Most-Discussed</div>
+    <h2 class="headline">Tesla and SpaceX end talks over a merger; the thread prices why</h2>
+    <div class="byline"><span>Big-Tech Desk</span><span class="score"><b>&#9733; 278 pts</b> <b>&#8224;</b> &middot; 436 cmts</span></div>
+    <p class="first">The Financial Times reports that Tesla and SpaceX have ended talks over a merger. The FT&rsquo;s page sits behind a paywall and an automated challenge that declined this paper&rsquo;s fetch, so this account is set from the thread &mdash; where, per the FT as quoted by readers, Tesla shares slumped 9 percent in pre-market trading while SpaceX stock gained 1.4 percent. At 436 comments against 278 points, it is the day&rsquo;s most-discussed story.<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></p>
+    <p>The thread&rsquo;s reading of the collapse is mostly about valuation. Tesla shareholders, one reader wrote, had been treating the merger as a done deal for months and expecting roughly a 20 percent premium around $500 a share &mdash; a price SpaceX&rsquo;s side would not meet. Others add structural reasons: Tesla operates in China and SpaceX cannot; SpaceX shareholders did not want the dilution of another Musk pay package; and after the Nvidia board affair, neither board wanted to look like a rubber stamp. One reader closed the loop on the reflexive arithmetic: merger talk pushes Tesla up, the ratio becomes untenable, talks end, Tesla falls &mdash; until the numbers look attractive again.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50794287">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Science &amp; AI Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Software</div>
+    <h2 class="headline">&ldquo;So all software is free as in money now?&rdquo; &mdash; one contractor&rsquo;s answer, from the font mines to the moat</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 410 pts</b> &middot; 342 cmts</span></div>
+    <p class="first">Matt Duggan, writing at matduggan.com, tried the AI-written clones of Adobe&rsquo;s suite that circulate free &mdash; LightCraft, in place of the Lightroom subscription he has paid for years &mdash; expecting to hate them, and found much of it works: it starts quickly, sips RAM and CPU, and his edits landed more or less where he expected. DesignCraft, the InDesign alternative, is farther from replacing its target, he writes; the Artcraft launcher&rsquo;s updater throws errors he takes in stride. What unsettled him was the provenance, in Ars Technica&rsquo;s interview with the clone&rsquo;s author: &ldquo;I one-shotted Photoshop. The whole thing.&rdquo;<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <p>His thesis, built on two decades near Adobe&rsquo;s customers, from the Chicago design studios where font licences were kept like state secrets to a run-down San Jose office around 2011: &ldquo;the actual moat was the goodwill built up over decades&hellip; You can 3D print software but you cannot really clean-room generate trust. But right now you don&rsquo;t need to, because every incumbent keeps giving their trust away, one dark pattern at a time.&rdquo; The thread&rsquo;s 342 comments argue over what replaces the moat &mdash; difficulty, distribution, service and support, being the system of record with a good API &mdash; with one counterpoint standing: Photopea ran in a browser long before language models, and nobody&rsquo;s moat held then either.<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50792816">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Study</div>
+    <h2 class="headline">Six years, six modules, one Hacker News comment: a master&rsquo;s in mathematics with Distinction</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 403 pts</b> &middot; 57 cmts</span></div>
+    <p class="first">MILTON KEYNES &mdash; Susam Pal signed up for one Open University mathematics module in 2020, after an HN comment by EliRivers described the OU master&rsquo;s as brutal but worth it. He had a full-time job, an engineering bachelor&rsquo;s fifteen years behind him, and no plan beyond a hobby. Earlier this year he completed the MSc in Mathematics with Distinction: one module a year for six years &mdash; analytic number theory&nbsp;I (M823), calculus of variations (M820), analytic number theory&nbsp;II (M829), coding theory (M836), Galois theory (M838) &mdash; then a dissertation in algebraic graph theory (M840), submitted in May, graded with Distinction in July.<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+    <p>The arithmetic of the degree: about 1,800 pages of OU course notes plus five textbooks totalling another 1,400; each module eight months, more than 60 pages of mathematical content a month; about 350 assignment problems solved across six years, before three-hour final examinations. Pal rates the OU course notes above the textbooks &mdash; several, he writes, would make fine textbooks themselves. The thread&rsquo;s replies ran from a former OU tutor on hearing where his students end up to the plain question on many minds: &ldquo;Where are you going for your doctorate?&rdquo;<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50798828">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Field Report</div>
+    <h2 class="headline">They are vibecoding in the field &mdash; reef scientists with no code background, building their own software</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 318 pts</b> &middot; 194 cmts</span></div>
+    <p class="first">Nathan Fig, writing at fig.blue from Reef Futures &mdash; the week where reef conservationists &ldquo;hang up their wetsuits&rdquo; to compare notes &mdash; reports a trend among field workers: people who barely have electricity where they live and work, most of whom have never written a line of code, are using AI agents to build their own tools. He has seen tagging and annotation systems for tracking coral health over time, fundraising and merchandising sites, and integrations that used to require git and package management: a disease-classification model published at some university can now be run by an ecologist on a beach with cell service, asking Claude to apply it to that day&rsquo;s GoPro dive footage.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a></sup></p>
+    <p>His two takeaways: go to your users before an agent gives them something &ldquo;good enough,&rdquo; and being the system of record with a good API matters more than ever, because agents steer toward cheap, accessible APIs. The thread corroborates from its own corners: a Retool employee reports the Army Corps of Engineers vibe-coded a tool for the sea-turtle sighting reports federal dredging rules require &mdash; paperwork, until now &mdash; and one reader&rsquo;s home-security technician showed him a mobile game built with Claude Code. A teacher turned builder put the opportunity plainly: &ldquo;there are unsolved problems everywhere.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50797510">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security &amp; Practical Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Cryptography</div>
+    <h2 class="headline">P-256, workhorse elliptic curve, gets an obituary at 29 &mdash; dated to the NSA advisory</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 259 pts</b> &middot; 98 cmts</span></div>
+    <figure>
+      <img src="images/p256.png" alt="The card image for the P-256 obituary" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for &ldquo;P-256, Workhorse Elliptic Curve, Dies at 29.&rdquo; <span class="cr">int08h.com</span></figcaption>
+    </figure>
+    <p class="first">An obituary published December 7 at int08h.com reports that P-256 &mdash; the elliptic curve that authenticated a large share of the world&rsquo;s TLS handshakes, passkeys and software updates &mdash; &ldquo;died on December 2 after a short illness. It was 29.&rdquo; The family &ldquo;has not disclosed the cause&rdquo;; those close to the curve &ldquo;describe a sudden loss of security margin&rdquo;; no official paper has been published. December 2 is the date of the NSA&rsquo;s advisory urging an immediate move to post-quantum cryptography, and the piece is satire &mdash; densely sourced satire: born August 16, 1997 to the seed c49d3608&hellip;, with Jerry Solinas of the NSA &ldquo;credited with the delivery&rdquo;; the 2013 Dual_EC_DRBG backdoor accusations; SafeCurves&rsquo; four counts against it; the PlayStation&nbsp;3 nonce-reuse affair; and a closing note that AI researched the history and proposed some of the jokes.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The date arithmetic holds &mdash; August 16, 1997 to December 2, 2026 is twenty-nine &mdash; and the thread fact-checked the premise rather than the jokes: a moderator linked four related December threads, among them &ldquo;Yes, P-256 is probably cooked&rdquo; (234 comments) and word that Google rushed to swap Chrome&rsquo;s P-256 key 11 days before the NSA&rsquo;s AI-cryptography warning. The sharpest reply is a question, from a cryptographer: of SafeCurves&rsquo; four &ldquo;failures&rdquo; against P-256, &ldquo;who can say which of those failures remains valid, and what is their actual impact to curve security?&rdquo; &mdash; people repeat this stuff, he adds, &ldquo;without even casually attempting to understand it.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; Follow-Up &middot; Remote Access</div>
+    <h2 class="headline">The TeamViewer chain returns: +283 points since morning, retitled, and still holding its details</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 494 pts</b> &middot; &#9650; +283 &middot; 133 cmts</span></div>
+    <figure>
+      <img src="images/teamviewer.png" alt="The card image served by TeamViewer's security-bulletin page" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image served by TeamViewer&rsquo;s security-bulletin page. <span class="cr">teamviewer.com</span></figcaption>
+    </figure>
+    <p class="first">Bulletin TV-2026-1017 &mdash; the critical vulnerability chain in TeamViewer clients, scored CVSS&nbsp;3.1 base 10.0, which this paper reported at 211 points this morning &mdash; returned to the front page and finished the afternoon at 494 points, up +283 (+134 percent) since the last edition, with comments up from 50 to 133. The submission&rsquo;s title changed in between: &ldquo;RCE Exploit in TeamViewer&rdquo; is now &ldquo;Critical Vulnerability Chain in TeamViewer Clients,&rdquo; the more precise claim &mdash; the bulletin describes a chain of vulnerabilities, reported through the bug bounty, that could let an attacker execute code over the network, with technical details withheld until users have had the opportunity to update.<sup class="cite"><a href="#src20">[20]</a><a href="#src21">[21]</a></sup></p>
+    <p>What the day added was the server-side measure in full &mdash; devices running affected versions now accept connections only from partners that had successfully connected before, new connections only once updated, &ldquo;this measure does not replace the security update&rdquo; &mdash; and the thread&rsquo;s harder questions. One reader argued the withheld-details era is shrinking, since it is now trivial to point an agent at the old and new builds and diff out how the remote code execution works. Another, in security, wished commercial remote-access software shipped a client-only mode &mdash; ssh without sshd, support without exposure. And one reader reported his mother was scammed out of $20,000 last year by someone who talked her into installing this class of software &mdash; a number no bulletin covers.<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50793983">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; In the Browser</div>
+    <h2 class="headline">Android 17 in a browser tab: the Linux kernel compiled to WebAssembly, restored from a snapshot</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 285 pts</b> &middot; 58 cmts</span></div>
+    <p class="first">wasmdroid, by Aditya1404Sal on GitHub, runs Android 17 &mdash; LineageOS&nbsp;24 &mdash; in a browser tab, on the unkernel project of Pooya Parsa (@pi0): the Linux kernel compiled to WebAssembly. The kernel itself is compiled code, not emulated &mdash; syscalls, scheduler, memory management, ext4, TCP/IP run at wasm speed &mdash; while user programs are unmodified arm64 binaries, translated to WebAssembly by a JIT, on 4 or 8 CPUs sharing one memory. Graphics is OpenGL&nbsp;ES through Mesa&rsquo;s virgl driver, with virglrenderer itself compiled to WebAssembly, replaying the drawing on WebGL2.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The practical numbers, from the project&rsquo;s documentation: the page restores a snapshot of a phone that has already booted &mdash; a cold boot takes about a minute &mdash; and before you press Start it downloads about 620&nbsp;MB, the snapshot plus the first-read part of the 900&nbsp;MB system image, the rest streaming in after; everything is kept in the browser (OPFS) and checked by SHA-256. The phone has internet: TCP to web ports only, no UDP, up to 1&nbsp;MB/s per visitor, through a Wisp proxy speaking TCP over a WebSocket. It needs Chrome or Edge on a computer, or Chrome on an Android phone, for JSPI; a tab uses about 3&nbsp;GB of memory; no iPhone or iPad yet; arm64 apps only. A reader measured the full download at 1.2&nbsp;GB, and the host &mdash; on a free Cloudflare plan &mdash; upgraded it mid-thread after the Hacker News load arrived.<sup class="cite"><a href="#src14">[14]</a><a href="#src15">[15]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50792971">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Tools Desk &middot; Release</div>
+    <h2 class="headline">Little Snitch 7 arrives with a Research Assistant in the connection alert &mdash; and a paid upgrade for last night&rsquo;s customers</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 202 pts</b> &middot; 112 cmts</span></div>
+    <figure>
+      <img src="images/littlesnitch.jpg" alt="The card image for the Little Snitch product page" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Little Snitch product page. <span class="cr">obdev.at</span></figcaption>
+    </figure>
+    <p class="first">Objective Development has released Little Snitch 7, the network monitor and application firewall for macOS now in its third decade. The headline feature is the Research Assistant, built into the connection alert: it explains what the process and the server it wants are for and what denying might break, answering instantly in the alert itself, and by design only connection details are sent &mdash; never personal data &mdash; processed anonymously at Objective Development. A redesigned menu-bar Control Centre shows the Mac&rsquo;s recent network activity with quick allow/deny controls; blocklists, live logging, a rules inspector and a twelve-month interactive traffic chart round out the release.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The terms, as the thread quotes them from the release notes: licenses purchased before April 1, 2026 upgrade to 7 as a paid option at a reduced price, with a full-featured 30-day trial and a path back to the registered version with settings and rules preserved. The running comparison in the thread is LuLu, the free macOS firewall from Objective See &mdash; and the sharpest caveat about the whole category is also the driest: even in the promotional screenshot, the process with the top traffic is nsurlsessiond, a generic daemon that connects on behalf of any other app. One long-time customer, granting the software its due, asked simply for &ldquo;a clear list of what we&rsquo;re paying for&rdquo; that separates version 7&rsquo;s new from version 6&rsquo;s carried-over.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50797207">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;If you are motivated and persistent&hellip; you don&rsquo;t just get good at maths &mdash; you learn how to take a textbook and tear it into tiny little pieces like some kind of math monster.&rdquo;
+      <span class="attr">EliRivers, in the 2020 Hacker News comment that sent today&rsquo;s six-year mathematics graduate to the Open University<sup class="cite"><a href="#src10">[10]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">Final Fantasy VII&rsquo;s 1997 windows return as 45 React components at 666 points; Tesla and SpaceX end their merger talks and Tesla slumps 9 percent pre-market; one LoRa module bridges 3&nbsp;km of Alps to an off-grid hut; a six-year Open University master&rsquo;s traces back to one HN comment; and P-256, aged 29, gets an obituary in constant time.</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>FOR ADOPTION:</b> 45 Final Fantasy VII window components, React 19, six colour themes, menu sounds bundled. Owner &ldquo;just goofing around&rdquo;; bug reports welcome at the thread.</p>
+      <p><b>FOR LEASE:</b> one alpine hut, solar-powered, no internet, 3&nbsp;km line-of-sight from the nearest Wi-Fi. Tenant to supply own LoRa, OLED, and MQTT broker.</p>
+      <p><b>IN MEMORIAM:</b> one elliptic curve, 29. In lieu of flowers, rotate your keys; the service is in constant time, March 15, 2027.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 22:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 7, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="74" y1="6" x2="74" y2="344"/>
+      <line class="grid" x1="149" y1="6" x2="149" y2="344"/>
+      <line class="grid" x1="223" y1="6" x2="223" y2="344"/>
+      <line class="grid" x1="297" y1="6" x2="297" y2="344"/>
+      <line class="grid" x1="371" y1="6" x2="371" y2="344"/>
+      <line class="grid" x1="446" y1="6" x2="446" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="74" y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="149" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="223" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="297" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="371" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="446" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Materia-UI: FFVII menus for React</text>
+      <rect x="0.5" y="22" width="495" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="502" y="34" class="barval" fill="#191510" font-weight="bold">666 &#9733; &middot; 134 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">TeamViewer RCE chain, follow-up</text>
+      <rect x="0.5" y="56" width="367" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="374" y="68" class="barval" fill="#191510">494 &middot; 133</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">LoRa telemetry across 3 km of Alps</text>
+      <rect x="0.5" y="90" width="339" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="346" y="102" class="barval" fill="#191510">457 &middot; 160</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">All software free as in money?</text>
+      <rect x="0.5" y="124" width="305" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="312" y="136" class="barval" fill="#191510">410 &middot; 342</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Six years of mathematics</text>
+      <rect x="0.5" y="158" width="299" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="306" y="170" class="barval" fill="#191510">403 &middot; 57</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Vibecoding in the field</text>
+      <rect x="0.5" y="192" width="236" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="243" y="204" class="barval" fill="#191510">318 &middot; 194</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Android 17 in a browser tab</text>
+      <rect x="0.5" y="226" width="212" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="219" y="238" class="barval" fill="#191510">285 &middot; 58</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Tesla&ndash;SpaceX merger talks end &#8224;</text>
+      <rect x="0.5" y="260" width="207" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="214" y="272" class="barval" fill="#191510">278 &middot; 436</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">P-256 obituary, aged 29</text>
+      <rect x="0.5" y="294" width="192" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="199" y="306" class="barval" fill="#191510">259 &middot; 98</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Little Snitch 7</text>
+      <rect x="0.5" y="328" width="150" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="157" y="340" class="barval" fill="#191510">202 &middot; 112</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 700 points; bar length is points &times; 520/700; rows sorted by points, snapshot 22:00&nbsp;UTC, December 7, 2026. The longest value label ends well inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>3,772</td></tr>
+        <tr><td>Combined comments</td><td>1,724</td></tr>
+        <tr><td>Most-discussed thread</td><td>Tesla&ndash;SpaceX merger &mdash; 436 cmts</td></tr>
+        <tr><td>Top story</td><td>Materia-UI &mdash; 666 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+172 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Available&rdquo; and &ldquo;new&rdquo; are different lists.</b> Little Snitch 7 is a paid upgrade for licenses bought before April 1, 2026 &mdash; reduced price, 30-day trial, a path back to the registered version &mdash; and the product page&rsquo;s feature tour is largely features version 6 already had, as customers in the thread observed while asking for &ldquo;a clear list of what we&rsquo;re paying for.&rdquo; The release notes state the terms; the marketing page does not separate new from carried over.<sup class="cite"><a href="#src18">[18]</a><a href="#src19">[19]</a></sup></p>
+      <p><b>&ldquo;Running in a browser tab&rdquo; is &ldquo;restoring in a browser tab.&rdquo;</b> wasmdroid loads a snapshot of a phone that already booted &mdash; a cold boot takes about a minute &mdash; and downloads about 620&nbsp;MB of a 900&nbsp;MB image before Start, the rest streaming after (one reader measured 1.2&nbsp;GB in all). It also needs Chrome or Edge with JSPI, about 3&nbsp;GB of memory, arm64 apps only, and an internet limited to TCP on web ports at 1&nbsp;MB/s. All of this is in the project&rsquo;s documentation; little of it is in the submission title.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+      <p><b>A chain is not an exploit, and 10.0 is a rating.</b> TeamViewer&rsquo;s bulletin scores the chain 10.0 on CVSS&nbsp;3.1 and withholds the technical details until users update &mdash; so the severity is the vendor&rsquo;s own and the mechanics cannot yet be checked from outside. The Hacker News submission itself was retitled between editions, from &ldquo;RCE Exploit in TeamViewer&rdquo; to &ldquo;Critical Vulnerability Chain in TeamViewer Clients&rdquo;; the newer title matches the bulletin.<sup class="cite"><a href="#src20">[20]</a><a href="#src21">[21]</a></sup></p>
+      <p><b>The demo copy promises cyan.</b> Materia-UI&rsquo;s Breadcrumb component is described in its own documentation as an &ldquo;inline navigation trail with cyan chevron separators,&rdquo; and a reader reports the separators are not cyan. The autoplaying Prelude, likewise flagged in the thread, was fixed mid-discussion &mdash; the repository was created December 6, and its copy is already being read closely.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Nine fresh stories and one follow-up this afternoon: Final Fantasy VII&rsquo;s menus lead at 666 points; the TeamViewer chain returns up +283 since the morning edition; and Tesla and SpaceX end their merger talks. The Financial Times declined this paper&rsquo;s fetch, so that story is set from its thread &mdash; as are the wasmdroid and materia-ui playgrounds, whose pages render nothing to a plain fetch.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://www.materia-ui.com/">materia-ui &mdash; documentation and interactive playground, materia-ui.com (a JavaScript application; this paper&rsquo;s fetch rendered no static text)</a></li>
+    <li id="src2" data-n="[2]"><a href="https://github.com/bruceblay/materia-ui">bruceblay/materia-ui &mdash; README, GitHub; npm package @bruceblay/materia-ui</a></li>
+    <li id="src3" data-n="[3]"><a href="https://news.ycombinator.com/item?id=50795676">Materia-UI thread &mdash; Hacker News, item 50795676</a></li>
+    <li id="src4" data-n="[4]"><a href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/">&ldquo;No Internet, No Problem: LoRa for an Off-Grid Alpine Hut&rdquo; &mdash; Jakob Maier, jakobmaier.at</a></li>
+    <li id="src5" data-n="[5]"><a href="https://news.ycombinator.com/item?id=50793627">Alpine LoRa thread &mdash; Hacker News, item 50793627</a></li>
+    <li id="src6" data-n="[6]"><a href="https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2">&ldquo;Tesla and SpaceX end talks over merger&rdquo; &mdash; Financial Times (paywalled; returned an automated challenge to this paper&rsquo;s fetch)</a></li>
+    <li id="src7" data-n="[7]"><a href="https://news.ycombinator.com/item?id=50794287">Tesla&ndash;SpaceX thread &mdash; Hacker News, item 50794287</a></li>
+    <li id="src8" data-n="[8]"><a href="https://matduggan.com/so-all-software-is-free-as-in-money-now/">&ldquo;So all software is free as in money now?&rdquo; &mdash; Matt Duggan, matduggan.com</a></li>
+    <li id="src9" data-n="[9]"><a href="https://news.ycombinator.com/item?id=50792816">&ldquo;Free as in money&rdquo; thread &mdash; Hacker News, item 50792816</a></li>
+    <li id="src10" data-n="[10]"><a href="https://susam.net/msc-maths.html">&ldquo;Six Years of Mathematics&rdquo; &mdash; Susam Pal, susam.net (quoting EliRivers&rsquo; 2020 comment, news.ycombinator.com/item?id=22407624)</a></li>
+    <li id="src11" data-n="[11]"><a href="https://news.ycombinator.com/item?id=50798828">&ldquo;Thank You HN: Six Years of Mathematics&rdquo; thread &mdash; Hacker News, item 50798828</a></li>
+    <li id="src12" data-n="[12]"><a href="https://fig.blue/posts/they-are-vibecoding-in-the-field/">&ldquo;They are vibecoding in the field&rdquo; &mdash; fig.blue</a></li>
+    <li id="src13" data-n="[13]"><a href="https://news.ycombinator.com/item?id=50797510">Vibecoding-in-the-field thread &mdash; Hacker News, item 50797510</a></li>
+    <li id="src14" data-n="[14]"><a href="https://github.com/Aditya1404Sal/wasmdroid">Aditya1404Sal/wasmdroid &mdash; README, GitHub; playground at wasmdroid.dev (a JavaScript application; this paper&rsquo;s fetch rendered no static text)</a></li>
+    <li id="src15" data-n="[15]"><a href="https://news.ycombinator.com/item?id=50792971">wasmdroid thread &mdash; Hacker News, item 50792971</a></li>
+    <li id="src16" data-n="[16]"><a href="https://www.int08h.com/post/p-256-obituary/">&ldquo;P-256, Workhorse Elliptic Curve, Dies at 29&rdquo; &mdash; int08h.com</a></li>
+    <li id="src17" data-n="[17]"><a href="https://news.ycombinator.com/item?id=50794739">P-256 obituary thread &mdash; Hacker News, item 50794739</a></li>
+    <li id="src18" data-n="[18]"><a href="https://www.obdev.at/products/littlesnitch/index.html">Little Snitch &mdash; Objective Development, obdev.at</a></li>
+    <li id="src19" data-n="[19]"><a href="https://news.ycombinator.com/item?id=50797207">Little Snitch 7 thread &mdash; Hacker News, item 50797207</a></li>
+    <li id="src20" data-n="[20]"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">Security bulletin TV-2026-1017 &mdash; TeamViewer</a></li>
+    <li id="src21" data-n="[21]"><a href="https://news.ycombinator.com/item?id=50793983">TeamViewer vulnerability-chain thread &mdash; Hacker News, item 50793983</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Monday, December 7, 2026, 22:00&nbsp;UTC (16:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): one covered story returned &mdash; the TeamViewer bulletin, at 211 points this morning, finishing the afternoon at 494, up +283 (+134 per cent, clearing the +40-per-cent and +150-point bar) &mdash; so it ran as a follow-up; the other nine stories are fresh, and no digest or second wire was needed. The Financial Times, wasmdroid.dev and materia-ui.com pages render nothing to a plain fetch (an automated challenge and two JavaScript applications), so those stories are set from their threads, repositories and documentation. The lead names no place in any of its sources, so no dateline was invented for it. Images are the linked pages&rsquo; own card images; there was none for four stories, so none is shown. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
