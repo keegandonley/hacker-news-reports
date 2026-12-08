@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon | 2026-12-08 ≈22:00 | Ten years after asking HN for help, a reader reports a staff-engineer life and two diagnoses — 1,352 points, up +617 since morning — as HashiCorp confirms a CI breach with no evidence published releases were compromised, the Alpöge claimed ABC/Vojta proofs return +255 with the day's biggest thread at 669 comments, Google ships Nano Banana 3, and Frank Miller dies at 69 | 5,505 | 2,775 | [editions/2026-12-08-afternoon/](editions/2026-12-08-afternoon/) |
 | Morning | 2026-12-08 ≈14:00 | Thank You HN: Six Years of Mathematics | 1,143 | 136 | [editions/2026-12-08-morning/](editions/2026-12-08-morning/) |
 | 2026-12-07 · Afternoon | 2026-12-07 ≈22:00 | Final Fantasy VII's 1997 menus return as 45 React 19 components — 666 points, the day's top story — as the TeamViewer CVSS 10.0 chain follows up +283 stronger, Tesla and SpaceX end merger talks, and one LoRa module bridges 3 km of Alps to an off-grid hut | 3,772 | 1,724 | [editions/2026-12-07-afternoon/](editions/2026-12-07-afternoon/) |
 | 2026-12-07 · Morning | 2026-12-07 ≈14:00 | Tencent Hy's open-weight models clear 65 of 140 curated open math problems — 52 by Hy4 alone, 13 more with the open-sourced HyProver — as the day's top story at 946 points | 4,401 | 1,791 | [editions/2026-12-07-morning/](editions/2026-12-07-morning/) |

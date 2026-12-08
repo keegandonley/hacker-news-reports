@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 8, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figure img.portrait{max-height:150px;object-fit:cover;object-position:center top}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 5,505 Points &middot; 2,775 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 8, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Culture Desk &middot; The Lead &middot; Follow-Up</span><b>Ten years after asking HN for help, a reader reports a staff-engineer life and two diagnoses &mdash; 1,352 points, up +617 since this morning</b>
+    The 2016 thread&rsquo;s advice was &ldquo;take any job, and see a doctor&rdquo;; the poster says he followed both halves, the second one only last year. 225 comments at the snapshot.<sup class="cite"><a href="#src1">[1]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk</span><b>HashiCorp confirms malicious activity in its CI systems from December 5; no evidence published releases were compromised</b>
+    The Signore1 signing-key investigation closed with no evidence of compromise; release-signing logs from December 4&ndash;8 showed no unauthorized signing. 725 points, 317 comments.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">Science Desk &middot; Follow-Up &middot; Most-Discussed</span><b>The claimed ABC and Vojta proofs return +255 points, at 704 &mdash; with the day&rsquo;s biggest thread at 669 comments</b>
+    Covered this morning at 449 points; no paper is published yet, and the thread now argues about who else could have done the same work.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk</span><b>Google ships Nano Banana 3: tap to isolate objects, editable layers, transparent backgrounds, upscaling to 8K</b>
+    Available today in the Gemini app, AI Studio, Flow, the Gemini API, Adobe and Figma. 680 points, 347 comments.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Culture Desk &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">Ten years after asking HN for help, he reports back: staff engineer, +250 applications, and &mdash; at last &mdash; a doctor</h2>
+    <h3 class="deck">The 2016 thread answered a graduating software engineer adrift at his parents&rsquo; house with one line &mdash; &ldquo;take any job, and see a doctor&rdquo; &mdash; and this morning&rsquo;s 735-point follow-up, now 1,352, adds the part he waited nine years to act on: diagnoses of ADHD and mild depression, both treated</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,352 pts</b> &middot; &#9650; +617 since the last edition &middot; 225 cmts</span></div>
+    <p class="first">HACKER NEWS &mdash; On December 8, 2016, throwAwayXYZ69 was three months out of a software engineering degree, back living with his parents, and turning down maintenance-job offers in Java and PHP at around 30,000&nbsp;euros a year while the rejections piled up. &ldquo;I posted on here because I didn&rsquo;t know what else to do,&rdquo; he writes this morning, ten years to the day later, linking both the 2016 thread and a 2018 update. The thread&rsquo;s answers, he says, &ldquo;said roughly the same thing: take any job, and see a doctor.&rdquo; He took the first half seriously: more than 250 applications later, the 2018 update reported a job, his own tiny place, lost weight and exercise. That helped, he writes, &ldquo;but it didn&rsquo;t cure the depression.&rdquo; Last year he took the second half, was diagnosed with ADHD and mild depression, and is being treated for both. &ldquo;I read so much about ADHD overdiagnosis that I convinced myself getting assessed would just be looking for an excuse.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>He is now a staff engineer who spends much of his time hiring and mentoring juniors, and he takes the state of the junior market head-on: the reluctance to hire new graduates predates AI (&ldquo;someone in my 2018 thread pointed out that a lot of companies didn&rsquo;t have the bandwidth to train new grads&rdquo;), and AI &ldquo;has given companies another reason to avoid hiring juniors, but the reluctance itself isn&rsquo;t new.&rdquo; His counter: &ldquo;The juniors I work with get things done with AI tools faster than I ever could at that stage. They can also go the wrong way faster, and catching that is increasingly what mentoring looks like: helping people use the tools without outsourcing the learning that makes them good engineers.&rdquo; He closes the post the way he closed 2018 &mdash; &ldquo;be kind when you can&rdquo; &mdash; and knows what he is leaving out: &ldquo;I know this is survivorship bias talking, and not everyone&rsquo;s story turns out like mine.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s replies took both halves of the 2016 advice as their text. One reader called the ADHD-overdiagnosis opinion &ldquo;very popular on HN which is honestly harmful to lots of people&rdquo;; another urged sleep studies, noting disordered breathing during sleep can produce ADHD-like symptoms and depression; a third answered the junior-market argument from the pipeline end: &ldquo;if we stop hiring juniors and only wait for seniors, how are juniors supposed to grow into those new seniors?&rdquo; This paper carried the post this morning at 735 points and 114 comments; at this afternoon&rsquo;s snapshot it leads the front page at 1,352, up +617 (+84&nbsp;per&nbsp;cent), with 225 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50805617">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Supply Chain</div>
+    <h2 class="headline">HashiCorp: CI systems breached December 5, no evidence published releases were compromised</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 725 pts</b> &middot; 317 cmts</span></div>
+    <p class="first">HashiCorp&rsquo;s bulletin HCSEC-2026-64, published December&nbsp;7 and updated December&nbsp;8, says the company identified malicious activity involving its continuous-integration systems on December&nbsp;5, contained it, and began investigating whether credentials for its build, signing and distribution processes were accessed. The findings to date are specific: the investigation into the exposure of the Signore1 signing key is complete and &ldquo;did not identify evidence that the key was compromised or exfiltrated&rdquo;; a review of recorded release-signing activity from December&nbsp;4 through December&nbsp;8 &ldquo;identified no unauthorized successful release-signing activity&rdquo;; and integrity verification of the Vault Enterprise and Vault Community Edition release binaries found no issues. The bulletin&rsquo;s own caveat carries the rest: &ldquo;These findings reflect the specific systems, credentials, and software artifacts examined&rdquo; &mdash; and completion of those forensic assessments &ldquo;does not constitute completion of the overall incident investigation.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>Recommended precautions stand from the December&nbsp;7 bulletin: review logs against the published indicators of compromise, pin Terraform dependencies with lock files, obtain providers only from official channels including the Terraform Registry, and &ldquo;temporarily avoid automated upgrades&rdquo; while validation continues; HashiCorp-maintained Terraform providers and Vault credential engines are the assessment priorities. The thread put the incident in its row: one reader catalogued six prior HN threads on the same investigation as it unrolled across the week, and the top reply asked the question the whole board is asking &mdash; with a major organization&rsquo;s breach every few days, &ldquo;is this gonna continue for the foreseeable future?&rdquo; Another argued the pattern is the architecture: CI pipelines sit &ldquo;centralized next to all your secrets&rdquo; when, he argues, tests with a policy and verifier would do. 725 points, 317 comments.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50807594">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Image Models</div>
+    <h2 class="headline">Nano Banana 3 isolates any object in a picture with a tap, then edits it in layers</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 680 pts</b> &middot; 347 cmts</span></div>
+    <figure>
+      <img src="images/nano-banana-3.png" alt="Illustration: peeled bananas forming the shapes of monkeys against a teal background, the header card for Google's Nano Banana 3 announcement" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The header card for Google&rsquo;s Nano Banana&nbsp;3 announcement. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google introduced Nano Banana&nbsp;3 on December&nbsp;8 &mdash; &ldquo;our best and most precise image model yet,&rdquo; by Group Product Manager Bea Alessio and Associate Product Manager Nicole Segaran of Google DeepMind &mdash; built around spatial understanding: name, tap or doodle at an object and the model isolates its pixel boundaries, so one object can be edited &ldquo;while keeping the rest of the scene completely untouched.&rdquo; A flat image can be prompted apart into layers &mdash; background, objects, text &mdash; with the model filling in what each piece hid; objects recolor by hex code, text restyles by naming a font, subjects lift onto transparent backgrounds, and SVG outputs in the API and Flow carry live editable text and scene-aware effects, with shadows and reflections reacting to the background. Outputs are native 1K and 2K with options to upscale to 4K and 8K, and the model is rolling out across the Gemini app, AI Studio, Flow, the Gemini API, Adobe and Figma.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread tested the claims within hours. One reader built a head-to-head voting app &mdash; prompts in the spirit of Simon Willison&rsquo;s pelicans, e.g. &ldquo;an alpaca sewing a quilt&rdquo; &mdash; and reported 354 votes for Nano Banana&nbsp;3 against 238 for 2.1, &ldquo;that&rsquo;s a 60% win rate (95% confidence interval: 55.7&ndash;63.8%)&rdquo;; his quirk check: asked for &ldquo;A cockatoo juggling three oranges,&rdquo; both generations drew four. Another reported the model finally drawing a legible zipper-merge diagram where predecessors produced &ldquo;scenes of carnage&rdquo;; a third reported it still fails the sailing-knots test. 680 points, 347 comments.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50810966">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Policy &amp; Field Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Annual Lecture</div>
+    <h2 class="headline">Knuth&rsquo;s Christmas lecture, retold: Claude on the projector, and a bounty suspended under AI-found errata</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 531 pts</b> &middot; 393 cmts</span></div>
+    <figure>
+      <img src="images/knuth-claude.jpg" alt="An illustration of a sailboat diagram beside hand-lettered notes in the style of a lecture slide, the card image for the LessWrong post on Knuth's lecture" class="portrait" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the LessWrong post recounting the lecture. <span class="cr">lesswrong.com</span></figcaption>
+    </figure>
+    <p class="first">Donald Knuth, in his 89th year, gave his annual Christmas Lecture under the title &ldquo;Claude and The Art of Computer Programming,&rdquo; and a write-up by hiblick &mdash; cross-posted from the author&rsquo;s Oblomovka blog to LessWrong on December&nbsp;4 &mdash; reports what was on the projector. The lecture ran a timeline of Knuth&rsquo;s encounters with language models, from a 2022 letter privately dressing down Stephen Wolfram for sending him a GPT-generated MMIX program to debug (&ldquo;I was disappointed&hellip; that you would spend time on such a peculiarly distasteful project&rdquo;, with binomial coefficients named as worthier work) to a delighted collection of chatbot hallucinations, including Gemini insisting it had found a Spanish-language copy of a book Knuth knows was never completed.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The turn in the lecture, as retold: from about May, the errata emails stopped being a trickle and started arriving with 17 errors, then 91, then &ldquo;over two hundred&rdquo; attached &mdash; mostly, the piece says, AI-generated reports on Knuth&rsquo;s own books, arriving in the era of models that can read all of them at once. Knuth pays $2.56 per verified error; the piece reports he &ldquo;had to suspend his bounty, so he can actually work on anything but errors in his own past,&rdquo; and that the reports soon began including unprompted answers to the &ldquo;future research&rdquo; questions at his chapters&rsquo; ends. Through the playfulness, the writer thought he saw chagrin: Knuth said he was &ldquo;happy to correct such mistakes&rdquo; and &ldquo;only wished that some humans had discovered them earlier.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread argued over the frame rather than the facts. The sharpest correction came to the title: &ldquo;The title is a bit misleading &mdash; he&rsquo;s not dying,&rdquo; one reader wrote, which the piece&rsquo;s author would not dispute; the lecture is an annual tradition, and the essay is about an ending of a different kind. Others went at the sentiment: one asked why readers are &ldquo;so gleeful and eager to celebrate the end of human computer programming&rdquo;; another answered that programming was always a means to an end &mdash; &ldquo;There was an era where having a car meant building it yourself&rdquo; &mdash; and that if the profession is setting, it is remarkable that people who were there at the beginning lived to see it. 531 points, 393 comments.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50809071">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Policy Desk &middot; Surveillance</div>
+    <h2 class="headline">Leaked EU draft deal would let an authority order chat scanning of all a service&rsquo;s users &mdash; without a court order</h2>
+    <div class="byline"><span>Policy Desk</span><span class="score"><b>&#9733; 468 pts</b> &middot; 217 cmts</span></div>
+    <figure>
+      <img src="images/chat-control.jpg" alt="A cloaked figure against a blue-lit institutional background, the card image for Thomas Fazi's article on the EU Chat Control negotiations" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the article. <span class="cr">thomasfazi.com</span></figcaption>
+    </figure>
+    <p class="first">Thomas Fazi, writing December&nbsp;7 (a longer version of an UnHerd article), reports on a leaked draft deal circulating by the Irish presidency of the EU Council: the Parliament&rsquo;s rapporteur Javier Zarzalezos (EPP, Spain) and the presidency would let an &ldquo;independent administrative authority&rdquo; issue &ldquo;detection orders&rdquo; &mdash; on its own, without a court order &mdash; to scan the private messages of all users of a service, whenever part of a provider&rsquo;s service has been used for child sexual abuse. End-to-end encryption would still be excluded, Fazi writes, but the draft does not exclude client-side scanning, which inspects messages on the device before encryption. Former MEP Patrick Breyer&rsquo;s summary is quoted: &ldquo;They are selling us security but delivering a total surveillance machine.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The piece&rsquo;s context for the push: the scanning regulation was adopted on an interim basis in 2021 and extended repeatedly; the Parliament&rsquo;s 2023 mandate allowed detection only of specific subjects under a judicial order, and the Council&rsquo;s own Legal Service concluded in 2023 that detection orders aimed at all users of a service &ldquo;would amount to indiscriminate surveillance.&rdquo; In July, after MEPs rejected another extension, European Parliament President Roberta Metsola reopened the dossier under an emergency procedure requiring an absolute majority to reject it, and the extension passed though a majority of MEPs voted against; a German MEP quoted in the piece, Fabio De Masi, calls the measure a &ldquo;legislative zombie.&rdquo; Against the stated purpose, Fazi cites the Swiss federal police estimate that about 80&nbsp;per&nbsp;cent of machine-flagged content is not even illegal, and an open letter from more than 600 European cybersecurity and privacy academics.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s most substantive reply was a correction to the piece&rsquo;s framing: whatever the rapporteur and presidency agree, the reader wrote, this is the normal trilogue negotiation, and &ldquo;this STILL needs to go through the full parliament plenary&rdquo; &mdash; the circumvention charge is about how the deal reads, not a done law. Another noted the &ldquo;law without teeth&rdquo; problem in the other direction: messaging over an end-to-end encrypted, open-source client would bypass the scanning in practice, as politicians have regulated before. 468 points, 217 comments.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50810882">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Ask HN</div>
+    <h2 class="headline">&ldquo;I don&rsquo;t think I&rsquo;ve been this burnt out in my entire career&rdquo; &mdash; and the thread answers with boxes, walks and smaller audiences</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 470 pts</b> &middot; 263 cmts</span></div>
+    <p class="first">allanmacgregor&rsquo;s Ask&nbsp;HN puts the year plainly: he is &ldquo;equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do,&rdquo; and simultaneously the most burned out he has been in his entire career. The shape of it, as he describes it: too much changing, attention &ldquo;so incredibly dispersed,&rdquo; the ability to create things gone up &mdash; and distribution gone down. &ldquo;What&rsquo;s the point of me being able to create amazing software solutions, solve problems if no one wants it, if no one is really paying attention because everyone is so incredibly saturated with so much stuff that is coming, good and bad,&rdquo; he writes. &ldquo;How&rsquo;s everyone else coping with this?&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s top reply came from a reader who burned out badly six years ago and kept the recovery: the fix was learning &ldquo;to keep my work in a box&rdquo; &mdash; not just hours, but identity, since &ldquo;work is only a small part of who I am.&rdquo; The practical answers stacked below it: books, the gym, video games and &ldquo;long walks without screens&rdquo;; the author&rsquo;s advice of &ldquo;write for yourself,&rdquo; then go hyper-local &mdash; build for a small group of people who already want it, and skip the global attention race entirely; and, from one reader who burned out in 2023 and &ldquo;never really came back,&rdquo; no advice at all &mdash; just the report that he still builds, but cannot find steady work, and blows every interview. 470 points, 263 comments.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50808749">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL (here: Science, AI & Culture) -->
+<div class="section-label"><span>Science, AI &amp; Culture Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Number Theory &middot; Follow-Up &middot; Most-Discussed</div>
+    <h2 class="headline">The claimed ABC and Vojta proofs return at 704 points, +255 since morning &mdash; and the thread&rsquo;s question is now access</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 704 pts</b> <b>&#8224;</b> &middot; &#9650; +255 since the last edition &middot; 669 cmts</span></div>
+    <p class="first">The number theorist posting as @__alpoge__ (levent on X) wrote on December&nbsp;7, in a post now marked at 7.5&nbsp;million views, that &ldquo;a couple days after&rdquo; the generalised Riemann hypothesis, he and an anonymous-for-now colleague &mdash; &ldquo;heavily heavily using Claude&rdquo; &mdash; obtained: ABC over number fields (uniform, optimal to first order, in the Szpiro sense); effective Roth; effective Mordell; Vojta in the Bombieri&ndash;Lang form; effective Zilber&ndash;Pink for all mixed Shimura varieties; a plausible candidate notion of &ldquo;absolute shtuki&rdquo;; a new proof of ERH, Artin and Dedekind; and corollaries from Skolem decidability onward. &ldquo;The key thing searched for and eventually found was the right definition, at which point everything was ready,&rdquo; he writes, and flags contamination honestly &mdash; &ldquo;with things like 6&hellip; I am certain Scholze and collaborators were there first.&rdquo; The paper &ldquo;will be out soon&rdquo;; a statements page has been posted through Waterloo&rsquo;s Michael Rubinstein, and none of it is peer-reviewed or published yet. This paper carried the submission this morning at 449 points and 405 comments; at this snapshot it stands at 704 (+255, +57&nbsp;per&nbsp;cent), with the day&rsquo;s most-discussed thread at 669 comments.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The thread&rsquo;s 669 comments argue the sociology now more than the mathematics. One reader set the pace question plainly: the speed of the claims suggests &ldquo;he simply has a theorem proving factory that no other mathematician has access to&rdquo; &mdash; and &ldquo;you&rsquo;re not telling me Tao couldn&rsquo;t do this with the same access?&rdquo; Another put the asymmetry in one line: one mathematician can now be vastly more productive &ldquo;simply because his workplace gives him access to models that are a few months ahead of what&rsquo;s accessible to the public.&rdquo; And the same Claude-does-theory-building point as this morning&rsquo;s edition carried over: finding &ldquo;the right definition&rdquo; &ldquo;turns out actually that&rsquo;s not an unsurmountable problem for the next token predictor.&rdquo; One reply read the situation darkest &mdash; results hoarded for personal glory, careers destroyed by an inequality of resources &mdash; and the thread also contains the standing reminder that nothing here is verified. The claim, the paper promise, and the openness about contamination are all the record currently holds.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50802204">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">AI Desk &middot; The Year in Tokens</div>
+    <h2 class="headline">OpenRouter&rsquo;s State of AI: 3.13 quadrillion tokens this year, 25&times; last year&rsquo;s &mdash; and 79&nbsp;per&nbsp;cent sent by agents</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 206 pts</b> &middot; 78 cmts</span></div>
+    <figure>
+      <img src="images/state-of-ai.png" alt="The card image for OpenRouter's State of AI 2026 report: a dark starfield of dots above the report title" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The card image for OpenRouter&rsquo;s State of AI, 2026 report. <span class="cr">openrouter.ai</span></figcaption>
+    </figure>
+    <p class="first">OpenRouter&rsquo;s &ldquo;State of AI, 2026&rdquo; covers December&nbsp;2025 through November&nbsp;2026 on its own platform &mdash; 3.13&nbsp;quadrillion tokens and 209&nbsp;billion requests &mdash; and reports total token usage up 25&times; (from 127&nbsp;trillion), paid spend up 8.4&times;, and the average price per token down 84&nbsp;per&nbsp;cent. The agent numbers carry the story: agentic API keys passed human ones in the week of February&nbsp;2, the report singles out &ldquo;February&nbsp;6&hellip; the first day agents used more tokens than humans,&rdquo; and by November agentic keys were sending 79&nbsp;per&nbsp;cent of tokens, up from 19&nbsp;per&nbsp;cent in December&nbsp;2025. The average agentic request carried 86,200 tokens in October, against about 3,500 for keys classified as human &mdash; a gap of about 24&times;. Open-weight models handled 73&nbsp;per&nbsp;cent of tokens in the week of November&nbsp;9 (78&nbsp;per&nbsp;cent by November&nbsp;23), yet closed-weight models still took nearly three-quarters of every dollar spent; 1.8 new models went live per day, and providers grew from 78 to 131.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The thread&rsquo;s replies kept the report&rsquo;s own scoping caveat &mdash; &ldquo;OpenRouter isn&rsquo;t the whole market&rdquo; &mdash; in view. One reader argued the API-only lens is itself biased, since subscription billing can be 50&ndash;60&times; cheaper per token than API pricing for the same models; another reached for the summary line: this is &ldquo;the state of food by analysing the Walmart frozen food section sales.&rdquo; A third simply reported the opposite trend at his own company &mdash; token usage declining while hiring. 206 points, 78 comments.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50810899">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Obituary</div>
+    <h2 class="headline">Frank Miller dies at 69; The Dark Knight Returns, Sin City and Year One remade the comics page</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 206 pts</b> &middot; 71 cmts</span></div>
+    <figure>
+      <img src="images/frank-miller.png" alt="Frank Miller photographed at a table in front of shelved comics, a portrait distributed with his obituary" class="portrait" style="max-height:170px;object-fit:cover;object-position:center top">
+      <figcaption>Frank Miller, 1957&ndash;2026, photographed for The Hollywood Reporter. <span class="cr">hollywoodreporter.com</span></figcaption>
+    </figure>
+    <p class="first">Frank Miller, the cartoonist and writer whose Batman: The Dark Knight Returns and Daredevil work brought a pulpy, cinematic force to comics in the 1980s, died Sunday in a New York hospital of atherosclerotic cardiovascular disease, his brother Steve Miller told The Hollywood Reporter; he was 69. Born January&nbsp;27, 1957, in Olney, Maryland, and raised in Montpelier, Vermont, Miller broke in with a fan letter in 1973 and a famously rough first meeting with artist Neal Adams (&ldquo;He looked over my drawings and told me they were terrible and sent me off&rdquo; &mdash; then kept teaching him, and got him his first job), and rose from fill-in penciller on a Spider-Man comic to writer and artist of Daredevil &mdash; where he created the ninja clan The Hand &mdash; and then to Batman: Year One, Elektra, Ronin, 300 and Sin City.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>His recent year was among his most public: a July memoir and creative manifesto, <i>Push the Wall: My Life, Writing, Drawing, and the Art of Storytelling</i>, with a world tour alongside collaborators and interviewers including Zack Snyder and Robert Rodriguez; a July screening of Spider-Man: Brand New Day whose credits include his Hand; his place in the widely shared photograph of directors at September&rsquo;s opening gala of the Lucas Museum of Narrative Art, where five of his works hang; and an October induction into the Harvey Awards Hall of Fame at New York Comic Con. At his death he was working on a new Sin City comic, and told THR this summer: &ldquo;I feel like I&rsquo;m just now freely exploring where I want to take this medium. There&rsquo;s no reason not to keep going.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The thread marked the influence and the complications alike. One reader: &ldquo;if you read him for the first time you might find it familiar or even hackneyed &mdash; but he was the one who originated the tropes you detect.&rdquo; Another recounted the harder public record &mdash; a period of alcoholism after witnessing 9/11 first-hand, and public statements from those years, including around the comic Holy Terror, that friends helped him out of and that he later expressed regret for; the same reader noted Alan Moore remained his friend to the end. 206 points, 71 comments.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50811152">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Tools Desk &middot; Bench Test</div>
+    <h2 class="headline">One developer runs Qwen4&nbsp;35B locally against his paid model on a real task: &ldquo;yes, but&rdquo;</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 163 pts</b> &middot; 195 cmts</span></div>
+    <p class="first">Mikael, writing on the Klabbet blog, set the local-versus-frontier question on a real work task &mdash; frontend and backend, estimated at one to two hours with his AI-assisted workflow, six to eight without &mdash; and ran it twice: once with Qwen4&nbsp;35B&nbsp;A3B, the newly released 35-billion-parameter local model that activates three billion parameters per prompt, once with Copilot&rsquo;s &ldquo;auto&rdquo; pick, GPT&nbsp;Terra&nbsp;6.1. Planning came out close &mdash; Qwen 4&nbsp;minutes&nbsp;30 against GPT&rsquo;s 5&nbsp;minutes, with Qwen&rsquo;s plan &ldquo;almost as good&rdquo; except for missing security pieces. Implementation did not: Qwen took 89&nbsp;minutes with 10 correction rounds, GPT 58&nbsp;minutes with 4. His diagnosis is exact: &ldquo;Qwen4 was not worse in generating code. It was worse in guessing what I really wanted&rdquo; &mdash; GPT filled the gaps in his requirements; the local model needed them spelled out.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The bill: the GPT solution cost about $202 in credits (&ldquo;about $2&rdquo;), the local one was &ldquo;free&rdquo; &mdash; as he puts it, &ldquo;as in &lsquo;please ignore my $6,000 laptop&rsquo;.&rdquo; His verdict is the useful kind of qualified: &ldquo;yes, but&rdquo; &mdash; in his workflow a local model can replace the frontier one, if he spends more time on requirements first, and his closing move is to split the work: &ldquo;Use GPT for planning and Qwen4 for implementation,&rdquo; which he says points at cutting token spend by roughly 80&nbsp;per&nbsp;cent. The thread pushed back on the economics: an engineer&rsquo;s hourly rate dwarfs token costs, one reader argued &mdash; a subpar model that costs extra hours validating &ldquo;does not economically make sense&rdquo;; another did the arithmetic that $5,400 buys a lot of subscription for the price of the laptop. 163 points, 195 comments.<sup class="cite"><a href="#src18">[18]</a><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50806994">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;The solution for me was to realize that work is only a small part of who I am, and building software products is just one of many skills I have.&rdquo;
+      <span class="attr">A reader, on the Ask&nbsp;HN: I&rsquo;m burned out thread, Hacker News<sup class="cite"><a href="#src11">[11]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">A ten-years-later thank-you leads at 1,352 points, up +617 since the morning edition; HashiCorp says its CI systems were breached on December&nbsp;5 with no evidence any published release was compromised; the Alp&ouml;ge claimed proofs return +255 with the day&rsquo;s biggest thread at 669 comments; Google ships Nano Banana&nbsp;3; Knuth&rsquo;s Christmas lecture counts AI-found errata past 200; OpenRouter counts 3.13 quadrillion tokens; Frank Miller dies at 69; and one developer finds the local model &ldquo;worse at guessing what I really wanted.&rdquo;</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>SUSPENDED:</b> TAOCP error bounty, $2.56 per verified erratum, until further notice. Issuer reports single emails arriving with 17, then 91, then 200-plus errors attached, since about May. Resumption date: none given.</p>
+      <p><b>FREE:</b> one Qwen4&nbsp;35B&nbsp;A3B, run locally, all the transcription and implementation you can prompt. Price does not include the $6,000 laptop; please ignore.</p>
+      <p><b>MARKET RATES:</b> uncached input tokens run nearly 8&times; cached; output tokens 28&times;. Agents, at 86,200 tokens per request and 79&nbsp;per&nbsp;cent of traffic, are advised to read their own work more carefully.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 22:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 8, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="redhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="74" y1="6" x2="74" y2="344"/>
+      <line class="grid" x1="149" y1="6" x2="149" y2="344"/>
+      <line class="grid" x1="223" y1="6" x2="223" y2="344"/>
+      <line class="grid" x1="297" y1="6" x2="297" y2="344"/>
+      <line class="grid" x1="371" y1="6" x2="371" y2="344"/>
+      <line class="grid" x1="446" y1="6" x2="446" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="74" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="149" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="223" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="297" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="371" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="446" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Ten years ago I asked HN for help</text>
+      <rect x="0.5" y="22" width="502" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="509" y="34" class="barval" fill="#191510" font-weight="bold">1352 &#9733; &middot; 225 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">HashiCorp CI security update</text>
+      <rect x="0.5" y="56" width="269" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="276" y="68" class="barval" fill="#191510">725 &middot; 317</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Alp&ouml;ge claims ABC, Vojta proofs &#8224;</text>
+      <rect x="0.5" y="90" width="261" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="268" y="102" class="barval" fill="#191510">704 &middot; 669</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Google&rsquo;s Nano Banana 3</text>
+      <rect x="0.5" y="124" width="253" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="260" y="136" class="barval" fill="#191510">680 &middot; 347</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Knuth&rsquo;s Claude lecture</text>
+      <rect x="0.5" y="158" width="197" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="204" y="170" class="barval" fill="#191510">531 &middot; 393</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Ask HN: I&rsquo;m burned out</text>
+      <rect x="0.5" y="192" width="175" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="182" y="204" class="barval" fill="#191510">470 &middot; 263</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">EU Chat Control backdoor</text>
+      <rect x="0.5" y="226" width="174" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="181" y="238" class="barval" fill="#191510">468 &middot; 217</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">OpenRouter State of AI, 2026</text>
+      <rect x="0.5" y="260" width="77" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="84" y="272" class="barval" fill="#191510">206 &middot; 78</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Frank Miller dies at 69</text>
+      <rect x="0.5" y="294" width="77" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="84" y="306" class="barval" fill="#191510">206 &middot; 71</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Local LLM development?</text>
+      <rect x="0.5" y="328" width="61" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="68" y="340" class="barval" fill="#191510">163 &middot; 195</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,400 points; bar length is points &times; 520/1400; rows sorted by points, snapshot 22:00&nbsp;UTC, December&nbsp;8, 2026. The longest value label ends near x&nbsp;625, inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,505</td></tr>
+        <tr><td>Combined comments</td><td>2,775</td></tr>
+        <tr><td>Most-discussed thread</td><td>Alp&ouml;ge claims-proofs &mdash; 669 cmts</td></tr>
+        <tr><td>Top story</td><td>Ten years ago I asked HN &mdash; 1,352 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+627 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Near the end&rdquo; is the essay&rsquo;s title, not a medical report.</b> The submission&rsquo;s name is &ldquo;Donald Knuth, Near The End&rdquo;; the write-up it links is about the state of his books and his lecture&rsquo;s account of AI-found errata, and the thread&rsquo;s own correction runs: &ldquo;The title is a bit misleading &mdash; he&rsquo;s not dying.&rdquo; Knuth is 89, lecturing annually as ever; the piece&rsquo;s &ldquo;end&rdquo; is an ending of a different kind, and the headline above keeps it that way.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+      <p><b>HashiCorp&rsquo;s &ldquo;no compromise&rdquo; is scoped, and says so.</b> The bulletin reports &ldquo;no evidence&hellip; that published community or enterprise releases&hellip; have been compromised&rdquo; &mdash; findings that &ldquo;reflect the specific systems, credentials, and software artifacts examined.&rdquo; The Signore1 key investigation is complete; the overall investigation is not, the assessment &ldquo;remains ongoing,&rdquo; and the bulletin states outright that finishing the named forensic assessments &ldquo;does not constitute completion of the overall incident investigation.&rdquo; No evidence found is a finding, not an assurance about the rest.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+      <p><b>The State of AI is the state of OpenRouter, as the report itself says.</b> The 3.13-quadrillion-token count covers OpenRouter&rsquo;s platform only, December&nbsp;2025 through November&nbsp;2026, and the report states &ldquo;OpenRouter isn&rsquo;t the whole market.&rdquo; The thread adds what the report cannot: API-priced usage is the sample, and by one reader&rsquo;s count subscription billing runs 50&ndash;60&times; cheaper per token for the same models, biasing the token and spend shares toward API-heavy &mdash; that is, agentic &mdash; customers.<sup class="cite"><a href="#src14">[14]</a><a href="#src15">[15]</a></sup></p>
+      <p><b>Nano Banana&nbsp;3&rsquo;s &ldquo;up to 8K&rdquo; is an upscale, not an output.</b> Native generations are 1K and 2K, with &ldquo;options to upscale up to 4K and 8K&rdquo;; likewise &ldquo;fully editable text&rdquo; describes the SVG outputs available in the API and Flow, not every image the model returns. &ldquo;Our best and most precise image model yet&rdquo; is Google&rsquo;s own description of its own model, and this page&rsquo;s account treats it as such.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Eight fresh stories and two follow-ups this afternoon: the ten-years-later Ask&nbsp;HN thank-you leads at 1,352 points, up +617 since this morning&rsquo;s edition, and the Alp&ouml;ge claimed-proofs post returns +255 with the day&rsquo;s biggest thread at 669 comments. Five card images came down with their stories; the HashiCorp forum and the Klabbet blog each offer only a small site logo as their card image, and the X post only the author&rsquo;s avatar, so none is shown for those stories &mdash; nothing else was degraded, and every source, including X, opened to this paper&rsquo;s fetch. Frank Miller&rsquo;s death is reported straight, as the subject requires.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://news.ycombinator.com/item?id=50805617">&ldquo;Tell HN: Ten years ago I asked HN for help&rdquo; &mdash; post text by throwAwayXYZ69, Hacker News, item 50805617 (linking the 2016 thread, item 13134183, and the 2018 update, item 17745688)</a></li>
+    <li id="src2" data-n="[2]"><a href="https://news.ycombinator.com/item?id=50805617">Ten-years-later thread &mdash; Hacker News, item 50805617</a></li>
+    <li id="src3" data-n="[3]"><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844">&ldquo;HCSEC-2026-64 &mdash; Security Update Regarding HashiCorp CI Systems&rdquo; &mdash; HashiCorp Discuss, published December&nbsp;7, 2026, updated December&nbsp;8, 2026</a></li>
+    <li id="src4" data-n="[4]"><a href="https://news.ycombinator.com/item?id=50807594">HashiCorp CI security-update thread &mdash; Hacker News, item 50807594</a></li>
+    <li id="src5" data-n="[5]"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">&ldquo;Introducing Nano Banana 3&rdquo; &mdash; Bea Alessio and Nicole Segaran, Google blog (Google DeepMind), December&nbsp;8, 2026</a></li>
+    <li id="src6" data-n="[6]"><a href="https://news.ycombinator.com/item?id=50810966">Nano Banana 3 thread &mdash; Hacker News, item 50810966</a></li>
+    <li id="src7" data-n="[7]"><a href="https://twitter.com/__alpoge__/status/2130080183470411888">Alp&ouml;ge (@__alpoge__) on the claimed proofs &mdash; X (Twitter), status 2130080183470411888, December&nbsp;7, 2026</a></li>
+    <li id="src8" data-n="[8]"><a href="https://news.ycombinator.com/item?id=50802204">Alp&ouml;ge claims-proofs thread &mdash; Hacker News, item 50802204 (linking statements at math.uwaterloo.ca/~mrubinst/alpoge_41_statements)</a></li>
+    <li id="src9" data-n="[9]"><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end">&ldquo;Donald Knuth, Near The End&rdquo; &mdash; hiblick, LessWrong, December&nbsp;4, 2026 (cross-posted from Oblomovka)</a></li>
+    <li id="src10" data-n="[10]"><a href="https://news.ycombinator.com/item?id=50809071">Knuth-lecture thread &mdash; Hacker News, item 50809071</a></li>
+    <li id="src11" data-n="[11]"><a href="https://news.ycombinator.com/item?id=50808749">&ldquo;Ask HN: I&rsquo;m burned out&rdquo; &mdash; post text by allanmacgregor, and thread, Hacker News, item 50808749</a></li>
+    <li id="src12" data-n="[12]"><a href="https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance">&ldquo;The EU is sneaking mass surveillance through the backdoor&rdquo; &mdash; Thomas Fazi, thomasfazi.com (a longer version of an UnHerd article), December&nbsp;7, 2026</a></li>
+    <li id="src13" data-n="[13]"><a href="https://news.ycombinator.com/item?id=50810882">EU Chat Control thread &mdash; Hacker News, item 50810882</a></li>
+    <li id="src14" data-n="[14]"><a href="https://openrouter.ai/state-of-ai/2026">&ldquo;State of AI, 2026&rdquo; &mdash; OpenRouter, covering December&nbsp;2025&ndash;November&nbsp;2026</a></li>
+    <li id="src15" data-n="[15]"><a href="https://news.ycombinator.com/item?id=50810899">State of AI thread &mdash; Hacker News, item 50810899</a></li>
+    <li id="src16" data-n="[16]"><a href="https://www.hollywoodreporter.com/movies/movie-news/frank-miller-dead-batman-dark-knight-returns-sin-city-1236771716/">&ldquo;Frank Miller Dead: &lsquo;Dark Knight Returns,&rsquo; &lsquo;Sin City&rsquo; Creator Was 69&rdquo; &mdash; Borys Kit, The Hollywood Reporter, December&nbsp;8, 2026</a></li>
+    <li id="src17" data-n="[17]"><a href="https://news.ycombinator.com/item?id=50811152">Frank Miller thread &mdash; Hacker News, item 50811152</a></li>
+    <li id="src18" data-n="[18]"><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/">&ldquo;Local LLM Development is here?&rdquo; &mdash; Mikael, Klabbet blog, December&nbsp;7, 2026 (updated December&nbsp;8, 2026)</a></li>
+    <li id="src19" data-n="[19]"><a href="https://news.ycombinator.com/item?id=50806994">Local LLM development thread &mdash; Hacker News, item 50806994</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Tuesday, December&nbsp;8, 2026, 22:00&nbsp;UTC (4:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): two covered stories returned as follow-ups &mdash; &ldquo;Ten years ago I asked HN for help,&rdquo; covered this morning at 735 points, finishing the afternoon at 1,352 (up +617, +84&nbsp;per&nbsp;cent), and the Alp&ouml;ge claims-proofs submission, 449 to 704 (+255, +57&nbsp;per&nbsp;cent) &mdash; both clearing the +40-per-cent-and-+150-point bar; eight stories are fresh, and no digest or second wire was needed. All ten story sources opened to this paper&rsquo;s fetch, including the X post. Images are the linked pages&rsquo; own card images, verified by their file signatures; the HashiCorp forum and Klabbet blog card images are site logos of 65 and 200 pixels, and the X post&rsquo;s is the author&rsquo;s 400-pixel avatar, so none is shown for those stories. The lead&rsquo;s dateline is Hacker News itself, where the story takes place. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
