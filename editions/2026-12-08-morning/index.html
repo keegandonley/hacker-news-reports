@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 8, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 6,079 Points &middot; 2,678 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 8, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Science Desk &middot; The Lead &middot; Follow-Up</span><b>One HN comment from 2020 ends in a master&rsquo;s with Distinction &mdash; 1,143 points, up +740 since yesterday</b>
+    Susam Pal&rsquo;s thank-you post, covered yesterday afternoon at 403 points, is today&rsquo;s top story; six modules over six years at the Open University, 136 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Most-Discussed</span><b>&ldquo;Is learning a waste of time?&rdquo; &mdash; 730 replies, the day&rsquo;s biggest thread</b>
+    The asker spent three years and about 3,100 hours on a time tracker; a Reddit critic&rsquo;s broken 25-minute &ldquo;AI clone&rdquo; set off the question, at 828 points.<sup class="cite"><a href="#src3">[3]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk</span><b>Any unprivileged user can hijack another process&rsquo;s TCP port on every Linux kernel since 4.11</b>
+    CVE-2026-143532, CVSS&nbsp;3.1 base 7.8, was fixed in stable releases on December&nbsp;6; no configuration is unaffected, 677 points.<sup class="cite"><a href="#src5">[5]</a><a href="#src7">[7]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Follow-Up</span><b>The vibecoding-in-the-field report returns &mdash; &#9650; +298 points, now 616</b>
+    Reef conservationists with no code background are building their own software with agents; covered yesterday at 318 points, 327 comments today.<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Science Desk &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">One Hacker News comment started a six-year mathematics degree; the thank-you now stands at 1,143 points</h2>
+    <h3 class="deck">Susam Pal completed the Open University&rsquo;s MSc in Mathematics with Distinction after a 2020 comment by EliRivers set him on it; the post covered here yesterday afternoon at 403 points finished this morning up +740, and the thread&rsquo;s replies now run from module choices to doctorates</h3>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 1,143 pts</b> &middot; &#9650; +740 since the last edition &middot; 136 cmts</span></div>
+    <p class="first">MILTON KEYNES &mdash; Six years ago, a Hacker News comment by EliRivers &mdash; describing the Open University&rsquo;s master&rsquo;s as brutal, and telling the curious that &ldquo;if you are motivated and persistent&hellip; you don&rsquo;t just get good at maths &mdash; you learn how to take a textbook and tear it into tiny little pieces like some kind of math monster&rdquo; &mdash; sent Susam Pal, then in his late thirties with a full-time job and a fifteen-year-old engineering bachelor&rsquo;s as his last formal education, to sign up for one module. One led to another: earlier this year he completed the MSc in Mathematics with Distinction, dissertation in algebraic graph theory (M840) submitted in May, Distinction learned in July, certificate in September. &ldquo;I took up the study of mathematics as a hobby, without any particular plans to complete a degree,&rdquo; he writes. This paper covered the post yesterday afternoon at 403 points; at this morning&rsquo;s snapshot it leads the front page at 1,143, up +740 (+183&nbsp;percent), with 136 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The blog post behind the thank-you, &ldquo;Six Years of Mathematics,&rdquo; puts numbers on the degree: six modules in six years &mdash; analytic number theory&nbsp;I (M823), calculus of variations (M820), analytic number theory&nbsp;II (M829), coding theory (M836), Galois theory (M838), then the dissertation &mdash; around 1,800 pages of course notes plus five textbooks totalling another 1,400, about 350 assignment problems solved, each module an eight-month part-time course of more than 60 pages of mathematical content a month, and open-book final examinations worth 100&nbsp;percent of the grade. The thread&rsquo;s replies this morning kept the frame: one reader asked whether the modules were his choice or the catalogue&rsquo;s (his choice &mdash; the OU&rsquo;s list changes as modules retire and appear, he answered); another, an OU graduate of the same programme, filed the standard follow-up: &ldquo;Now, you should be thinking about that doctorate.&rdquo;<sup class="cite"><a href="#src2">[2]</a><a href="#src1">[1]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50798828">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Most-Discussed</div>
+    <h2 class="headline">After a broken 25-minute &ldquo;AI clone&rdquo; of his app, one builder asks: is learning a waste of time?</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 828 pts</b> <b>&#8224;</b> &middot; 730 cmts</span></div>
+    <p class="first">dylanhouli spent &ldquo;the last 3 years or so and ~3.1k hours&rdquo; building a time tracker he had always wished existed, and shared a small timer design from it on Reddit. A critic arrived, scoffed that a few years was too slow, and claimed they could &ldquo;clone it with AI&rdquo; in 25 minutes; five minutes later they returned with a clone that was, he writes, &ldquo;extremely broken.&rdquo; The exchange got under his skin into a question he put to Hacker News: if AI can one-shot entire apps in five or ten years, &ldquo;what&rsquo;s the point in learning these things?&rdquo; &mdash; and what should someone who both likes learning and needs to make a living invest in now? At 828 points and 730 comments, it is the day&rsquo;s most-discussed thread.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread&rsquo;s strongest answers put expertise back at the centre. One reader: asking AI about things you don&rsquo;t know &ldquo;keeps suggesting and suggesting until I go into a spiral and need an expert&rsquo;s opinion at the end of the day&rdquo; &mdash; knowing what you&rsquo;re building &ldquo;makes you build way faster.&rdquo; When another asked how long human judgment will even matter, the thread&rsquo;s best-liked reply turned the anxiety into an analogy: &ldquo;Walking is good anyway because you train your body but I am not sure how long it will matter in relation to cars.&rdquo; A third was blunter about the economics: &ldquo;learning is never a waste&hellip; skills you learn in one area will pay off in completely unrelated areas you didn&rsquo;t expect. Don&rsquo;t let tech fascists convince you that we need to pay them for thinking-as-a-service.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50797973">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Kernel Bug</div>
+    <h2 class="headline">Every Linux kernel since 4.11 lets an unprivileged user hijack another process&rsquo;s TCP port</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 677 pts</b> &middot; 155 cmts</span></div>
+    <p class="first">CVE-2026-143532, disclosed Monday on the oss-security list by Juan Agustin Niccolini, lets &ldquo;an unprivileged user, process, or sandboxed app&rdquo; take over a TCP port another program is listening on and receive all of its new connections. The flaw arrived in v4.11 (April&nbsp;2017) inside a performance shortcut in the bind code: to skip a slow walk of every socket on a busy port, the kernel remembers one socket that already passed the conflict check in per-port <i>fast_*</i> fields &mdash; but the shortcut compares only addresses, ignoring the bound interface (SO_BINDTODEVICE) and IPv6-only mode (IPV6_V6ONLY). An attacker binds an IPv6-only SO_REUSEPORT socket on the port, passes the check, then binds a dual-stack socket that resembles it and skips the check entirely &mdash; stealing 0.0.0.0 traffic from the victim, which keeps running with no error while its clients silently start talking to the attacker. CVSS&nbsp;3.1 base 7.8 (High); every unpatched kernel from v4.11 to v7.4-rc3 is affected &ldquo;no matter the configuration.&rdquo;<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The fix landed in v7.4-rc4 (November&nbsp;22) and reached stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8 on December&nbsp;6; updating the kernel is the recommendation, as &ldquo;there is no general mitigation&hellip; that can be applied without side effects.&rdquo; The thread worked the per-service workarounds anyway: make services listen on IPv6 as well as IPv4 (the attack needs the same port free on v6), put a dummy listener on the IPv6 port, or &mdash; one reader&rsquo;s correction to the &ldquo;disable IPv6&rdquo; instinct &mdash; pre-bind the port on another IPv4 interface, since the same trick works without any v6 address at all. At this snapshot: 677 points, 155 comments.<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50800677">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, AI &amp; Science Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Ten Years After</div>
+    <h2 class="headline">&ldquo;Take any job, and see a doctor&rdquo;: the two answers a 2016 HN thread gave, followed at last</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 735 pts</b> &middot; 114 cmts</span></div>
+    <p class="first">Ten years ago today, throwAwayXYZ69 &mdash; a software engineering graduate three months out of school, back living with his parents, offers drying up from 30,000-euro Java and PHP maintenance roles to anything at all &mdash; asked Hacker News what to do. The thread&rsquo;s answers, he writes this morning, &ldquo;said roughly the same thing: take any job, and see a doctor.&rdquo; He took the first half seriously: more than 250 applications later, a 2018 update reported a job, his own tiny place, and exercise. Last year he followed the second half, and was diagnosed with ADHD and mild depression. &ldquo;I&rsquo;m being treated for both. I should have done it sooner. I read so much about ADHD overdiagnosis that I convinced myself getting assessed would just be looking for an excuse.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>Today a staff engineer who spends much of his time hiring and mentoring juniors, he adds the piece the 2016 thread could not have: AI has given companies another reason not to hire juniors, but the reluctance predates it, and he does not buy it. The juniors he works with &ldquo;get things done with AI tools faster than I ever could at that stage. They can also go the wrong way faster, and catching that is increasingly what mentoring looks like: helping people use the tools without outsourcing the learning that makes them good engineers.&rdquo; The thread&rsquo;s replies were mostly notes of thanks &mdash; and one reader, agreeing the overdiagnosis talk is harmful, pointed out that in the UK the waiting lists run the other way: no dedicated adult assessment team in Wales&rsquo; capital, private diagnosis the practical route. 735 points, 114 comments at the snapshot.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50805617">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Field Report &middot; Follow-Up</div>
+    <h2 class="headline">Reef scientists with no code background are vibecoding their own tools &mdash; the report returns up +298 points</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 616 pts</b> &middot; &#9650; +298 since the last edition &middot; 327 cmts</span></div>
+    <p class="first">Nathan Fig, writing from Reef Futures, reports that field workers &mdash; people who &ldquo;barely have electricity where they live and work,&rdquo; most of whom have never written a line of code &mdash; are using AI agents to build their own software: tagging and annotation systems for tracking coral health over time, fundraising and merchandising sites, and integrations that used to require git and package management. A disease-classification model published at some university can now be run by an ecologist on a beach &mdash; &ldquo;just ask Claude to use it on the GoPro footage from that day&rsquo;s dive.&rdquo; This paper carried the piece yesterday afternoon at 318 points and 194 comments; at this morning&rsquo;s snapshot it stands at 616 points (+298, +94&nbsp;percent) and 327 comments, clearing the follow-up bar.<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <p>Fig&rsquo;s two takeaways stand: go to your users before an agent hands them something &ldquo;good enough,&rdquo; and being the system of record with a good API matters more than ever, because agents steer toward cheap, accessible interfaces. The thread agrees in practice &mdash; one reader: &ldquo;the best way to survive the AI onslaught is to make it easy for people to layer software on top of your existing software. Having an API/MCP is now mandatory for many tools&rdquo; &mdash; and supplies the counter-examples: users who would rather query the data directly than fight the UI (&ldquo;I pray for the day I can hit up a genealogy site with an SQL query&rdquo;), and the reminder that painful UIs, not laziness, drive that wish.<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50797510">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Number Theory</div>
+    <h2 class="headline">Alp&ouml;ge says he has ABC, Vojta and more &mdash; &ldquo;heavily using Claude&rdquo; &mdash; with a paper promised soon</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 449 pts</b> &middot; 405 cmts</span></div>
+    <p class="first">The number theorist posting as @__alpoge__ (levent, on X) wrote this weekend that &ldquo;a couple days after&rdquo; the generalised Riemann hypothesis, he and an anonymous-for-now colleague, &ldquo;heavily heavily using Claude,&rdquo; obtained: ABC over number fields (uniform, optimal to first order, Szpiro); effective Roth; effective Mordell (Shafarevich); Vojta (Bombieri&ndash;Lang); effective Zilber&ndash;Pink for all mixed Shimura varieties; a plausible candidate notion of absolute shtuka; and a new proof of ERH, Artin and Dedekind, among much else. &ldquo;The key thing searched for and eventually found was the right definition, at which point everything was ready,&rdquo; he writes &mdash; and of the feeling: &ldquo;personally it feels like finally being able to meet the integers for the first time.&rdquo; He flags contamination risk honestly (&ldquo;with things like 6&hellip; I am certain Scholze and collaborators were there first&rdquo;), and says the work &ldquo;will be out soon&rdquo;; no paper is published yet.<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+    <p>The thread, 405 comments deep at the snapshot, argued the meta-question rather than the mathematics: whether a language model finding &ldquo;the right definition&rdquo; counts as theory building (&ldquo;Turns out actually that&rsquo;s not an unsurmountable problem for the next token predictor,&rdquo; one reader wrote) and what remains if the claims hold &mdash; with the sharpest summary coming from the top reply: &ldquo;Communicability of these results remains the open frontier.&rdquo; The submission&rsquo;s title was itself a correction mid-thread, changed at a reader&rsquo;s request to the current &ldquo;claims proofs&rdquo; phrasing. One reader set the calendar against the enthusiasm: with three and a half weeks of 2026 left, &ldquo;that&rsquo;s a solid decade&rsquo;s worth of math at least.&rdquo;<sup class="cite"><a href="#src11">[11]</a><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50802204">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Culture, Science &amp; Tools Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Show HN</div>
+    <h2 class="headline">A $3 thrift-store shirt carried a dead 2007 Microsoft URL; its finder registered it</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 422 pts</b> &middot; 91 cmts</span></div>
+    <figure>
+      <img src="images/defyallchallenges-shirt.jpg" alt="The card image served by the revived defyallchallenges.com" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the revived defyallchallenges.com, where the 2007 campaign&rsquo;s address now loads again. <span class="cr">defyallchallenges.com</span></figcaption>
+    </figure>
+    <p class="first">blnkhz collects pre-2010 technology T-shirts, and at a thrift store found one for $3: a Microsoft Visual Studio 2008 shirt, its back printed with <i>www.defyallchallenges.com</i>. That was the address of Microsoft&rsquo;s 2007 &ldquo;Defy All Challenges&rdquo; campaign, which sold Visual Studio with machinima videos turning developer problems into video-game fights &mdash; &ldquo;It even got a cameo at the Visual Studio Island launch in Second Life,&rdquo; the revival site recounts. The campaign wrapped, the domain lapsed, and the address &ldquo;fell into the void where old marketing URLs go.&rdquo; Years later, the shirt&rsquo;s new owner typed the address in, found nothing loading and nobody owning it, and registered it; today the page is an interactive scroll telling this story, ending: &ldquo;If this were LinkedIn, I&rsquo;d turn it into a post about how a multi-trillion-dollar company made merch for my website before I even owned it. Luckily, it isn&rsquo;t.&rdquo; 422 points, 91 comments.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a></sup></p>
+    <p>The thread read the site as closely as its maker hoped: one reader reported a typo in the last box on the page &mdash; &ldquo;the address on in works again,&rdquo; where &ldquo;on in&rdquo; should read &ldquo;on it&rdquo; &mdash; and drew the reply &ldquo;good eye!&rdquo; The page&rsquo;s footer states its terms plainly: not affiliated with, endorsed by or sponsored by Microsoft, and no cookies, only Cloudflare&rsquo;s privacy-first visit counter. &ldquo;If one of these shirts is still in your drawer, the address on it works again.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50799160">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">AI Desk &middot; Ask HN</div>
+    <h2 class="headline">One workplace&rsquo;s verdict on &ldquo;AI skill&rdquo;: it barely exists &mdash; domain knowledge plus model ability decide the work</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 416 pts</b> &middot; 369 cmts</span></div>
+    <p class="first">After a month of workplace sessions where colleagues shared their AI workflows, nonethewiser put a heretical Ask&nbsp;HN to the front page: &ldquo;I am increasingly of the opinion that AI skill is irrelevant, or doesn&rsquo;t really even exist. I think the user&rsquo;s domain knowledge and the model&rsquo;s ability almost fully determine the quality of the work.&rdquo; The only failure mode he concedes is total incompetence &mdash; &ldquo;failing to provide basic context&rdquo; &mdash; while wikis, graph databases, project frameworks and prompting &ldquo;skills&rdquo; don&rsquo;t tip the scales; workflows, he says, are personal preferences, not quality multipliers. His rule of thumb in the thread: &ldquo;work quality is something close to <i>min</i>(user ability, model ability).&rdquo; 416 points, 369 comments at the snapshot.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The thread mostly refined rather than refuted. One reader allowed AI &ldquo;a lot of skill expression&rdquo; but located it where the OP&rsquo;s rule predicts &mdash; in knowing where to use it: strong developers now &ldquo;start doing things they wouldn&rsquo;t even have attempted before&rdquo; because the time cost fell. Another warned against the opposite failure: people &ldquo;overcomplicating things with unnecessary process, planning, skills, specs&rdquo; and producing garbage anyway. One reply sat outside the argument entirely: &ldquo;I have decided to abstain from using AI for as long as I&rsquo;ll be able to.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50796504">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Psychology</div>
+    <h2 class="headline">People underestimate how much small acts of kindness are appreciated &mdash; and the thread argues with the receiving end</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 405 pts</b> &middot; 236 cmts</span></div>
+    <figure>
+      <img src="images/vox-kindness.jpg" alt="An abstract illustration of two pairs of legs with geometric designs walking toward each other, a small red heart between two of the feet" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Vox article: two pairs of legs walking toward each other, a red heart between two of the feet. <span class="cr">vox.com</span></figcaption>
+    </figure>
+    <p class="first">A 2023 Vox piece by Allie Volpe returned to the front page on the strength of a research finding: across multiple studies, people &ldquo;underestimate how much other people value the reach-out&rdquo; &mdash; the compliment, the check-in text, the thank-you note. Gillian Sandstrom, senior lecturer in the psychology of kindness at the University of Sussex, on why people hold back: &ldquo;I think people felt like there was an obligation. There is no commitment. I can just have a one-off thing, walk away. There&rsquo;s something really beautiful about that.&rdquo; Psychologist Marisa Franco attributes the pessimism to negativity bias &mdash; we replay the awkward and assume others do too. 405 points, 236 comments.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The thread then stress-tested the kindness itself. One reader&rsquo;s family pays anonymously for another table&rsquo;s meal every time they dine out &mdash; &ldquo;it&rsquo;s such little sacrifice&rdquo; &mdash; and the replies split on the receiving end: several said they would find it &ldquo;creepy and privacy-invasive somehow,&rdquo; suggesting a large tip instead; one reader reached for the anthropology &mdash; charity &ldquo;has in many places and at many times been used as a weapon to shame and humiliate those who could not in turn offer equivalent&rdquo; charity &mdash; and a longtime member of an addiction-recovery fellowship replied that kindness toward newcomers there is a requirement, not a courtesy. The Vox piece&rsquo;s claim survives; its title&rsquo;s &ldquo;more than you think&rdquo; now has a measured meaning.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50797321">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Tools Desk &middot; Release</div>
+    <h2 class="headline">Cohere releases Transcribe 2, claiming the most accurate open-weight speech recognition</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 388 pts</b> &middot; 115 cmts</span></div>
+    <figure>
+      <img src="images/cohere-transcribe2.png" alt="The card image for Cohere's Transcribe 2 announcement" style="max-height:140px;object-fit:cover;object-position:center">
+      <figcaption>The card image for Cohere&rsquo;s Transcribe&nbsp;2 announcement. <span class="cr">cohere.com</span></figcaption>
+    </figure>
+    <p class="first">Cohere released Transcribe&nbsp;2 on December&nbsp;7, calling it &ldquo;the most accurate open-weight speech recognition model&rdquo; on the Open&nbsp;ASR&nbsp;Leaderboard, with the lead holding &ldquo;across diverse real-world speech conditions.&rdquo; A 450M-parameter Transcribe&nbsp;2&nbsp;Nano brings transcription to the edge; the post claims a new throughput Pareto frontier for offline processing and state-of-the-art serving throughput on vLLM. Word-level timestamps, automatic language detection and a choice of verbatim or clean transcripts are built in, and the weights ship on Hugging&nbsp;Face under Apache&nbsp;2.0. 388 points, 115 comments.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s attention ran adjacent: one reader linked an earlier HN discussion of Transcribe from that same morning; another asked the practical question the launch post doesn&rsquo;t answer &mdash; which cheap model could produce decent audiobooks &mdash; and drew the thread&rsquo;s answer, kokoro, plus the observation that TTS is among the easiest things to train and &ldquo;there are tons of options.&rdquo; The bluntest reply was about the company, not the model: &ldquo;What is Cohere&rsquo;s game plan? I keep forgetting they exist.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50799662">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;Personally it feels like finally being able to meet the integers for the first time.&rdquo;
+      <span class="attr">Levent Alp&ouml;ge (@__alpoge__), on obtaining the claimed ABC, Vojta and related proofs &ldquo;heavily heavily using Claude&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">A six-year mathematics degree traced to one 2020 HN comment leads at 1,143 points (+740 since yesterday); an Ask&nbsp;HN on whether learning is wasted draws the day&rsquo;s biggest thread at 730 replies; every Linux kernel since 4.11 can have its ports hijacked by any unprivileged user; a number theorist says he has ABC, &ldquo;heavily using Claude&rdquo;; and a dead 2007 Microsoft URL is back, one $3 shirt later.</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>FOUND:</b> one Visual Studio 2008 T-shirt, $3, thrift-store rack, back printed with a 2007 Microsoft campaign URL. Lapsed domain since registered by its finder; affiliation with Microsoft: none, per the site&rsquo;s own footer.</p>
+      <p><b>CLAIMED, PAPER PENDING:</b> ABC over number fields, effective Roth, effective Mordell, Vojta, effective Zilber&ndash;Pink for all mixed Shimura varieties, and a candidate absolute shtuka &mdash; obtained heavily using Claude. &ldquo;Out soon,&rdquo; says the author; Scholze was there first on at least one.</p>
+      <p><b>FOR HIRE:</b> Transcribe&nbsp;2&nbsp;Nano, 450M parameters, open-weight, Apache&nbsp;2.0, brings rapid transcription to the edge. Word-level timestamps included; references: the Open&nbsp;ASR&nbsp;Leaderboard.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 8, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="redhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="87" y1="6" x2="87" y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="87" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Thank You HN: six years of mathematics</text>
+      <rect x="0.5" y="22" width="495" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="502" y="34" class="barval" fill="#191510" font-weight="bold">1143 &#9733; &middot; 136 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Ask HN: is learning a waste of time? &#8224;</text>
+      <rect x="0.5" y="56" width="359" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="366" y="68" class="barval" fill="#191510">828 &middot; 730</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Ten years ago I asked HN for help</text>
+      <rect x="0.5" y="90" width="318" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="325" y="102" class="barval" fill="#191510">735 &middot; 114</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Linux TCP port hijack, CVE-2026-143532</text>
+      <rect x="0.5" y="124" width="293" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="300" y="136" class="barval" fill="#191510">677 &middot; 155</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Vibecoding in the field, follow-up</text>
+      <rect x="0.5" y="158" width="267" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="274" y="170" class="barval" fill="#191510">616 &middot; 327</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Alp&ouml;ge claims ABC, Vojta proofs</text>
+      <rect x="0.5" y="192" width="195" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="202" y="204" class="barval" fill="#191510">449 &middot; 405</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Dead Microsoft URL on a $3 shirt</text>
+      <rect x="0.5" y="226" width="183" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="190" y="238" class="barval" fill="#191510">422 &middot; 91</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Ask HN: is AI skill irrelevant?</text>
+      <rect x="0.5" y="260" width="180" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="187" y="272" class="barval" fill="#191510">416 &middot; 369</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Small acts of kindness matter</text>
+      <rect x="0.5" y="294" width="176" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="183" y="306" class="barval" fill="#191510">405 &middot; 236</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Cohere Transcribe 2, open weights</text>
+      <rect x="0.5" y="328" width="168" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="175" y="340" class="barval" fill="#191510">388 &middot; 115</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,200 points; bar length is points &times; 520/1200; rows sorted by points, snapshot 14:00&nbsp;UTC, December&nbsp;8, 2026. The longest value label ends near x&nbsp;600, inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,079</td></tr>
+        <tr><td>Combined comments</td><td>2,678</td></tr>
+        <tr><td>Most-discussed thread</td><td>Ask&nbsp;HN: learning a waste of time? &mdash; 730 cmts</td></tr>
+        <tr><td>Top story</td><td>Thank You HN: Six Years &mdash; 1,143 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+315 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Claims&rdquo; is doing exact work in the Alp&ouml;ge headline.</b> The X post says the results were obtained &ldquo;heavily heavily using Claude&rdquo; and that the paper &ldquo;will be out soon&rdquo;; nothing is published, the colleague is &ldquo;anonymous for now,&rdquo; and the author himself flags contamination (&ldquo;with things like 6&hellip; I am certain Scholze and collaborators were there first&rdquo;). &ldquo;Alp&ouml;ge proves ABC&rdquo; would overstate the record; the submission&rsquo;s title was itself retitled mid-thread to say &ldquo;claims.&rdquo;<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+      <p><b>&ldquo;Every kernel since 4.11&rdquo; includes two different groups.</b> All unpatched kernels from v4.11 (April&nbsp;2017) through v7.4-rc3 are affected &ldquo;no matter the configuration&rdquo; &mdash; but v7.4-rc4 (November&nbsp;22) and stable releases 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8, all issued December&nbsp;6, are not. &ldquo;No general mitigation&rdquo; means no sysctl or config flag fixes it; the thread&rsquo;s workarounds (listen on IPv6 too, dummy listener, pre-bind the port) are per-service, and one reader notes disabling IPv6 does not close the IPv4 variant of the same trick.<sup class="cite"><a href="#src5">[5]</a><a href="#src7">[7]</a></sup></p>
+      <p><b>&ldquo;Most accurate&rdquo; is scoped, as marketing usually is.</b> Cohere&rsquo;s claim for Transcribe&nbsp;2 is &ldquo;most accurate <i>open-weight</i> speech recognition&rdquo; on the Open&nbsp;ASR&nbsp;Leaderboard, and the blog credits leadership &ldquo;across diverse real-world speech conditions&rdquo; &mdash; neither says most accurate overall, and the leaderboard is the named yardstick. The thread, for its part, spent more words on audiobook TTS and Cohere&rsquo;s game plan than on the benchmark.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+      <p><b>The kindness title is now measured, not general.</b> The Vox piece&rsquo;s evidence is specific: people underestimate how much others appreciate a reach-out &mdash; the &ldquo;liking gap&rdquo; of its URL slug &mdash; and it names the mechanisms (negativity bias, guessed-at judgments). &ldquo;Small acts of kindness matter more than you think&rdquo; held; the thread&rsquo;s counterexamples (the anonymous dinner-bill payment that some would receive as &ldquo;creepy&rdquo;) are about which acts, not whether the gap exists.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Eight fresh stories and two follow-ups this morning: the six-year mathematics thank-you leads at 1,143 points, up +740 since yesterday&rsquo;s afternoon edition, and the vibecoding-in-the-field report returns up +298. Three card images came down with their stories; the other seven carried none, so none is shown; nothing else was degraded &mdash; the Openwall post, the X post, fig.blue, Vox, Cohere and the shirt page all opened to this paper&rsquo;s fetch. The TeamViewer chain, up 70 points on yesterday&rsquo;s 494, stayed off the page: under the bar.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://news.ycombinator.com/item?id=50798828">&ldquo;Thank You HN: Six Years of Mathematics&rdquo; &mdash; Show HN text by susam, Hacker News, item 50798828</a></li>
+    <li id="src2" data-n="[2]"><a href="https://susam.net/msc-maths.html">&ldquo;Six Years of Mathematics&rdquo; &mdash; Susam Pal, susam.net, December&nbsp;6, 2026 (quoting EliRivers&rsquo; 2020 comment, news.ycombinator.com/item?id=22407624)</a></li>
+    <li id="src3" data-n="[3]"><a href="https://news.ycombinator.com/item?id=50797973">&ldquo;Ask HN: Is learning a waste of time?&rdquo; &mdash; Ask HN text by dylanhouli, and thread, Hacker News, item 50797973</a></li>
+    <li id="src4" data-n="[4]"><a href="https://news.ycombinator.com/item?id=50805617">&ldquo;Ten years ago I asked HN for help&rdquo; &mdash; Ask HN text by throwAwayXYZ69, and thread, Hacker News, item 50805617 (linking the 2016 thread, item 13134183, and the 2018 update, item 17745688)</a></li>
+    <li id="src5" data-n="[5]"><a href="https://www.openwall.com/lists/oss-security/2026/12/07/3">&ldquo;CVE-2026-143532: Linux TCP port hijack by unprivileged users&rdquo; &mdash; Juan Agustin Niccolini, oss-security mailing list, openwall.com</a></li>
+    <li id="src6" data-n="[6]"><a href="https://agus.red/writeups/tcp-port-hijack/">&ldquo;TCP: hijacking another user&rsquo;s port through a bind shortcut&rdquo; &mdash; the author&rsquo;s write-up, agus.red</a></li>
+    <li id="src7" data-n="[7]"><a href="https://news.ycombinator.com/item?id=50800677">Linux TCP port hijack thread &mdash; Hacker News, item 50800677</a></li>
+    <li id="src8" data-n="[8]"><a href="https://fig.blue/posts/they-are-vibecoding-in-the-field/">&ldquo;They are vibecoding in the field&rdquo; &mdash; fig.blue (posted from Reef Futures)</a></li>
+    <li id="src9" data-n="[9]"><a href="https://news.ycombinator.com/item?id=50797510">Vibecoding-in-the-field thread &mdash; Hacker News, item 50797510</a></li>
+    <li id="src10" data-n="[10]"><a href="https://twitter.com/__alpoge__/status/2130080183470411888">Alp&ouml;ge (@__alpoge__) on the claimed proofs &mdash; X (Twitter), status 2130080183470411888</a></li>
+    <li id="src11" data-n="[11]"><a href="https://news.ycombinator.com/item?id=50802204">Alp&ouml;ge claims-proofs thread &mdash; Hacker News, item 50802204</a></li>
+    <li id="src12" data-n="[12]"><a href="https://defyallchallenges.com/">&ldquo;defy all challenges: a 2007 Visual Studio campaign URL, revived&rdquo; &mdash; defyallchallenges.com, by blnkhz</a></li>
+    <li id="src13" data-n="[13]"><a href="https://news.ycombinator.com/item?id=50799160">Show HN: dead Microsoft URL thread &mdash; Hacker News, item 50799160</a></li>
+    <li id="src14" data-n="[14]"><a href="https://news.ycombinator.com/item?id=50796504">&ldquo;Ask HN: Is AI &lsquo;Skill&rsquo; Irrelevant?&rdquo; &mdash; Ask HN text by nonethewiser, and thread, Hacker News, item 50796504</a></li>
+    <li id="src15" data-n="[15]"><a href="https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap">&ldquo;Small acts of kindness matter more than you think&rdquo; &mdash; Allie Volpe, Vox, April&nbsp;9, 2023</a></li>
+    <li id="src16" data-n="[16]"><a href="https://news.ycombinator.com/item?id=50797321">Small-acts-of-kindness thread &mdash; Hacker News, item 50797321</a></li>
+    <li id="src17" data-n="[17]"><a href="https://cohere.com/blog/transcribe-2">&ldquo;Introducing Transcribe 2 &mdash; the new frontier for open-weight speech recognition&rdquo; &mdash; Cohere blog, December&nbsp;7, 2026</a></li>
+    <li id="src18" data-n="[18]"><a href="https://news.ycombinator.com/item?id=50799662">Cohere Transcribe 2 thread &mdash; Hacker News, item 50799662</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Tuesday, December&nbsp;8, 2026, 14:00&nbsp;UTC (8:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): two covered stories returned as follow-ups &mdash; the six-year mathematics thank-you, at 403 points yesterday afternoon, finishing this morning at 1,143 (up +740, +183&nbsp;per&nbsp;cent), and the vibecoding-in-the-field report, 318 to 616 (+298, +94&nbsp;per&nbsp;cent) &mdash; both clearing the +40-per-cent-and-+150-point bar; eight stories are fresh, and no digest or second wire was needed. The TeamViewer vulnerability chain (564 points), covered yesterday, grew +70 (+14&nbsp;per&nbsp;cent) and stayed off the page. All seven story sources opened to this paper&rsquo;s fetch, including the X post, so no story was set from its thread alone. Images are the linked pages&rsquo; own card images, verified by their file signatures; there was none for seven of the ten stories, so none is shown for them. The lead names the Open University&rsquo;s Milton Keynes campus as its dateline. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
