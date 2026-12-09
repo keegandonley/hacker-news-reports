@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-09-morning",
+      "date": "2026-12-09",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50810966,
+          "title": "Nano Banana 3",
+          "score": 1156,
+          "comments": 530
+        },
+        {
+          "id": 50808749,
+          "title": "Ask HN: I'm burned out",
+          "score": 979,
+          "comments": 537
+        },
+        {
+          "id": 50818064,
+          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "score": 493,
+          "comments": 142
+        },
+        {
+          "id": 50813095,
+          "title": "Vega",
+          "score": 447,
+          "comments": 106
+        },
+        {
+          "id": 50813672,
+          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "score": 409,
+          "comments": 163
+        },
+        {
+          "id": 50810573,
+          "title": "Life has seven secrets but I can only remember one at a time",
+          "score": 295,
+          "comments": 105
+        },
+        {
+          "id": 50812260,
+          "title": "I am curious about the anti-AI motivations",
+          "score": 262,
+          "comments": 600
+        },
+        {
+          "id": 50818663,
+          "title": "Kodak Revives Microfilm for Long-Term Records Preservation",
+          "score": 249,
+          "comments": 114
+        },
+        {
+          "id": 50814250,
+          "title": "Cloudflare CLI (cf) 1.0 is now generally available",
+          "score": 222,
+          "comments": 68
+        },
+        {
+          "id": 50773150,
+          "title": "Why did big pharmaceutical companies abandon antibiotics?",
+          "score": 208,
+          "comments": 194
+        }
+      ]
+    },
+    {
       "folder": "2026-12-08-afternoon",
       "date": "2026-12-08",
       "label": "Afternoon",
@@ -1970,74 +2038,6 @@
           "title": "Gemini 4 Neon",
           "score": 132,
           "comments": 90
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-18-morning",
-      "date": "2026-11-18",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50535230,
-          "title": "GPT‑6.2 Astra and Sol",
-          "score": 1302,
-          "comments": 813
-        },
-        {
-          "id": 50538240,
-          "title": "Java4Shell: RCE in OpenJDK when processing Base64",
-          "score": 1040,
-          "comments": 276
-        },
-        {
-          "id": 50538994,
-          "title": "Quad9's withdrawal from France: A canary in the coal mine",
-          "score": 764,
-          "comments": 334
-        },
-        {
-          "id": 50532849,
-          "title": "Highly classified US national security communications network goes down",
-          "score": 631,
-          "comments": 709
-        },
-        {
-          "id": 50540178,
-          "title": "Google's AI answers reducing search traffic by 40%",
-          "score": 549,
-          "comments": 408
-        },
-        {
-          "id": 50542705,
-          "title": "AI is killing All About Berlin",
-          "score": 543,
-          "comments": 516
-        },
-        {
-          "id": 50540437,
-          "title": "ID.me terms required for IRS sign-in",
-          "score": 404,
-          "comments": 203
-        },
-        {
-          "id": 50536813,
-          "title": "350 years ago, Ole Rømer discovered that light has a finite speed",
-          "score": 362,
-          "comments": 119
-        },
-        {
-          "id": 50537156,
-          "title": "jQuery 4.1.0",
-          "score": 347,
-          "comments": 179
-        },
-        {
-          "id": 50536387,
-          "title": "Solid 2.0",
-          "score": 337,
-          "comments": 107
         }
       ]
     }

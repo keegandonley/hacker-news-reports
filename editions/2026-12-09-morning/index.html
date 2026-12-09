@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 9, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 4,720 Points &middot; 2,559 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 9, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; The Lead &middot; Follow-Up</span><b>Nano Banana 3 returns to the top of the page at 1,156 points, up +476 since yesterday afternoon&rsquo;s edition</b>
+    Google&rsquo;s image model &mdash; tap an object to isolate it, edit in layers, lift subjects to transparent backgrounds &mdash; rolled out December&nbsp;8 across the Gemini app, AI&nbsp;Studio, Flow, Adobe and Figma. The thread&rsquo;s sharpest reply: the model guesses what was hidden behind each piece, it does not reveal it. 530 comments at the snapshot.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Follow-Up</span><b>The Ask&nbsp;HN burnout thread returns at 979 points, +509 since yesterday: creation is easier, distribution is harder</b>
+    &ldquo;I can bring ideas to life with a lot more ease, but getting those ideas to people&hellip; feels like harder than ever before,&rdquo; the poster writes; the thread answers with narrowed interests, walks without screens, and one early-retirement plan. 537 comments.<sup class="cite"><a href="#src3">[3]</a></sup></div>
+  <div class="cell"><span class="tag">Tools Desk &middot; Software Correctness</span><b>Google open-sources Anneal: formal verification for Rust programs in Lean&nbsp;4</b>
+    Proofs are checked by Lean&rsquo;s small typechecking kernel from first principles; the tool issues a human-readable receipt of what is proven, what is assumed, and what isn&rsquo;t correct. The project calls itself alpha and &ldquo;a useful oracle for program bugginess.&rdquo; 493 points, 142 comments.<sup class="cite"><a href="#src4">[4]</a><a href="#src5">[5]</a></sup></div>
+  <div class="cell"><span class="tag">Hardware Desk &middot; Spatial AI</span><b>Niantic Spatial announces Vega: site reconstruction 15&times; faster, a 15-billion-Gaussian San&nbsp;Francisco built in a weekend</b>
+    The foundation model &ldquo;for physical AI&rdquo; reconstructs customer sites at metric scale and locates machines within them, positioning by camera where GPS fails. Early access is by application. 447 points, 106 comments.<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">Nano Banana 3 returns to the top of the page at 1,156 points, +476 since yesterday afternoon</h2>
+    <h3 class="deck">Covered here at 680 points on Tuesday afternoon, Google&rsquo;s &ldquo;most precise image model yet&rdquo; now leads the front page &mdash; and the thread&rsquo;s sharpest reply is a correction: the model guesses what was hidden behind each piece, it does not reveal it</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,156 pts</b> &middot; &#9650; +476 since the last edition &middot; 530 cmts</span></div>
+    <figure>
+      <img src="images/nano-banana-3.png" alt="Peeled bananas arranged into the shapes of monkeys against a teal background, the header card for Google's Nano Banana 3 announcement">
+      <figcaption>The header card for Google&rsquo;s Nano Banana&nbsp;3 announcement. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">MOUNTAIN VIEW &mdash; Google introduced Nano Banana&nbsp;3 on December&nbsp;8 under the byline of Bea&nbsp;Alessio, Group Product Manager, and Nicole&nbsp;Segaran, Associate Product Manager, both of Google DeepMind, as &ldquo;our best and most precise image model yet.&rdquo; Its mechanism is spatial understanding: tap, doodle, or name an object and the model isolates the object&rsquo;s pixel boundaries, so one object can be edited &ldquo;while keeping the rest of the scene completely untouched.&rdquo; A flat image can be prompted apart into layers &mdash; background, objects, text &mdash; with the model filling in what each piece hid; objects recolor by hex code, text restyles by naming a font, subjects lift onto transparent backgrounds, and SVG outputs in the API and Flow carry live editable text with shadows and reflections that react to the background. Outputs are native 1K and 2K, with options to upscale to 4K and 8K, and the model is rolling out across the Gemini app, AI&nbsp;Studio, Flow, the Gemini API, Adobe and Figma, with integrations named in Unreal&nbsp;Engine, Comfy and Figma Weave.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread since yesterday&rsquo;s edition has hardened the claims. The sharpest reply went at the layering language: &ldquo;No it doesn&rsquo;t!&rdquo; one reader wrote of &ldquo;fills in what was hidden behind each piece&rdquo; &mdash; &ldquo;It guesses what was most likely hidden behind each piece!&rdquo; Another asked the model for a diagram of cars doing a zipper merge and reported that it finally made sense, where previous models produced &ldquo;scenes of carnage with cars running into each other, spinning in a circle, steering into the ditch.&rdquo; The market question followed the model down: one reader asked whether local models are any good for photo generation, on the grounds that &ldquo;I already can&rsquo;t tell the difference between real photos and nano banana&nbsp;2&rdquo;; another marked the occasion plainly &mdash; &ldquo;Great, more corrosion of our ability to trust images of any kind!&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>One reader credited the release style itself: unlike OpenAI or Anthropic, he wrote, Google works quietly and &ldquo;drop new models when they&rsquo;re ready,&rdquo; without daily pronouncements about utopia or destruction &mdash; &ldquo;It&rsquo;s frankly refreshing.&rdquo; This paper carried the announcement Tuesday afternoon at 680 points and 347 comments; at this morning&rsquo;s snapshot it leads the front page at 1,156 (+476, +70&nbsp;per&nbsp;cent) with 530 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50810966">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Ask HN &middot; Follow-Up</div>
+    <h2 class="headline">&ldquo;I don&rsquo;t think I&rsquo;ve been this burnt out in my entire career&rdquo; &mdash; the thread returns at 979 points, +509</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 979 pts</b> &middot; &#9650; +509 since the last edition &middot; 537 cmts</span></div>
+    <p class="first">HACKER NEWS &mdash; The Ask&nbsp;HN poster allanmacgregor, covered here Tuesday afternoon, puts his year in one sentence: he is &ldquo;equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do,&rdquo; and simultaneously the most burned out he has been in his career. &ldquo;There is too much to do, too much changing, too many ideas that I want to explore,&rdquo; he writes; attention feels &ldquo;so incredibly dispersed,&rdquo; and the split is exact &mdash; his ability to create has gone up while getting what he creates to anyone has gotten harder: &ldquo;What&rsquo;s the point of me being able to create amazing software solutions, solve problems if no one wants it, if no one is really paying attention?&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread&rsquo;s answers run from small to structural. One reader who has been through the same phase advises narrowing to two or three genuine interests instead of shallow work on many; another asks the deciding question &mdash; whether he builds because he cares to, or so others will use it &mdash; noting &ldquo;the first has not really changed.&rdquo; The practical stack: books, the gym, video games and &ldquo;long walks without screens&rdquo;; one day a week with no tech at all; one reader&rsquo;s harder program of cutting costs toward early retirement &mdash; &ldquo;the ONLY way out of the cauldron.&rdquo; And one reply refuses consolation outright: &ldquo;It is pointless. Your job is most likely unnecessary for human flourishing&hellip; I would refocus on, in order: survival&rdquo; &mdash; beginning with treatment &ldquo;for the depression and/or anxiety you probably have.&rdquo; The author&rsquo;s own follow-up noted that most of the thread&rsquo;s replies &ldquo;just got marked as dead&rdquo; by moderation. At the snapshot: 979 points (+509, +108&nbsp;per&nbsp;cent), 537 comments.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50808749">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Tools Desk &middot; Software Correctness</div>
+    <h2 class="headline">Google open-sources Anneal, a formal verifier for Rust programs built in Lean&nbsp;4</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 493 pts</b> &middot; 142 cmts</span></div>
+    <figure>
+      <img src="images/anneal.png" alt="The GitHub repository card for google/anneal: Formal verification for Rust programs in Lean 4" class="portrait" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The repository card for google/anneal. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">Anneal, released by Google as an open-source project, is a formal verifier for Rust built on Lean&nbsp;4 &mdash; built, per its README, to extend the aphorism &ldquo;if it compiles, it works&rdquo; beyond safe Rust and beyond memory safety, to unsafe code and to developer-defined correctness properties. It requires three ingredients &mdash; your program, your specification of intended behavior, and your proof that the program conforms &mdash; validates them against each other, and produces &ldquo;a human-readable receipt of what has been proven to be correct, what is assumed to be correct, and what isn&rsquo;t correct.&rdquo; The motivating gap is the type system&rsquo;s blind spot: a safe Rust function must handle every legal input, but an unsafe one like <i>unchecked_div_exact</i> carries preconditions the types cannot express, so type-checked values can still trigger undefined behavior at runtime.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The trust architecture is the project&rsquo;s headline: every verification obligation is stated in Lean&nbsp;4, whose &ldquo;small typechecking kernel&rdquo; checks proof terms from first principles, while untrusted tactics, proof libraries and scripts do the heavy lifting &mdash; a buggy or adversarial proof can make verification fail, but &ldquo;cannot smuggle a false theorem past the kernel.&rdquo; Soundness-critical code is confined to a Trusted Computing Base of four components, and the Rust semantics are anchored against existing authorities, including refinement proofs against the lean-miri and MiniRust reference semantics run in blocking CI. The project&rsquo;s own status line is blunt: alpha quality, &ldquo;not yet a trustworthy oracle for program correctness&rdquo; but &ldquo;a useful oracle for program bugginess.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The thread arrived before the team was ready &mdash; &ldquo;Hi, Anneal dev here!&rdquo; one reply opens. &ldquo;This was earlier than we were planning on the grand reveal.&rdquo; Readers compared it with Aeneas, another Rust verification framework in Lean, and with Kani, Prusti, Verus and Ada/SPARK&rsquo;s GNATprove; the recurring question was whether the same machinery would serve C better, where far more of the world&rsquo;s software lives. 493 points, 142 comments.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50818064">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Hardware, Security &amp; AI Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Spatial AI</div>
+    <h2 class="headline">Niantic Spatial announces Vega, a foundation model for physical AI: reconstruction 15&times; faster, city-scale 500&times;</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 447 pts</b> &middot; 106 cmts</span></div>
+    <figure>
+      <img src="images/vega.jpg" alt="The card image for Niantic Spatial's Vega announcement" class="portrait" style="max-height:150px;object-fit:cover;object-position:center">
+      <figcaption>The card image for Niantic Spatial&rsquo;s Vega announcement. <span class="cr">nianticspatial.com</span></figcaption>
+    </figure>
+    <p class="first">Niantic Spatial introduced Vega on December&nbsp;8 as &ldquo;our foundation model for physical AI&rdquo; &mdash; trained, the announcement says, on real-world data &ldquo;to establish ground truth,&rdquo; reconstructing customers&rsquo; sites at metric scale and locating machines within them, &ldquo;faster and at a larger scale than any previous method.&rdquo; The numbers are specific: a minute of 360&deg; video reconstructs in a minute; a small object in 55 seconds; a 25-acre drone survey in under two minutes; a large underwater site in 2&nbsp;minutes&nbsp;47&nbsp;seconds on one GPU &mdash; 15&nbsp;times faster than the previous state of the art on average, and more than 500&nbsp;times faster at city scale, where a 15-billion-Gaussian splat of San&nbsp;Francisco was &ldquo;built in a weekend.&rdquo; Visual positioning maps of hundreds of square meters build in seconds, and the model matches images taken at night, from extreme viewpoints, or years later &mdash; including historical photographs against a single map.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The architecture is a mixture of experts &mdash; learned sub-modules specialized per spatial task, which Niantic expects to share &ldquo;one unified memory of each place&rdquo;; a neural map of an entire street &ldquo;using just a few megabytes.&rdquo; Inputs run from phone video and drone surveys to LiDAR, satellite imagery and archival maps; named applications include crews and inspection robots locating mapped assets, positioning where GPS is unavailable, and real-to-sim training for robots. Access is early, by application.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The thread&rsquo;s picks: the San&nbsp;Francisco reconstruction (&ldquo;if it could be continuously updated&hellip; it would be the turbocharged version of Google Earth I&rsquo;ve always wanted&rdquo;), a complaint that the title is one undescriptive word (&ldquo;the same as if I were to say &lsquo;iPhone 18&rsquo;&rdquo;), a request for interactive demos rather than video renders, and one reader&rsquo;s unease that Pokémon&nbsp;GO players&rsquo; scans &ldquo;will be used for military purposes&rdquo; &mdash; the announcement&rsquo;s own industries page lists defense uses. 447 points, 106 comments.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50813095">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Cryptography Policy</div>
+    <h2 class="headline">A cryptographer&rsquo;s cri de c&oelig;ur: restricting LLMs for cryptography research would hand the NSA a fifty-year win</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 409 pts</b> &middot; 163 cmts</span></div>
+    <p class="first">Paul Grubbs, writing at the University of Michigan on December&nbsp;8, traces the week in which AI-assisted cryptanalysis became a policy matter: December&nbsp;2, the NSA called for an immediate transition to post-quantum cryptography, citing previously undisclosed discoveries by frontier AI companies, with a White House&ndash;NSA&ndash;CISA joint statement and industry endorsements the same day. December&nbsp;4, the Financial Times reported the NSA had asked frontier labs to pause cryptographic investigations and confine further work to small teams cooperating with the agency. December&nbsp;5, OpenAI and Anthropic jointly acknowledged undisclosed weaknesses in deployed cryptography and announced restrictions on their findings; December&nbsp;6 brought reports that the NSA is weighing security clearances for sensitive AI-assisted research, limits on commercial users&rsquo; cryptanalytic capabilities, and privileged NSA access to discoveries. December&nbsp;7 the New York Times named elliptic-curve cryptography as an area of concern, and on December&nbsp;8 Microsoft president Brad&nbsp;Smith proposed reserving dangerous AI capabilities &mdash; explicitly including the ability to break encryption &mdash; for government institutions and national laboratories.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>Anthropic&rsquo;s own restrictions, Grubbs notes, were announced while the essay was being written: the Usage Policy now prohibits &ldquo;using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on,&rdquo; applying to all customers; the company concedes the safeguards &ldquo;may block some non-violative work, including&hellip; number theory and computational complexity theory,&rdquo; expects them to affect less than 0.006&nbsp;per&nbsp;cent of sessions on Opus, and acknowledges they may &ldquo;flag permitted work by mistake.&rdquo; Grubbs&rsquo; thesis is that restrictions of this scope would be &ldquo;nothing short of a catastrophe for public cryptographic research,&rdquo; letting the NSA accomplish &ldquo;what it has sought at various points over the past half-century: the strangulation of independent, and especially academic, research in cryptography&rdquo; &mdash; winning &ldquo;the next Crypto War without firing a shot, all in the name of AI safety.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread splits three ways. One reader would restrict for a while &mdash; accredited researchers only, voluntarily &mdash; drawing the reply: &ldquo;Oh so you still want it to be restricted, but to your clique?&rdquo; Another argues the restrictions hand criminals and other nations the lead. A third, noting the restrictions &ldquo;were there, at least since June,&rdquo; prefers outright rules to quiet sabotage &mdash; a claim about the frontier labs&rsquo; practices that none of the official announcements confirm. 409 points, 163 comments.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50813672">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; The Debate &middot; Most-Discussed</div>
+    <h2 class="headline">Carmack asks what motivates the anti-AI movement; 600 replies answer him</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 262 pts</b> <b>&#8224;</b> &middot; 600 cmts</span></div>
+    <p class="first">John Carmack, posting on X at 6:09&nbsp;p.m. on December&nbsp;8: &ldquo;I am also genuinely curious about the anti-AI motivations.&rdquo; People who feel economically threatened, he writes, &ldquo;will engage in motivated reasoning that makes it difficult to have a rational conversation,&rdquo; but he does not think the majority of the movement stems from that &mdash; rather from &ldquo;solidarity / team dynamics&hellip; amplifying those original kernels of motivated reasoning.&rdquo; His own disclosures: he is an RL researcher now, has spent far more time as a content creator, and strives to recognize his own economically motivated reasoning.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The argument runs through tool history: Socrates on writing weakening memory, painters on photography, assembly programmers on high-level languages, artists on AI generation. &ldquo;New tools have always displaced or devalued existing skills, disadvantaging some people in the process. That is literally the price of progress, and it is, on net, a bargain!&rdquo; Photography was not destroyed by giving everyone a camera &mdash; &ldquo;I would suggest that we live in a visually richer world today than 20 years ago&rdquo; &mdash; and refusing tools as &ldquo;unclean&rdquo; without letting them compete &ldquo;is limiting.&rdquo; His close: the old saying &ldquo;Better, faster, cheaper &mdash; pick two&rdquo; is aspirational in a fixed world, &ldquo;but with technological progress you can actually get it all.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The day&rsquo;s most-discussed thread pushes back on the premise. The top reply: Carmack &ldquo;probably can&rsquo;t see what motivates people to be skeptical about AI because he no longer lives in the same world that they do&rdquo; &mdash; top-tier AI is effectively free to him and works for his interests. Another: &ldquo;I suppose at some point we have to ask what we&rsquo;re progressing towards, and if that is being done with intention or just because we can.&rdquo; A third asks whether any technological advancement could ever be bad in a broad overall way, or whether the frame rules that out in advance; a fourth answers the original curiosity in one line &mdash; &ldquo;Not curious enough to ask a few people outside his immediate social circle?&rdquo; 262 points, 600 comments.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50812260">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL (here: Field, Culture & Science) -->
+<div class="section-label"><span>Field, Culture &amp; Science Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Records Preservation</div>
+    <h2 class="headline">Kodak returns to microfilm manufacturing, citing 500-year archival life &mdash; and a 2025 supplier exit</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 249 pts</b> &middot; 114 cmts</span></div>
+    <p class="first">Eastman Kodak (NYSE:&nbsp;KODK) announced its return to microfilm manufacturing, pitching the analog medium to organizations &mdash; government agencies, universities, libraries &mdash; adopting hybrid analog-and-digital strategies &ldquo;to further protect their digital archives against cyberattacks and data loss.&rdquo; The line will include camera negative film, duplicating film, direct duplicating film and document archiving film, available worldwide beginning in 2027 through Genus, the U.K.-based microfilm and digitization specialist and Kodak&rsquo;s exclusive distribution partner. Kodak pioneered large-scale commercial microfilm nearly a century ago; the return, the company says, reflects a strategy of expanding industrial businesses with high barriers to entry &mdash; and comes as &ldquo;the industry&rsquo;s last remaining major supplier exited in 2025.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The specifications carry the case: microfilm &ldquo;is made to last 500 years when processed and stored to archival standards,&rdquo; pairing a gelatin-silver emulsion with a polyester ESTAR base; unlike digital files it &ldquo;won&rsquo;t become obsolete as systems change and requires no software updates, hardware migrations, or constant power consumption.&rdquo; Executive Chairman and CEO Jim Continenza: &ldquo;At Kodak we are building on our past to create our future.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The thread supplies the field reports: one county recorder scrapped its Kodak Archive Writer &mdash; a SCSI peripheral that &ldquo;printed&rdquo; scanned images to film cartridges &mdash; within the last six months, citing film availability, and moved to hosted storage; another reader&rsquo;s summary of the whole case, &ldquo;digital archives can only be protected from deterioration if someone maintains them constantly, whereas silver film needs nothing more than light and an optical viewer even centuries later&rdquo;; and one retired hand asking whether the new film uses chemical processing or the UV-written Kalvar process, whose older stock &ldquo;gave off hydrochloric acid fumes at a very low level, just enough to corrode metal containers.&rdquo; 249 points, 114 comments.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50818663">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Tools Desk &middot; Practical Tech Corner</div>
+    <h2 class="headline">Cloudflare CLI (cf) 1.0 goes generally available: 2,900-plus commands, generated from the API schema</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 222 pts</b> &middot; 68 cmts</span></div>
+    <figure>
+      <img src="images/cloudflare-cli.png" alt="The card image for the Cloudflare changelog post announcing the general availability of the Cloudflare CLI, cf 1.0" class="portrait" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Cloudflare changelog post. <span class="cr">developers.cloudflare.com</span></figcaption>
+    </figure>
+    <p class="first">Cloudflare&rsquo;s cf CLI reached 1.0 and general availability on December&nbsp;8, and is now &ldquo;the recommended default CLI for all Cloudflare projects, both new and existing.&rdquo; It provides more than 2,900 commands, each generated directly from the Cloudflare API schema through one consistent interface; every API command writes structured JSON to standard output and sends prompts, progress and pagination metadata to standard error, so commands work &ldquo;the same way interactively, in shell pipelines, and with coding agents,&rdquo; and every one supports <i>--dry-run</i>. Plain-language search covers the command set (<i>cf cli search &ldquo;create a DNS record&rdquo;</i>), the schema (<i>cf schema dns records create</i>) and the live docs (<i>cf docs search</i>).<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The biggest change in a project is the config file: cloudflare.config.ts replaces wrangler.toml or .jsonc with type-checked TypeScript &mdash; autocomplete and validation for editors and agents, inferred binding types imported from the Worker entrypoint, and real logic (imports, helpers, mode branches) instead of duplicated environment blocks. Builds run on Vite&nbsp;8 and its Rust-based Rolldown bundler &mdash; 10&ndash;30&nbsp;times faster than Rollup &ldquo;in Rolldown&rsquo;s benchmarks&rdquo; &mdash; with esbuild as the fallback for Workers that don&rsquo;t use Vite; CI can build once and deploy the exact artifact via <i>--prebuilt</i>; and <i>cf migrate</i> converts a Wrangler project in one command. The thread&rsquo;s ledger: one reader counts the install at 230&nbsp;MB (&ldquo;pros: 300&nbsp;MB smaller than wrangler; cons: 230&nbsp;MB install&rdquo;), another declines the Node.js requirement outright, and a third marks the milestone plainly &mdash; per the product manager, &ldquo;every single Cloudflare feature can now be configured by Claude&nbsp;Code et al.&rdquo; 222 points, 68 comments.<sup class="cite"><a href="#src16">[16]</a><a href="#src17">[17]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50814250">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Essay</div>
+    <h2 class="headline">Life holds perhaps seven secrets, and the mind can keep only one pinned at a time</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 295 pts</b> &middot; 105 cmts</span></div>
+    <figure>
+      <img src="images/life-seven-secrets.jpg" alt="The card image for the Experimental History post 'Life has seven secrets but I can only remember one at a time'" class="portrait" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Experimental History post. <span class="cr">experimentalhistory.com</span></figcaption>
+    </figure>
+    <p class="first">Adam Mastroianni, writing at Experimental History on December&nbsp;8, opens with a June accident he witnessed &mdash; an SUV T-boning a Volkswagen minibus &mdash; and the vow it produced: never take life for granted again, hold loved ones close, divide existence into pre- and post-accident. Six months later: &ldquo;I didn&rsquo;t do any of those things. I learned this lesson and promptly forgot it.&rdquo; Not for the first time, either &mdash; he counts the same lesson learned and forgotten after car accidents in 2016, 2015, 2013, 2009, 2007 and 2002. The shallow lessons stay put (&ldquo;wash behind your ears&rdquo;); the deep truths are the badges that keep falling off the sash, so &ldquo;life doesn&rsquo;t have that many Secrets. There are perhaps seven, give or take&hellip; but I&rsquo;m not sure, because I can only remember one of them at a time.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The evidence he marshals is Bronnie Ware&rsquo;s 2011 bestseller on hospice patients&rsquo; top five regrets &mdash; true to yourself, worked too hard, expressed feelings, stayed in touch, let yourself be happier &mdash; which spread from an Australian care home to the world precisely because every line is obvious. His conclusion: whatever the Secrets are, &ldquo;they are 10&nbsp;per&nbsp;cent aphorism and 90&nbsp;per&nbsp;cent &lsquo;but for real&rsquo;&rdquo;; by age 35 &ldquo;there are few lessons left to learn, but there are many lessons left to believe.&rdquo; Forgetting and re-learning may even be the method &mdash; &ldquo;the mind&rsquo;s version of panning for gold&rdquo;: a lesson that keeps returning is likely a real one.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread tests both halves. One reader keeps his resolutions with spaced repetition &mdash; not for flashcards but &ldquo;for things like visualizations and meditation, to bring back these key moments and keep my resolve fresh&rdquo;; another emails himself through the simplest app he can find, on a therapist&rsquo;s note that &ldquo;your brain only makes permanent changes in two ways, repetition and trauma.&rdquo; The pushback is on the source material: the bestselling regrets &ldquo;sound like personal failings&hellip; not some kind of universal truth&rdquo; &mdash; and one skydiving survivor&rsquo;s invented narrative of a save file and a second chance. 295 points, 105 comments.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50810573">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Science Desk &middot; Medicine</div>
+    <h2 class="headline">Big pharma&rsquo;s antibiotic exit, accounted: 15 of the 18 largest companies have left the market</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 208 pts</b> &middot; 194 cmts</span></div>
+    <figure>
+      <img src="images/antibiotics.jpg" alt="The card image for Brian Potter's Construction Physics essay on why big pharmaceutical companies abandoned antibiotics" class="portrait" style="max-height:130px;object-fit:cover;object-position:center">
+      <figcaption>The card image for the Construction Physics essay. <span class="cr">construction-physics.com</span></figcaption>
+    </figure>
+    <p class="first">Brian Potter, writing at Construction Physics on December&nbsp;4, sets the stakes first: after antibiotics&rsquo; introduction, US infectious-disease mortality fell 8.2&nbsp;per&nbsp;cent a year on average between 1938 and 1952, up from 2.8&nbsp;per&nbsp;cent a year from 1900 to 1937. Resistance is the standing threat &mdash; MRSA accounts for around 40&nbsp;per&nbsp;cent of hospital-acquired staph infections today (about 1 in 500 patients), down from over 50&nbsp;per&nbsp;cent in the early 2000s &mdash; and the World Health Organization&rsquo;s accounting runs larger: 1 in 6 lab-confirmed bacterial infections worldwide in 2023 was resistant; between 2018 and 2023 resistance rose in over 40&nbsp;per&nbsp;cent of the pathogen-antibiotic combinations monitored (average annual increases of 5&ndash;15&nbsp;per&nbsp;cent); resistance was associated with 4.7&nbsp;million deaths in 2021; and treatment costs alone are projected to reach US$412&nbsp;billion a year by 2035, with US$443&nbsp;billion a year in productivity losses on top.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The exit is dated precisely: every major pharmaceutical company had an antibiotics research unit in the 1950s; Roche pulled out of antibiotic discovery in 1999; by 2002 Bristol-Myers Squibb, Abbott, Eli&nbsp;Lilly, Aventis and Wyeth had all terminated or severely downsized their programs; Pfizer, a holdout, shut its main antibiotic research center in 2011. Today, fifteen of the eighteen largest pharmaceutical companies have abandoned the antibiotic market entirely, and a 2021 Pew brief counts that of the roughly 38 companies with antibiotics in clinical development, only two rank among the top 50 pharmaceutical companies by sales. The discovery science is hard &mdash; of the 14 classes of natural antibiotic discovered between 1943 and 1960, ten came from soil screening &mdash; and the economics are worse: new agents are deliberately used sparingly, when older drugs fail.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s shorthand: &ldquo;there&rsquo;s no money in it&rdquo; &mdash; novel antibiotics fill a niche hospitals restrict for stewardship and cost. One reader&rsquo;s comparison: &ldquo;vaccines are like subscriptions &mdash; you take it at a frequency; it is easy to measure the market,&rdquo; while antibiotics are used only when someone is sick. Another flags the soil-screening history (&ldquo;everyone knows the mold story but somehow not the dirt one&rdquo;), and a third asks the open question: why not simply raise the price of new antibiotics? 208 points, 194 comments.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50773150">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;The NSA could win the next Crypto War without firing a shot, all in the name of AI safety.&rdquo;
+      <span class="attr">Paul Grubbs, &ldquo;Un cri de c&oelig;ur chiffr&eacute;,&rdquo; December&nbsp;8, 2026<sup class="cite"><a href="#src8">[8]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">Google&rsquo;s Nano Banana&nbsp;3 leads at 1,156 points, up +476 since yesterday afternoon, and the Ask&nbsp;HN burnout thread follows at 979, +509; Google open-sources Anneal, a Lean&nbsp;4 formal verifier for Rust; Niantic Spatial ships Vega for physical AI; a Michigan cryptographer argues LLM restrictions would strangle public cryptography research; Carmack&rsquo;s question about anti-AI motivations draws the day&rsquo;s biggest thread at 600 comments; Kodak re-enters microfilm after the last major supplier quit in 2025; Cloudflare&rsquo;s cf CLI goes GA; and the antibiotic exit of big pharma gets its full accounting.</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>RETURNING:</b> microfilm, from Kodak, worldwide from 2027 via Genus of Nuneaton. Lasts 500 years when processed and stored to archival standards; needs no software updates, hardware migrations, or constant power. Viewer not included in this listing because the press release does not mention one.</p>
+      <p><b>EARLY ACCESS:</b> Vega, a foundation model for physical AI, Niantic Spatial. Reconstructs a 25-acre drone survey in under two minutes; locates machines where GPS doesn&rsquo;t. Application required.</p>
+      <p><b>SOUGHT:</b> the anti-AI motivations, by a genuinely curious inquirer. Responses to date: 600, none settled the question.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 9, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="redhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="87" y1="6" x2="87" y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="87" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Nano Banana 3</text>
+      <rect x="0.5" y="22" width="501" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="508" y="34" class="barval" fill="#191510" font-weight="bold">1156 &#9733; &middot; 530 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Ask HN: I&rsquo;m burned out</text>
+      <rect x="0.5" y="56" width="424" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="431" y="68" class="barval" fill="#191510">979 &middot; 537</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Anneal: verify Rust in Lean 4</text>
+      <rect x="0.5" y="90" width="214" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="221" y="102" class="barval" fill="#191510">493 &middot; 142</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Niantic Spatial&rsquo;s Vega</text>
+      <rect x="0.5" y="124" width="194" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="201" y="136" class="barval" fill="#191510">447 &middot; 106</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Crypto research restrictions</text>
+      <rect x="0.5" y="158" width="177" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="184" y="170" class="barval" fill="#191510">409 &middot; 163</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Life has seven secrets</text>
+      <rect x="0.5" y="192" width="128" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="135" y="204" class="barval" fill="#191510">295 &middot; 105</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Carmack on anti-AI &#8224;</text>
+      <rect x="0.5" y="226" width="114" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="121" y="238" class="barval" fill="#191510">262 &middot; 600</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Kodak revives microfilm</text>
+      <rect x="0.5" y="260" width="108" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="115" y="272" class="barval" fill="#191510">249 &middot; 114</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Cloudflare CLI 1.0</text>
+      <rect x="0.5" y="294" width="96" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="103" y="306" class="barval" fill="#191510">222 &middot; 68</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Pharma&rsquo;s antibiotic exit</text>
+      <rect x="0.5" y="328" width="90" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="97" y="340" class="barval" fill="#191510">208 &middot; 194</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,200 points; bar length is points &times; 520/1200; rows sorted by points, snapshot 14:00&nbsp;UTC, December&nbsp;9, 2026. The longest value label ends near x&nbsp;618, inside the frame.</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,720</td></tr>
+        <tr><td>Combined comments</td><td>2,559</td></tr>
+        <tr><td>Most-discussed thread</td><td>Carmack on anti-AI &mdash; 600 cmts</td></tr>
+        <tr><td>Top story</td><td>Nano Banana 3 &mdash; 1,156 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+177 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Vega,&rdquo; alone, is a name, not a description &mdash; and the thread says so.</b> The submission&rsquo;s title is one word; the announcement it links is &ldquo;Introducing Vega&hellip; a foundation model for physical AI.&rdquo; One reader&rsquo;s comment, in full: &ldquo;Is it unreasonable to think the title should be a bit more descriptive? eg: &lsquo;Vega, our foundation model for physical AI&rsquo;&rdquo; &mdash; this paper&rsquo;s headline and the box-score row both carry the description the wire omitted.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>Anneal&rsquo;s &ldquo;if it compiles, it works&rdquo; is a target, not a result.</b> The README states the aphorism as what Anneal is &ldquo;built to extend&rdquo; &mdash; beyond safe Rust and memory safety &mdash; and the project&rsquo;s own status line is the caveat: alpha quality, &ldquo;not yet a trustworthy oracle for program correctness,&rdquo; though &ldquo;a useful oracle for program bugginess.&rdquo; The receipt reports what is proven, assumed, and not correct; it does not certify the program.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+      <p><b>Cloudflare&rsquo;s &ldquo;10&ndash;30&times; faster&rdquo; is Rolldown&rsquo;s benchmark, not Cloudflare&rsquo;s measurement.</b> The changelog&rsquo;s phrasing is &ldquo;10&ndash;30&times; faster than Rollup in Rolldown&rsquo;s benchmarks&rdquo; &mdash; the bundler project&rsquo;s own numbers, quoted as such. Cloudflare measures the CLI instead by its surface: more than 2,900 commands generated from the API schema.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+      <p><b>Kodak&rsquo;s 500 years is conditional, and the release names the emulsion, not the process.</b> The film &ldquo;is made to last 500 years <i>when processed and stored to archival standards</i>&rdquo; &mdash; the press release&rsquo;s own qualifier. It specifies a gelatin-silver emulsion on an ESTAR polyester base; it does not say whether processing is chemical or otherwise, a live question in the thread, where one reader recalls Kalvar film&rsquo;s low-level hydrochloric-acid fumes.<sup class="cite"><a href="#src14">[14]</a><a href="#src15">[15]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Eight fresh stories and two follow-ups this morning: Google&rsquo;s Nano Banana&nbsp;3 leads at 1,156 points, up +476 since yesterday afternoon&rsquo;s edition, and the Ask&nbsp;HN burnout thread returns at 979, +509 &mdash; five covered stories cleared the follow-up bar, and the two highest-scoring returned. Six card images came down with their stories; the cryptography essay carries no card image, the X post only its author&rsquo;s avatar, and the Kodak release only the company logo, so none is shown for those. Every source opened to this paper&rsquo;s fetch, no story was skipped, and no second wire was needed.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">&ldquo;Introducing Nano Banana 3&rdquo; &mdash; Bea Alessio and Nicole Segaran, Google blog (Google DeepMind), December&nbsp;8, 2026</a></li>
+    <li id="src2" data-n="[2]"><a href="https://news.ycombinator.com/item?id=50810966">Nano Banana 3 thread &mdash; Hacker News, item 50810966</a></li>
+    <li id="src3" data-n="[3]"><a href="https://news.ycombinator.com/item?id=50808749">&ldquo;Ask HN: I&rsquo;m burned out&rdquo; &mdash; post text by allanmacgregor and thread, Hacker News, item 50808749</a></li>
+    <li id="src4" data-n="[4]"><a href="https://github.com/google/anneal">Anneal: formal verification for Rust programs in Lean&nbsp;4 &mdash; README, google/anneal, GitHub</a></li>
+    <li id="src5" data-n="[5]"><a href="https://news.ycombinator.com/item?id=50818064">Anneal thread &mdash; Hacker News, item 50818064</a></li>
+    <li id="src6" data-n="[6]"><a href="https://www.nianticspatial.com/blog/vega">&ldquo;Introducing Vega&rdquo; &mdash; Niantic Spatial, Inc., December&nbsp;8, 2026</a></li>
+    <li id="src7" data-n="[7]"><a href="https://news.ycombinator.com/item?id=50813095">Vega thread &mdash; Hacker News, item 50813095</a></li>
+    <li id="src8" data-n="[8]"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html">&ldquo;Un cri de c&oelig;ur chiffr&eacute;: why restricting LLM usage for cryptography research is bad&rdquo; &mdash; Paul Grubbs, University of Michigan, December&nbsp;8, 2026</a></li>
+    <li id="src9" data-n="[9]"><a href="https://news.ycombinator.com/item?id=50813672">Cryptography-restrictions thread &mdash; Hacker News, item 50813672</a></li>
+    <li id="src10" data-n="[10]"><a href="https://www.experimentalhistory.com/p/life-has-seven-secrets-but-i-can">&ldquo;Life has seven secrets but I can only remember one at a time&rdquo; &mdash; Adam Mastroianni, Experimental History, December&nbsp;8, 2026</a></li>
+    <li id="src11" data-n="[11]"><a href="https://news.ycombinator.com/item?id=50810573">Experimental History thread &mdash; Hacker News, item 50810573</a></li>
+    <li id="src12" data-n="[12]"><a href="https://twitter.com/ID_AA_Carmack/status/2130364067005251907">John Carmack (@ID_AA_Carmack) on the anti-AI motivations &mdash; X (Twitter), status 2130364067005251907, December&nbsp;8, 2026</a></li>
+    <li id="src13" data-n="[13]"><a href="https://news.ycombinator.com/item?id=50812260">Carmack thread &mdash; Hacker News, item 50812260</a></li>
+    <li id="src14" data-n="[14]"><a href="https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/">&ldquo;Kodak Revives Microfilm for Long-Term Records Preservation&rdquo; &mdash; press release, Eastman Kodak Company, kodak.com</a></li>
+    <li id="src15" data-n="[15]"><a href="https://news.ycombinator.com/item?id=50818663">Kodak microfilm thread &mdash; Hacker News, item 50818663</a></li>
+    <li id="src16" data-n="[16]"><a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">&ldquo;Cloudflare CLI (cf) 1.0 is now generally available&rdquo; &mdash; Cloudflare changelog, developers.cloudflare.com, December&nbsp;8, 2026</a></li>
+    <li id="src17" data-n="[17]"><a href="https://news.ycombinator.com/item?id=50814250">Cloudflare CLI thread &mdash; Hacker News, item 50814250</a></li>
+    <li id="src18" data-n="[18]"><a href="https://www.construction-physics.com/p/why-did-big-pharmaceutical-companies">&ldquo;Why Did Big Pharmaceutical Companies Abandon Antibiotics?&rdquo; &mdash; Brian Potter, Construction Physics, December&nbsp;4, 2026</a></li>
+    <li id="src19" data-n="[19]"><a href="https://news.ycombinator.com/item?id=50773150">Antibiotics thread &mdash; Hacker News, item 50773150</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Wednesday, December&nbsp;9, 2026, 14:00&nbsp;UTC (8:00&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): five covered stories had grown past the +40-per-cent-and-+150-point follow-up bar &mdash; Nano Banana&nbsp;3 (680 &rarr; 1,156, +70&nbsp;per&nbsp;cent), the Ask&nbsp;HN burnout post (470 &rarr; 979, +108&nbsp;per&nbsp;cent), the Knuth lecture (531 &rarr; 950), State of AI (206 &rarr; 520) and the local-LLM post (163 &rarr; 419) &mdash; and the two highest-scoring returned as follow-ups, the edition&rsquo;s maximum; eight stories are fresh, and no digest or second wire was needed. All ten story sources opened to this paper&rsquo;s fetch. Images are the linked pages&rsquo; own card images, verified by their file signatures; the cryptography essay page carries no card image, the X post only its author&rsquo;s avatar, and the Kodak press release only the company logo, so none is shown for those stories. The lead&rsquo;s dateline is Mountain&nbsp;View, where the announcement&rsquo;s publisher sits. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+
+</html>
