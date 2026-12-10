@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-10-morning",
+      "date": "2026-12-10",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50826306,
+          "title": "The internet needs new locks. Don't let NSA pick them",
+          "score": 1188,
+          "comments": 469
+        },
+        {
+          "id": 50837118,
+          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+          "score": 775,
+          "comments": 116
+        },
+        {
+          "id": 50828982,
+          "title": "After Oakland installed classroom air purifiers, kids missed less school",
+          "score": 662,
+          "comments": 312
+        },
+        {
+          "id": 50836021,
+          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+          "score": 498,
+          "comments": 307
+        },
+        {
+          "id": 50829167,
+          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+          "score": 495,
+          "comments": 234
+        },
+        {
+          "id": 50833569,
+          "title": "Run iOS 27 as an App on Android",
+          "score": 374,
+          "comments": 132
+        },
+        {
+          "id": 50836606,
+          "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+          "score": 321,
+          "comments": 153
+        },
+        {
+          "id": 50828804,
+          "title": ".NET Framework flaw lets unauthenticated attackers run code",
+          "score": 283,
+          "comments": 111
+        },
+        {
+          "id": 50827147,
+          "title": "GPUI Has Its Own Repository",
+          "score": 269,
+          "comments": 88
+        },
+        {
+          "id": 50807851,
+          "title": "Surviving the RAMpocalypse: swap, zram and zswap on Linux",
+          "score": 228,
+          "comments": 76
+        }
+      ]
+    },
+    {
       "folder": "2026-12-09-afternoon",
       "date": "2026-12-09",
       "label": "Afternoon",
@@ -1976,74 +2044,6 @@
           "title": "What's New in PHP 8.6",
           "score": 257,
           "comments": 124
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-19-morning",
-      "date": "2026-11-19",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50547374,
-          "title": "Unauthenticated remote code execution in Nginx",
-          "score": 1444,
-          "comments": 609
-        },
-        {
-          "id": 50552424,
-          "title": "Gemini 4 Neon",
-          "score": 900,
-          "comments": 709
-        },
-        {
-          "id": 50553843,
-          "title": "Anthropic prices initial public offering",
-          "score": 304,
-          "comments": 573
-        },
-        {
-          "id": 50554038,
-          "title": "Multiple vulnerabilities in Regexp and String case conversion",
-          "score": 300,
-          "comments": 110
-        },
-        {
-          "id": 50558533,
-          "title": "How the European Commission rolled out Matrix to more than 40k staff",
-          "score": 265,
-          "comments": 111
-        },
-        {
-          "id": 50553225,
-          "title": "LLM assisted reverse engineering",
-          "score": 264,
-          "comments": 67
-        },
-        {
-          "id": 50556533,
-          "title": "15M web servers on one VM – smoltcp, DPDK, AF_XDP",
-          "score": 246,
-          "comments": 28
-        },
-        {
-          "id": 50556287,
-          "title": "Ruby2ßhell: Pre-authentication RCE on stock Rails",
-          "score": 237,
-          "comments": 92
-        },
-        {
-          "id": 50551046,
-          "title": "DaisyRose-27B",
-          "score": 236,
-          "comments": 88
-        },
-        {
-          "id": 50557716,
-          "title": "SSD prices will start going down the second half of next year",
-          "score": 165,
-          "comments": 139
         }
       ]
     }

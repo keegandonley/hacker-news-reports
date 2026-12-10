@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 10, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 5,093 Points &middot; 1,998 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Thursday, December 10, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Security Desk &middot; The Lead &middot; Follow-Up &middot; Most-Discussed</span><b>Soghoian&rsquo;s NSA essay returns to lead the page at 1,188 points, +726 since yesterday&rsquo;s afternoon edition</b>
+    The essay&rsquo;s core facts: NSA advised &ldquo;an immediate transition to post-quantum cryptography&rdquo; on December&nbsp;2 after AI labs briefed the U.S. government on weaknesses in deployed cryptography; OpenAI and Anthropic confirmed on December&nbsp;5; no agency has named a broken algorithm. Chrome will stop trusting certificates on the most common 256-bit curve on March&nbsp;15, 2027. 469 comments at the snapshot, the day&rsquo;s biggest discussion.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Open Source Economics</span><b>GitHub booked OpenFreeMap&rsquo;s one-time donations as its own fees: a $1,000 sponsorship paid out $60; personal donations paid $0</b>
+    The project&rsquo;s operator, serving 219 million monthly unique visitors, found roughly $5,400 in one-time sponsorships retained as &ldquo;fees&rdquo; since September&nbsp;2024, and asks every Sponsors-funded project to check its Activity Feed against its Transaction Export CSV. 775 points.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">Science Desk &middot; Public Health</span><b>Oakland classrooms with air purifiers held up to 41 percent less airborne bacteria than untreated controls, and illness absences stayed flat where controls&rsquo; rose</b>
+    The vendor-run study, presented Wednesday night to the district&rsquo;s facilities committee, paired four aging Oakland schools during a national COVID, flu and RSV surge. 662 points, 312 comments.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Internet Infrastructure</span><b>Cloudflare will stop answering 1.1.1.1 in Belgium on January 2, 2027, under a &euro;100,000-a-day order for DAZN and The 12th Player</b>
+    The Brussels court order is directed at Cloudflare, Google and Cisco alike; Cloudflare is the first to withdraw, following Quad9&rsquo;s exit from France. 498 points.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">The internet needs new locks, Christopher Soghoian argues &mdash; and the NSA should not be the one to pick them</h2>
+    <h3 class="deck">Covered in yesterday&rsquo;s afternoon edition at 462 points, the essay has since more than doubled: an NSA advisory of December&nbsp;2, an elliptic-curve question with roots in 2015, and a policy fight over who gets to research the next break &mdash; now the day&rsquo;s biggest thread at 469 comments</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1,188 pts</b> <b>&#8224;</b> &middot; &#9650; +726 since the last edition &middot; 469 cmts</span></div>
+    <p class="first">FORT&nbsp;MEADE &mdash; On December&nbsp;2, NSA advised &ldquo;an immediate transition to post-quantum cryptography,&rdquo; after AI companies briefed the U.S. government on weaknesses in deployed cryptography; on December&nbsp;5, OpenAI and Anthropic confirmed their researchers had found weaknesses in some of the cryptography protecting the internet. No U.S. agency has named which algorithms are vulnerable &mdash; only which are still safe &mdash; and press reports fill the gap: per The New York Times, Anthropic researchers believe carrying out the attack would cost hundreds of millions to billions of dollars. NSA&rsquo;s approved list includes only elliptic curves of 384 bits or more, which cryptographers widely read as a sign that 256-bit curves are broken or much weaker than assumed; Google has said Chrome will stop trusting website certificates using the most common 256-bit curve on March&nbsp;15, 2027.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The essay&rsquo;s contribution is the history. In 2005 NSA told agencies and defense contractors to adopt elliptic-curve encryption; in August 2015 it abruptly reversed course and raised its minimum key sizes, retiring the 256-bit curves the rest of the industry was busy adopting &mdash; a warning so oblique that almost nobody acted, and companies and agencies kept building on 256-bit curves for the next decade, in the very standards that secure web browsing. Neal Koblitz and Alfred Menezes catalogued the theories in a paper, &ldquo;A Riddle Wrapped in an Enigma&rdquo;; Menezes now speculates the signs fit an attack that would make the curves protecting most of today&rsquo;s web traffic and messaging &ldquo;trillions of times easier to break&rdquo; than they were designed to be. The policy half: at NSA&rsquo;s request Google, OpenAI and Anthropic have paused AI-driven cryptography work, and rules reportedly under consideration &mdash; security clearances for frontier-AI cryptography research, a first look at significant codebreaking findings, limits on what commercial users may probe &mdash; would, Soghoian argues, push the research onto open-weight models abroad.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread argues substance and register at once. One reader&rsquo;s practical complaint: keep recommendations &ldquo;ready to go&hellip; right after the incident, not after people have started migrating,&rdquo; noting OpenSSH does not ship SLH-DSA &mdash; and another answers that the stateless hash-based scheme is unlikely ever to reach OpenSSH or TLS, its signatures much larger and slower, suiting documents and software packages instead. The commenter tptacek judges the essay &ldquo;targeted at laypersons&rdquo; and wishes its Ant lattice section had been left out, and, separately, that it &ldquo;was pretty clearly edited by an LLM, but it&rsquo;s not mostly LLM.&rdquo; 1,188 points, 469 comments.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50826306">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Open Source Economics</div>
+    <h2 class="headline">GitHub booked OpenFreeMap&rsquo;s one-time donations as its own fees: $1,000 given, $60 paid out, $0 for personal gifts</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 775 pts</b> &middot; 116 cmts</span></div>
+    <figure>
+      <img src="images/sponsors.png" alt="Card image for the OpenFreeMap post: GitHub Sponsors took a $1,000 fee on a $1,000 donation" />
+      <figcaption>The card image for the post, &ldquo;GitHub Sponsors took a $1,000 fee on a $1,000 donation.&rdquo; <span class="cr">hyperknot.com</span></figcaption>
+    </figure>
+    <p class="first">OpenFreeMap &mdash; a free map-tile service that has grown to 219 million monthly unique visitors serving two petabytes of data a month &mdash; is funded through GitHub Sponsors alone, and its operator has found that GitHub never paid out the project&rsquo;s one-time sponsorships. A $1,000 organization donation paid out $60 &mdash; exactly the 6% processing fee GitHub charges organization accounts &mdash; after the sponsor was charged the full $1,060 and the $1,000 donation itself was booked as GitHub&rsquo;s fee. One exported transaction line reads: &ldquo;Sponsorship Amount: $0.00. Sponsorship Fees: $200.00.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>Personal donations carry a 0% fee, and $0 arrived for each: the project should have received over $4,200 in personal one-time donations, and received nothing. In total, about $5,400 in one-time sponsorships has been kept as &ldquo;fees&rdquo; since the project&rsquo;s first one-time sponsorship in September&nbsp;2024 &mdash; two years at least. The author, who submitted the post to Hacker News himself this morning, asks every open-source developer funded through Sponsors to check their Sponsors Activity Feed against their Transaction Export CSV.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>The thread&rsquo;s question is how it went undetected for years inside one of the world&rsquo;s largest companies. Corporate finance cannot write &ldquo;oops&rdquo; for multiple years, one reader argues: &ldquo;Someone, somewhere, in the Github accounts department has a line in a report that shows the mismatch of money in versus money out.&rdquo; Another calls detection by a user &mdash; rather than by GitHub or Microsoft &mdash; &ldquo;really really looking very bad&rdquo;; a possibly related bug report from December&nbsp;2024 is linked, and one sponsor who checked an April donation found it had paid out correctly, suggesting the fault may be account-specific. One reply closes: &ldquo;Lawsuit time.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50837118">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Science Desk &middot; Public Health</div>
+    <h2 class="headline">Oakland classrooms with air purifiers held 41 percent less airborne bacteria, and illness absences stayed flat while control schools&rsquo; rose</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 662 pts</b> &middot; 312 cmts</span></div>
+    <figure>
+      <img src="images/oakland.jpg" alt="Students arriving on the first day of school in Oakland" />
+      <figcaption>First Day of School, 2026, from The Oaklandside&rsquo;s report. <span class="cr">oaklandside.org</span></figcaption>
+    </figure>
+    <p class="first">OAKLAND &mdash; A study run in January and February 2025, presented Wednesday night to Oakland Unified&rsquo;s facilities committee, paired four district schools: Hoover Elementary and Global Family Elementary received plug-in air purifiers in every classroom and common space, while Martin Luther King Jr. Elementary and Bridges Academy at Melrose served as untreated controls. For seven weeks &mdash; during a national surge in COVID-19, influenza and RSV &mdash; lab technicians took daily air samples from first- through fifth-grade classrooms, a common area, and outdoors as a baseline.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>Hoover held 41% less bacteria in its air than MLK Elementary; Global Family, 22% less than Bridges Academy. Against the same seven weeks of 2024, illness absences at the two treated schools stayed roughly flat while rising at both controls; in 2025 MLK recorded twice as many sickness-related absences as Hoover, and the report&rsquo;s models found a lower risk of infection at the treated schools. &ldquo;The bottom line is that bacteria reduced infection, and then absenteeism decreased at the treated schools versus the control school,&rdquo; said Eric Bell, the regional vice president of Protect/ED &mdash; the Ohio company that supplies the purifiers and ran the study &mdash; noting all four schools are aging stock, built between 1960 and 1976.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The district has already moved: purifiers went into every early-childhood education center over the summer, and this fall into every special-education and transitional-kindergarten classroom, plus the offices where sick children wait. &ldquo;Where do children go in our elementary schools when they&rsquo;re sick? They go and sit in the front office, or they go to the nurse&rsquo;s office,&rdquo; said Preston Thomas, the district&rsquo;s chief of systems and services. The thread, 312 comments, is less surprised by the direction than the size: one reader expected too small an airflow to matter, and another answers that the worse a room&rsquo;s ventilation, the more a purifier does &mdash; and &ldquo;any parent knows exactly how dirty schools are.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50828982">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Security &amp; Tools Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Internet Infrastructure</div>
+    <h2 class="headline">Cloudflare will stop answering 1.1.1.1 in Belgium on January 2, 2027, under a &euro;100,000-a-day order sought by DAZN and The 12th Player</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 498 pts</b> &middot; 307 cmts</span></div>
+    <figure>
+      <img src="images/cloudflare.png" alt="Card image for Cloudflare's announcement of the forced withdrawal of 1.1.1.1 from Belgium" />
+      <figcaption>The card image for Cloudflare&rsquo;s announcement, &ldquo;Cloudflare&rsquo;s forced withdrawal of 1.1.1.1 from Belgium.&rdquo; <span class="cr">blog.cloudflare.com</span></figcaption>
+    </figure>
+    <p class="first">BRUSSELS &mdash; On January&nbsp;2, 2027, Cloudflare will stop answering requests to its public DNS resolver 1.1.1.1 from IP addresses geolocated to Belgium &mdash; websites and apps will simply fail to load, &ldquo;without explanation.&rdquo; The French-speaking Commercial Court of Brussels, at the request of the rightsholders DAZN and The 12th Player, has directed Cloudflare, Google and Cisco to block allegedly infringing websites through their public resolvers, on pain of &euro;100,000 per day of noncompliance. The order arrived ex parte in March&nbsp;2025 and was notified to Cloudflare in April; after more than a year of challenges, fines are set to begin accruing in January, before Cloudflare&rsquo;s appeal can be heard.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>Blocking through public resolvers is, Cloudflare argues, &ldquo;both ineffective and wildly disproportionate&rdquo; &mdash; the company has won the point in Germany, Portugal and France, but each new suit asks a court unfamiliar with resolvers to decide anew; the withdrawal follows Quad9&rsquo;s exit from France. The disruption is structural: 1.1.1.1 is built not to know its users, so there is no way to notify them, and the network data Cloudflare can see shows Belgian use across every major home internet provider and on the networks of government bodies, hospitals, universities, rail and energy operators, banks and EU institutions. Routers, thermostats and sensors shipped with 1.1.1.1 hardcoded may stop resolving with no recourse.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>Two edges the announcement itself flags: geolocation is imperfect, so users in northern France or the southern Netherlands may see interruptions, and any Belgian-geolocated address loses service even outside Belgium. Cloudflare has alerted Belgium&rsquo;s cybersecurity authority, the CCB, and points affected users to one.one.one.one/help. The thread expects the IoT tail first &mdash; &ldquo;now we are gonna learn how many smart devices hardcoded it without sensible fallbacks&hellip; that&rsquo;s gonna be interesting,&rdquo; one reader writes &mdash; while another, who has spent years recommending 1.1.1.1 in family tech support, now has a phone list to walk back off it.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50836021">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Desktops</div>
+    <h2 class="headline">Olo sets a whole Linux desktop in the spirit of BeOS &mdash; yellow tabs, a Deskbar, and a window tree built for coding agents</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 495 pts</b> &middot; 234 cmts</span></div>
+    <figure>
+      <img src="images/olo.webp" alt="Olo's desktop: yellow window tabs, a Deskbar, and per-window menu bars" />
+      <figcaption>Olo&rsquo;s desktop, with its yellow window tabs, Deskbar and per-window menu bars. <span class="cr">olo-desktop.com</span></figcaption>
+    </figure>
+    <p class="first">Olo is a complete desktop for Linux that revives the BeOS windowing model: every window puts its title on a top-left tab highlighted yellow when active, keeps its own menu bar above its content, and the desktop is run by a Tracker; the Deskbar carries the menu, the clock, live meters and the workspace&rsquo;s windows. Seven tiling layouts and five looks ship with it, along with in-place upgrades that keep every window open, and a frame budget posted on the DeskCalc: 8.3 milliseconds at 120&nbsp;Hz.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The distinguishing feature is agent plumbing. Every Olo window exposes a tree of named controls and their screen coordinates; agents inspect and drive them by name over a CLI, on a screen of their own, &ldquo;without touching your pointer or guessing from pixels,&rdquo; and every action returns updated screen state so agents do not act on stale UI. The Agent Armada runs persistent multi-agent fleets &mdash; Claude&nbsp;Code, Codex, Antigravity and Pi &mdash; locally or on remote Linux hosts over post-quantum CNSA&nbsp;2.0 QUIC, with a verified resume, a shared vault and a Token Pool that spends whichever Claude or ChatGPT quota expires soonest. A standalone Linux Wayland AppImage carries the same machinery.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread supplies lineage and skepticism in equal measure. Haiku, the open-source BeOS descendant, &ldquo;seems fully functional, with ports for Firefox, LibreOffice and just about anything I checked for,&rdquo; one reader writes &mdash; though another notes it lacks desktop composition, so screen tearing, and keeps wifi experimental. A BeOS-like Linux distro was tried before, BlueEyedOS. On Olo itself one complaint recurs: the product copy (&ldquo;The sum on DeskCalc is the budget every frame in Olo is measured against&rdquo;) reads like machine text, and one reader finds it &ldquo;unintelligible,&rdquo; unconvinced it explains why Olo is worth the effort against the other desktops. 495 points, 234 comments.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50829167">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Platforms</div>
+    <h2 class="headline">iDroid runs unmodified iOS 27 natively on Android, inside an ordinary app &mdash; a small program stands in for the XNU kernel</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 374 pts</b> &middot; 132 cmts</span></div>
+    <figure>
+      <img src="images/idroid.png" alt="Repository card for tiann/iDroid: Open an app. You're in iOS." />
+      <figcaption>The repository card for tiann/iDroid &mdash; &ldquo;Open an app. You&rsquo;re in iOS.&rdquo; <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">iDroid, published at github.com/tiann/iDroid, runs an unmodified iOS system on Android &mdash; up to the Home Screen and apps &mdash; natively on the phone&rsquo;s arm64 CPU, inside an ordinary app, with no flashing, no root and no CPU emulation. Because the two platforms share arm64, only the kernel is replaced: a small program, <i>ikernel</i>, stands in for Apple&rsquo;s XNU kernel, intercepting every system call iOS makes via seccomp &mdash; BSD calls, Mach IPC, IOKit and more &mdash; while each iOS process runs as a Linux process inside the app&rsquo;s sandbox, sharing kernel state through shared memory.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>Metal, Apple&rsquo;s graphics API, is translated to Vulkan on supported GPUs &mdash; up to 120 frames per second &mdash; with CPU rendering as fallback, and after initial setup iOS boots to the Home Screen in under a minute. The app contains no Apple software: it downloads the firmware directly from Apple&rsquo;s servers onto the device, and .ipa apps can be installed by sharing them into iDroid &mdash; unencrypted builds only, as App Store downloads are encrypted and will not run. The repository is explicit about its state: &ldquo;Work in progress. Expect rough edges and missing features.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s early verdict matches. One user ran it and reports it &ldquo;does indeed run iOS, but lots of bugs&rdquo; &mdash; swipe gestures not working, so they cannot leave an app, with camera and wifi not connecting: &ldquo;good for a demo but not exactly usable in its current form.&rdquo; The setup wants roughly 50&nbsp;GB of free space, mostly the extracted IPSW firmware and cached builds, which can be deleted after installation. The project sits in a line of XNU efforts &mdash; Apple&nbsp;TV on a Xiaomi box, macOS in Linux userspace &mdash; and one reader&rsquo;s summary of the whole idea: &ldquo;I don&rsquo;t even want to run iOS&nbsp;27 on an iPhone.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50833569">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Culture, Security &amp; Practical Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Social Networks</div>
+    <h2 class="headline">Theta, a nonprofit Danish Facebook alternative, reached 86,000 users in two days &mdash; against a 50,000 goal set for the end of 2028</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 321 pts</b> &middot; 153 cmts</span></div>
+    <figure>
+      <img src="images/danish.jpg" alt="Card image for 'A Danish nonprofit Facebook alternative passed its two-year user goal in two days'" />
+      <figcaption>The card image for the write-up, &ldquo;A Danish nonprofit Facebook alternative passed its two-year user goal in two days.&rdquo; <span class="cr">maccus.fr</span></figcaption>
+    </figure>
+    <p class="first">COPENHAGEN &mdash; Theta, a nonprofit Danish social network built as an alternative to Facebook, had 86,000 users two days after going live, the Danish news agency Ritzau reported &mdash; against targets of 50,000 users and 500 volunteer group administrators set for the end of 2028. A day later, Mikkeline Thomsen, a partner in the operator Os&nbsp;&amp;&nbsp;Data, put the figure at 98,000: &ldquo;We are rather surprised, but delighted by this massive support.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>Theta is run by the cooperative Os&nbsp;&amp;&nbsp;Data and funded by eight Danish foundations &mdash; among them TrygFonden and Bikubenfonden &mdash; plus the National Center for AI in Society, a consortium of researchers from five Danish universities; nine Danish media organizations, including TV&nbsp;2&nbsp;Danmark, JP/Politikens&nbsp;Hus and <i>Information</i>, have joined to work out how news runs on it. The budget is more than 25 million kroner &mdash; about &euro;3.3&nbsp;million &mdash; for the first two years, on a model of foundation money buying time while cooperative ownership stands as &ldquo;a guard against a buyout.&rdquo; Members verify identity with MitID, Denmark&rsquo;s national digital ID, or a short video call with a passport; Theta does not receive the name, address or ID number. There are no ads at launch and no data harvesting, though ads &ldquo;on ethical terms&rdquo; have not been ruled out.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The reality checks arrived within days. A DR radio program created a fake profile in Thomsen&rsquo;s own name and validated it with a MitID that was not hers; Theta now says voluntary name verification arrives &ldquo;in the coming days.&rdquo; The counts are accounts created, given to news agencies by the operator, with no independent audit published and no figure for users who come back &mdash; and the tool to import a Facebook group&rsquo;s history is still under development. The thread adds its own correction on sourcing: the HN submission links a write-up on maccus.fr, a machine-written aggregation site, while the reporting behind the figures &mdash; Ritzau, DR, AFP &mdash; is surfaced through human-written coverage at dr.dk and cphpost.dk. &ldquo;The real test is retention, not signups,&rdquo; one reader writes. 321 points, 153 comments.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50836606">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; Enterprise Software</div>
+    <h2 class="headline">A .NET Framework flaw lets unauthenticated attackers run code in ASP.NET apps &mdash; and a company on the thread reports it was hit</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 283 pts</b> &middot; 111 cmts</span></div>
+    <p class="first">A flaw in the old .NET Framework lets unauthenticated attackers run code in ASP.NET applications served through IIS. The source page &mdash; radar.cloudflare.com &mdash; sits behind a bot wall to this paper&rsquo;s fetch, so this account is set from the HN thread: the bug is in the old Framework&rsquo;s runtime compilation pipeline, and modern .NET Core and .NET&nbsp;5-and-later are unaffected; .NET Framework&nbsp;4.7-and-later remains actively supported, which is why so much enterprise code is still in reach. One maintainer of a popular NuGet package reports that every attempt to drop Framework support floods his inbox with developers who have no migration in sight.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The exploitation clock is the story. The source page is reported in the thread as saying no exploitation was known as of December&nbsp;8; on December&nbsp;9 the UK NCSC said it was aware of active exploitation. &ldquo;The company I work for got hit. We have a server isolated and are actively restoring,&rdquo; one commenter writes. Azure App Service is in scope &mdash; users walk each other through checking the <i>System.Web.dll</i> version via the Kudu debug console &mdash; and on the mechanism, one reader&rsquo;s read of the disclosure: &ldquo;you just send a certain request (which was not disclosed) to any .NET app and get code execution&hellip; it sounds like it&rsquo;s a logic flaw rather than a buffer overflow.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50828804">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; GUI Frameworks</div>
+    <h2 class="headline">GPUI leaves the Zed repository for its own, under Apache 2.0 &mdash; the Rust framework behind every pixel of the Zed editor</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 269 pts</b> &middot; 88 cmts</span></div>
+    <figure>
+      <img src="images/gpui.webp" alt="Card image for the Zed blog post 'GPUI Has Its Own Repository'" />
+      <figcaption>The card image for the Zed blog post, &ldquo;GPUI Has Its Own Repository.&rdquo; <span class="cr">zed.dev</span></figcaption>
+    </figure>
+    <p class="first">GPUI, the Rust GPU interface framework that has drawn every pixel of the Zed editor since the beginning, has moved out of the Zed repository into one of its own, under an Apache&nbsp;2.0 license, with a first release on crates.io, new documentation and a site at gpui.rs. The post&rsquo;s author is Zed co-founder Nathan Sobo, who dates the project to his own escape from Electron &mdash; which he helped create while building Atom, and which &ldquo;put a ceiling on how good that app could ever feel.&rdquo; GPUI organizes an application the way a game engine does, around feeding data to shaders running on the GPU; Zed&rsquo;s bar was a response to every keystroke within a single frame at 120&nbsp;fps.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>What forced the split is the framework&rsquo;s second app, Delta &mdash; Zed&rsquo;s successor, largely a web experience &mdash; and the web port it required: the same Rust code that draws Delta on the desktop compiles to WebAssembly and draws it in a browser tab. Sobo&rsquo;s economics are candid: agents have changed the cost of Rust &mdash; &ldquo;early on, an agent writing Rust would run in circles, creating borrow checker errors faster than it could fix them,&rdquo; until Opus&nbsp;4.5 &mdash; and teams that once defaulted to a web stack are now asking what a native app would take, finding GPUI, and asking for a repository of its own. Zed keeps the core and merge rights; component kits may live outside the repository; and the repo ships an AGENTS.md and agent skills for contributing by machine.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread asks the adoption question straight: &ldquo;I&rsquo;m building a native Mac app right now&hellip; in what situations should I choose GPUI and build an application in Rust, instead of Swift and native mac components?&rdquo; The consensus is scoped &mdash; for Mac-only, &ldquo;I&rsquo;d just use Swift and SwiftUI&rdquo;; GPUI earns its keep when Windows is also a target, or when a bespoke component must match exactly across desktop platforms. The accessibility caveat is raised too: non-native toolkits historically trail platform accessibility APIs, the reason one reader reaches for a Flutter comparison. 269 points, 88 comments.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50827147">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Practical Tech Corner &middot; Linux Memory</div>
+    <h2 class="headline">Surviving the RAMpocalypse: a systems post maps swap, zram and zswap as management tools &mdash; not emergency memory</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 228 pts</b> &middot; 76 cmts</span></div>
+    <p class="first">With RAM prices where they are, a long systems post walks through what Linux actually does when memory runs out &mdash; the OOM killer picks the process with the highest <i>oom_score</i>, mostly a function of how much RAM and swap it uses, with systemd-oomd or earlyoom stepping in earlier on desktops &mdash; and then the part most people get wrong. Swap, the post argues, should not be thought of as emergency memory at all, but as &ldquo;giving Linux the tools to manage memory in the way it deems optimal for your workloads&rdquo;: without swap, the kernel can only reclaim file pages, never anonymous pages. Its bad reputation dates from kernels before the 5.8 reclaim rework and 6.1 multi-generational LRU, when swap-outs cost a hard-disk seek per page.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>Then the three tools. Zram is a compressed swap device that lives in RAM &mdash; typical compression 2&ndash;3&times;, up to 4&times; with zstd &mdash; but under simultaneous memory and CPU load its compress-decompress cycles add up, which is why a database server may prefer zswap with a small, bounded pool; zswap is a compressed cache in front of a real swap device on disk (at most 20% of RAM by default), spilling cold pages down. Recent kernels keep moving the pieces: Linux&nbsp;7.0 added compressed writeback to zram, and as of 7.4 zswap always decompresses pages before writing them to disk &mdash; so the swap file on disk holds uncompressed pages either way.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread supplies field reports and one correction of its own. On a 16&nbsp;GB Framework laptop, a 16&nbsp;GB pagefile plus zswap with zstd &ldquo;keeps the machine incredibly snappy&rdquo;; another reader hit the definitional trap when a small LLM load blew up his system &mdash; Fedora ships zram by default, and &ldquo;when your underlying assumption that &lsquo;swap&rsquo; means &lsquo;something on disk&rsquo; no longer holds true, there&rsquo;s nowhere to push stuff.&rdquo; A third reminds the room that OOM can find you well above 32&nbsp;GB: tmpfs mounts, container overlays, and iGPU graphics memory that never appears in <i>top</i>.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50807851">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;It also put a ceiling on how good that app could ever feel, and I have spent most of the years since trying to get out from under it.&rdquo;
+      <span class="attr">Nathan Sobo, Zed co-founder, on helping create Electron for Atom before building GPUI, zed.dev<sup class="cite"><a href="#src17">[17]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">Soghoian&rsquo;s NSA essay returns to lead the page at 1,188 points, +726 since yesterday afternoon, with the day&rsquo;s biggest thread at 469 comments; GitHub booked OpenFreeMap&rsquo;s one-time donations as its own fees; Oakland classrooms with air purifiers held 41% less airborne bacteria than their untreated pair; Cloudflare will pull 1.1.1.1 from Belgium on January&nbsp;2 under a &euro;100,000-a-day order for DAZN; Olo sets a BeOS-spirit desktop for Linux with agent-driven window trees; iDroid runs unmodified iOS&nbsp;27 on Android inside an ordinary app; Danish nonprofit Theta passed its 2028 user goal in two days; a .NET Framework flaw drew reports of active exploitation; GPUI moved to its own repository; and a systems post maps swap, zram and zswap.</p>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p><b>FOUND, by its intended recipient:</b> about $5,400 in one-time sponsorships, booked as GitHub&rsquo;s own &ldquo;fees&rdquo; since September&nbsp;2024. Other Sponsors-funded projects are asked to compare their Activity Feed against their Transaction Export CSV.</p>
+      <p><b>WANTED:</b> roughly 50&nbsp;GB of free storage, by anyone hoping to try iDroid. Mostly extracted IPSW firmware and build cache; deletable once the installation is complete.</p>
+      <p><b>CLOSING:</b> 1.1.1.1, in Belgium, on January&nbsp;2, 2027. The resolver cannot notify its users of the change, because it is built not to know who they are.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 10, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="redhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="87" y1="6" x2="87" y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="87" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Internet needs new locks &#8224;</text>
+      <rect x="0.5" y="22" width="515" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="522" y="34" class="barval" fill="#191510" font-weight="bold">1188 &#9733; &middot; 469 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">GitHub Sponsors fee bug</text>
+      <rect x="0.5" y="56" width="336" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="343" y="68" class="barval" fill="#191510">775 &middot; 116</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Oakland air purifiers</text>
+      <rect x="0.5" y="90" width="287" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="294" y="102" class="barval" fill="#191510">662 &middot; 312</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Cloudflare 1.1.1.1 Belgium</text>
+      <rect x="0.5" y="124" width="216" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="223" y="136" class="barval" fill="#191510">498 &middot; 307</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Olo desktop for Linux</text>
+      <rect x="0.5" y="158" width="215" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="222" y="170" class="barval" fill="#191510">495 &middot; 234</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">iDroid: iOS on Android</text>
+      <rect x="0.5" y="192" width="162" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="169" y="204" class="barval" fill="#191510">374 &middot; 132</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Danish Theta network</text>
+      <rect x="0.5" y="226" width="139" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="146" y="238" class="barval" fill="#191510">321 &middot; 153</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">.NET Framework RCE</text>
+      <rect x="0.5" y="260" width="123" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="130" y="272" class="barval" fill="#191510">283 &middot; 111</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">GPUI own repository</text>
+      <rect x="0.5" y="294" width="117" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="124" y="306" class="barval" fill="#191510">269 &middot; 88</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Linux swap, zram, zswap</text>
+      <rect x="0.5" y="328" width="99" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="106" y="340" class="barval" fill="#191510">228 &middot; 76</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 1,200 points; bar length is points &times; 520/1200; rows sorted by points, snapshot 14:00&nbsp;UTC, December&nbsp;10, 2026. The longest value label ends inside the frame (x&nbsp;&lt;&nbsp;640).</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,093</td></tr>
+        <tr><td>Combined comments</td><td>1,998</td></tr>
+        <tr><td>Most-discussed thread</td><td>Soghoian NSA essay &mdash; 469 cmts</td></tr>
+        <tr><td>Top story</td><td>Soghoian NSA essay &mdash; 1,188 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+413 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Kids missed less school&rdquo; is a comparison, not a fall.</b> At the two treated Oakland schools, illness absences stayed roughly flat against 2024 while the untreated controls&rsquo; rose; the 41% and 22% figures are airborne bacteria counts, not illness. And the study was run by Protect/ED, the Ohio company that supplies the purifiers, with one school in each pair left untreated as a control &mdash; a vendor-presented study, not an independent trial.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+      <p><b>Theta&rsquo;s users are accounts created, counted by its operator.</b> The 86,000 (Ritzau) and 98,000 (AFP) figures come from Os&nbsp;&amp;&nbsp;Data, given to news agencies; no independent audit is published, and no figure counts users who come back. The two-year goal was 50,000 users by the end of 2028 &mdash; passed in days. The write-up the thread links is itself machine-written (maccus.fr, per its own about page); the human-written reporting is at dr.dk and cphpost.dk.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+      <p><b>1.1.1.1 keeps working in Belgium until January 2, 2027.</b> The withdrawal is future-dated, and the Brussels order is directed at Google and Cisco as well as Cloudflare &mdash; which is simply the first of the three to announce it will pull its resolver rather than block.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>The .NET flaw&rsquo;s exploitation status changed mid-week.</b> The source page is reported in the thread as saying no exploitation was known as of December&nbsp;8; on December&nbsp;9 the UK NCSC said it was aware of active exploitation, and one commenter&rsquo;s employer reports a hit. Both statements are dated, and the later one is the operative one.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Nine fresh stories and one follow-up this morning: Christopher Soghoian&rsquo;s essay on NSA and the internet&rsquo;s next locks returns to lead the page at 1,188 points, +726 since yesterday afternoon, and opens the day&rsquo;s biggest discussion at 469 comments, while the GitHub Sponsors fee accounting leads the fresh news at 775. One further degradation, stated in the type: the .NET Framework flaw&rsquo;s source page sits behind a bot wall and could not be fetched, so that story is set from its HN thread; the Soghoian essay publishes no card image and the memory post&rsquo;s card-image link is dead, so both run without. Every story was sourced; none was skipped.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://soghoian.net/blog/internet-needs-new-locks/">&ldquo;The Internet Needs New Locks. Don&rsquo;t Let NSA Pick Them.&rdquo; &mdash; Christopher Soghoian, soghoian.net, December&nbsp;9, 2026 (updated the same day with details reported by The New York Times)</a></li>
+    <li id="src2" data-n="[2]"><a href="https://news.ycombinator.com/item?id=50826306">Soghoian essay thread &mdash; Hacker News, item 50826306</a></li>
+    <li id="src3" data-n="[3]"><a href="https://hyperknot.com/blog/github-sponsors-fee-bug/">&ldquo;GitHub Sponsors took a $1,000 fee on a $1,000 donation&rdquo; &mdash; hyperknot, hyperknot.com, December&nbsp;10, 2026 (the OpenFreeMap operator&rsquo;s post; submitted to Hacker News by the author)</a></li>
+    <li id="src4" data-n="[4]"><a href="https://news.ycombinator.com/item?id=50837118">GitHub Sponsors fee thread &mdash; Hacker News, item 50837118</a></li>
+    <li id="src5" data-n="[5]"><a href="https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/">&ldquo;After Oakland installed classroom air purifiers, kids missed less school&rdquo; &mdash; Ashley McBride, The Oaklandside, December&nbsp;4, 2026</a></li>
+    <li id="src6" data-n="[6]"><a href="https://news.ycombinator.com/item?id=50828982">Oakland air purifiers thread &mdash; Hacker News, item 50828982</a></li>
+    <li id="src7" data-n="[7]"><a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">&ldquo;Cloudflare&rsquo;s forced withdrawal of 1.1.1.1 from Belgium&rdquo; &mdash; Cloudflare blog, December&nbsp;10, 2026</a></li>
+    <li id="src8" data-n="[8]"><a href="https://news.ycombinator.com/item?id=50836021">Cloudflare Belgium thread &mdash; Hacker News, item 50836021</a></li>
+    <li id="src9" data-n="[9]"><a href="https://olo-desktop.com/">&ldquo;Olo &mdash; A whole desktop for Linux, in the spirit of BeOS&rdquo; &mdash; olo-desktop.com</a></li>
+    <li id="src10" data-n="[10]"><a href="https://news.ycombinator.com/item?id=50829167">Olo thread &mdash; Hacker News, item 50829167</a></li>
+    <li id="src11" data-n="[11]"><a href="https://github.com/tiann/iDroid">&ldquo;iDroid: Open an app. You&rsquo;re in iOS.&rdquo; &mdash; tiann/iDroid, GitHub</a></li>
+    <li id="src12" data-n="[12]"><a href="https://news.ycombinator.com/item?id=50833569">iDroid thread &mdash; Hacker News, item 50833569</a></li>
+    <li id="src13" data-n="[13]"><a href="https://maccus.fr/en/theta-danish-social-network/">&ldquo;A Danish nonprofit Facebook alternative passed its two-year user goal in two days&rdquo; &mdash; maccus.fr, a machine-written summary of reporting by Ritzau, DR and AFP; human-written coverage: dr.dk, cphpost.dk</a></li>
+    <li id="src14" data-n="[14]"><a href="https://news.ycombinator.com/item?id=50836606">Danish Theta thread &mdash; Hacker News, item 50836606</a></li>
+    <li id="src15" data-n="[15]"><a href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce">&ldquo;.NET Framework flaw lets unauthenticated attackers run code&rdquo; &mdash; radar.cloudflare.com (behind a bot wall to this paper&rsquo;s fetch; not read)</a></li>
+    <li id="src16" data-n="[16]"><a href="https://news.ycombinator.com/item?id=50828804">.NET Framework flaw thread &mdash; Hacker News, item 50828804</a></li>
+    <li id="src17" data-n="[17]"><a href="https://zed.dev/blog/gpui-own-repository">&ldquo;GPUI Has Its Own Repository&rdquo; &mdash; Nathan Sobo, zed.dev blog, December&nbsp;9, 2026</a></li>
+    <li id="src18" data-n="[18]"><a href="https://news.ycombinator.com/item?id=50827147">GPUI thread &mdash; Hacker News, item 50827147</a></li>
+    <li id="src19" data-n="[19]"><a href="https://blog.bosscher.ch/posts/linux_memory_hierarchy/">&ldquo;Surviving the RAMpocalypse: swap, zram and zswap on Linux&rdquo; &mdash; blog.bosscher.ch</a></li>
+    <li id="src20" data-n="[20]"><a href="https://news.ycombinator.com/item?id=50807851">RAMpocalypse thread &mdash; Hacker News, item 50807851</a></li>
+  </ol>
+  <div class="method">Methodology: snapshot of the Hacker News front page taken Thursday, December&nbsp;10, 2026, 14:00&nbsp;UTC (8:00&nbsp;AM&nbsp;US Central), via the Algolia HN Search API&rsquo;s front_page feed; 30 candidates considered. Scores and comment counts are as of the snapshot. Every candidate was checked against the previous four editions in the archive manifest (about 48 hours): two covered stories remained high on the page &mdash; Soghoian&rsquo;s NSA essay (462 &rarr; 1,188, +157&nbsp;per&nbsp;cent) cleared the +40-per-cent-and-+150-point follow-up bar and returns as this edition&rsquo;s single follow-up, while Weight Space Labs&rsquo; Theta (424 &rarr; 571, +35&nbsp;per&nbsp;cent) fell under the bar and is not carried, this page holding ten stories without it. Nine stories are fresh; no second wire was needed. Two degradations, stated in the type: the .NET Framework flaw&rsquo;s source page sits behind a bot wall and could not be fetched, so that story is set from its HN thread, and the Soghoian essay carries no card image while the memory post&rsquo;s card-image link is dead, so both run without images. The seven card images shown are the linked pages&rsquo; own, verified by their file signatures; captions credit the hosting site. The lead&rsquo;s dateline is Fort&nbsp;Meade, Maryland, seat of the NSA whose December&nbsp;2 advisory the essay answers. No story was skipped.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
