@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-10-afternoon",
+      "date": "2026-12-10",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50837118,
+          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+          "score": 2761,
+          "comments": 749
+        },
+        {
+          "id": 50836021,
+          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+          "score": 1007,
+          "comments": 622
+        },
+        {
+          "id": 50837516,
+          "title": "Qwen-SVG",
+          "score": 569,
+          "comments": 82
+        },
+        {
+          "id": 50843242,
+          "title": "Worst. Car Rental. Ever.",
+          "score": 339,
+          "comments": 139
+        },
+        {
+          "id": 50841026,
+          "title": "Gemini Transcribe 1",
+          "score": 313,
+          "comments": 185
+        },
+        {
+          "id": 50842707,
+          "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
+          "score": 289,
+          "comments": 166
+        },
+        {
+          "id": 50838361,
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "score": 239,
+          "comments": 37
+        },
+        {
+          "id": 50798046,
+          "title": "Raspberry Pi 5 sees suspend to RAM support",
+          "score": 223,
+          "comments": 92
+        },
+        {
+          "id": 50821619,
+          "title": "Wonder where generic drug names come from? Two women in Chicago, that's where",
+          "score": 209,
+          "comments": 88
+        },
+        {
+          "id": 50843712,
+          "title": "GitLab Pushes a Prompt Injection to Every Instance",
+          "score": 208,
+          "comments": 106
+        }
+      ]
+    },
+    {
       "folder": "2026-12-10-morning",
       "date": "2026-12-10",
       "label": "Morning",
@@ -1976,74 +2044,6 @@
           "title": "FFmpeg 9.1 'Gauss'",
           "score": 204,
           "comments": 28
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-19-afternoon",
-      "date": "2026-11-19",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50562754,
-          "title": "Anthropic hits $2T in Nasdaq debut",
-          "score": 680,
-          "comments": 1199
-        },
-        {
-          "id": 50519231,
-          "title": "Garage Door Spam",
-          "score": 671,
-          "comments": 278
-        },
-        {
-          "id": 50558533,
-          "title": "How the European Commission rolled out Matrix to more than 40k staff",
-          "score": 620,
-          "comments": 300
-        },
-        {
-          "id": 50562113,
-          "title": "UK government forced to admit it issued Apple a secret encryption order",
-          "score": 390,
-          "comments": 171
-        },
-        {
-          "id": 50562262,
-          "title": "Fuck Your AI Safeguards",
-          "score": 386,
-          "comments": 153
-        },
-        {
-          "id": 50560822,
-          "title": "Everything you need to survive and rebuild society",
-          "score": 309,
-          "comments": 169
-        },
-        {
-          "id": 50563066,
-          "title": "Pancreatic cancer halted by virus injection in three patients",
-          "score": 308,
-          "comments": 33
-        },
-        {
-          "id": 50558906,
-          "title": "Someone reported java4shell bug in September 2026",
-          "score": 307,
-          "comments": 82
-        },
-        {
-          "id": 50563148,
-          "title": "Claude solves two open problems in the physics of black holes",
-          "score": 295,
-          "comments": 122
-        },
-        {
-          "id": 50557870,
-          "title": "What's New in PHP 8.6",
-          "score": 257,
-          "comments": 124
         }
       ]
     }

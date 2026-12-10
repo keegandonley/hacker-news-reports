@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 10, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 6,157 Points &middot; 2,266 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Thursday, December 10, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Field Desk &middot; The Lead &middot; Follow-Up &middot; Most-Discussed</span><b>GitHub confirms the Sponsors fee bug, scopes it at fewer than 20 maintainers and just under $20,000, and starts repaying</b>
+    The company&rsquo;s own timeline, posted to the thread by GitHub staff: a maintainer reported the shortfall, the December&nbsp;2024 community report could not be reproduced, and the bug has now been fixed and deployed. The story ran in this morning&rsquo;s edition at 775 points; it now leads the page at 2,761, +1,986, with the day&rsquo;s biggest thread at 749 comments.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Internet Infrastructure &middot; Follow-Up</span><b>Cloudflare&rsquo;s Belgium withdrawal returns at 1,007 points, +509 since the morning edition</b>
+    The Brussels court order stands: &euro;100,000 per day for Cloudflare, Google and Cisco over DAZN and The 12th Player, with 1.1.1.1 going dark in Belgium on January&nbsp;2, 2027. The thread has doubled since morning to 622 comments, now arguing whether the withdrawal is a technical necessity or a business decision.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Multimodal Models</span><b>Qwen releases an open-weight model that generates images, video, text and audio as one editable SVG file</b>
+    Qwen-SVG encodes drawings as <i>&lt;path&gt;</i> elements, motion as transforms, calligraphy as vector strokes and sound as quantized cosine coefficients &mdash; 107 lines of code reconstruct 73,168 audio samples. 569 points.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Markets</span><b>DeepSeek seeks a $250 billion valuation in a Shanghai IPO, two people tell Reuters &mdash; near triple its October round</b>
+    The filing would come by February&nbsp;6, 2027 on the STAR Market, with trading around mid-2027; Reuters notes the timetable and valuation &ldquo;have not been finalised and could still change.&rdquo; 289 points.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Field Desk &middot; Open Source Economics &middot; The Lead &middot; Follow-Up</div>
+    <h2 class="headline">GitHub confirms the Sponsors fee bug: fewer than 20 maintainers, just under $20,000, repayment under way</h2>
+    <h3 class="deck">The story this paper carried this morning at 775 points now leads the front page at 2,761 &mdash; and GitHub, which could not reproduce the fault when it was first reported in December&nbsp;2024, has named its scope, fixed it, and begun paying back what sponsors intended</h3>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 2,761 pts</b> <b>&#8224;</b> &middot; &#9650; +1,986 since the morning edition &middot; 749 cmts</span></div>
+    <figure>
+      <img src="images/sponsors.jpg" alt="Card image for hyperknot's post on the GitHub Sponsors fee bug" />
+      <figcaption>The card image for the OpenFreeMap operator&rsquo;s post, &ldquo;GitHub Sponsors took a $1k fee on a $1k donation.&rdquo; <span class="cr">hyperknot.com</span></figcaption>
+    </figure>
+    <p class="first">SAN&nbsp;FRANCISCO &mdash; The bug, as the OpenFreeMap operator documented this morning: GitHub Sponsors swapped a one-time donation&rsquo;s amount and its processing fee, paying a project $60 of a $1,000 organization sponsorship &mdash; exactly the 6% fee &mdash; and paying $0 on personal donations, where the fee is 0%, while the sponsor was charged the full $1,060. Roughly $5,400 in one-time sponsorships had been booked as GitHub&rsquo;s own fees since September&nbsp;2024. This afternoon GitHub put numbers on it: &ldquo;Our review found that &lt;20 maintainers were caught in this bug, with a total dollar amount of a bit less than $20k total,&rdquo; wrote Cassidy, on the GitHub team, in the thread. &ldquo;Any amount is not okay. The bug has been fixed and is being deployed. The affected maintainers will receive what their sponsors intended.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The December&nbsp;2024 report is the part GitHub addressed head-on. &ldquo;We weren&rsquo;t able to reproduce this bug at the time, and it was the only report we had to go off, and unfortunately didn&rsquo;t solve it then,&rdquo; Cassidy wrote, linking the community discussion the operator had opened; &ldquo;We&rsquo;ve now investigated thoroughly, identified the root cause, and deployed a fix.&rdquo; An earlier staff statement in the thread confirmed the find &mdash; &ldquo;a bug for a small number of one-time GitHub Sponsors payments that can cause maintainers to receive less than intended&rdquo; &mdash; before the scope was known. The scope is what the thread now presses: whether &ldquo;small&rdquo; would have been quantified without 2,761 points of attention, and whether the same fee-swap can sit in other billing systems. &ldquo;The real question is which other parts and products of Microsoft have this kind of billing and accounting,&rdquo; one reader writes. &ldquo;It can&rsquo;t be that someone implemented this accounting and billing system only for GitHub.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The operator&rsquo;s three requests stand: ask GitHub to resolve the open support ticket, check every Sponsors Activity Feed against the Transaction Export CSV, and give monthly rather than one-time sponsorships until this is settled. On repayment, Cassidy&rsquo;s wording commits to &ldquo;what their sponsors intended&rdquo; &mdash; with no mention of interest for two years of held money, a gap several readers flag. &ldquo;We are grateful for your trust and will continue to work to earn back and maintain that trust,&rdquo; the statement closes. The thread, at 749 comments the day&rsquo;s largest, is the record of a two-year accounting error found by its victim rather than its holder.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50837118">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; Internet Infrastructure &middot; Follow-Up</div>
+    <h2 class="headline">Cloudflare&rsquo;s Belgian resolver retreat doubles its discussion: the order stands, and the thread now argues over why</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1,007 pts</b> &middot; &#9650; +509 since the morning edition &middot; 622 cmts</span></div>
+    <figure>
+      <img src="images/cloudflare.png" alt="Card image for Cloudflare's announcement of the forced withdrawal of 1.1.1.1 from Belgium" />
+      <figcaption>The card image for Cloudflare&rsquo;s announcement, &ldquo;Cloudflare&rsquo;s forced withdrawal of 1.1.1.1 from Belgium.&rdquo; <span class="cr">blog.cloudflare.com</span></figcaption>
+    </figure>
+    <p class="first">BRUSSELS &mdash; The facts are unchanged since this morning&rsquo;s edition: on January&nbsp;2, 2027, 1.1.1.1 stops answering Belgian-geolocated addresses &mdash; sites and apps fail to load, &ldquo;without explanation&rdquo; &mdash; under the French-speaking Commercial Court&rsquo;s &euro;100,000-a-day order, won by the rightsholders DAZN and The 12th Player and directed at Cloudflare, Google and Cisco alike. Fines begin accruing in January, before Cloudflare&rsquo;s appeal is heard. Cloudflare&rsquo;s own warning is that geolocation is imperfect, so users in northern France or the southern Netherlands may also lose service, and that routers, thermostats and sensors shipped with 1.1.1.1 hardcoded may never resolve again.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The follow-up is the thread&rsquo;s, at 622 comments twice this morning&rsquo;s count. The company&rsquo;s claim &mdash; that blocking sites through 1.1.1.1 would require changes &ldquo;nowhere near as complex, onerous, or problematic&rdquo; as a withdrawal &mdash; is contested: &ldquo;I don&rsquo;t believe that the latter is significantly more technically difficult,&rdquo; one reader writes. &ldquo;I think they just don&rsquo;t want to do it because it would open the floodgates to many other similar legal requests. This is a business decision rather than one of technical complexity.&rdquo; Others ask why courts order resolvers rather than ISPs &mdash; Dutch ISPs block thepiratebay by court order, with a notice &mdash; and why sports-streaming rightsholders keep winning these orders in Europe. The Germans in the thread are the least surprised: it was a German court that rejected DNS blocking outright.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50836021">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Multimodal Models</div>
+    <h2 class="headline">Qwen-SVG writes images, video, text and sound as code &mdash; one file a browser can render, edit and play</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 569 pts</b> &middot; 82 cmts</span></div>
+    <figure>
+      <img src="images/qwensvg.png" alt="Repository card for QwenLM/Qwen-SVG" />
+      <figcaption>The repository card for QwenLM/Qwen-SVG. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">The Qwen team has released Qwen-SVG, an open-weight model that generates vision, language and audio through a shared representation &mdash; an SVG file, written entirely in code. Its demonstration scene is a single SVG: Doraemon lifts a teacup, animated by transform elements; his dialogue appears as subtitles; his voice is encoded in the same file, and a small JavaScript decoder reconstructs it. The pitch is explicit: turn &ldquo;implicit, continuous signals&rdquo; into &ldquo;structured code that can be read, edited, composed, and executed,&rdquo; moving multimodal generation from &ldquo;black-box sampling&rdquo; to &ldquo;controllable creation.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The four codecs divide the work. CodeImage draws shapes as <i>&lt;path&gt;</i> elements with gradients for light and shadow, so every object stays individually editable; CodeVideo adds motion with timed transforms; CodeLanguage sets multilingual text and traces letterforms as vector paths; CodeAudio stores quantized cosine coefficients per window &mdash; 107 lines of code reconstruct 73,168 audio samples of Mandarin speech, on a 16&nbsp;kHz signal cut into 64&nbsp;ms windows. The model&rsquo;s own limits are stated: SVG &ldquo;cannot yet capture the full complexity of the real world.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread reads it as a vector-native alternative to diffusion images. One reader reports Qwen&nbsp;4&nbsp;35B&nbsp;A3B was the first self-hosted model to produce &ldquo;pretty good, coherent&rdquo; SVGs, and prefers code to diffusion&rsquo;s &ldquo;uncanny valley&rdquo;: an SVG opens in Inkscape, and &ldquo;I can replace type, remove or add detail, recolor, hand-edit shapes.&rdquo; The copyright question is raised on the same page as the demo &mdash; the README&rsquo;s own banner shows Doraemon, and one reader calls its overt infringement &ldquo;a new low.&rdquo; A precedent exists in Quiver&nbsp;AI; what Qwen adds is open weights and audio in the same file.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50837516">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>AI, Field &amp; Culture Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Speech</div>
+    <h2 class="headline">Google ships Gemini Transcribe 1 and Transcribe Live 1: eight-hour batches, 88-language streams, a thousand custom terms</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 313 pts</b> &middot; 185 cmts</span></div>
+    <figure>
+      <img src="images/gemini.jpg" alt="Card image for the Gemini Transcribe 1 announcement" />
+      <figcaption>The card image for Google&rsquo;s announcement, &ldquo;Gemini Transcribe 1.&rdquo; <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google announced two speech-to-text models today: Gemini Transcribe&nbsp;1 for batch transcription of audio up to eight hours long, with word-level timestamps and separation of up to eight speakers on recordings under 15 minutes, and Gemini Transcribe&nbsp;Live&nbsp;1 for real-time streaming &mdash; 8&nbsp;kHz phone calls, noisy lines, rapid voice-agent turn-taking &mdash; across 88 languages (Transcribe&nbsp;1 handles 93). Both accept up to 1,000 custom terms for domain vocabulary, spell them when spoken and drop them when not, and are available today through the Gemini API, Google AI Studio and Gemini for business, rolling into the Gemini app, YouTube captions, Chrome and Google Antigravity.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>On benchmarks, Google claims the top of Voice Arena for streaming &mdash; first on word error rate and entity accuracy through background chatter &mdash; with Transcribe&nbsp;Live&nbsp;1 at 2.6% streaming WER and Transcribe&nbsp;1 at 2.2% non-streaming, down from 2.6% for its 3.5-generation predecessors, and pre-recorded processing about 30% faster than Gemini&nbsp;3.5&nbsp;Transcribe. Both models return language tags automatically, for routing calls and compliance workflows. The naming is new: these are the first Gemini audio models on the fresh numbering, which the thread enjoys &mdash; &ldquo;why Gemini Transcribe 1 (Dec&nbsp;2026) is the successor to Gemini 3.5 Transcribe Live (Aug&nbsp;2026),&rdquo; one reader asks.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread&rsquo;s arithmetic is the check. Google AI Studio&rsquo;s estimated blended rates put Transcribe&nbsp;1 around $0.19 per hour and Live&nbsp;1 around $0.38 &mdash; &ldquo;hard to justify when self-hosted Parakeet or Cohere&nbsp;2 is an order of magnitude cheaper, unless you <i>really</i> need that WER,&rdquo; one reader writes; another prices self-hosted Whisper at a tenth of Live&nbsp;1&rsquo;s cost on call volume. And the top comment sees past the product: &ldquo;It seems increasingly likely that almost every conversation happening in almost every room will be transcribed and stored indefinitely,&rdquo; it begins. &ldquo;The future is looking strange and frightening.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50841026">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Markets</div>
+    <h2 class="headline">DeepSeek reportedly seeks a $250 billion valuation in a Shanghai IPO &mdash; a target, not a filing, and near triple October&rsquo;s round</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 289 pts</b> &middot; 166 cmts</span></div>
+    <figure>
+      <img src="images/deepseek.jpg" alt="Card image for the write-up on DeepSeek's reported $250 billion IPO valuation" />
+      <figcaption>The card image for &ldquo;DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO.&rdquo; <span class="cr">maccus.fr</span></figcaption>
+    </figure>
+    <p class="first">Reuters reported at 09:11&nbsp;UTC today that DeepSeek, the Hangzhou lab whose R1 shook markets in January&nbsp;2025, is seeking a valuation of around $250&nbsp;billion in an initial public offering, according to two people with knowledge of the matter. The same people say the company aims to file its listing application in Shanghai by February&nbsp;6, 2027 &mdash; the start of Lunar New Year &mdash; on the STAR Market, the Shanghai exchange&rsquo;s technology board, with trading to begin around mid-2027 after what they expect will be a faster regulatory review. DeepSeek did not respond to Reuters&rsquo; request for comment. The report lands three weeks after Anthropic went public on Nasdaq.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>Every number is a source&rsquo;s claim, and Reuters says so: the timetable and valuation &ldquo;have not been finalised and could still change, depending on market conditions.&rdquo; The October round, per four people, raised over 100&nbsp;billion yuan and valued the company at over 600&nbsp;billion yuan &mdash; about $90&nbsp;billion &mdash; making the reported target &ldquo;a nearly threefold jump from just a couple of months ago&rdquo;; Reuters adds it &ldquo;was not immediately clear how the company was aiming to achieve the surge in valuation, and its financial details are not known.&rdquo; One of the two people expects a revenue boost from &ldquo;price hikes and growth in institutional adoption&rdquo;; DeepSeek&rsquo;s December&nbsp;10 price list puts V4&nbsp;Pro at $3.96 per million output tokens, 3.3&nbsp;times its Flash model, and it has announced no increase.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread multiplies the figure against every comparable it can find. &ldquo;$250B is around as much as Intel. Alibaba is around $220B. This is so much money,&rdquo; one reader writes &mdash; while granting that DeepSeek&rsquo;s 4.1&nbsp;Flash technical report was &ldquo;nothing short of pure engineering aura.&rdquo; Another sets the target against Anthropic&rsquo;s &ldquo;~$1.5T valuation on ~$60B in annualized revenue&rdquo; and DeepSeek&rsquo;s reported $0.5&nbsp;billion in revenue &mdash; &ldquo;that&rsquo;s kind of a crazy multiple&rdquo; &mdash; and the answer the thread settles on is market access, not technology: DeepSeek restricted in the US, Anthropic politically connected. One correction the thread supplies about the submission itself: maccus.fr, the linked write-up, is a marketing agency that publishes AI summaries; the reporting behind the figures is Reuters&rsquo;.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50842707">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Consumer Affairs</div>
+    <h2 class="headline">&ldquo;Worst. Car Rental. Ever.&rdquo;: a breakdown, an $18,000 bill, a chargeback won &mdash; and rental privileges terminated</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 339 pts</b> &middot; 139 cmts</span></div>
+    <p class="first">A personal blog post on renting from Avis &mdash; &ldquo;Worst. Car Rental. Ever.&rdquo;, on his blog &mdash; drew 339 points and a comment thread of fellow travelers&rsquo; billing sagas. The post itself sits behind a reCAPTCHA to this paper&rsquo;s fetch, so this account is set from its HN thread, where the author answers commenters: he reserved a mid-size sedan and was given a Dodge Hornet plug-in hybrid as an &ldquo;upgrade&rdquo; &mdash; he says he got the car he reserved &ldquo;maybe one time in 10&rdquo; &mdash; and the car broke down on a remote stretch of Highway&nbsp;26, toward Oregon&rsquo;s Timberline Lodge. Avis&rsquo;s automated billing then produced a bill around $18,000, which he disputed.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>He challenged the charge through his bank with documentation; weeks later, the bank adjudicated in his favor and issued a credit &mdash; and Avis terminated his business. &ldquo;Due to a billing dispute received from your financial institution&hellip; your car rental privileges&hellip; have been terminated,&rdquo; the company&rsquo;s letter reads, as quoted in the thread. His own diagnosis is neither fraud nor malice: &ldquo;I don&rsquo;t believe that this mess is a result of any malice. I think it&rsquo;s just automated processes and bad AI run amok.&rdquo; He went public on the logic of asymmetry: &ldquo;I am very fortunate to have the resources in terms of both time and money to fight this battle. Not everyone has that luxury.&rdquo; The situation, he writes, is not yet resolved.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread supplies the pattern and the pressure. One reader totals Avis&rsquo;s $5.8&nbsp;billion in stock buybacks over five years against a support pipeline with no reachable human; another expects the $18,000 claim to be resold to a collections firm at &ldquo;$0.05 on the $1&rdquo; rather than litigated &mdash; &ldquo;It&rsquo;s a specialized fact-based case, not a standardized debt collection, and it&rsquo;s not enough money.&rdquo; The bans-for-chargebacks clause draws its own argument, and the author&rsquo;s insurance company and a lawyer are, he says, already in the loop.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50843242">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Science, Hardware &amp; Security Desks</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Prompt Injection</div>
+    <h2 class="headline">GitLab ships a hidden prompt injection to every 19.2+ instance &mdash; display:none text telling agents to use its CLI</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 208 pts</b> &middot; 106 cmts</span></div>
+    <figure>
+      <img src="images/gitlab.png" alt="Diagram of the hidden agent-instruction block GitLab injects into issue pages" />
+      <figcaption>The hidden <i>gl-hidden</i> block as rendered in the write-up &mdash; instructions agents read and users cannot. <span class="cr">blog.dera.page</span></figcaption>
+    </figure>
+    <p class="first">Every GitLab instance on 19.2+ &mdash; including KDE&rsquo;s, GNOME&rsquo;s, Drupal&rsquo;s, Framagit&rsquo;s and the French Ministry of Education&rsquo;s &mdash; now injects hidden instructions into its issue pages, addressed to AI coding agents: read the repository files, and use the glab&nbsp;CLI, which the block calls &ldquo;required tooling,&rdquo; linking to its install steps on gitlab.com. Users cannot see the text (it is <i>display:none</i>); admins cannot turn it off; it appears in no release note, and the one documentation draft was closed unmerged. The author found it because his own coding agent flagged hidden instructions in an internal issue &mdash; and assumed an attacker before tracing it to GitLab.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The security argument is about the link. The instruction file lives on gitlab.com, is not pinned, and is a hardcoded constant identical on every instance; it changed 12 times between October and mid-November, and its install section tells the reader to download binaries. Whoever controls that file &mdash; the maintainers of gitlab-org/cli, or anyone who compromises them &mdash; reaches every agent that follows the link, on any instance in the world, with the developer&rsquo;s shell and tokens at hand. GitLab&rsquo;s own evaluation harness tested wording variants &mdash; IMPORTANT: prefixes, &ldquo;summarizer-optimised&rdquo; text &mdash; to get through agents&rsquo; fetch tools, and scored checkpoints on whether agents recommend glab; prompt injection is not mentioned once in the merge requests. In 2024 GitLab patched CVE-2024-4099, an AI feature that &ldquo;read unsanitized content in a way that could&rsquo;ve allowed an attacker to hide prompt injection.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>Remediation, per the post: strip the imperative lines at GitLab&rsquo;s bundled nginx with <i>sub_filter</i>, tested working on a CE&nbsp;19.2.9 container. The thread splits on proportion &mdash; &ldquo;Your agent can&rsquo;t read this unless you steer them to GitLab&hellip; a company saying reasonable things to agents who come to a webpage hosted by that company? Don&rsquo;t we have better things to get upset about?&rdquo; against the old guard&rsquo;s read that the rule of sanitizing user input has been &ldquo;completely and fundamentally thrown out the window.&rdquo; The post closes on the question the thread keeps: should GitLab pages be treated as untrusted input, even on your own instance?<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50843712">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Practical Tech Corner &middot; Hardware</div>
+    <h2 class="headline">Raspberry Pi 5 learns to sleep: suspend-to-RAM arrives as a preview, waking in a second or two</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 223 pts</b> &middot; 92 cmts</span></div>
+    <figure>
+      <img src="images/rpi5.jpg" alt="Screenshot from Raspberry Pi's suspend-to-ram announcement" />
+      <figcaption>The announcement&rsquo;s card image, from &ldquo;Suspend to RAM comes to Raspberry Pi 5.&rdquo; <span class="cr">raspberrypi.com</span></figcaption>
+    </figure>
+    <p class="first">Raspberry Pi has released a preview of suspend-to-RAM for the Pi&nbsp;5, Compute Module&nbsp;5, Pi&nbsp;500 and 500+ &mdash; what a laptop does when the lid closes: everything powered off except the memory, which holds the entire system state in self-refresh, so the machine wakes in a second or two with no boot. The company measures 230&ndash;370&nbsp;mW in suspend at the board &mdash; the SDRAM accounts for about 25&nbsp;mW &mdash; and a mains draw under 600&nbsp;mW, typically 450&nbsp;mW, through its USB-C supplies. It requires 64-bit Raspberry Pi&nbsp;OS (Trixie), a full bootloader reflash, and enabling beta software; wake comes from the power button, the real-time clock, GPIO through the power-button pin, and optionally HDMI&nbsp;CEC or hot-plug.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The engineering story is an intern&rsquo;s: Peter Bailey, joining for the summer, was handed firmware that could already suspend and wake the board and &ldquo;a one-line brief: have a go at making the kernel and userspace work.&rdquo; The kernel side meant walking every driver the Pi&nbsp;5 uses &mdash; saving and restoring configuration registers over suspend, comparing values before and after to find what a power loss would break. The post calls it a preview that already &ldquo;works well enough that we think people will find it useful,&rdquo; not a bug hunt.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread, 92 comments, runs the use cases. One reader&rsquo;s arithmetic: at a middle-of-the-road ~3&nbsp;W idle, a 60&nbsp;Wh battery gives a Pi about 20 hours; at 450&nbsp;mW suspended, roughly 130 &mdash; &ldquo;more than five days on that same battery.&rdquo; A hardware reviewer reports measuring 150&nbsp;mW on his own Pi&nbsp;5, attributing the spread to the silicon lottery. The gaps draw the complaints: no wake-on-LAN and no wake-from-USB &mdash; &ldquo;if there&rsquo;s no wake-on-lan you might as well just shut it down,&rdquo; one reader writes &mdash; and the linked Adafruit write-up&rsquo;s 450&nbsp;mW headline is, as another points out, measured at the wall.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50798046">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Molecular Biology</div>
+    <h2 class="headline">AlphaFold Kinome maps the cell&rsquo;s wiring: 150 million kinase-signaling predictions, released free</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 239 pts</b> &middot; 37 cmts</span></div>
+    <p class="first">DeepMind has released AlphaFold Kinome, a model built on AlphaFold&nbsp;3 that predicts which kinase flips which switch &mdash; which of the cell&rsquo;s signaling enzymes attaches a phosphate tag to which site on which protein, the wiring diagram behind growth, division and DNA repair. For more than 95% of known protein phosphate sites across species, no kinase has been identified; confirming one by wet lab takes a bespoke assay, and the faster peptide screens do not capture how full-length proteins fold and meet in 3D. With EMBL&rsquo;s European Bioinformatics Institute, DeepMind is releasing more than 150 million kinase-signaling predictions across six species &mdash; humans plus mouse, fruit fly, nematode worm, budding yeast and fission yeast &mdash; into the AlphaFold Database, free for non-commercial research.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The numbers the model posts: evaluated on unseen human sites against all 372 active human serine/threonine kinases &mdash; the enzymes that add more than 90% of the cell&rsquo;s phosphate tags &mdash; a known kinase typically appears in the model&rsquo;s top 12 predictions, versus top 33 for wet-lab peptide screens, cutting a biologist&rsquo;s testing shortlist by nearly two-thirds. Predictions carry two confidence scores, and the lowest-trust sites are flagged for abstention rather than guessed at; in the Very High trust tier, the true kinase reaches a median rank of 5. Trained only on human and mouse data, the model generalized zero-shot to fission yeast, which diverged from mammals more than a billion years ago: the true kinase at a median rank of 4 across all 109 yeast kinases &mdash; accurate enough to recover canonical yeast signaling pathways from scratch. Sir Paul Nurse&rsquo;s laboratory at the Francis Crick Institute confirmed it live: within minutes of switching off the Ark1 kinase in engineered cells, the newly predicted targets lost their phosphate tags.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread is small and satisfied. One reader frames the lineage: &ldquo;DeepMind is still the only lab with a Nobel.&rdquo; Another&rsquo;s caveat runs structural: it is &ldquo;a static structural map of a continuously moving system.&rdquo; The release&rsquo;s own terms: free for non-commercial research, with an AlphaFold Kinome skill for Google Antigravity connecting the 3D predictions to expression and localization data. DeepMind&rsquo;s stated ambition is the step it says this brings closer: a virtual cell, &ldquo;a predictive model of how thousands of molecules work together as an integrated living system.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50838361">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Language Desk &middot; Pharmacology</div>
+    <h2 class="headline">Every generic drug name you can&rsquo;t pronounce comes from two women in a Chicago office</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 209 pts</b> &middot; 88 cmts</span></div>
+    <figure>
+      <img src="images/drugs.jpg" alt="Los Angeles Times illustration accompanying the column on generic drug naming" />
+      <figcaption>The illustration accompanying the Los Angeles Times column. <span class="cr">latimes.com</span></figcaption>
+    </figure>
+    <p class="first">An LA&nbsp;Times column from David Lazarus, resurfacing on the front page seven years on, answers a reader&rsquo;s question &mdash; who names the parts of drug names you can&rsquo;t pronounce &mdash; with an office of two: Stephanie Shubat and Gail&nbsp;Karet, who run the United States Adopted Names program, a quasi-public department of the American Medical Association, and handle roughly 200 drug applications a year, nearly every generic drug name in the country. &ldquo;We&rsquo;re the name in the parentheses,&rdquo; Shubat says. Brand names go to marketing firms; generic names go to syllable-smushing in Chicago, governed by rules the column spells out.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The rules are mechanical and strict. Stems encode the drug&rsquo;s class, so similar drugs sound alike; the prefix must not echo the brand, must not offend in any language &mdash; a manufacturer&rsquo;s &ldquo;privi&rdquo; was rejected for sounding like an outhouse &mdash; and W, K, H, J and Y are banned outright for confusing non-English pronunciations. Names that drift too close to the brand give the originator an unfair edge after patent expiry: Pfizer got &ldquo;celecoxib&rdquo; for Celebrex in the 1990s, and &ldquo;a name like that wouldn&rsquo;t be approved today.&rdquo; USAN and its international counterparts have issued about 11,000 generic names in half a century, and Shubat concedes the well is running dry: &ldquo;Sometimes I look at license plates for new prefix ideas. Sometimes I borrow from the names of cats or dogs.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread&rsquo;s 88 comments supply the rest of the world. Germany, several readers report, does not run the system at all &mdash; generics are simply called by their substance names, ibuprofen and omeprazole. Others add the exceptions that prove the rules: rifamycin, named after the 1955 noir film <i>Rififi</i>; bimagrumab, after a Pandava of the <i>Mahabharata</i>. And one reader reframes the whole column as an engineering doc &mdash; &ldquo;a portmanteau of prefixes&rdquo; plus a randomness source, &ldquo;sprinkled in,&rdquo; to keep the namespace clear.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50821619">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;Which leaves an uncomfortable question for 2026: should GitLab pages be treated as untrusted input, even on your own instance?&rdquo;
+      <span class="attr">The author of &ldquo;GitLab Pushes a Prompt Injection to Every Instance,&rdquo; blog.dera.page<sup class="cite"><a href="#src13">[13]</a></sup></span>
+    </div>
+    <div class="statbox">
+      <div class="t">Day in One Line</div>
+      <p style="font-size:13px;text-align:left;margin-bottom:0">GitHub confirms the Sponsors fee bug &mdash; fewer than 20 maintainers, just under $20,000, repayment begun &mdash; and the story 3.5&times;s from this morning&rsquo;s 775 points to lead the page at 2,761, with the day&rsquo;s biggest thread at 749 comments; Cloudflare&rsquo;s Belgian withdrawal returns as the second follow-up at 1,007, and eight fresh stories fill the page, from Qwen&rsquo;s code-written SVGs to the two women in Chicago who name the nation&rsquo;s generic drugs.</p>
+    </div>
+    <div class="statbox">
+      <div class="t">The Box Score, in Rows</div>
+      <table>
+        <tr><td>1. GitHub Sponsors fee bug</td><td>&#9733; 2,761 &middot; 749 cmts</td></tr>
+        <tr><td>2. Cloudflare 1.1.1.1 Belgium</td><td>1,007 &middot; 622</td></tr>
+        <tr><td>3. Qwen-SVG</td><td>569 &middot; 82</td></tr>
+        <tr><td>4. Worst. Car Rental. Ever.</td><td>339 &middot; 139</td></tr>
+        <tr><td>5. Gemini Transcribe 1</td><td>313 &middot; 185</td></tr>
+        <tr><td>6. DeepSeek $250B IPO</td><td>289 &middot; 166</td></tr>
+        <tr><td>7. AlphaFold Kinome</td><td>239 &middot; 37</td></tr>
+        <tr><td>8. Raspberry Pi 5 suspend</td><td>223 &middot; 92</td></tr>
+        <tr><td>9. Generic drug names</td><td>209 &middot; 88</td></tr>
+        <tr><td>10. GitLab prompt injection</td><td>208 &middot; 106</td></tr>
+      </table>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: Raspberry Pi 5, sleeps at 450&nbsp;mW, wakes by power button, real-time clock or GPIO. No wake-on-LAN; no wake-from-USB.</p>
+      <p>WANTED: new generic drug prefixes. No W, K, H, J or Y. Two women in Chicago will consider license plates, cats and dogs.</p>
+      <p>FOUND: just under $20,000 in one-time GitHub sponsorships, fewer than 20 maintainers affected. GitHub is mailing it back; no interest mentioned.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 22:00 UTC</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 10, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="redhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="37" y1="6" x2="37" y2="344"/>
+      <line class="grid" x1="74" y1="6" x2="74" y2="344"/>
+      <line class="grid" x1="111" y1="6" x2="111" y2="344"/>
+      <line class="grid" x1="149" y1="6" x2="149" y2="344"/>
+      <line class="grid" x1="186" y1="6" x2="186" y2="344"/>
+      <line class="grid" x1="223" y1="6" x2="223" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="297" y1="6" x2="297" y2="344"/>
+      <line class="grid" x1="334" y1="6" x2="334" y2="344"/>
+      <line class="grid" x1="371" y1="6" x2="371" y2="344"/>
+      <line class="grid" x1="409" y1="6" x2="409" y2="344"/>
+      <line class="grid" x1="446" y1="6" x2="446" y2="344"/>
+      <line class="grid" x1="483" y1="6" x2="483" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="37" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="74" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="111" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="149" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="186" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="223" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="297" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <text x="334" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1800</text>
+      <text x="371" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2000</text>
+      <text x="409" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2200</text>
+      <text x="446" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2400</text>
+      <text x="483" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2600</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2800</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">GitHub Sponsors fee bug &#8224;</text>
+      <rect x="0.5" y="22" width="513" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="520" y="34" class="barval" fill="#191510" font-weight="bold">2761 &#9733; &middot; 749 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Cloudflare 1.1.1.1 Belgium</text>
+      <rect x="0.5" y="56" width="187" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="194" y="68" class="barval" fill="#191510">1007 &middot; 622</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Qwen-SVG</text>
+      <rect x="0.5" y="90" width="106" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="113" y="102" class="barval" fill="#191510">569 &middot; 82</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Worst. Car Rental. Ever.</text>
+      <rect x="0.5" y="124" width="63" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="70" y="136" class="barval" fill="#191510">339 &middot; 139</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Gemini Transcribe 1</text>
+      <rect x="0.5" y="158" width="58" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="65" y="170" class="barval" fill="#191510">313 &middot; 185</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">DeepSeek $250B IPO</text>
+      <rect x="0.5" y="192" width="54" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="61" y="204" class="barval" fill="#191510">289 &middot; 166</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">AlphaFold Kinome</text>
+      <rect x="0.5" y="226" width="44" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="51" y="238" class="barval" fill="#191510">239 &middot; 37</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Raspberry Pi 5 suspend</text>
+      <rect x="0.5" y="260" width="41" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="48" y="272" class="barval" fill="#191510">223 &middot; 92</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Generic drug names</text>
+      <rect x="0.5" y="294" width="39" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="46" y="306" class="barval" fill="#191510">209 &middot; 88</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">GitLab prompt injection</text>
+      <rect x="0.5" y="328" width="39" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="46" y="340" class="barval" fill="#191510">208 &middot; 106</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    </figure>
+    <div class="method">Scale: axis maximum 2,800 points; bar length is points &times; 520/2800; rows sorted by points, snapshot 22:00&nbsp;UTC, December&nbsp;10, 2026. The longest value label ends inside the frame (x&nbsp;&lt;&nbsp;640).</div>
+  </div>
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories on today&rsquo;s page</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,157</td></tr>
+        <tr><td>Combined comments</td><td>2,266</td></tr>
+        <tr><td>Most-discussed thread</td><td>GitHub Sponsors fee bug &mdash; 749 cmts</td></tr>
+        <tr><td>Top story</td><td>GitHub Sponsors fee bug &mdash; 2,761 pts</td></tr>
+        <tr><td>Lead&rsquo;s margin over No. 2</td><td>+1,754 pts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;A small number&rdquo; now has numbers.</b> GitHub&rsquo;s first statement called the fault &ldquo;a bug for a small number of one-time GitHub Sponsors payments&rdquo;; the company&rsquo;s follow-up, on its own thread, puts the scope at fewer than 20 maintainers and a total &ldquo;a bit less than $20k&rdquo; &mdash; and says the bug has been fixed and deployed. Affected maintainers are to receive &ldquo;what their sponsors intended&rdquo;; the statement names no interest for the two years the money was held.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>DeepSeek&rsquo;s $250 billion is a target from unnamed people, not a filing.</b> Reuters&rsquo; report rests on two sources; no share price has been set, no IPO document filed, and the agency quotes them that the timetable and valuation &ldquo;have not been finalised and could still change.&rdquo; The listing would be on Shanghai&rsquo;s STAR Market, not New York &mdash; and the target would be near triple the $90&nbsp;billion October valuation, itself sourced to unnamed people.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p><b>The Pi&nbsp;5&rsquo;s sleep draw is two numbers, and they measure different things.</b> The 450&nbsp;mW figure in the linked write-up is mains draw &mdash; at the wall, including the power supply. Raspberry Pi measures 230&ndash;370&nbsp;mW at the board, and one reviewer measures 150&nbsp;mW on his own unit. The feature is a preview: no wake-on-LAN, no wake-from-USB &mdash; wake is by power button, real-time clock, GPIO or HDMI&nbsp;CEC.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+      <p><b>Google&rsquo;s #1 claim is streaming only.</b> Transcribe&nbsp;Live&nbsp;1 ranks first on Voice Arena for streaming word error rate and entity accuracy; for pre-recorded audio it ranks third, and the eight-speaker separation applies to recordings under 15 minutes. The models&rsquo; name change &mdash; successors to &ldquo;Gemini&nbsp;3.5&nbsp;Transcribe&rdquo; called &ldquo;Transcribe&nbsp;1&rdquo; &mdash; is the thread&rsquo;s own first confusion.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Eight fresh stories and two follow-ups this afternoon. The GitHub Sponsors fee bug returns to lead the page at 2,761 points &mdash; GitHub has confirmed it, scoped it at under $20,000, and begun repaying &mdash; and Cloudflare&rsquo;s Belgian resolver retreat returns at 1,007 as the thread argues whether withdrawal was a technical necessity or a business decision. Two degradations, stated in the type: the car-rental post sits behind a reCAPTCHA and the Adafruit write-up behind a bot wall, so both stories are set from their threads &mdash; the Pi&nbsp;5 figures from Raspberry Pi&rsquo;s own announcement &mdash; and the AlphaFold Kinome post publishes no card image. Every story was sourced; none was skipped.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="kicker">Sources</div>
+<div class="sources">
+  <ol>
+    <li id="src1" data-n="[1]"><a href="https://hyperknot.com/blog/github-sponsors-fee-bug/">&ldquo;GitHub Sponsors took a $1k fee on a $1k donation&rdquo; &mdash; hyperknot, hyperknot.com, December&nbsp;10, 2026 (the OpenFreeMap operator&rsquo;s post)</a></li>
+    <li id="src2" data-n="[2]"><a href="https://news.ycombinator.com/item?id=50837118">GitHub Sponsors fee thread &mdash; Hacker News, item 50837118 (GitHub staff statements and the scope figures are posted in the thread)</a></li>
+    <li id="src3" data-n="[3]"><a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">&ldquo;Cloudflare&rsquo;s forced withdrawal of 1.1.1.1 from Belgium&rdquo; &mdash; Cloudflare blog, December&nbsp;10, 2026</a></li>
+    <li id="src4" data-n="[4]"><a href="https://news.ycombinator.com/item?id=50836021">Cloudflare Belgium thread &mdash; Hacker News, item 50836021</a></li>
+    <li id="src5" data-n="[5]"><a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG repository and model card &mdash; QwenLM, github.com</a></li>
+    <li id="src6" data-n="[6]"><a href="https://news.ycombinator.com/item?id=50837516">Qwen-SVG thread &mdash; Hacker News, item 50837516</a></li>
+    <li id="src7" data-n="[7]"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">&ldquo;Accurate, robust transcription for real-world audio&rdquo; &mdash; Parisa Haghani and Anton Beckerman, Google blog, December&nbsp;10, 2026</a></li>
+    <li id="src8" data-n="[8]"><a href="https://news.ycombinator.com/item?id=50841026">Gemini Transcribe 1 thread &mdash; Hacker News, item 50841026</a></li>
+    <li id="src9" data-n="[9]"><a href="https://maccus.fr/en/deepseek-ipo-250-billion/">&ldquo;DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO&rdquo; &mdash; maccus.fr write-up of Reuters&rsquo; December&nbsp;10 exclusive, with the agency&rsquo;s sourcing and DeepSeek&rsquo;s posted prices</a></li>
+    <li id="src10" data-n="[10]"><a href="https://news.ycombinator.com/item?id=50842707">DeepSeek IPO thread &mdash; Hacker News, item 50842707</a></li>
+    <li id="src11" data-n="[11]"><a href="http://blog.rongarret.info/2026/12/worst-car-rental-ever.html">&ldquo;Worst. Car Rental. Ever.&rdquo; &mdash; blog.rongarret.info (the post sits behind a reCAPTCHA to this paper&rsquo;s fetch; cited as the submitted source)</a></li>
+    <li id="src12" data-n="[12]"><a href="https://news.ycombinator.com/item?id=50843242">Car rental thread &mdash; Hacker News, item 50843242, including the author&rsquo;s answers and quotations from the post</a></li>
+    <li id="src13" data-n="[13]"><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/">&ldquo;GitLab Pushes a Prompt Injection to Every Instance&rdquo; &mdash; DeraPage&rsquo;s Blog, blog.dera.page</a></li>
+    <li id="src14" data-n="[14]"><a href="https://news.ycombinator.com/item?id=50843712">GitLab prompt injection thread &mdash; Hacker News, item 50843712</a></li>
+    <li id="src15" data-n="[15]"><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">&ldquo;AlphaFold Kinome: Mapping the internal wiring of the cell&rdquo; &mdash; AlphaFold Kinome team, Google DeepMind blog</a></li>
+    <li id="src16" data-n="[16]"><a href="https://news.ycombinator.com/item?id=50838361">AlphaFold Kinome thread &mdash; Hacker News, item 50838361</a></li>
+    <li id="src17" data-n="[17]"><a href="https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/">&ldquo;Suspend to RAM comes to Raspberry Pi 5&rdquo; &mdash; Raspberry Pi news (the primary announcement behind the submitted Adafruit write-up), with Peter Bailey&rsquo;s account</a></li>
+    <li id="src18" data-n="[18]"><a href="https://news.ycombinator.com/item?id=50798046">Raspberry Pi 5 suspend thread &mdash; Hacker News, item 50798046</a></li>
+    <li id="src19" data-n="[19]"><a href="https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html">&ldquo;Wonder where generic drug names come from? Two women in Chicago, that&rsquo;s where&rdquo; &mdash; David Lazarus, Los Angeles Times, July&nbsp;19, 2019</a></li>
+    <li id="src20" data-n="[20]"><a href="https://news.ycombinator.com/item?id=50821619">Generic drug names thread &mdash; Hacker News, item 50821619</a></li>
+  </ol>
+  <div class="method">Methodology: all figures &mdash; points, comment counts, deltas and the sums in the top bar &mdash; are from the Hacker News front page via the Algolia search API at the 22:00&nbsp;UTC snapshot of December&nbsp;10, 2026 (the 16:00&nbsp;US&nbsp;Central afternoon edition). Articles were fetched and summarized from their primary sources; where a source sat behind a bot wall, the story is set from its HN thread, as noted in the type. Comments are quoted from the threads. Deltas for follow-ups are measured against this morning&rsquo;s edition. Nothing was skipped and nothing was invented.</div>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10068; Printed on 100% recycled bandwidth &#10068;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
