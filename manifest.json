@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-11-morning",
+      "date": "2026-12-11",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50842081,
+          "title": "Evangelion UI",
+          "score": 870,
+          "comments": 152
+        },
+        {
+          "id": 50847856,
+          "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+          "score": 749,
+          "comments": 393
+        },
+        {
+          "id": 50843521,
+          "title": "Attention really is all you need",
+          "score": 694,
+          "comments": 226
+        },
+        {
+          "id": 50843712,
+          "title": "GitLab pushes a prompt injection to every instance",
+          "score": 694,
+          "comments": 379
+        },
+        {
+          "id": 50848787,
+          "title": "Is your son an open source AI hacker?",
+          "score": 683,
+          "comments": 131
+        },
+        {
+          "id": 50841026,
+          "title": "Gemini Transcribe 1",
+          "score": 542,
+          "comments": 283
+        },
+        {
+          "id": 50844197,
+          "title": "Bring back netbooks please",
+          "score": 488,
+          "comments": 468
+        },
+        {
+          "id": 50852005,
+          "title": "Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act",
+          "score": 355,
+          "comments": 156
+        },
+        {
+          "id": 50847550,
+          "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+          "score": 323,
+          "comments": 187
+        },
+        {
+          "id": 50843120,
+          "title": "Grafana introduces open-weight models for Observability",
+          "score": 313,
+          "comments": 27
+        }
+      ]
+    },
+    {
       "folder": "2026-12-10-afternoon",
       "date": "2026-12-10",
       "label": "Afternoon",
@@ -1976,74 +2044,6 @@
           "title": "Google Workers Tell Their Employer Not to Punish Schools That Don't Want AI",
           "score": 209,
           "comments": 144
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-20-morning",
-      "date": "2026-11-20",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50563066,
-          "title": "Pancreatic cancer halted by virus injection in three patients",
-          "score": 818,
-          "comments": 141
-        },
-        {
-          "id": 50563148,
-          "title": "Claude solves two open problems in the physics of black holes",
-          "score": 518,
-          "comments": 243
-        },
-        {
-          "id": 50528119,
-          "title": "How to CAD Almost Anything",
-          "score": 312,
-          "comments": 102
-        },
-        {
-          "id": 50569226,
-          "title": "OpenSSL: Buffer overflow in EVP_EncodeBlock() (CVE-2026-121481, CVSS 9.8)",
-          "score": 306,
-          "comments": 254
-        },
-        {
-          "id": 50571189,
-          "title": "\"I can tell you wrote this yourself\"",
-          "score": 283,
-          "comments": 278
-        },
-        {
-          "id": 50569890,
-          "title": "PostgreSQL 19",
-          "score": 276,
-          "comments": 14
-        },
-        {
-          "id": 50572503,
-          "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-          "score": 275,
-          "comments": 184
-        },
-        {
-          "id": 50561508,
-          "title": "Pete Warden on local AI, open models, voice interfaces, the future of hardware",
-          "score": 263,
-          "comments": 230
-        },
-        {
-          "id": 50572116,
-          "title": "Carnival Cruises emits ten times more sulphur oxide than all of Europe's cars (2019)",
-          "score": 257,
-          "comments": 145
-        },
-        {
-          "id": 50569998,
-          "title": "FFmpeg 9.1 'Gauss'",
-          "score": 204,
-          "comments": 28
         }
       ]
     }
