@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-11-afternoon",
+      "date": "2026-12-11",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50852005,
+          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+          "score": 1654,
+          "comments": 822
+        },
+        {
+          "id": 50848787,
+          "title": "Is your son an open source AI hacker?",
+          "score": 1061,
+          "comments": 184
+        },
+        {
+          "id": 50850418,
+          "title": "OpenFace \u2013 A permanent archive for open-source AI models",
+          "score": 789,
+          "comments": 159
+        },
+        {
+          "id": 50857431,
+          "title": "GPT-6.3 Astra",
+          "score": 758,
+          "comments": 423
+        },
+        {
+          "id": 50854703,
+          "title": "Stop the STOP CSAM Act",
+          "score": 704,
+          "comments": 226
+        },
+        {
+          "id": 50836838,
+          "title": "DeepSeek weighs $250B IPO, filing by February",
+          "score": 432,
+          "comments": 431
+        },
+        {
+          "id": 50850084,
+          "title": "Compromising Global Passport, Visa and Immigration Systems",
+          "score": 430,
+          "comments": 157
+        },
+        {
+          "id": 50852885,
+          "title": "HashiCorp hasn't updated about the breach since 44 hours",
+          "score": 337,
+          "comments": 127
+        },
+        {
+          "id": 50856761,
+          "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+          "score": 312,
+          "comments": 125
+        },
+        {
+          "id": 50852427,
+          "title": "A Statement from Cryptography Researchers",
+          "score": 268,
+          "comments": 75
+        }
+      ]
+    },
+    {
       "folder": "2026-12-11-morning",
       "date": "2026-12-11",
       "label": "Morning",
@@ -169,7 +237,7 @@
         },
         {
           "id": 50829167,
-          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+          "title": "Olo \u2013 A whole desktop for Linux, in the spirit of BeOS",
           "score": 495,
           "comments": 234
         },
@@ -213,7 +281,7 @@
       "items": [
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 726,
           "comments": 205
         },
@@ -231,7 +299,7 @@
         },
         {
           "id": 50823377,
-          "title": "Theta – A foundation model trained on neural network weights directly",
+          "title": "Theta \u2013 A foundation model trained on neural network weights directly",
           "score": 424,
           "comments": 153
         },
@@ -273,7 +341,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 485,
           "comments": 190
         }
@@ -299,7 +367,7 @@
         },
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 493,
           "comments": 142
         },
@@ -311,7 +379,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 409,
           "comments": 163
         },
@@ -367,7 +435,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 704,
           "comments": 669
         },
@@ -453,7 +521,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 449,
           "comments": 405
         },
@@ -565,13 +633,13 @@
         },
         {
           "id": 50790743,
-          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+          "title": "Pelican Ride \u2013 a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
           "score": 595,
           "comments": 135
         },
         {
           "id": 50785014,
-          "title": "Cracking the cryptogram in a Zürich law firm's window",
+          "title": "Cracking the cryptogram in a Z\u00fcrich law firm's window",
           "score": 576,
           "comments": 95
         },
@@ -743,7 +811,7 @@
         },
         {
           "id": 50753804,
-          "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
+          "title": "Jensen Huang\u2019s defiant approach during appearance before Senate committee",
           "score": 269,
           "comments": 767
         },
@@ -763,7 +831,7 @@
       "items": [
         {
           "id": 50744748,
-          "title": "I wish we’d stop talking about how we’re going to cure cancer",
+          "title": "I wish we\u2019d stop talking about how we\u2019re going to cure cancer",
           "score": 1205,
           "comments": 714
         },
@@ -817,7 +885,7 @@
         },
         {
           "id": 50742379,
-          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+          "title": "Show HN: misa77 \u2013 Up to 3x faster decompression than zstd, with better ratios",
           "score": 241,
           "comments": 74
         }
@@ -911,7 +979,7 @@
         },
         {
           "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
           "score": 554,
           "comments": 108
         },
@@ -997,7 +1065,7 @@
         },
         {
           "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
           "score": 310,
           "comments": 71
         },
@@ -1077,7 +1145,7 @@
         },
         {
           "id": 50715275,
-          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+          "title": "Micromorts \u2013 visualizing your chances of dying doing everyday activities",
           "score": 262,
           "comments": 142
         },
@@ -1109,7 +1177,7 @@
         },
         {
           "id": 50705136,
-          "title": "CrowdGPT – A Collaboratively Trained AI",
+          "title": "CrowdGPT \u2013 A Collaboratively Trained AI",
           "score": 524,
           "comments": 199
         },
@@ -1157,7 +1225,7 @@
         },
         {
           "id": 50708657,
-          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
+          "title": "Advent of Puzzles \u2013 An advent calendar with 25 logic puzzles",
           "score": 285,
           "comments": 64
         }
@@ -1325,7 +1393,7 @@
         },
         {
           "id": 50667726,
-          "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
+          "title": "Show HN: bouncemarket \u2013 a live prediction market game for a bouncing ball",
           "score": 299,
           "comments": 92
         },
@@ -1381,13 +1449,13 @@
         },
         {
           "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
+          "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
           "score": 451,
           "comments": 535
         },
         {
           "id": 50659640,
-          "title": "Company Culture = Slack Emoji ÷ √Headcount",
+          "title": "Company Culture = Slack Emoji \u00f7 \u221aHeadcount",
           "score": 436,
           "comments": 213
         },
@@ -1491,7 +1559,7 @@
         },
         {
           "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
+          "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
           "score": 161,
           "comments": 228
         },
@@ -1511,7 +1579,7 @@
       "items": [
         {
           "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
+          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
           "score": 1718,
           "comments": 1554
         },
@@ -1585,13 +1653,13 @@
         },
         {
           "id": 50638032,
-          "title": "Button Sounds – collection of professionally-recorded button clicks and presses",
+          "title": "Button Sounds \u2013 collection of professionally-recorded button clicks and presses",
           "score": 805,
           "comments": 127
         },
         {
           "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
+          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
           "score": 583,
           "comments": 422
         },
@@ -1647,13 +1715,13 @@
       "items": [
         {
           "id": 50637220,
-          "title": "Matrix Multiplication is Θ(n^2.25) [pdf]",
+          "title": "Matrix Multiplication is \u0398(n^2.25) [pdf]",
           "score": 774,
           "comments": 441
         },
         {
           "id": 50638032,
-          "title": "Button Sounds – collection of professionally-recorded button clicks and presses",
+          "title": "Button Sounds \u2013 collection of professionally-recorded button clicks and presses",
           "score": 547,
           "comments": 81
         },
@@ -1893,7 +1961,7 @@
         },
         {
           "id": 50610318,
-          "title": "Nospeaker ─ Make your MacBook's trackpad talk using its haptic motor",
+          "title": "Nospeaker \u2500 Make your MacBook's trackpad talk using its haptic motor",
           "score": 245,
           "comments": 149
         },
@@ -1976,74 +2044,6 @@
           "title": "Masullo on the Riemann Hypothesis",
           "score": 260,
           "comments": 244
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-20-afternoon",
-      "date": "2026-11-20",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50574968,
-          "title": "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]",
-          "score": 2132,
-          "comments": 1457
-        },
-        {
-          "id": 50579568,
-          "title": "Hurried Announcement: Alessandro Masullo GRH",
-          "score": 1059,
-          "comments": 502
-        },
-        {
-          "id": 50572503,
-          "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-          "score": 577,
-          "comments": 307
-        },
-        {
-          "id": 50572355,
-          "title": "If you can't explain something in simple terms, you don't understand it (2017)",
-          "score": 572,
-          "comments": 277
-        },
-        {
-          "id": 50572348,
-          "title": "Signal Is Serious About Protecting Your Privacy",
-          "score": 428,
-          "comments": 272
-        },
-        {
-          "id": 50581260,
-          "title": "Inkling 2 Mini",
-          "score": 330,
-          "comments": 45
-        },
-        {
-          "id": 50577265,
-          "title": "Language Models Can Rewrite Their Own Weights",
-          "score": 290,
-          "comments": 97
-        },
-        {
-          "id": 50578358,
-          "title": "Unforced Navier-Stokes Singularity and the Generalized Riemann Hypothesis",
-          "score": 241,
-          "comments": 68
-        },
-        {
-          "id": 50576232,
-          "title": "Finite-time blow-up for the Navier–Stokes equations",
-          "score": 221,
-          "comments": 71
-        },
-        {
-          "id": 50577901,
-          "title": "Google Workers Tell Their Employer Not to Punish Schools That Don't Want AI",
-          "score": 209,
-          "comments": 144
         }
       ]
     }

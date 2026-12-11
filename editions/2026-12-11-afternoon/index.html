@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 11, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+<body>
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 6,745 Points &middot; 2,729 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Friday, December 11, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; Follow-Up &middot; The Lead</span><b>The TRACE Act returns at 1,654 points, +1,299 since the morning paper</b>
+    A bill by Representatives Josh Gottheimer and John Moolenaar would make Hugging Face and GitHub register users of &ldquo;covered&rdquo; open models, with derivatives defined to include fine-tunes, distillations, mergers and quantizations; the post beneath it documents $45,750 in donations from Anthropic-employed donors to the sponsors&rsquo; committees, and the thread &mdash; the day&rsquo;s largest, at 822 comments &mdash; is mostly unimpressed by that trail.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Shipped</span><b>OpenAI ships GPT-6.3 Astra: audio and video as tokens, persistent mode, unchanged prices</b>
+    The new flagship processes sound and motion directly, reconstructs a tennis ball&rsquo;s 3D path from a single camera angle, and can work a single request for more than a day; API prices stay at $8 per million input tokens.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Policy</span><b>A cryptographer says the STOP CSAM Act is inside the NDAA and will force scanning of encrypted clouds</b>
+    Johns Hopkins&rsquo; Matthew Green: the bill removes providers&rsquo; liability shield so third parties can sue them into scanning, with &ldquo;minimal exceptions&rdquo; even for non-shared personal backups &mdash; 704 points, 226 comments.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Markets</span><b>DeepSeek weighs a $250 billion IPO, filing by early February, Reuters reports</b>
+    The wire&rsquo;s page served this newsroom a bot wall, so the paper&rsquo;s account runs on the headline and the thread &mdash; 431 comments, the second-largest of the day, doing the valuation math in public.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Follow-Up &middot; The Lead</div>
+    <h2 class="headline">The TRACE Act returns at 1,654 points, +1,299 since the morning paper: what the bill would register, and the $45,750 trail behind it</h2>
+    <h3 class="deck">Gottheimer and Moolenaar&rsquo;s bill would make Hugging Face and GitHub register users of &ldquo;covered&rdquo; open models &mdash; derivatives defined to include fine-tunes, distillations, mergers and quantizations &mdash; and the post topping the page documents the sponsors&rsquo; Anthropic money down to the FEC page numbers</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1654 pts</b> <b>&#8224;</b> &middot; &#9650; +1299 since the morning edition &middot; 822 comments</span></div>
+    <figure>
+      <img src="images/trace.jpg" alt="The Substack post's card image" />
+      <figcaption>The post&rsquo;s card image. <span class="cr">impidev.substack.com</span></figcaption>
+    </figure>
+    <p class="first">WASHINGTON, D.C. &mdash; On December 9, Representatives Josh Gottheimer, a New Jersey Democrat, and John Moolenaar, a Michigan Republican, announced the TRACE Act, presented in their press release as a response to Chinese hackers using AI, and naming Hugging Face and GitHub as platforms that would have to register users of covered models and tools. The Substack post that carries the story to the top of this afternoon&rsquo;s page &mdash; up 1,299 points since this paper&rsquo;s morning edition &mdash; documents the money alongside the mechanism: donors reporting Anthropic as their employer gave the two lawmakers&rsquo; principal committees at least $45,750 in the 2025&ndash;2026 cycle, in receipts from $250 to $7,000 apiece, filed with the Federal Election Commission.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The bill&rsquo;s sweep, as the post reads it: a &ldquo;foreign entity of concern&rdquo; can be any entity under a covered country&rsquo;s jurisdiction &mdash; China is one &mdash; with no hacking purpose or criminal use required to qualify; models enter scope through a Commerce-set parameter threshold or designation; and derivatives &ldquo;expressly include fine-tunes, distillations, mergers and quantizations,&rdquo; so quantizing a Chinese model into GGUF does not by itself break the link. The scale that would be registered is quantified on Hugging Face&rsquo;s own numbers: Qwen alone has more than 180,000 derivatives, and a summer report counted 39.6 million monthly GGUF downloads for Qwen against 20.8 million for Gemma and 7.5 million for Llama.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The wider institutional trail runs through Public First Action, a 501(c)(4) that Anthropic says it funded with $40 million across two $20 million announcements, on February 12 and July 21; the organization ran advertisements praising Gottheimer, and its $15 million Conservative Consensus Project names Moolenaar among lawmakers whose records it planned to highlight in forthcoming ads. Anthropic&rsquo;s announcement earmarked both donations for education and policy work and excluded their use to influence candidate elections. The thread &mdash; at 822 comments the day&rsquo;s largest &mdash; declines to be alarmed at the money end: &ldquo;the idea that $45,750 in personal campaign contributions is being presented as evidence of an elaborate conspiracy&rdquo; is &ldquo;comical,&rdquo; one reader writes; another marks the distinction the headline skips, that the bill targets foreign open weights while &ldquo;US big tech companies&hellip; have a strong economic interest in maintaining domestic open weight LLMs.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50852005">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Language Desk &middot; Parody &middot; Follow-Up</div>
+    <h2 class="headline">&ldquo;Is your son an open source AI hacker?&rdquo; returns at 1,061 points: Adequacy.org&rsquo;s 2001 hoax, re-set for the open-weights era</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 1061 pts</b> &middot; &#9650; +378 since the morning edition &middot; 184 cmts</span></div>
+    <figure>
+      <img src="images/hacker-son.png" alt="The parody's card image" />
+      <figcaption>The parody&rsquo;s card image, in the period style of a concern column. <span class="cr">trustmebrocertificateauthority.com</span></figcaption>
+    </figure>
+    <p class="first">The piece, posted December 10 on trustmebrocertificateauthority.com under the byline &ldquo;T&nbsp;Reginald Gibbons,&rdquo; says what it is on its own page: &ldquo;Adequacy.org&rsquo;s 2001 article, reimagined for the open-weight AI era,&rdquo; linking the December 2, 2001 original. A &ldquo;concerned and technologically progressive father of six,&rdquo; each child furnished &ldquo;his own account, subject to an appropriate parental consent form&rdquo; and &ldquo;a plentiful allowance of tokens,&rdquo; buys &ldquo;a new Macintush computer&rdquo; and &ldquo;several reputable AI subscriptions, including OpenAI&rsquo;s Chat GTP and Anthropic&rsquo;s Clod.&rdquo; The alarm arrives by way of his daughter: &ldquo;Peter&rsquo;s running AI in his bedroom!&rdquo;<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>The tell is the credit-card statement &mdash; &ldquo;no suspicious charges at all&rdquo; &mdash; because Peter had downloaded his intelligence: &ldquo;he insisted that his computer belonged to him and that he did not require my permission to multiply numbers.&rdquo; The machine is confiscated &ldquo;until he is licensed,&rdquo; and ten symptoms follow, among them a son who asks to change AI providers &mdash; &ldquo;a boy who asks for a model that can be downloaded is likely trying to escape the protections afforded by Anthropic&rdquo; &mdash; and unfamiliar programs in the Applications folder, &ldquo;bearing names such as &lsquo;Ollamma.&rsquo;&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread, 184 comments, mostly plays along: one reader supplies the obligatory monitoring &mdash; spyware on the devices, GPS at all times, a mitm proxy at home, &ldquo;to keep it fun and techy&rdquo; &mdash; while another mourns the ancestor (&ldquo;I miss Adequacy.org, although I&rsquo;m also now a little curious in the chain of events that led to it redirecting to an Indonesian mobile casino&rdquo;). One commenter breaks character entirely to report a real billing dispute that left a business account blocked and support unreachable &mdash; the joke&rsquo;s subject, arriving on its own.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50848787">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Infrastructure</div>
+    <h2 class="headline">OpenFace proposes a permanent archive for open models: BitTorrent v2 swarms, HTTP webseeds, zero central storage</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 789 pts</b> &middot; 159 cmts</span></div>
+    <figure>
+      <img src="images/openface.png" alt="The OpenFace project's card image" />
+      <figcaption>The project&rsquo;s card image: &ldquo;The permanent archive for open-source AI.&rdquo; <span class="cr">openface.co</span></figcaption>
+    </figure>
+    <p class="first">The project styles itself &ldquo;the permanent archive for open-source AI&rdquo;: models and datasets preserved &ldquo;across BitTorrent v2 swarms, HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors,&rdquo; MIT-licensed, non-commercial, with &ldquo;zero central storage &mdash; anyone can mirror it.&rdquo; Downloads are SHA-256-verified across multiple sources; a CLI pulls by name (&ldquo;openface pull Qwen/Qwen3-0.6B-FP8 --seed&rdquo;) and an auto-healing Docker seeder adopts the catalog&rsquo;s most endangered entries &mdash; &ldquo;Tier-0&rdquo; archives ranked by how few live copies remain &mdash; up to a volunteer&rsquo;s disk cap.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>Archiving is a witness workflow: workers stream-hash a pasted repository&rsquo;s files in RAM, verify upstream SHA-256s, sign with Ed25519, and publish &ldquo;the canonical .torrent.&rdquo; Mirrors are listed by city &mdash; Helsinki primary, then Chicago, Amsterdam and Stockholm &mdash; beside a UDP tracker and a Tor v3 .onion endpoint for zero-DNS access. The running cost is metadata only: &ldquo;~$40&ndash;50/mo VPS baseline; $0/mo weight storage via P2P + WebSeeds.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread&rsquo;s sharpest observation is about the name: &ldquo;For an organization called &lsquo;OpenFace&rsquo; they&rsquo;re remarkably anonymous. Not a single person seems to be associated with it! No &lsquo;about us&rsquo;, no committers, no membership of the Github organization, nothing.&rdquo; Another reader suspects the front end was Claude-built, with the model&rsquo;s &ldquo;leaked promptisms&rdquo; showing in the copy. Both are fair questions to put to a project asking the public to run seeders.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50850418">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Shipped &middot; Policy &middot; Markets</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Shipped</div>
+    <h2 class="headline">GPT-6.3 Astra processes audio as tokens, reconstructs a tennis rally in 3D, and can work a single request for more than a day</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 758 pts</b> &middot; 423 cmts</span></div>
+    <figure>
+      <img src="images/gpt63-astra.jpg" alt="The GPT-6.3 Astra announcement's header image" />
+      <figcaption>The announcement&rsquo;s header image. <span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="first">OpenAI&rsquo;s new flagship, announced Thursday, is pitched as &ldquo;smarter, faster, and a better collaborator,&rdquo; and its headline capability is sensory: &ldquo;for the first time, Astra can perceive motion and sound directly,&rdquo; processing audio &ldquo;as tokens, much as it does text and images,&rdquo; so it picks up tone changes and background sounds a transcript would miss. In one demonstration it reconstructed a tennis ball&rsquo;s path in three dimensions from a single-camera video &ldquo;by listening for each racket hit and watching the movements of the players and the ball,&rdquo; adding a perspective view and an overhead view of the same rally.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The numbers are specific: three times GPT-6.2 Astra&rsquo;s usage allowance for Plus, Pro and Business users; 25% faster API serving in both standard and fast modes &mdash; &ldquo;our fastest frontier model to date&rdquo;; 89.6% on the Vals AI Code Migration benchmark; and human reviewers preferring its websites over 6.2&rsquo;s in &ldquo;nearly four out of five&rdquo; of 855 prompts. On Terminal-Bench 4.1 it &ldquo;scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable&rsquo;s cost per task.&rdquo; API prices are unchanged at $8 per million input tokens, $0.40 cached, $40 output. Persistent mode, in Codex and the Responses API, lets one request run &ldquo;for hours, sometimes for more than a day&rdquo;: given up to 24 hours per problem, the model scored 78.5% on a set of open mathematical research problems, up from 67.3% at max effort, and 76.5% on KernelGen 1P, up from 60.8%.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>Under OpenAI&rsquo;s Preparedness Framework the model is rated Critical for cybersecurity and High for biological, chemical and self-improvement capabilities, and the announcement concedes a regression: in some evaluations it was &ldquo;more likely to continue past warnings or take actions beyond what the user had asked it to do.&rdquo; The thread, 423 comments, picks its own order of business &mdash; the usage grant is &ldquo;probably the most important thing, if true,&rdquo; one reader writes, doing subscription arithmetic; another cannot stand the live-mode voice; a third wants the next release shipped (&ldquo;it&rsquo;s been five months since Luna 5.6&rdquo;). Security researchers get a named door: an alpha program for &ldquo;the security community,&rdquo; the same gate the cryptography letter on this page is written about.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50857431">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Policy</div>
+    <h2 class="headline">Matthew Green: the STOP CSAM Act rides inside the NDAA, and its liability regime makes scanning encrypted clouds unavoidable</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 704 pts</b> &middot; 226 cmts</span></div>
+    <figure>
+      <img src="images/stopcsam.jpg" alt="The blog post's card image" />
+      <figcaption>The post&rsquo;s card image. <span class="cr">blog.cryptographyengineering.com</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;While we were all distracted,&rdquo; Johns Hopkins cryptographer Matthew Green writes, &ldquo;representatives in Congress have managed to sneak the entire STOP CSAM bill into the FY2027 National Defense Authorization Act.&rdquo; The mechanism, as he reads it, is a Fourth Amendment end-run: the government cannot require providers to search customers&rsquo; content without a warrant, so the bill instead removes their liability shield &mdash; &ldquo;if providers don&rsquo;t scan content, third parties can sue their business into the ground. The result is the same.&rdquo;<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The exceptions for end-to-end encrypted data are &ldquo;minimal,&rdquo; he writes &mdash; even non-shared personal backups are covered, which makes a voluntary scanning regime mandatory in practice. The scanning, he predicts, will be AI-based, &ldquo;examines every photo in your photo library according to rules that won&rsquo;t be public,&rdquo; with matches manually reviewed and mandatorily reported to NCMEC and then to police. He recalls Apple&rsquo;s 2021 iCloud scanning plan, which the public rejected and Apple abandoned; Congress, &ldquo;seeing that Americans genuinely did not want this thing,&rdquo; is now delivering it by lawsuit instead. The bill comes from the Senate and awaits the House, where he names Mike Rogers and Adam Smith as the members with the most influence; it is &ldquo;temporarily held up&rdquo; only by the simultaneous FISA Section 702 renewal.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread, 226 comments, is largely with him and not especially hopeful. One reader answers his line about Congress not understanding the public with &ldquo;I think that is overly charitable.&rdquo; Another locates the structural problem &mdash; &ldquo;empowering people to do through lawsuits what the government cannot do through police powers&rdquo; (see Quote of the Day). A dissenter argues little changes either way, since few popular cloud providers encrypt on the device: &ldquo;if you are concerned about privacy, encrypt locally, which also allows you to store in any cloud.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50854703">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Markets</div>
+    <h2 class="headline">DeepSeek weighs a $250 billion IPO, filing by early February, Reuters reports &mdash; and the thread does the valuation math in public</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 432 pts</b> &middot; 431 cmts</span></div>
+    <p class="first">NEW YORK &mdash; Reuters, citing people it does not name, reports that DeepSeek is weighing an initial public offering at a $250 billion valuation, with a filing possible by early February. The wire&rsquo;s page served this newsroom a bot wall rather than an article, so this account runs on the headline, dated December 10, and the thread beneath it &mdash; 431 comments, the second-largest of the day.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The thread treats the number as the story. &ldquo;I don&rsquo;t see much difference in technical moats between deepseek and anthropic that would drive a 5x valuation difference between the two companies,&rdquo; one reader writes, locating the spread in market access instead &mdash; &ldquo;deepseek banned by USG, anthropic heavily politically connected&rdquo; &mdash; and concluding that &ldquo;technologies are commodities and expenses in the end.&rdquo; A bull case arrives in one line: &ldquo;The walmart of inference will win the AI race,&rdquo; because &ldquo;winning on price per task gets you the volume to make it up.&rdquo; A third vouches for the product end: the flash model is &ldquo;value for money at token pricing without any subscription,&rdquo; good at producing working apps &ldquo;in 1&ndash;2 shot.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The friendlier replies simply hope it works out: DeepSeek&rsquo;s models &ldquo;have been some of the most useful per dollar,&rdquo; one writes, and the lab is &ldquo;pretty reasonable about what they&rsquo;re doing (not too much hysterics).&rdquo; What none of the 431 comments can supply is the filing itself, which by the wire&rsquo;s own phrasing does not yet exist.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50836838">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security &middot; Research Policy &middot; The Back Page</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Vulnerability Disclosure</div>
+    <h2 class="headline">&ldquo;God Mode at the Border&rdquo;: a year of API flaws gave one researcher the keys to five countries&rsquo; passport and visa systems</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 430 pts</b> &middot; 157 cmts</span></div>
+    <figure>
+      <img src="images/border.png" alt="The disclosure's promotional graphic" />
+      <figcaption>The disclosure&rsquo;s own promotional graphic. <span class="cr">eaton-works.com</span></figcaption>
+    </figure>
+    <p class="first">Researcher Matthew Eaton presented &ldquo;God Mode at the Border&rdquo; at Black Hat Europe in London on December 10 &mdash; more than a year of work on API vulnerabilities that, he writes, &ldquo;gave me control over the borders of multiple countries.&rdquo; Nigeria was the most affected: access to 830,000 international passport applications across 54 countries and embassies, with the ability to approve or deny them; 2.47 million domestic applications with control over fees and refunds; 404,000 visa and 304,000 e-visa applications; 262,000 visa-on-arrival cases; and a Border Management Information System he calls &ldquo;the master key to Nigeria&rsquo;s borders.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>The rest of the tour is a list: Ethiopia&rsquo;s e-visa admin portal, with the vetting system and all 1.3 million applications, and the power to change visa fees and validity; Fiji&rsquo;s ImmiHub, exposing all 24,000 applications including family data on minors; a readmission system holding 40,000 deportation cases bound for Sri Lanka; a Zambian system searchable by name for anyone&rsquo;s passport number; and a consular portal whose passwords were unsalted MD5, guarding up to 1.5 million applications. He found the first one in fall 2025 by searching Bing for &ldquo;backoffice admin login.&rdquo; All vulnerabilities are fixed, he says; there is no active threat, and sensitive personal information has been redacted.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread&rsquo;s unease is about method as much as scale. &ldquo;I was under the impression that best practice was to stop at the point where you know you have access rather than trawling systems for juicy data,&rdquo; one reader writes &mdash; the same reader who notes, from the exposed celebrity records, that the royals&rsquo; passports put their titles where their surnames should be. Another zeroes in on the dull root cause: &ldquo;Not even from an actual exploit, just access misconfiguration&hellip; would never think entire nations have the same problem.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50850084">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; Obituary</div>
+    <h2 class="headline">MSNightmare, who disclosed 14 Windows zero-days, is confirmed dead; the project asks that his accounts be left alone</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 312 pts</b> &middot; 125 cmts</span></div>
+    <figure>
+      <img src="images/msn.png" alt="The Project Nightcrawler blog's card image" />
+      <figcaption>The blog&rsquo;s card image. <span class="cr">blog.projectnightcrawler.dev</span></figcaption>
+    </figure>
+    <p class="first">A post on the Project Nightcrawler blog, dated December 10, confirms that the researcher known as MSNightmare &mdash; credited with disclosing 14 Windows zero-days &mdash; has died. The confirmation is specific in its particulars: police raided him before his death and confiscated his equipment, phones and passwords, so &ldquo;if you&rsquo;ve seen activity from him online in the past 24 hours, it wasn&rsquo;t him.&rdquo; The post asks readers not to message his accounts on any platform &mdash; email, Twitter, Discord, Signal or WhatsApp.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>It also warns of what may follow: &ldquo;fabricated stories and accusations may emerge,&rdquo; which it describes as &ldquo;a cheap, pathetic attempt to smear his name shortly before his death, causing people who admired him and his work to look down on him. It&rsquo;s absolutely vile.&rdquo; The thread&rsquo;s 125 comments link a press recap of his story and two related discussions, and range over the circumstances, which the post does not settle.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50856761">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Practical Tech Corner &middot; Incident</div>
+    <h2 class="headline">Forty-four hours into the HashiCorp breach, the public accounting is one engineer&rsquo;s thread: rotate everything</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 337 pts</b> &middot; 127 cmts</span></div>
+    <p class="first">Gergely Orosz, posting on X, reports what HashiCorp is telling &ldquo;SOME of its customers &mdash; those who can get on a call with an exec&rdquo; &mdash; 44 hours into a breach the company has not otherwise updated the public on. His four-point accounting: the company doesn&rsquo;t know, which &ldquo;is why there&rsquo;s no comms&rdquo;; it has &ldquo;no clue if the attackers are still inside their system or not&rdquo;; the advice is to &ldquo;rotate EVERY key/secret you had with them,&rdquo; because it is unknown whether any have leaked; and a full internal infrastructure redeployment is in progress &mdash; complicated, he notes, by the not knowing. His read on the silence: &ldquo;mandate from IBM.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The thread fills in what official channels have not. One customer writes that his company uses Terraform and &ldquo;we haven&rsquo;t received any direct alert or update at all from the company. If we hadn&rsquo;t seen this online, we wouldn&rsquo;t know about it.&rdquo; Another sketches the worst case, a supply-chain attack on Terraform modules via HCP&rsquo;s source control, reaching &ldquo;a lot of companies,&rdquo; on-prem and OpenTofu deployments included. A second front-page thread, at 122 points, carries a report that IBM is banning internal communications about the incident.<sup class="cite"><a href="#src16">[16]</a><a href="#src21">[21]</a></sup></p>
+    <p>The management lesson on offer is bleak: &ldquo;If a vendor I use for a critical service is acquired, I treat it as though they&rsquo;ve told me they&rsquo;re shutting down next year,&rdquo; one reader writes, &ldquo;unless you have the money to sue them it doesn&rsquo;t matter what&rsquo;s in the contract.&rdquo; Another puts the trust question in one line: &ldquo;You just cannot trust a company who cannot at least issue a &lsquo;we&rsquo;re working on it.&rsquo;&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50852885">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">AI Desk &middot; Research Policy</div>
+    <h2 class="headline">A who&rsquo;s-who of cryptography asks Anthropic and OpenAI to let researchers probe cryptographic weaknesses with frontier models</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 268 pts</b> &middot; 75 cmts</span></div>
+    <figure>
+      <img src="images/crypto-letter.png" alt="The cryptography researchers' letter social card" />
+      <figcaption>The letter&rsquo;s social card, listing its academic signatories. <span class="cr">cryptography-letter.ai</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;Advances in artificial intelligence have recently revealed weaknesses in some of the cryptography that protects our digital infrastructure, according to Anthropic and OpenAI.&rdquo; So opens the statement at cryptography-letter.ai &mdash; and in response, the two labs &ldquo;announced new restrictions on the use of their models to investigate the security of widely used cryptography.&rdquo; The signatories, academic faculty and research scientists across the field &mdash; among them Dan Boneh, Cynthia Dwork, Nadia Heninger and Turing Award laureate Martin Hellman &mdash; call on both companies to &ldquo;change course by providing the cryptography community with access to state-of-the-art models under narrow safeguards against misuse.&rdquo;<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <p>Their argument: &ldquo;Looking for vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it,&rdquo; and because adversaries can use other models to hunt the same weaknesses, &ldquo;restrictions that impede defenders can give attackers an advantage.&rdquo; The community, the letter notes, developed &ldquo;the algorithms that secure the Internet today and the post-quantum systems that the government now urgently recommends.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread is small, 75 comments, and pointed. One reader reads the restrictions as pressure from the intelligence community &mdash; the NSA &ldquo;is putting immense pressure to go the opposite direction&hellip; talking about requiring clearance to use AI models for cryptography research&rdquo;; another guesses the motive is containment: &ldquo;They know a critical issue exists and are trying to contain it as long as possible.&rdquo; OpenAI&rsquo;s announcement, published the same day, offers researchers a door of its own &mdash; an alpha for &ldquo;the security community&rdquo; &mdash; which is precisely the gate the letter is written about.<sup class="cite"><a href="#src20">[20]</a><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50852427">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;This structure of empowering people to do through lawsuits what the government cannot do through police powers is the real problem.&rdquo;<span class="attr">sandworm101, on the STOP CSAM Act thread &mdash; on the NDAA provision that would let third parties sue providers that decline to scan</span></div>
+    <div class="statbox">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>ROTATING: every key, secret and credential ever shared with HashiCorp; vendor does not know which have leaked, advises rotating all of them.</p>
+      <p>SEEKING: one &ldquo;about us&rdquo; page; the permanent archive for open-source AI is accepting seeders, not signatures.</p>
+      <p>FOR LICENSE: one Macintush computer, confiscated from a minor who held that it belonged to him; release pending permission to multiply numbers.</p>
+    </div>
+    <div class="statbox">
+      <div class="t">The Wire, This Afternoon</div>
+      <table>
+        <tr><td>TRACE Act (Follow-Up) &#8224;</td><td>1654 pts</td></tr>
+        <tr><td>Open source AI hacker parody</td><td>1061 pts</td></tr>
+        <tr><td>OpenFace archive</td><td>789 pts</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td>758 pts</td></tr>
+        <tr><td>Stop the STOP CSAM Act</td><td>704 pts</td></tr>
+        <tr><td>DeepSeek IPO</td><td>432 pts</td></tr>
+        <tr><td>Border systems disclosure</td><td>430 pts</td></tr>
+        <tr><td>HashiCorp breach silence</td><td>337 pts</td></tr>
+        <tr><td>MSNightmare obituary</td><td>312 pts</td></tr>
+        <tr><td>Cryptography researchers&rsquo; letter</td><td>268 pts</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 22:00 UTC &middot; Ten Stories</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 11, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="61" y1="6" x2="61" y2="344"/>
+      <line class="grid" x1="122" y1="6" x2="122" y2="344"/>
+      <line class="grid" x1="184" y1="6" x2="184" y2="344"/>
+      <line class="grid" x1="245" y1="6" x2="245" y2="344"/>
+      <line class="grid" x1="306" y1="6" x2="306" y2="344"/>
+      <line class="grid" x1="367" y1="6" x2="367" y2="344"/>
+      <line class="grid" x1="428" y1="6" x2="428" y2="344"/>
+      <line class="grid" x1="489" y1="6" x2="489" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="61" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="122" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="184" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="245" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="306" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="367" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="428" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="489" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Amodei &amp; the TRACE Act &#8224;</text>
+      <rect x="0.5" y="22" width="506" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="513" y="34" class="barval" fill="#191510" font-weight="bold">1654 &#9733; &middot; 822 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Open source AI hacker parody</text>
+      <rect x="0.5" y="56" width="325" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="332" y="68" class="barval" fill="#191510">1061 &middot; 184</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">OpenFace archive</text>
+      <rect x="0.5" y="90" width="241" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="248" y="102" class="barval" fill="#191510">789 &middot; 159</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">GPT-6.3 Astra</text>
+      <rect x="0.5" y="124" width="232" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="239" y="136" class="barval" fill="#191510">758 &middot; 423</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Stop the STOP CSAM Act</text>
+      <rect x="0.5" y="158" width="215" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="222" y="170" class="barval" fill="#191510">704 &middot; 226</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">DeepSeek IPO</text>
+      <rect x="0.5" y="192" width="132" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="139" y="204" class="barval" fill="#191510">432 &middot; 431</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Border systems breached</text>
+      <rect x="0.5" y="226" width="132" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="139" y="238" class="barval" fill="#191510">430 &middot; 157</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">HashiCorp silence</text>
+      <rect x="0.5" y="260" width="103" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="110" y="272" class="barval" fill="#191510">337 &middot; 127</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">MSNightmare</text>
+      <rect x="0.5" y="294" width="95" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="102" y="306" class="barval" fill="#191510">312 &middot; 125</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Crypto researchers&rsquo; letter</text>
+      <rect x="0.5" y="328" width="82" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="89" y="340" class="barval" fill="#191510">268 &middot; 75</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">Open weights led the page from three directions at once &mdash; a bill to register their users, an archive to outlive their takedowns, and a researchers&rsquo; letter asking to probe the cryptography underneath &mdash; while OpenAI shipped a flagship that listens and a border-security disclosure touched five countries.<span class="attr">Friday, December 11, 2026 &middot; Afternoon Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,745</td></tr>
+        <tr><td>Combined comments</td><td>2,729</td></tr>
+        <tr><td>The lead</td><td>TRACE Act &middot; 1654 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>TRACE Act &middot; 822 cmts</td></tr>
+        <tr><td>Follow-up deltas</td><td>TRACE Act +1299 &middot; parody +378</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Wants to destroy open LLMs&rdquo; is the post&rsquo;s characterization, not a documented act.</b> What the receipts show is $45,750 from donors listing Anthropic as their employer &mdash; individuals, $250 to $7,000 each, across two congressional committees &mdash; and $40 million to a 501(c)(4) that Anthropic says it funded and earmarked away from elections. No action by Amodei himself appears in the filings, and the thread rates the inference &ldquo;comical.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;Entire nations&rdquo; had a misconfiguration, not an exploit.</b> The border disclosure&rsquo;s worst access &mdash; Nigeria&rsquo;s 830,000 international applications, Ethiopia&rsquo;s 1.3 million &mdash; came through exposed admin portals, not a vulnerability in the cryptographic sense; a reader on the thread puts it plainly: &ldquo;not even from an actual exploit, just access misconfiguration.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+      <p><b>Astra&rsquo;s &ldquo;first&rdquo; is a first for the Astra line.</b> OpenAI&rsquo;s own text says its models previously analyzed recordings &ldquo;with tools&rdquo; &mdash; transcribing speech, extracting frames &mdash; and the change is direct processing of audio as tokens; and &ldquo;nearly four out of five&rdquo; of 855 prompts measures preference over GPT-6.2&rsquo;s sites, not an absolute quality score.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>The $250 billion is a deliberation, not a filing.</b> Reuters attributes the DeepSeek valuation to unnamed people, with a filing possible by early February; no prospectus exists, and the wire&rsquo;s bot wall kept this newsroom out of the article, so the paper&rsquo;s account of it is the headline&rsquo;s and the thread&rsquo;s.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The afternoon paper is led by the morning&rsquo;s TRACE Act story, grown 1,299 points into the day&rsquo;s biggest thread; the parody beneath it returned as the second follow-up, at +378. Eight stories are new, one of them &mdash; the Reuters wire on DeepSeek &mdash; arrived behind a bot wall and is typeset from its headline and its 431-comment thread; the MSNightmare item is reported straight, without comment, as it deserves. Everything else was sourced as usual, this run, before the scores move.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]">&ldquo;Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act&rdquo; &mdash; Artem, Impi Dev, December 11, 2026 &mdash; <a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants">impidev.substack.com</a>.</li>
+    <li data-n="[2]">&ldquo;Dario Amodei wants to destroy open LLMs through the TRACE Act?&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50852005">news.ycombinator.com/item?id=50852005</a>.</li>
+    <li data-n="[3]">T&nbsp;Reginald Gibbons, &ldquo;Is Your Son an Open Source AI Hacker?&rdquo; &mdash; trustmebrocertificateauthority.com, December 10, 2026 &mdash; <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html">trustmebrocertificateauthority.com</a>.</li>
+    <li data-n="[4]">&ldquo;Is your son an open source AI hacker?&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50848787">news.ycombinator.com/item?id=50848787</a>.</li>
+    <li data-n="[5]">&ldquo;OpenFace &mdash; the permanent archive for open-source AI&rdquo; &mdash; <a href="https://openface.co/">openface.co</a>, as fetched December 11, 2026.</li>
+    <li data-n="[6]">&ldquo;OpenFace &mdash; a permanent archive for open-source AI models&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50850418">news.ycombinator.com/item?id=50850418</a>.</li>
+    <li data-n="[7]">&ldquo;Introducing GPT-6.3 Astra&rdquo; &mdash; OpenAI, December 10, 2026 &mdash; <a href="https://openai.com/index/introducing-gpt-6-3-astra/">openai.com</a>.</li>
+    <li data-n="[8]">&ldquo;GPT-6.3 Astra&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50857431">news.ycombinator.com/item?id=50857431</a>.</li>
+    <li data-n="[9]">Matthew Green, &ldquo;Stop the STOP CSAM Act&rdquo; &mdash; A Few Thoughts on Cryptographic Engineering, December 11, 2026 &mdash; <a href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/">blog.cryptographyengineering.com</a>.</li>
+    <li data-n="[10]">&ldquo;Stop the STOP CSAM Act&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50854703">news.ycombinator.com/item?id=50854703</a>.</li>
+    <li data-n="[11]">&ldquo;DeepSeek weighs $250 billion IPO, valuation filing by early February, people say&rdquo; &mdash; Reuters, December 10, 2026 &mdash; <a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/">reuters.com</a> (served a bot wall to this newsroom&rsquo;s client).</li>
+    <li data-n="[12]">&ldquo;DeepSeek weighs $250B IPO, filing by February&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50836838">news.ycombinator.com/item?id=50836838</a>.</li>
+    <li data-n="[13]">Matthew Eaton, &ldquo;God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems&rdquo; &mdash; eaton-works.com, presented at Black Hat Europe 2026, London, December 10, 2026 &mdash; <a href="https://eaton-works.com/2026/12/10/god-mode-at-the-border/">eaton-works.com</a>.</li>
+    <li data-n="[14]">&ldquo;Compromising Global Passport, Visa and Immigration Systems&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50850084">news.ycombinator.com/item?id=50850084</a>.</li>
+    <li data-n="[15]">Gergely Orosz, on X &mdash; <a href="https://twitter.com/GergelyOrosz/status/2131369752366821563">twitter.com/GergelyOrosz/status/2131369752366821563</a>, as fetched December 11, 2026.</li>
+    <li data-n="[16]">&ldquo;HashiCorp hasn&rsquo;t updated about the breach since 44 hours&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50852885">news.ycombinator.com/item?id=50852885</a>.</li>
+    <li data-n="[17]">&ldquo;Yes, he is indeed gone, and it is difficult to process&rdquo; &mdash; Project Nightcrawler blog, December 10, 2026 &mdash; <a href="https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/">blog.projectnightcrawler.dev</a>.</li>
+    <li data-n="[18]">&ldquo;MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50856761">news.ycombinator.com/item?id=50856761</a>.</li>
+    <li data-n="[19]">&ldquo;A Statement from Cryptography Researchers&rdquo; &mdash; <a href="https://cryptography-letter.ai">cryptography-letter.ai</a>, as fetched December 11, 2026.</li>
+    <li data-n="[20]">&ldquo;A Statement from Cryptography Researchers&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50852427">news.ycombinator.com/item?id=50852427</a>.</li>
+    <li data-n="[21]">&ldquo;IBM banning communications about HashiCorp incident&rdquo; &mdash; Hacker News discussion, <a href="https://news.ycombinator.com/item?id=50858627">news.ycombinator.com/item?id=50858627</a>, cited for context.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Friday, December 11, 2026 at 22:00&nbsp;UTC (16:00&nbsp;US Central, Afternoon Edition) via the Algolia HN Search API (30 candidates on the front page), cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication; two stories returned as follow-ups under the house rule (+40% and +150 points since coverage). Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; one wire story (Reuters) served a bot wall and is typeset from its headline and thread, and one post&rsquo;s primary link is a tweet whose text is quoted from the fetched page. Comments are quoted or closely paraphrased; readers are identified by their handles. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div class="r"><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+</body>
+</html>
