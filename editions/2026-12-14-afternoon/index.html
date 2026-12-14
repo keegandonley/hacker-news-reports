@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 14, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .byline{flex-wrap:wrap;justify-content:flex-start}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 6,449 Points &middot; 2,567 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 14, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; The Lead &middot; Follow-Up</span><b>DeepSeek&rsquo;s day-old update tops the page at 1,674 points</b>
+    The V4.1-Flash-1214 revision, covered at 387 points this morning, finished the day the front page&rsquo;s biggest story and most-discussed thread &mdash; 730 comments &mdash; on unchanged API access and prices.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Payments &middot; Follow-Up</span><b>The GitHub Sponsors tally nearly tripled by evening: 1,584 points</b>
+    Tadhg Lewis&rsquo;s post returns past the follow-up bar with its count intact: 13 developers, A$5,553 unpaid or paid very late, and a fee bug GitHub fixed in a day once it was public.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Shipped</span><b>OpenAI ships Skydive: computer use by voice, 17&times; faster responses</b>
+    The macOS interface watches a live video feed of the desktop instead of polling screenshots, completes benchmark tasks in about 2 minutes against 11 before, and rolls out to Pro users outside the EEA, UK and Switzerland.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Outage</span><b>HCP Terraform&rsquo;s fifth day down; 8pm Eastern is the target</b>
+    HashiCorp&rsquo;s status page expects return to service by 8pm Eastern Monday, with tenants to re-enable their own operations afterward; Vault Dedicated and Infragraph degradations continue alongside.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Model Release &middot; Follow-Up</div>
+    <h2 class="headline">DeepSeek&rsquo;s day-old V4.1 Flash update runs away with the front page: 1,674 points, +1,287 since the morning edition</h2>
+    <h3 class="deck">The -1214 revision &mdash; same deepseek-flash endpoint, same prices &mdash; is now the day&rsquo;s top story and its most-discussed thread at 730 comments, while the commentariat argues what the benchmark tables don&rsquo;t settle: whether reinforcement-learning gains can be distilled, and what it now costs to compete</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,674 pts &#8224;</b> &middot; &#9650; +1,287 since the last edition</span></div>
+    <figure>
+      <img src="images/deepseek-v41-flash.jpg" alt="The DeepSeek API documentation social card" />
+      <figcaption>The release notes&rsquo; social card. <span class="cr">api-docs.deepseek.com</span></figcaption>
+    </figure>
+    <p class="first">HANGZHOU, CHINA &mdash; The update DeepSeek shipped on December 14 &mdash; set in this paper&rsquo;s morning edition at 387 points &mdash; closed the afternoon as the front page&rsquo;s biggest story: 1,674 points and 730 comments at the 22:00&nbsp;UTC snapshot, a 333 percent gain on the day. The release itself is unchanged: V4.1 Flash trained jointly on NVIDIA and Ascend 950DT GPUs, live across the web, app and API, with the calling method and prices held flat and computer use in the background through DeepSeek Harness, Codex, Claude Code and OpenCode. Against the -1017 revision it posts Terminal-Bench 4.1 at 61.1 (tested through the Claude Code framework), Terminal-Bench Science 0.1 at 46.5, SWE-sweep at 13.1, OSWorld V2.1 at 83.3 &mdash; on the 82-problem offline subset, to keep the model from looking up answers &mdash; and 65.7 on THU-ResearchMath, a private set of 65 research-level problems from Tsinghua University.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The thread does its own tabulating. One reader&rsquo;s comparison table has the new model&rsquo;s SWE-sweep at 13.1 percent against GPT-6.2 Sol&rsquo;s 11.6 and MiniMax M4&rsquo;s 3.9, while Terminal-Bench 4.1 is led by Kimi K3.1 Pro at 68.2 and GPT-6.3 Astra at 66.7, with the DeepSeek update at 61.1. Another tested a code-analysis prompt on both Astra 6.3 and the new model and reports DeepSeek &ldquo;as 2x as fast and 32x cheaper with similar quality&rdquo; &mdash; and is cancelling a subscription over it. The most upvoted comment of the 730 calls the release &ldquo;Dario&rsquo;s nightmare coming to fruition,&rdquo; with an OpenRouter usage log attached as evidence of falling costs.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The argument underneath the scoreboard is about where the gains come from: one reader answers a distillation question plainly &mdash; &ldquo;You can&rsquo;t distill RL, which provides most gains&rdquo; &mdash; while another guesses &ldquo;probably just post training with good usage data from their massive userbase of highly skilled people who are not trying to one shot vibeslop games with it.&rdquo; The release notes&rsquo; own claim, improvement in building complete projects from scratch and in the operators and infrastructure a model needs to train itself, including 3D modeling and dynamic video-scene reconstruction, is now the front page&rsquo;s most-tested assertion.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50889013">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Open Source Funding &middot; Follow-Up</div>
+    <h2 class="headline">The GitHub Sponsors story nearly tripled by evening: 1,584 points, and its author on the wire with the receipts</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,584 pts</b> &middot; &#9650; +1,011 since the last edition</span></div>
+    <p class="first">Tadhg Lewis&rsquo;s post, at 573 points in this morning&rsquo;s paper, is the afternoon&rsquo;s second story. The accounting is unchanged: his first A$750 sponsorship, from Tailscale and initiated July 24, 2025, arrived 131 days later &mdash; 71 days past GitHub&rsquo;s own 60-day terms &mdash; and only after a support ticket revealed his profile had been left &ldquo;on manual payouts pending a manual review to ensure the integrity of the program.&rdquo; What the day added is the post&rsquo;s running table of other affected developers: @devcool20, about $1,000 (&#8377;94,352.20 in Stripe), ticket #4779738 ignored; @mercuryy-1337, over $2,000 and past both the 60- and 90-day marks, flipped to automatic on October 19 with no confirmation of payment; @WILLFX, payout started June 28, then 144 days of nothing; @wallacemartinss, about R$760, cut off after a bank change on August 17. Eleven total discussions on Sponsors exist on the board; five involve financial loss.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>On the thread, the author summarized his own case: GitHub &ldquo;fixed @hyperknots sponsorship payout issue a day after bad publicity, yet the same staff who fixed his issue are blatantly ignoring other sponsorship issues withholding thousands of dollars from open source devs. Apparently this is the only way to get their attention.&rdquo; The commentariat&rsquo;s escalation ran ahead of him &mdash; &ldquo;Frankly it&rsquo;s criminal when they&rsquo;ve knowingly let this situation continue. People should start contacting their state attorneys,&rdquo; one reader wrote, while another reports switching a sponsorship away from GitHub already.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50888574">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Computer Use</div>
+    <h2 class="headline">OpenAI ships Skydive, a computer you drive by voice: live screen feed, 17&times; faster responses, macOS today</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 676 pts</b> &middot; 657 cmts</span></div>
+    <figure>
+      <img src="images/skydive.png" alt="The release's announcement card" />
+      <figcaption>The release&rsquo;s announcement card. <span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="first">Skydive, announced December 14, is an interface for the ChatGPT desktop app on macOS that turns words into on-screen actions &mdash; clicking, typing, navigating &mdash; by voice or keyboard, at what the announcement calls &ldquo;speeds over 10&times; faster than ChatGPT&rsquo;s existing computer use capabilities.&rdquo; The mechanism replaces the screenshot loop: the model watches a live video feed of the whole desktop, and speech arrives as a stream of audio tokens. Measured against the same model in existing computer use (GPT-6.1 Terra on the Fast tier), response time is 17&times; faster on Default and 26&times; on Fastest; on OSWorld 2.1 it finishes a task in about 2 minutes against 11 before &mdash; more than 5&times; faster, against a reported median human time of 1.6 hours per task.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>Availability is specific: Pro users outside the European Economic Area, the United Kingdom and Switzerland, plus Business Premium users globally, drawing on existing ChatGPT and Codex limits &mdash; Pro 100 buys 5 hours a week of Skydive, Pro 500 on Default 25 hours, Pro 500 on Fastest 2.7. Privacy and safety terms are on the page: no saved screen video or microphone audio, real-time safeguards that can block an action before it runs, and a pause for review before irreversible moves like sending a message or deleting files; moving the mouse overrides the agent.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The 657-comment thread meets the demo with both hands. One reader &mdash; the thread&rsquo;s largest branch &mdash; concedes it &ldquo;really looks like how people use computers in the film <i>Her</i>&rdquo; but stays unsold: &ldquo;I&rsquo;m much more precise with a keyboard than I am with my voice.&rdquo; Another puts the error arithmetic plainly: &ldquo;The chances I&rsquo;d confuse what I want are much lower than the chances the AI would be confused by what I want.&rdquo; A self-identified OpenAI employee calls it the first widely available product to capture &ldquo;some of the magic of Jarvis.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50895017">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Reference &middot; Outage &middot; Agents</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Documentation</div>
+    <h2 class="headline">Arm lets Jon&rsquo;s ISA reference keep running; the takedown&rsquo;s target returns with written permission</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 543 pts</b> &middot; 70 cmts</span></div>
+    <p class="first">The community site documenting Armv8-A and Armv9-A &mdash; searchable listings of every instruction and system register across Base, SIMD, SVE, SME, AArch64 and AArch32, version 2026.09 &mdash; now opens with its owner&rsquo;s update on the takedown notice that put it here: &ldquo;Thanks to the massive community response to the takedown notice, I was able to get in touch with the right people at Arm and get permission to keep running this site. Thank you all for your support! Happy holidays!&rdquo; The permission is real and the site stays; the page still carries its own disclaimers, that it is a community resource &ldquo;not affiliated with nor endorsed by Arm.&rdquo;<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The 70-comment thread is less settled than the headline. One reader: &ldquo;The idea that corporate permission is required to host an informational web site is pretty chilling, and the way this was apparently resolved did nothing to sort out that critical problem.&rdquo; Another calls the resolution itself a loss &mdash; &ldquo;they still got a reputation hit from punching the community in the face&rdquo; &mdash; and the thread&rsquo;s own legal correction is that the underlying site was defensible all along: &ldquo;Those same lawyers would know that there is nothing infringing on Arm IP on that site. Listing instructions and their side effects is perfectly permissible under fair use.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50894458">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Outage</div>
+    <h2 class="headline">HCP Terraform&rsquo;s fifth day down; restoration targeted for 8pm Eastern, tenants to re-enable their own operations</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 478 pts</b> &middot; 308 cmts</span></div>
+    <figure>
+      <img src="images/hashicorp-status.png" alt="HashiCorp's services status page" />
+      <figcaption>The services status page at the snapshot hour. <span class="cr">status.hashicorp.com</span></figcaption>
+    </figure>
+    <p class="first">HashiCorp&rsquo;s status page, updated through Monday, says the company is &ldquo;preparing for HCP Terraform service restoration&rdquo; &mdash; the hosted environment previously called Terraform Cloud, and before that Terraform SaaS, suspended since the unauthorized access HashiCorp disclosed there &mdash; with return to service &ldquo;by 8pm Eastern/5pm Pacific on Monday December 14, 2026,&rdquo; day five of the outage. Restoration comes with a new control: a feature will &ldquo;require customers to re-enable operations for their tenant,&rdquo; so tenants resume at their own discretion. Two degradations run alongside it: certain HCP Infragraph snapshots have failed scheduling for three days (existing data stays queryable), and HCP Vault Dedicated, also three days, keeps clusters running and disaster-recovery failover available while blocking restores from backup, new clusters, expansion and upgrades.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The 308-comment thread reads the silence as the signal. &ldquo;This seems pretty existential to an infra company. It must be <i>really, really bad</i> for this to happen,&rdquo; one reader writes, noting reports that some tenants cannot leave because they cannot get in to change their configurations. One lesson drawn for everyone else: keep a way to deploy that does not depend on CI. The founder of the company that makes the tool, mitchellh, had commented publicly three days earlier &mdash; linked on the thread &mdash; and alternatives were the branch of the discussion with the most takers.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50889233">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Agents</div>
+    <h2 class="headline">Antigravity CLI rewrites a whole task log every second: 287 GB written for a 25 MB log, and a repro measuring 70,000&times; amplification</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 448 pts</b> &middot; 185 cmts</span></div>
+    <figure>
+      <img src="images/antigravity-cli-287gb.png" alt="The GitHub issue's share card" />
+      <figcaption>The issue&rsquo;s card as shared from its repository. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">Issue #1641 on Google&rsquo;s antigravity-cli, opened November 18 by FaridSafi (agy 1.5.11, Linux): a background command that redraws its status once a second was never cancelled &mdash; the model&rsquo;s turn ended &mdash; and the agy process then truncated and rewrote the task&rsquo;s entire output file about once per second as it grew to 25 MB. Measured: the file fell to zero and climbed back seven times in six seconds; <i>/proc/&lt;pid&gt;/io</i> write_bytes rose 252 MB in 10 seconds and 287 GB over roughly 3.5 hours. A Google AI forum thread measured the same class of problem at 573 GB written for a 38.9 MB task log carrying 237,806 carriage-return updates.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The issue has since been reproduced with sharper numbers. On December 4, a maintainer-adjacent reader confirmed it on agy 1.5.23 on macOS for ordinary streaming commands &mdash; ~446 MB of physical writes for 9.6 MB of output, about 46&times; &mdash; and did the arithmetic: because each rewrite costs the current log size, total writes grow with the square of a noisy command&rsquo;s runtime; a dev server printing 1 KB/s writes ~6.5 GB in its first hour and ~400 GB over eight. On December 13, on 1.5.30, another reader measured 2.78 MB written to disk for 40 bytes of new output &mdash; write amplification of about 70,000&times; &mdash; and noted where it hurts: &ldquo;particularly rough on mobile/embedded flash storage (UFS/eMMC) as well as desktop SSDs. Append-only writes for task logs would eliminate the full-file rewrite amplification.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread files it under a known genus. &ldquo;Par for the course unfortunately. Here&rsquo;s Codex&rdquo; &mdash; a linked OpenAI issue with its own SSD-wear calculations &mdash; writes one reader, while another, of the suggestion that Google should have profiled its own runtime: &ldquo;In ~17 years of software engineering I&rsquo;ve never encountered a team with a pre-release profiling practice that would have caught this issue.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50888073">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Policy &middot; Assistants &middot; Status</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Policy</div>
+    <h2 class="headline">OSAI Defense organizes against the TRACE Act: H.R. 11301&rsquo;s ID checks, and a two-minute phone script against them</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 313 pts</b> &middot; 49 cmts</span></div>
+    <figure>
+      <img src="images/trace-act.png" alt="The campaign's card" />
+      <figcaption>The campaign&rsquo;s card. <span class="cr">osaidefense.org</span></figcaption>
+    </figure>
+    <p class="first">The campaign page, updated December 12, is a counter-lobbying kit against H.R. 11301, the TRACE Act, introduced December 9 by Reps. Josh Gottheimer and John Moolenaar: sites hosting covered AI models would have to collect a name, country, affiliation, and verified email and phone number before a download, and individuals uploading a covered model would have to show government ID. Coverage reaches anything from a &ldquo;foreign entity of concern&rdquo; and anything derived from it &mdash; fine-tuned, merged or quantized, whoever did the work &mdash; so an American developer&rsquo;s own version could fall in. Commerce would set the size threshold and could designate models at any time; sites would keep records of who downloaded what, with date, time and IP address. The bill is in the House Energy and Commerce Committee and is not law.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>The group&rsquo;s stated position keeps the two halves separate: &ldquo;Security concerns about foreign AI models deserve a serious answer. Registering everyone who downloads one is the wrong answer.&rdquo; The ask is specific &mdash; oppose H.R. 11301 as written, and the same ID and registration requirements wherever else they appear &mdash; with a ZIP-code lookup, a phone script and email language supplied. The thread doubts the arithmetic beats the other side&rsquo;s: &ldquo;Lobbyists with some money in their pockets will easily outweigh efforts like these,&rdquo; one reader writes, though another notes the scale problem the bill&rsquo;s authors face &mdash; Qwen3.5-0.8B was downloaded 1,774,335 times last month. &ldquo;You can&rsquo;t contain data like this.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50892409">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">AI Desk &middot; Assistants</div>
+    <h2 class="headline">Google announces the Gemini agent: one continuous conversation, a morning brief, and tasks you hang up on</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 302 pts</b> &middot; 158 cmts</span></div>
+    <figure>
+      <img src="images/gemini-agent.jpg" alt="The announcement's card" />
+      <figcaption>The announcement&rsquo;s card. <span class="cr">gemini.google</span></figcaption>
+    </figure>
+    <p class="first">Google&rsquo;s announcement, dated December 14, describes the Gemini agent as &ldquo;personal, proactive, and powerful&rdquo; and folded into one continuous conversation: quick questions, ongoing plans and background tasks live together in one chat, tasks hand off across apps and the web &mdash; details pulled from email onto the calendar, replies drafted in Gmail, prices compared &mdash; and the user can show what they see by camera or screen and then hang up while Gemini finishes. Proactive help means a tailored morning brief assembled from Gmail and Calendar, and quiet the rest of the day unless something matters: &ldquo;a schedule conflict, an unpaid bill, or an urgent email so nothing slips through the cracks.&rdquo; The user keeps the final say &ldquo;on what gets sent, booked, or purchased.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The fine print is geographic: rolling out free of charge, 18-and-over personal Google accounts, in the United States, Canada, Australia and South Korea across mobile, web and desktop &mdash; and the thread maps the wall from inside it. A reader in Germany gets the regular landing page and no agent; another in the EU and one in Australia see &ldquo;Coming soon&rdquo;; a New Zealand reader reports missing the cut. The caution with the longest tail on the thread is about the account, not the agent: &ldquo;Google has a bad habit of banning your account with no way to get it back. It isn&rsquo;t hard to imagine a case where the agent does something and your account gets banned.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50893169">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Cloud Status</div>
+    <h2 class="headline">A network-level issue in West Europe degrades Microsoft 365; the status updates circulate on the thread</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 230 pts</b> &middot; 96 cmts</span></div>
+    <p class="first">Monday&rsquo;s status update, as quoted from the service feed on the thread: &ldquo;We&rsquo;ve identified a network-level issue in West Europe impacting multiple Microsoft 365 services. We&rsquo;re reviewing diagnostics to isolate the root cause, and in parallel, we&rsquo;re reviewing failover options to mitigate impact.&rdquo; The majority of reports came from Europe, with scope still under investigation at the update&rsquo;s 3:15&nbsp;PM UTC timestamp. The status page itself renders only with scripts, so this paper read it through the thread that transcribed it.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s own reporting widens the blast radius: one reader noticed OpenAI&rsquo;s status page showing issues in the same hour &mdash; &ldquo;coincidence? Is it linked somehow? Are they using the same infra under the hood?&rdquo; &mdash; and another supplied the working answer: &ldquo;OpenAI&rsquo;s agents (at least the web browser backed ones) run on Microsoft&rsquo;s datacenters.&rdquo; A third reports DNS services wobbling on the same front. The rest of the discussion is the usual shape of a provider outage: what broke, for whom, and why email still resists being run anywhere but a handful of providers.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50891222">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Culture Desk &middot; Interfaces</div>
+    <h2 class="headline">&ldquo;No home&rdquo;: Ethan Marcotte closed his laptop over a lit microphone icon, and came back with an essay about the triangulation</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 201 pts</b> &middot; 72 cmts</span></div>
+    <figure>
+      <img src="images/no-home.png" alt="The essay's card" />
+      <figcaption>The essay&rsquo;s card. <span class="cr">ethanmarcotte.com</span></figcaption>
+    </figure>
+    <p class="first">Working on a client&rsquo;s site this week, Ethan Marcotte writes, a modal appeared over his design &mdash; and in it a microphone icon, &ldquo;all lit up in blue. Glowing. Active.&rdquo; The panic that followed was specific: where is the audio stored, who can get it, is it feeding a model? A walk later, he established the facts of his own case &mdash; the application was not recording; clicking the icon raised the macOS permission prompt, which he furiously declined. What he came back to write about was everything around it: the &ldquo;constant triangulation&rdquo; of ordinary computer use, and the question under the feature &mdash; &ldquo;did anyone on this product team raise any objections when they were asked to build a feature that would surveil their users?&rdquo;<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <p>The thread&rsquo;s correction is about the indicator, not the point: macOS does tell you when the microphone or camera is on, one reader notes &mdash; &ldquo;it&rsquo;s fairly prominent, and is not at all easy, if even possible, to disable&rdquo; &mdash; and another answers for the author: the lights are easy to miss when you are focused elsewhere (&ldquo;A tiny green light where I&rsquo;m not looking is not &lsquo;prominent&rsquo;.&rdquo;). The parallel that collects the most agreement is not about microphones at all: an app force-changed everyone&rsquo;s notification sounds the same day &mdash; &ldquo;For one day I&rsquo;d love software to respect me and my choices. Just one goddamn day.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50894248">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;I&rsquo;m still not entirely sold that this is how I want to use a computer, because I&rsquo;m much more precise with a keyboard than I am with my voice.&rdquo;<span class="attr">hbn, on the Skydive thread &mdash; the day&rsquo;s second-biggest story argued with in a sentence</span></div>
+    <div class="statbox">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: one 25 MB background task log, one careful owner, 287 GB of wear; collect from ~/.gemini/antigravity-cli.</p>
+      <p>FOUND: one Gemini agent, personal, proactive, powerful; claimants must be 18 or over with personal accounts in the US, Canada, Australia or South Korea.</p>
+      <p>RETURNED: HCP Terraform, expected by 8pm Eastern Monday after five days; re-enable operations at your own discretion.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 22:00 UTC &middot; Ten Stories</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 14, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="61" y1="6" x2="61" y2="344"/>
+      <line class="grid" x1="122" y1="6" x2="122" y2="344"/>
+      <line class="grid" x1="184" y1="6" x2="184" y2="344"/>
+      <line class="grid" x1="245" y1="6" x2="245" y2="344"/>
+      <line class="grid" x1="306" y1="6" x2="306" y2="344"/>
+      <line class="grid" x1="367" y1="6" x2="367" y2="344"/>
+      <line class="grid" x1="428" y1="6" x2="428" y2="344"/>
+      <line class="grid" x1="489" y1="6" x2="489" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="61" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="122" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="184" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="245" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="306" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="367" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="428" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="489" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">DeepSeek V4.1 Flash 1214 &#8224;</text>
+      <rect x="0.5" y="22" width="512" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="519" y="34" class="barval" fill="#191510" font-weight="bold">1674 &#9733; &middot; 730 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">GitHub Sponsors payouts</text>
+      <rect x="0.5" y="56" width="485" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="492" y="68" class="barval" fill="#191510">1584 &middot; 242</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">OpenAI ships Skydive</text>
+      <rect x="0.5" y="90" width="207" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="214" y="102" class="barval" fill="#191510">676 &middot; 657</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Arm reference site stays up</text>
+      <rect x="0.5" y="124" width="166" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="173" y="136" class="barval" fill="#191510">543 &middot; 70</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">HCP Terraform, day 5</text>
+      <rect x="0.5" y="158" width="146" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="153" y="170" class="barval" fill="#191510">478 &middot; 308</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Antigravity CLI, 287 GB</text>
+      <rect x="0.5" y="192" width="137" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="144" y="204" class="barval" fill="#191510">448 &middot; 185</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">No ID checks for open models</text>
+      <rect x="0.5" y="226" width="96" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="103" y="238" class="barval" fill="#191510">313 &middot; 49</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Google&rsquo;s Gemini agent</text>
+      <rect x="0.5" y="260" width="92" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="99" y="272" class="barval" fill="#191510">302 &middot; 158</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Microsoft 365 degraded</text>
+      <rect x="0.5" y="294" width="70" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="77" y="306" class="barval" fill="#191510">230 &middot; 96</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">&ldquo;No home,&rdquo; on interfaces</text>
+      <rect x="0.5" y="328" width="61" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="68" y="340" class="barval" fill="#191510">201 &middot; 72</text>
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (none today)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">DeepSeek&rsquo;s day-old update ran the table at 1,674 points and 730 comments, the GitHub Sponsors tally nearly tripled to 1,584, OpenAI shipped a computer you drive at seventeen times the response speed, and HCP Terraform spent a fifth day down with an 8pm Eastern exit in sight.<span class="attr">Monday, December 14, 2026 &middot; Afternoon Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,449</td></tr>
+        <tr><td>Combined comments</td><td>2,567</td></tr>
+        <tr><td>The lead</td><td>DeepSeek-V4.1-Flash-1214 &middot; 1,674 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>DeepSeek-V4.1-Flash-1214 &middot; 730 cmts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Skydive&rsquo;s &ldquo;over 10&times; faster&rdquo; is none of its own measured numbers.</b> The announcement&rsquo;s opening line promises &ldquo;speeds over 10&times; faster than ChatGPT&rsquo;s existing computer use&rdquo;; its own benchmark section measures response time 17&times; faster on Default and 26&times; on Fastest, and task completion &ldquo;over 5&times; faster&rdquo; on OSWorld 2.1 &mdash; about 2 minutes per task against 11. The 10&times; is the summary claim; the 17&times;, 26&times; and 5&times; are the measurements.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <p><b>&ldquo;Skydive ships today&rdquo; means macOS, and not everywhere.</b> Monday&rsquo;s rollout covers Pro users outside the EEA, the United Kingdom and Switzerland, plus Business Premium users globally; Windows is &ldquo;soon,&rdquo; and the announcement does not name a date.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <p><b>The Gemini agent is announced, not everywhere available.</b> Google&rsquo;s page rolls it out free to personal accounts 18 and over in the United States, Canada, Australia and South Korea; readers in Germany, the EU and New Zealand report the page gating to &ldquo;Coming soon.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+      <p><b>&ldquo;Terraform is down&rdquo; is HCP Terraform &mdash; the hosted service &mdash; and the fifth day is the fifth day of that one outage.</b> The open-source Terraform CLI is unaffected; the status page&rsquo;s other two incidents, Infragraph snapshots and Vault Dedicated, are separate degradations with their own three-day clocks.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The afternoon paper is led by two follow-ups, the day&rsquo;s full allowance: DeepSeek&rsquo;s V4.1-Flash-1214, covered at 387 points this morning, returns at 1,674 &mdash; and the GitHub Sponsors story follows at 1,584, both past the +40-percent and +150-point bar. Eight stories are fresh; nothing is carried in digest, and no wire was needed. Microsoft&rsquo;s status page renders only with scripts, so the thread&rsquo;s transcriptions of its updates stand in for it; seven stories carry photographs. Scores move; this is the 22:00 UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">&ldquo;DeepSeek-V4.1-Flash-1214 Update,&rdquo; DeepSeek API Docs changelog, December 14, 2026 &mdash; <a href="https://api-docs.deepseek.com/zh-cn/updates/">api-docs.deepseek.com</a> (fetched in the original Chinese).</li>
+    <li data-n="[2]" id="src2">&ldquo;DeepSeek-v4.1-Flash-1214&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50889013">news.ycombinator.com/item?id=50889013</a>.</li>
+    <li data-n="[3]" id="src3">Tadhg Lewis, &ldquo;GitHub Sponsors is still not paying thousands of dollars to open source devs,&rdquo; tadhglewis.dev, December 14, 2026 &mdash; <a href="https://tadhglewis.dev/github-sponsors-not-paid/">tadhglewis.dev</a>.</li>
+    <li data-n="[4]" id="src4">&ldquo;GitHub Sponsors is still not paying thousands of dollars to open source devs&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50888574">news.ycombinator.com/item?id=50888574</a>.</li>
+    <li data-n="[5]" id="src5">&ldquo;Meet Skydive,&rdquo; OpenAI, December 14, 2026 &mdash; <a href="https://openai.com/index/meet-skydive/">openai.com</a>.</li>
+    <li data-n="[6]" id="src6">&ldquo;Skydive&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50895017">news.ycombinator.com/item?id=50895017</a>.</li>
+    <li data-n="[7]" id="src7">Jon, &ldquo;Jon&rsquo;s Arm Instruction Set Architecture Reference&rdquo; &mdash; update notice &mdash; <a href="https://arm.jonpalmisc.com/?date=20261214">arm.jonpalmisc.com</a>.</li>
+    <li data-n="[8]" id="src8">&ldquo;Permission received from Arm to keep running this site&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50894458">news.ycombinator.com/item?id=50894458</a>.</li>
+    <li data-n="[9]" id="src9">HashiCorp Services Status &mdash; HCP Terraform, HCP Infragraph, HCP Vault Dedicated incident updates &mdash; <a href="https://status.hashicorp.com">status.hashicorp.com</a>, as fetched December 14, 2026.</li>
+    <li data-n="[10]" id="src10">&ldquo;HashiCorp HCP Terraform is still down after the weekend&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50889233">news.ycombinator.com/item?id=50889233</a>.</li>
+    <li data-n="[11]" id="src11">FaridSafi et al., &ldquo;A background task&rsquo;s output file is rewritten in full every second while the command runs: 287 GB written in ~3.5 h for a 25 MB background task log&rdquo; &mdash; google-antigravity/antigravity-cli issue #1641 &mdash; <a href="https://github.com/google-antigravity/antigravity-cli/issues/1641">github.com</a>.</li>
+    <li data-n="[12]" id="src12">&ldquo;Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50888073">news.ycombinator.com/item?id=50888073</a>.</li>
+    <li data-n="[13]" id="src13">&ldquo;Tell Congress: No ID Checks for Open Models,&rdquo; OSAI Defense campaign, updated December 12, 2026 &mdash; <a href="https://osaidefense.org/campaigns/stop-the-trace-act/">osaidefense.org</a>.</li>
+    <li data-n="[14]" id="src14">&ldquo;Tell Congress: No ID Checks for Open Models&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50892409">news.ycombinator.com/item?id=50892409</a>.</li>
+    <li data-n="[15]" id="src15">&ldquo;Meet the new Gemini agent&rdquo; &mdash; Google &mdash; <a href="https://gemini.google/overview/agent/">gemini.google</a>.</li>
+    <li data-n="[16]" id="src16">&ldquo;Gemini Agent&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50893169">news.ycombinator.com/item?id=50893169</a>.</li>
+    <li data-n="[17]" id="src17">Microsoft service health status &mdash; <a href="https://status.cloud.microsoft/#2026-12-14">status.cloud.microsoft</a> (page requires scripts to render; updates transcribed on the thread).</li>
+    <li data-n="[18]" id="src18">&ldquo;Service Degradation on Microsoft 365&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50891222">news.ycombinator.com/item?id=50891222</a>.</li>
+    <li data-n="[19]" id="src19">Ethan Marcotte, &ldquo;No home.&rdquo; &mdash; <a href="https://ethanmarcotte.com/wrote/no-home/">ethanmarcotte.com</a>.</li>
+    <li data-n="[20]" id="src20">&ldquo;No home&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50894248">news.ycombinator.com/item?id=50894248</a>.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Monday, December 14, 2026 at 22:00&nbsp;UTC (16:00&nbsp;US Central, Afternoon Edition) via the Algolia HN Search API, with 30 candidates on the page, cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication. Ten stories were chosen: eight fresh and two follow-ups &mdash; DeepSeek&rsquo;s V4.1-Flash-1214 (+1,287 points, +333&thinsp;% since the morning edition) and the GitHub Sponsors post (+1,011 points, +176&thinsp;%), both past the +40&thinsp;% and +150-point follow-up bar, which is also the two-follow-up maximum. Nothing was carried in digest and no wire supplement was needed. Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; the DeepSeek changelog was read in the original Chinese; comments are quoted or closely paraphrased, and readers are identified by their handles. Microsoft&rsquo;s service-status page renders only with scripts, so its updates are quoted from the thread&rsquo;s transcriptions. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
