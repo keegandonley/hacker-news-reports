@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 14, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 4,498 Points &middot; 3,021 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 14, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Hardware Desk &middot; The Lead</span><b>Linux boots on M4-class Macs, at 620 points</b>
+    Gravity Linux&rsquo;s December 13 alpha supports every M4 machine plus the MacBook Neo, with Vulkan 1.4 and D3D12 &mdash; Elden Ring runs 40&ndash;45&nbsp;fps at 1080p on an M4 Mac mini &mdash; and M5 reverse engineering is already complete.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Payments</span><b>GitHub Sponsors is still not paying open-source developers</b>
+    A developer counts 13 people and A$5,553 withheld or late on payouts, 71 days past GitHub&rsquo;s own 60-day terms in his case, and says messages to the COO and two staff went unanswered.<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; People</span><b>Canonical&rsquo;s documentation head leaves for Namibia</b>
+    Daniele Procida&rsquo;s last day is December 31; his 2027 plan is a sustained effort to grow open-source software in Namibian schools, universities, start-ups and government departments.<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Shipped</span><b>DeepSeek updates V4.1 Flash with autonomous computer use</b>
+    The 1214 revision, trained jointly on NVIDIA and Ascend 950DT GPUs, keeps the same API and prices, posts Terminal-Bench 4.1 at 61.1 under Claude Code, and works agent harnesses including Codex and Claude Code.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Hardware Desk &middot; Apple Silicon &middot; The Lead</div>
+    <h2 class="headline">Linux boots on M4-class Macs: Gravity Linux&rsquo;s alpha ships Vulkan 1.4 and AAA games, with M5 reverse engineering complete</h2>
+    <h3 class="deck">An alpha for all M4 machines and the MacBook Neo, clean-room reverse-engineered and LLM-assisted: external monitors over USB-C, a Swift installer, and a rebuilt audio daemon &mdash; while the M5 MacBook Air alpha waits only on macOS 27.3</h3>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 620 pts</b> &middot; 295 comments</span></div>
+    <p class="first">CUPERTINO, CALIF. &mdash; The Macs Apple designs in this city can now run a full Linux desktop: Gravity Linux, a Fedora remix for Apple Silicon, announced an alpha on December 13 that supports all M4-class devices and the MacBook Neo, with a choice of KDE, GNOME or Sway, external monitors over USB-C, a new installer written from scratch in Swift, and a rebuilt userspace audio daemon called beatdropd. Gaming is the release&rsquo;s proof of work: with Vulkan 1.4 and D3D12 support in the GPU driver &mdash; Wine on ABI, DXVK and vkd3d-proton on graphics, FEX translating x86-64 to ARM64 &mdash; the project reports Elden Ring &ldquo;consistently runs around 40&ndash;45fps at 1080p on the M4 Mac mini,&rdquo; and even the 8GB MacBook Neo handles Skyrim and Terraria. Existing users type <i>dnf update --refresh &amp;&amp; dnf install steam</i> to start.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The project lists its own limitations plainly: the fingerprint reader does not work yet (it already works on the M5 Air), 6&nbsp;GHz Wi-Fi is flaky on the MacBook Neo, the webcam is noisier than usual, Thunderbolt 4 USB and PCIe tunneling work only on base M4, HDR is unreliable, and power draw sits above macOS. Only four machines are tested by the core team &mdash; a 16-inch M4 Max MacBook Pro, a 13-inch M4 MacBook Air, the M4 Mac mini and the MacBook Neo &mdash; and every other device is gated behind a Developer Mode flag until community testing clears it. All M5 reverse engineering is done, including full Vulkan 1.4 with raytracing and mesh shading; an alpha for the 13-inch M5 MacBook Air should arrive within a week of macOS 27.3 releasing, and no M5 Pro or Max support can ship because no team member owns one. The project says &ldquo;with as little as $10,000&rdquo; in sponsorships it could cover M4, M5 and M6 devices, and that M6 itself would take roughly a week of reverse engineering.<sup class="cite"><a href="#src1">[1]</a><a href="#src3">[3]</a></sup></p>
+    <p>The 295-comment thread does the technical reading. One reader compares Gravity&rsquo;s beatdropd &mdash; an inline DSP that processes output samples while monitoring sensor data &mdash; with Asahi&rsquo;s out-of-band speakersafetyd monitor and calls Gravity&rsquo;s approach &ldquo;dramatically superior&rdquo;: &ldquo;If it stops forwarding samples, then there is no output!&rdquo; Another counts three competing Linux-on-Mac projects now, &ldquo;two with AI assistance and one without.&rdquo; And the thread&rsquo;s most upvoted correction is about the headline itself: &ldquo;The article leads with &lsquo;M4 support,&rsquo; but the next section says it is only alpha. Put that alpha up front!&rdquo; &mdash; which this paper does, above and in Corrections.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50880229">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Tools Desk &middot; Operations</div>
+    <h2 class="headline">A decade of new-server setups, written down: Debian, one big root partition, and the first hour in order</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 580 pts</b> &middot; 274 cmts</span></div>
+    <figure>
+      <img src="images/first-steps-server.png" alt="The author's home-illustration, an ink drawing of a server at a desk" />
+      <figcaption>The post&rsquo;s illustration of a machine, at home. <span class="cr">david.alvarezrosa.com</span></figcaption>
+    </figure>
+    <p class="first">David &Aacute;lvarez Rosa has run &ldquo;dozens of servers from multiple providers&rdquo; over the last decade, and his post is that accumulated first hour, in order: a clean Debian install with one large root partition and big swap; A and AAAA records pointed at the box and verified with <i>dig</i> (his own domain resolves to 213.32.19.229); a first root login to update, then a non-root sudo user; dotfiles kept as a git repository in the home directory; zsh with the starship prompt; SSH keys copied in and password login disabled at least for root; timezone, locale and hostname set; and a firewall that denies all inbound traffic and allows only what is needed.<sup class="cite"><a href="#src4">[4]</a><a href="#src5">[5]</a></sup></p>
+    <p>The 274-comment thread is other people&rsquo;s first hours. One reader is glad NixOS automates &ldquo;most of this&rdquo;; another prefers an Ansible playbook to &ldquo;a sheet of commands to run,&rdquo; with cloud-init doing the bootstrap; a third argues the single large filesystem is its own risk &mdash; no <i>noexec</i> mounts, no segregating <i>/var</i;, so &ldquo;a log blowing up can bring parts of the system down.&rdquo; And one reader files a caution against the dotfiles habit itself: &ldquo;git init right in ~ always scares me. Tried that once and had way too many close calls thinking I was inside a project dir.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50876802">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Open Source Funding</div>
+    <h2 class="headline">GitHub Sponsors is still withholding thousands from open-source developers; the count stands at 13 people and A$5,553</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 573 pts</b> &middot; 78 cmts</span></div>
+    <p class="first">Tadhg Lewis reports that his first GitHub Sponsors payout &mdash; A$750 from Tailscale, initiated July 24, 2025 &mdash; arrived 131 days later, 71 days past GitHub&rsquo;s own 60-day Terms of Service, and only after a support ticket revealed his profile had been left &ldquo;on manual payouts pending a manual review to ensure the integrity of the program,&rdquo; despite an earlier email saying his account was approved. Trailing the same bug across three public GitHub discussions (#180328, #187512, #208563), he counts 13 people and A$5,553 either &ldquo;paid VERY late or still NOT paid.&rdquo;<sup class="cite"><a href="#src6">[6]</a><a href="#src7">[7]</a></sup></p>
+    <p>His point of comparison is speed elsewhere: when a $1,000 fee was mistakenly taken from a $1,000 donation &mdash; an incident that reached Hacker News &mdash; GitHub staff &ldquo;quickly fixed that bug due to bad publicity.&rdquo; Lewis says he contacted the COO and two other staff members about the payout bug and was &ldquo;blatantly ignored.&rdquo; His requests are specific: pay all owed sponsorships from the three discussions, fix the root cause, and publish a postmortem covering how many users had money withheld and for how long.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="pullquote">&ldquo;Money delayed is stolen in proportion to what you could have made investing it.&rdquo;<span class="attr">daveliepmann, on the GitHub Sponsors thread</span></div>
+    <p>The 78-comment thread largely takes the accounting at face value; one reader wonders whether the delays trace to stricter KYC processes behind the scenes, and another notes the same company paid its own fee mistake quickly once the public was watching.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50888574">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Field &middot; Culture &middot; Security</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; People</div>
+    <h2 class="headline">Canonical&rsquo;s head of documentation is leaving to grow open source in Namibia, on a plan &ldquo;many pages long&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 534 pts</b> &middot; 140 cmts</span></div>
+    <p class="first">Daniele Procida&rsquo;s last day at Canonical is December 31. He joined in 2021 as a director of engineering and the company&rsquo;s head of documentation, and the post keeps the receipts on growth: documentation went from four people in a company of 650 to 40 people in a company of 1,650. His founding brief came from Mark Shuttleworth in the interview process: &ldquo;If you take this role, your mission will be to set a standard of excellence in documentation for the entire industry.&rdquo;<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <p>The 2027 plan is a destination, not an exit: Procida has been to Namibia ten times &mdash; Ghana and Tanzania twice each, Cameroon once &mdash; helping organize the African open-source movement&rsquo;s events, and next year he intends &ldquo;a sustained, dedicated effort&rdquo; in Namibia, collaborating at every level of the economy &mdash; schools, universities, start-ups and software businesses, professional organisations and government departments with what he calls quantifiable ambitions in a plan &ldquo;many pages long.&rdquo; He hopes to be back at Canonical afterward, he writes, &ldquo;but a lot can happen in a year.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The 140-comment thread supplies the context the post modestly leaves out: one reader identifies him as the creator of the Di&aacute;taxis documentation framework, and a Canonical colleague vouches for the growth claim that reads like hyperbole &mdash; &ldquo;I have really seen this change and everything improve significantly across all of our teams/products in his time here.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50882876">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Audio</div>
+    <h2 class="headline">Ask HN names the best podcasts of 2026, in a thread of 465 recommendations and counting</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 412 pts</b> &middot; 465 cmts</span></div>
+    <p class="first">The thread&rsquo;s own subject line is a question &mdash; &ldquo;Best podcasts of 2026?&rdquo; &mdash; and at snapshot it carried 195 top-level answers. The recurring picks: Dan Carlin&rsquo;s Hardcore History and Acquired; 99% Invisible; Conan O&rsquo;Brien Needs a Friend and Good Hang with Amy Poehler; Bloomberg&rsquo;s Odd Lots; Sean Carroll&rsquo;s physics podcast (&ldquo;gold,&rdquo; one reader wrote, twice); and Dwarkesh, praised because &ldquo;people aren&rsquo;t doing the usual podcast runtime padding BS.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The non-English picks are specific enough to book by: a German reader recommends Tatort Kunst, on art crimes including the Munch Museum heist, and Logbuch: Netzpolitik for net politics; syntax.fm is cited for staying current on web development, &ldquo;though lately it&rsquo;s been a lot about AI and agents.&rdquo; One reader&rsquo;s nomination arrives with a product pitch &mdash; Startups for the Rest of Us, &ldquo;one of the highest signal-to-noise ratio podcasts if you&rsquo;re building a business without outside funding.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50876124">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Radio</div>
+    <h2 class="headline">S&Oslash;PHIA, a $39 Android app, flags the unmarked cruiser over Wi-Fi and Bluetooth &mdash; and its maker says a match &ldquo;is context, not proof&rdquo;</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 405 pts</b> &middot; 180 cmts</span></div>
+    <figure>
+      <img src="images/sophia-copcars.jpg" alt="A frame from the app developer's demo video showing how fleet vehicles appear in the RF environment" />
+      <figcaption>A frame from the developer&rsquo;s demo of how fleet vehicles appear in the radio-frequency environment. <span class="cr">thedrive.com</span></figcaption>
+    </figure>
+    <p class="first">The Drive reports on S&Oslash;PHIA, an Android app pitched as a &ldquo;wireless awareness tool&rdquo; that uses the Wi-Fi and Bluetooth radios a phone already has to watch the watchers: it observes nearby networks and devices in real time, classifies supported equipment, raises visual and optional audio alerts when watchlisted identifiers reappear, and exports observations as CSV or JSON. A modern police car is the use case &mdash; body cameras, dash cams, in-car routers, telematics and docks, all broadcasting pairable signals &mdash; so &ldquo;an unmarked Charger can look like any other Charger, but it can&rsquo;t easily hide that it&rsquo;s broadcasting like a rolling IT closet.&rdquo; The app costs a one-time $39, runs on Android 8 and newer, and does not scan on iOS.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The developer&rsquo;s caveats are written into the pitch: &ldquo;A signal or manufacturer match is context, not proof of who owns a device or what it&rsquo;s being used for,&rdquo; and the app &ldquo;does not read private messages or pinpoint a transmitter&rsquo;s location.&rdquo; The 180-comment thread supplies the surrounding field: a hardware rival (The Police Detector) listens for police radio signatures; free open-source alternatives include RFSentinel and Fieldwatch; and the reverse case is real &mdash; SignalTrace, marketed to law enforcement, picks up Bluetooth, Wi-Fi and RFID signals from cars in passing, which one reader calls &ldquo;blatantly unconstitutional&rdquo; under <i>Katz v. United States</i>. Another reader built his own detector years ago on Highway 17 in the Bay Area: undercover cars carry plates exempt from DMV registration stickers, so his Raspberry Pi logged every unstickered plate it saw.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50839932">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Worlds &middot; Models &middot; Wires</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Worlds</div>
+    <h2 class="headline">A spa town in Poland became a 144 km&sup2; open world, built almost entirely by voice, through a 10-year-old Echo Dot</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 396 pts</b> &middot; 156 cmts</span></div>
+    <figure>
+      <img src="images/kudowa-hometown.jpg" alt="The game's poster art showing a tour cart passing the pump room" />
+      <figcaption>The game&rsquo;s poster: Liczyrzepa takes the Melex tour past the pump room. <span class="cr">quesma.com</span></figcaption>
+    </figure>
+    <p class="first">The author, from Kudowa-Zdr&oacute;j on the Polish-Czech border, spent roughly $100 on Codex over three weeks and built the game by talking to a refurbished 10-year-old Echo Dot: &ldquo;Alexa, open Jarvis&rdquo; reaches his Mac Studio through a Cloudflare Tunnel, an OpenClaw harness in Fast mode runs the conversation loop, VoxCPM2 generates the spoken replies locally, and the Echo&rsquo;s light ring shows the agent&rsquo;s status. The map runs from paragliding off the spa park to a sailplane at a Czech airfield &mdash; 144 km&sup2; in all &mdash; and his daughters made it to their grandparents&rsquo; house, which was the request that started the scope creep.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>About 1,000 people played in the first week after he posted the link to local groups &mdash; kids drove to school in it, adults went looking for their own houses, and the game made the local press. The thread&rsquo;s arithmetic runs one reader&rsquo;s check: &ldquo;7.5B tokens on three weeks of a $100 subscription sound about right,&rdquo; against another&rsquo;s pricing of similar efforts at $0.50 per building on Sonnet and up to $10 on Opus &mdash; and a third corrects the post&rsquo;s own comparison figure, noting the $80 billion was Reality Labs&rsquo; entire division budget, headsets and prototypes and LLM research included (see Corrections).<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50876644">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">AI Desk &middot; Shipped</div>
+    <h2 class="headline">DeepSeek updates V4.1 Flash: autonomous computer use, parallel tool calls, and agent benchmarks &mdash; same prices</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 387 pts</b> &middot; 165 cmts</span></div>
+    <figure>
+      <img src="images/deepseek-v41-flash.jpeg" alt="The DeepSeek API documentation social card" />
+      <figcaption>The release notes&rsquo; social card. <span class="cr">api-docs.deepseek.com</span></figcaption>
+    </figure>
+    <p class="first">DeepSeek&rsquo;s December 14 update moves its flash model to DeepSeek-V4.1-Flash-1214, trained jointly on NVIDIA and Ascend 950DT GPUs and live across the web, app and API, with the calling method and prices unchanged &mdash; still the <i>deepseek-flash</i> endpoint. Against the previous -1017 revision it posts Terminal-Bench 4.1 at 61.1 (tested through the Claude Code framework), Terminal-Bench Science 0.1 at 46.5, SWE-sweep at 13.1, OSWorld V2.1 at 83.3 and 65.7 on THU-ResearchMath, a private set of 65 research-level problems from Tsinghua University; with output length held flat, parallel tool calls cut the waits for tool results and the end-to-end task time.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The headline capability is computer use: granted permissions and clear instructions, the model can operate a computer in the background &mdash; reading the screen and carrying out sequences of operations to finish a task &mdash; supported in DeepSeek Harness, Codex, Claude Code and OpenCode, over DSH CUA, Trycua and Codex CUA backends. The 165-comment thread does its own tabulating: one reader&rsquo;s chart sets SWE-sweep at 13.1% against GPT-6.2 Sol&rsquo;s 11.6% and MiniMax M4&rsquo;s 3.9%, but another counsels against scoreboard worship &mdash; &ldquo;benchmarks really don&rsquo;t tell anything in the open source model world. You have to try and see it yourself&rdquo; &mdash; while noting the price is low enough that on a $10-a-month agent plan, &ldquo;it is nearly impossible to use all of my usage credits with it.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50889013">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Show &amp; Tell</div>
+    <h2 class="headline">Ask HN: What are you working on? &mdash; 1,087 comments of December show-and-tell</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 332 pts</b> <b>&#8224;</b> &middot; 1,087 cmts</span></div>
+    <p class="first">The monthly thread is the front page&rsquo;s town square, and December&rsquo;s ran to 807 top-level posts at snapshot. Among them: a web browser written in C &ldquo;without any libraries and without AI&rdquo;; an SQL database in Rust &mdash; 420,000 lines &mdash; that &ldquo;remembers every change you make to it, including deletions, updates, table drops and schema changes&rdquo;; a regex engine whose observability stack can full-text scan &ldquo;1 Peta(!)byte at 50 EUR,&rdquo; storing data at 0.25 EUR per gigabyte-month; Kviklet, a code-review-style process for executing SQL in production; a prompt-to-G-code CNC pipeline with its own CAD kernel; and a crowdfund for a privacy-focused, European-based image search index.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>Not every entry is software: one reader&rsquo;s project is strength itself &mdash; &ldquo;20 pushups here, 30 squats there,&rdquo; raising the intensity whenever things feel easy. Another is a game about unreliable components, built from unreliable components; a third is a Chrome extension that makes you type a passage from Moby-Dick before it lets you open a distracting site.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50880426">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Hardware Desk &middot; Telecom</div>
+    <h2 class="headline">Google Fi adds a second 5G network &mdash; Verizon, by the coverage map&rsquo;s evidence &mdash; and brings back automatic switching</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 259 pts</b> &middot; 181 cmts</span></div>
+    <figure>
+      <img src="images/google-fi-super-network.png" alt="Google Fi's super network share image" />
+      <figcaption>The super network&rsquo;s share image. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google Fi Wireless is launching what it calls a super network that switches phones automatically between two 5G cellular networks and millions of encrypted Wi-Fi hotspots, powering all its plans on eligible Google Pixel phones at no extra cost, and working internationally. Google does not name the second carrier &mdash; but one reader checked: &ldquo;a quick look at the updated coverage map confirms that it&rsquo;s Verizon.&rdquo; The same reader supplies the history: Fi launched switching between T-Mobile and Sprint, and &ldquo;then T-Mobile bought Sprint, so there was no more switching. It&rsquo;ll be nice to have the switching feature again.&rdquo;<sup class="cite"><a href="#src18">[18]</a><a href="#src19">[19]</a></sup></p>
+    <p>The thread&rsquo;s 181 comments are largely subscriber arithmetic and one technical distinction: US Mobile already sells switching between AT&amp;T, T-Mobile and Verizon at $15 a month; Fi does it with Multiple Enabled Profiles (MEP) on a single SIM, while US Mobile uses Dual SIM Dual Standby &mdash; &ldquo;at the PHY/link layer, they behave similarly.&rdquo; Several readers report switching away from Fi regardless, for its international-roaming time limits.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50879762">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Back Page</div>
+    <h2 class="headline">Quote of the Day</h2>
+    <div class="pullquote">&ldquo;A signal or manufacturer match is context, not proof of who owns a device or what it&rsquo;s being used for.&rdquo;<span class="attr">the S&Oslash;PHIA developer&rsquo;s own documentation, quoted on the thread &mdash; the caveat that keeps a police-spotting app honest</span></div>
+    <div class="statbox">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>WANTED: one M5 Pro or Max laptop; no member of the team owns one, so no M5 MacBook Pro support can ship. GitHub Sponsors accepted.</p>
+      <p>MISSING: A$5,553 in sponsorship payouts, 13 owners, some 131 days overdue; responds to public complaint.</p>
+      <p>FOR SALE: 144 km&sup2; of spa-town Poland, playable; 1,000 players the first week, grandparents&rsquo; house reachable on foot.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC &middot; Ten Stories</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 14, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="74" y1="6" x2="74" y2="344"/>
+      <line class="grid" x1="149" y1="6" x2="149" y2="344"/>
+      <line class="grid" x1="223" y1="6" x2="223" y2="344"/>
+      <line class="grid" x1="297" y1="6" x2="297" y2="344"/>
+      <line class="grid" x1="371" y1="6" x2="371" y2="344"/>
+      <line class="grid" x1="446" y1="6" x2="446" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="74" y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="149" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="223" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="297" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="371" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="446" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">Linux for M4-class Macs</text>
+      <rect x="0.5" y="22" width="461" height="15" fill="url(#applehatch)" stroke="#7a1f1f" stroke-width=".75"/>
+      <text x="468" y="34" class="barval" fill="#191510" font-weight="bold">620 &#9733; &middot; 295 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">First steps on a new server</text>
+      <rect x="0.5" y="56" width="431" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="438" y="68" class="barval" fill="#191510">580 &middot; 274</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">GitHub Sponsors payouts</text>
+      <rect x="0.5" y="90" width="426" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="433" y="102" class="barval" fill="#191510">573 &middot; 78</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Leaving Canonical for Namibia</text>
+      <rect x="0.5" y="124" width="397" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="404" y="136" class="barval" fill="#191510">534 &middot; 140</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Ask HN: Best podcasts</text>
+      <rect x="0.5" y="158" width="306" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="313" y="170" class="barval" fill="#191510">412 &middot; 465</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">S&Oslash;PHIA, undercover cop cars</text>
+      <rect x="0.5" y="192" width="301" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="308" y="204" class="barval" fill="#191510">405 &middot; 180</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Hometown as 144 km&sup2; open world</text>
+      <rect x="0.5" y="226" width="294" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="301" y="238" class="barval" fill="#191510">396 &middot; 156</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">DeepSeek-V4.1-Flash-1214</text>
+      <rect x="0.5" y="260" width="287" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="294" y="272" class="barval" fill="#191510">387 &middot; 165</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Ask HN: What are you working on &#8224;</text>
+      <rect x="0.5" y="294" width="247" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="254" y="306" class="barval" fill="#191510">332 &middot; 1087</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Google Fi adds Verizon 5G</text>
+      <rect x="0.5" y="328" width="192" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="199" y="340" class="barval" fill="#191510">259 &middot; 181</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">Apple&rsquo;s M4 Macs learned to run Linux and Elden Ring at 40&ndash;45 frames a second, GitHub&rsquo;s sponsorship ledger came up A$5,553 short of its own terms, Canonical&rsquo;s documentation chief packed for Namibia, and 1,087 comments of show-and-tell kept the town square open.<span class="attr">Monday, December 14, 2026 &middot; Morning Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,498</td></tr>
+        <tr><td>Combined comments</td><td>3,021</td></tr>
+        <tr><td>The lead</td><td>Gravity Linux &middot; 620 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>What are you working on? &middot; 1,087 cmts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Linux for M4 Macs&rdquo; is an alpha, and most M4 machines are untested.</b> The release covers four devices the core team owns; every other machine &mdash; any iMac, any 14-inch MacBook Pro &mdash; is gated behind a Developer Mode flag until community testing clears it. The thread&rsquo;s most upvoted remark: &ldquo;The article leads with &lsquo;M4 support,&rsquo; but the next section says it is only alpha. Put that alpha up front!&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;M5 Launch Imminent&rdquo; means reverse engineering is complete, not that a launch is.</b> What exists is full M5 RE, including Vulkan 1.4 with raytracing and mesh shading; what is imminent is an alpha for the 13-inch M5 MacBook Air, expected within a week of macOS 27.3. No M5 Pro or Max release is possible at any price the project names, because no member owns one.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p><b>S&Oslash;PHIA classifies signals; it does not identify cars.</b> The developer&rsquo;s own text: a match &ldquo;is context, not proof of who owns a device or what it&rsquo;s being used for,&rdquo; not every device broadcasts a detectable signal, and the app &ldquo;does not read private messages or pinpoint a transmitter&rsquo;s location.&rdquo; The $39 buys a radio, not a certainty.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+      <p><b>The $80 billion was never a metaverse game.</b> The hometown-world post uses Meta&rsquo;s spend as a foil, but a reader on its thread notes the figure was the entire Reality Labs division&rsquo;s budget &mdash; headsets, glasses, hardware prototypes and LLM research included. The comparison survives; the category does not.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The morning paper is led by Gravity Linux&rsquo;s M4 alpha at 620 points, and all ten stories are fresh &mdash; the first edition in some days to run without a single follow-up or digest entry. Five stories carry photographs; the DeepSeek release notes were read in their Chinese and English editions of the same page; and Google never names Fi&rsquo;s second carrier, so the paper attributes that to the coverage map, where a reader found it. Scores move; this is the 14:00 UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]">&ldquo;Support for M4 Class Macs with Vulkan 1.4; Significant M5 Progress; Release/Progress Update&rdquo; &mdash; Gravity Linux blog, December 13, 2026 &mdash; <a href="https://gravitylinux.org/blog/m4-release/">gravitylinux.org</a>.</li>
+    <li data-n="[2]">&ldquo;Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50880229">news.ycombinator.com/item?id=50880229</a>.</li>
+    <li data-n="[3]">&ldquo;About&rdquo; and &ldquo;Contributors&rdquo; &mdash; Gravity Linux &mdash; <a href="https://gravitylinux.org/about/">gravitylinux.org/about</a>, as fetched December 14, 2026.</li>
+    <li data-n="[4]">David &Aacute;lvarez Rosa, &ldquo;First Steps on a New Server&rdquo; &mdash; david.alvarezrosa.com &mdash; <a href="https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/">david.alvarezrosa.com</a>.</li>
+    <li data-n="[5]">&ldquo;First steps on a new server&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50876802">news.ycombinator.com/item?id=50876802</a>.</li>
+    <li data-n="[6]">Tadhg Lewis, &ldquo;GitHub Sponsors is still not paying thousands of dollars to open source devs&rdquo; &mdash; tadhglewis.dev, December 14, 2026 &mdash; <a href="https://tadhglewis.dev/github-sponsors-not-paid/">tadhglewis.dev</a>.</li>
+    <li data-n="[7]">&ldquo;GitHub Sponsors is still not paying thousands of dollars to open source devs&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50888574">news.ycombinator.com/item?id=50888574</a>.</li>
+    <li data-n="[8]">Daniele Procida, &ldquo;Why I am leaving Canonical&rdquo; &mdash; vurt.org, December 13, 2026 &mdash; <a href="https://vurt.org/articles/leaving-canonical/">vurt.org</a>.</li>
+    <li data-n="[9]">&ldquo;I&rsquo;m leaving Canonical and planning to support open source software in Namibia&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50882876">news.ycombinator.com/item?id=50882876</a>.</li>
+    <li data-n="[10]">&ldquo;Ask HN: Best podcasts of 2026?&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50876124">news.ycombinator.com/item?id=50876124</a>.</li>
+    <li data-n="[11]">&ldquo;Your Phone Can Spot Undercover Cop Cars for You Using WiFi and Bluetooth&rdquo; &mdash; The Drive &mdash; <a href="https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth">thedrive.com</a>.</li>
+    <li data-n="[12]">&ldquo;The S&Oslash;PHIA Android app can spot undercover cop cars using WiFi and Bluetooth&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50839932">news.ycombinator.com/item?id=50839932</a>.</li>
+    <li data-n="[13]">&ldquo;I turned my hometown into a 144 km&sup2; open world by talking to an old Echo Dot&rdquo; &mdash; Quesma Blog &mdash; <a href="https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/">quesma.com</a>.</li>
+    <li data-n="[14]">&ldquo;I turned my hometown into a 144 km&sup2; open world by talking to an old Echo Dot&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50876644">news.ycombinator.com/item?id=50876644</a>.</li>
+    <li data-n="[15]">&ldquo;DeepSeek-V4.1-Flash-1214 Update&rdquo; &mdash; DeepSeek API Docs, December 14, 2026 &mdash; <a href="https://api-docs.deepseek.com/updates/">api-docs.deepseek.com</a> (English edition; also fetched in the original Chinese).</li>
+    <li data-n="[16]">&ldquo;DeepSeek-v4.1-Flash-1214&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50889013">news.ycombinator.com/item?id=50889013</a>.</li>
+    <li data-n="[17]">&ldquo;Ask HN: What are you working on? (December 2026)&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50880426">news.ycombinator.com/item?id=50880426</a>.</li>
+    <li data-n="[18]">Mauria Finley, &ldquo;Introducing Google Fi&rsquo;s new super network&rdquo; &mdash; Google Blog &mdash; <a href="https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/">blog.google</a>.</li>
+    <li data-n="[19]">&ldquo;Google Fi adds Verizon as a second 5G network&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50879762">news.ycombinator.com/item?id=50879762</a>.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Monday, December 14, 2026 at 14:00&nbsp;UTC (08:00&nbsp;US Central, Morning Edition) via the Algolia HN Search API, with 30 candidates on the page, cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication. All ten stories chosen are fresh: no follow-ups, no digest entries, no wire supplements. Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; the DeepSeek release notes were read in both their Chinese and English editions; comments are quoted or closely paraphrased, and readers are identified by their handles. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
