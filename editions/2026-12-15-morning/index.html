@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 15, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 5,463 Points &middot; 2,731 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 15, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">AI Desk &middot; The Lead &middot; Follow-Up</span><b>Skydive more than doubles on day two: 1,526 points, 1,288 comments</b>
+    OpenAI&rsquo;s voice-driven computer-use interface, covered here at 676 points yesterday afternoon, is the day&rsquo;s biggest story and its most-discussed thread &mdash; and the plan math is now in the argument: 25 hours a week at Default on a Pro 500 plan, 2.7 at Fastest.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Hardware Desk &middot; Documentation &middot; Follow-Up</span><b>Arm&rsquo;s written permission lands; Jon&rsquo;s ISA reference stays up</b>
+    The community site documenting Armv8-A and Armv9-A &mdash; a takedown notice&rsquo;s target in November &mdash; returns at 872 points, +329 since the last edition, with the legal details &ldquo;worked out internally&rdquo; and its landing page quietly amended.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; First Tests</span><b>Astra&rsquo;s &ldquo;video creation&rdquo; is code plus an image model, per teardown</b>
+    Simon Willison finds no video model behind GPT-6.3 Astra&rsquo;s clips at all: OpenAI retired Sora earlier this year, and the animations are generated software driving reference frames &mdash; 733 points.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Apple Hardware</span><b>A MacBook&rsquo;s motion sensor reads 87.9% of typed characters, no prompt required</b>
+    The keytremor proof-of-concept samples the built-in accelerometer and gyroscope 800 times a second on macOS 26; first-guess accuracy is 68% per key against 3% for blind guessing over 31 keys.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">AI Desk &middot; Computer Use &middot; Follow-Up</div>
+    <h2 class="headline">Skydive more than doubles on day two: 1,526 points, 1,288 comments, and the price of Fastest in plain view</h2>
+    <h3 class="deck">OpenAI&rsquo;s voice-driven interface for the ChatGPT macOS app &mdash; covered here at 676 points yesterday afternoon &mdash; is the day&rsquo;s biggest story and its most-discussed thread by nearly four times the runner-up; what the second day added to the announcement is the bill</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,526 pts &#8224;</b> &middot; &#9650; +850 since the last edition</span></div>
+    <figure>
+      <img src="images/skydive.png" alt="The Skydive announcement's social card">
+      <figcaption>The announcement&rsquo;s social card. <span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="first">SAN FRANCISCO &mdash; Skydive, announced December 14 and set in this paper&rsquo;s afternoon edition at 676 points hours after it shipped, finished its first full day as the front page&rsquo;s biggest story: 1,526 points and 1,288 comments at the 14:00&nbsp;UTC snapshot, a gain of 850 points (+126%) since the last edition. The announcement&rsquo;s own numbers stand as published: response times 17&times; faster than ChatGPT&rsquo;s existing computer use on the Default tier and 26&times; on Fastest, OSWorld 2.1 tasks in about two minutes against eleven before, and rollout to Pro users outside the European Economic Area, the United Kingdom and Switzerland, plus Business Premium users globally.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>What the second day added is the arithmetic. Skydive draws from existing ChatGPT and Codex limits, and the plan table is specific: Pro 100 buys 5 hours a week, Pro 200 10 hours, Pro 500 at Default speed 25 hours &mdash; and Pro 500 at Fastest 2.7 hours a week. &ldquo;Wildly expensive to use based on the &lsquo;how long you can use it on XYZ plan&rsquo;,&rdquo; reads one of the thread&rsquo;s most-upvoted comments. Others test the premise rather than the price: one reader concedes it &ldquo;could replace people in more traditional companies&rdquo; precisely because it layers over existing software instead of replacing it; another, watching the speed, wonders whether &ldquo;it&rsquo;s using decision models under the hood.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The skeptics hold the other half of the thread&rsquo;s 1,288 comments. The launch demos are called &ldquo;forced&rdquo; &mdash; the demonstration asks a house with giant clerestory windows about the weather outside &mdash; and the comparisons to the film <i>Her</i> keep arriving. Yesterday&rsquo;s open question, whether voice-driven computer use is a product or a showcase, is now a four-figure argument with the answer still split.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50895017">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Hardware Desk &middot; Documentation &middot; Follow-Up</div>
+    <h2 class="headline">Arm&rsquo;s written permission lands; Jon&rsquo;s instruction-set reference stays up</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 872 pts</b> &middot; &#9650; +329 since the last edition &middot; 97 cmts</span></div>
+    <p class="first">The community reference for Armv8-A and Armv9-A that its owner took offline in November after a takedown notice is back with the thing it lacked all along: written permission. &ldquo;Someone from Arm reached out, we had some calls, they worked out some details with legal internally, and were able to resolve this,&rdquo; the site&rsquo;s owner, Jon, reports on the thread. The story stands at 872 points at the snapshot, +329 (+61%) since the afternoon edition covered the takedown&rsquo;s reversal in principle.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>The site &mdash; searchable listings of every Base, SIMD, SVE and SME instruction and the AArch64 and AArch32 system registers &mdash; now opens with a copyright notice and an explicit community-resource call-out that the Wayback Machine shows were added as the resolution was worked out. The thread&rsquo;s most-repeated observation, from one reader: &ldquo;hopefully someone at Arm also asked why so many people were using this instead of the official docs.&rdquo;<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50894458">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; First Tests</div>
+    <h2 class="headline">Willison&rsquo;s teardown: Astra&rsquo;s videos are generated code driving an image model, not a video model</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 733 pts</b> &middot; 332 cmts</span></div>
+    <figure>
+      <img src="images/astra.jpg" alt="Simon Willison's post: GPT-6.3 Astra at video creation and 3D modeling">
+      <figcaption>The post&rsquo;s social card. <span class="cr">simonwillison.net</span></figcaption>
+    </figure>
+    <p class="first">Simon Willison&rsquo;s teardown of GPT-6.3 Astra, published 48 hours into the model&rsquo;s general availability, lands on the mechanism behind the headline: the clips that made Astra &ldquo;a beast at video creation&rdquo; are not the work of a video model at all. OpenAI retired Sora earlier this year; the animations are produced by generated code &mdash; in one test, a custom C++ animation engine &mdash; driving reference frames from the static image-generation model, which Willison expects is ChatGPT Images 2.6.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The most-quoted detail is accidental: asked for maximum &ldquo;AI slop,&rdquo; Astra inserted a pelican on a bicycle &mdash; Willison&rsquo;s own private image benchmark, injected invisibly by the ChatGPT memory feature, a feature he writes he &ldquo;continues to dislike.&rdquo; The thread takes the mechanism seriously: &ldquo;code is now cheap and disposable, code is now the solution to every problem,&rdquo; one reader writes, while another speculates the C++ fluency points to game-studio training data.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50899404">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture &middot; Apple Security &middot; Field Reports</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Review Culture</div>
+    <h2 class="headline">Oxide publishes its rules of technical review, and puts rigor third on purpose</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 429 pts</b> &middot; 135 cmts</span></div>
+    <p class="first">Oxide Computer has published RFD 801, its internal standard for technical review, opening with a claim aimed square at the moment: in an LLM age it has &ldquo;become fashionable to decry the artifact as being beneath (or beyond) human review,&rdquo; and Oxide does not believe this. The document orders its values deliberately &mdash; responsibility, teamwork, rigor, empathy &mdash; with rigor behind the first two because &ldquo;if rigor trumped all, artifacts that are provably correct would need no review.&rdquo;<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The thread&rsquo;s first comment belongs to Oxide&rsquo;s own Bryan Cantrill, who says the RFD grew out of &ldquo;well-meaning tension&rdquo; observed internally and &ldquo;the I-have-never-seen-the-code madness that seems to be today&rsquo;s dominant paradigm in online software engineering discourse.&rdquo; The thread then becomes a referendum on machine-assisted review: one reader&rsquo;s employer has a model assess each pull request&rsquo;s risk level to decide whether a human looks at all; another&rsquo;s skips the human when an automated reviewer rates the work 5/5; a third works where &ldquo;everything [is] generated, nothing read.&rdquo; One skeptic calls the document itself &ldquo;Claude-generated business-speak&rdquo;; another quotes back section 4.2&rsquo;s case against LLM-written code comments &mdash; &ldquo;writing prose forces us to test our own thinking.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50895419">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Apple Hardware</div>
+    <h2 class="headline">A MacBook&rsquo;s motion sensor gives up 87.9% of its owner&rsquo;s keystrokes, no permission prompt required</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 387 pts</b> &middot; 126 cmts</span></div>
+    <figure>
+      <img src="images/keytremor.png" alt="The keytremor repository: motion-sensor spikes mapped to keystrokes">
+      <figcaption>The repository&rsquo;s social card. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">A proof-of-concept published as keytremor reads typed text off a MacBook through the machine&rsquo;s own body: every keystroke flexes the chassis by hundredths of a g, and on macOS 26 any app can sample the built-in accelerometer and gyroscope 800 times a second &mdash; no permission prompt, no indicator, nothing in Privacy settings. On typing sessions the model never saw, it recovers 87.9% of characters when it knows when each key went down &mdash; and an app can learn that without permission too, via a timing counter that catches 99.7% of key presses within 3 ms. Its first guess is the right key 68% of the time, against 3% for blind guessing over 31 keys.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The attack is not new: the BRUTUS paper described it first, without code, and the repository&rsquo;s author built it to measure &ldquo;how bad it really is&rdquo; &mdash; on a MacBook Air M5, with M1&ndash;M4 untested &mdash; and ships defenses alongside the evaluation. The thread is already at the edges of the idea: one reader notes microphones have done this for years (&ldquo;acoustic keylogger&rdquo;), and another suspects an unsupervised model could learn the mapping without knowing the language at all.<sup class="cite"><a href="#src9">[9]</a><a href="#src11">[11]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50896804">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Postmortem</div>
+    <h2 class="headline">The five-year-old GTA Online postmortem returns: one 10&nbsp;MB JSON file, 1.98 billion wasted comparisons</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 374 pts</b> &middot; 162 cmts</span></div>
+    <figure>
+      <img src="images/gta-loading.png" alt="An image from the original GTA Online loading-time post">
+      <figcaption>An image from the original post. <span class="cr">nee.lv</span></figcaption>
+    </figure>
+    <p class="first">The 2021 post in which a developer cut GTA Online&rsquo;s loading times by 70% is back on the front page. The diagnosis, found by stack-sampling a live process: after loading common resources, the game spent four minutes maxing a single CPU core parsing a 10-megabyte JSON catalog of some 63,000 store items through sscanf &mdash; whose strlen calls made it quadratic &mdash; then re-checked every parsed item against a growing array for duplicates: (63,000&sup2;&nbsp;+&nbsp;63,000)/2, about 1.98 billion hash comparisons, all useless, because every item in the file was already unique.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a></sup></p>
+    <p>The epilogue is the part that keeps the post circulating: Rockstar confirmed a fix was coming on March 15, 2021, paid the author a $10,000 bounty as an out-of-scope exception (the bug was not a security issue), and shipped the fix the next day &mdash; &ldquo;Fully fixed!&rdquo; on the author&rsquo;s same old hardware. The revived thread&rsquo;s question is organizational: &ldquo;A highly visible problem, trivial to diagnose and fix with access to the code. In one of the most famed dev teams on the planet. Something doesn&rsquo;t add up,&rdquo; one reader writes; another&rsquo;s answer is that at big companies &ldquo;everyone thinks some other team is probably looking at that.&rdquo;<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50893962">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security Briefing &middot; Culture &middot; The Back Pages</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Personal Computing</div>
+    <h2 class="headline">Hacked through his own .env file: a developer&rsquo;s accounting, and advice to assume everything is already leaked</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 356 pts</b> &middot; 148 cmts</span></div>
+    <figure>
+      <img src="images/local-security.png" alt="Social card for the local-security post">
+      <figcaption>The post&rsquo;s social card. <span class="cr">mrlokans.work</span></figcaption>
+    </figure>
+    <p class="first">A developer woke to an OpenAI suspicious-activity notification and a $40 overage on a $100 spending tier: someone had been working &ldquo;with that key for their coding and work purposes.&rdquo; The likeliest path he can reconstruct &mdash; and he stresses he cannot prove it &mdash; is that a month earlier, during a session with a local coding agent wired through an LLM router, a DeepSeek model reached for a .env file containing an OpenAI key, and the key leaked somewhere along the routing chain. The confession is the useful part: agents run in full-auto with the run of the machine, SSH keys in plaintext, .env files scattered across half-finished projects.<sup class="cite"><a href="#src14">[14]</a><a href="#src15">[15]</a></sup></p>
+    <p>The thread&rsquo;s most-upvoted advice reframes the whole exercise: &ldquo;It&rsquo;s counterproductive to try to prevent inevitable leak &mdash; it only needs to happen once. And eventually it will, regardless of amount of effort to prevent it. Instead, focus on making the leak inconsequential. And assume everything is already leaked.&rdquo; Others work the vendor side &mdash; one reader&rsquo;s complaint is that the &ldquo;hard limit&rdquo; was not enforced until the bill arrived.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50895210">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:14px">Security Desk &middot; Spyware</div>
+    <h2 class="headline">The firm that stopped WannaCry was also supplying Predator&rsquo;s exploit code, an investigation reports</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 277 pts</b> &middot; 29 cmts</span></div>
+    <figure>
+      <img src="images/kryptos-predator.png" alt="Lead artwork from the Hidden Exploits investigation">
+      <figcaption>Artwork from the &ldquo;Hidden Exploits&rdquo; investigation. <span class="cr">lighthousereports.com</span></figcaption>
+    </figure>
+    <p class="first">Kryptos Logic &mdash; the Los Angeles firm celebrated in 2017 after its Marcus Hutchins found the WannaCry ransomware&rsquo;s kill switch, and whose founder Salim Neino testified to Congress that &ldquo;vulnerabilities exist at virtually every level of our computer infrastructure&rdquo; &mdash; quietly became a supplier to the market that warning described, according to an investigation by Lighthouse Reports with Amnesty International&rsquo;s Security Lab, Mother Jones, Inside Story and Haaretz. Drawing on court documents, internal corporate records and technical analysis of source code, it reports the firm&rsquo;s zero-day code reached Intellexa and powered the Predator spyware. &ldquo;If you want maximum profit you go to Maor and Salim,&rdquo; an industry source told the investigators.<sup class="cite"><a href="#src16">[16]</a><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The finding is that United States-led efforts to rein in the commercial spyware industry missed a big source of supply in their own backyard; a companion Amnesty technical report analyzes many of the exploits Kryptos Logic supplied to Intellexa.<sup class="cite"><a href="#src16">[16]</a><a href="#src17">[17]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50893491">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:14px">Security Desk &middot; Government</div>
+    <h2 class="headline">Intruders reached the DG Tr&eacute;sor through &ldquo;a recent critical flaw&rdquo; in a Microsoft application, Paris says</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 268 pts</b> &middot; 63 cmts</span></div>
+    <p class="first">PARIS &mdash; In the night of December 9&ndash;10, a malicious actor exploited &ldquo;a recent critical flaw tied to a Microsoft application&rdquo; to access the information system of the direction g&eacute;n&eacute;rale du Tr&eacute;sor, the French finance ministry&rsquo;s treasury directorate, which disclosed the intrusion on December 11. Defensive measures have been taken, some services were preventively taken offline, and the directorate&rsquo;s teams are working with ministerial and interministerial security services to establish a precise diagnosis and restore service.<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <p>The thread works the Microsoft-application vector for what it says about governments&rsquo; dependence on one vendor&rsquo;s patch cycle; one reader speculatively links the target to France&rsquo;s recent crypto-related kidnappings, though nothing in the communiqu&eacute; supports a motive. The precision worth keeping: the submission&rsquo;s headline says the &ldquo;Ministry of Finance&rdquo;; the communiqu&eacute;&rsquo;s own text names the affected system as the DG Tr&eacute;sor &mdash; the treasury directorate specifically.<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50897197">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Research</div>
+    <h2 class="headline">Paul Graham says AI is coming for the humanities; the thread answers that they were punctured without it</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 241 pts</b> &middot; 351 cmts</span></div>
+    <p class="first">&ldquo;Uncovering bogus science papers is just the beginning. Wait till AI turns its attention to papers in the humanities and social sciences. The only thing that has protected them so far is that no one reads them. That is about to change.&rdquo; &mdash; Paul Graham, December 14 on X, where the post drew 27,771 likes; by the next morning it was the front page&rsquo;s second-most-discussed thread, at 351 comments.<sup class="cite"><a href="#src21">[21]</a><a href="#src22">[22]</a></sup></p>
+    <p>The thread&rsquo;s rebuttal is two-pronged. One line: the humanities were already punctured, by humans &mdash; the Sokal affair and the replication crisis did it without formal reasoning, and an LLM &ldquo;won&rsquo;t be able to uncover it any better.&rdquo; The other: quality in these fields has no objective criterion, so a model asked for positive and then negative reviews of the same paper &ldquo;will give you both.&rdquo; What the thread adds to the tweet is a boundary condition: machines can flag what formal reasoning reaches, and most of this literature isn&rsquo;t that.<sup class="cite"><a href="#src22">[22]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50894420">Discussion on the wire &rarr;</a></div>
+
+    <div class="pullquote">&ldquo;It&rsquo;s counterproductive to try to prevent inevitable leak &mdash; it only needs to happen once. Instead, focus on making the leak inconsequential. And assume everything is already leaked.&rdquo;<span class="attr">Quote of the Day &middot; one reader, on the hacked-developer thread</span></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">The Comment Section</div>
+    <div class="statbox">
+      <div class="t">Most-Discussed of the Ten</div>
+      <table>
+        <tr><td>Skydive</td><td>1,288 cmts</td></tr>
+        <tr><td>Paul Graham on the humanities</td><td>351 cmts</td></tr>
+        <tr><td>Astra&rsquo;s videos, explained</td><td>332 cmts</td></tr>
+        <tr><td>GTA Online postmortem</td><td>162 cmts</td></tr>
+        <tr><td>Hacked, then hardened</td><td>148 cmts</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOUND &mdash; written permission to keep running; Jon&rsquo;s Arm instruction-set reference stays up (arm.jonpalmisc.com).</p>
+      <p>FOR LEASE &mdash; 2.7 hours a week of computer use at Fastest, Pro 500 plans, Skydive listening.</p>
+      <p>WANTED &mdash; one permission prompt, before a MacBook&rsquo;s motion sensor is read 800 times a second.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC &middot; Ten Stories</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 15, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="65" y1="6" x2="65" y2="344"/>
+      <line class="grid" x1="130" y1="6" x2="130" y2="344"/>
+      <line class="grid" x1="195" y1="6" x2="195" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="325" y1="6" x2="325" y2="344"/>
+      <line class="grid" x1="390" y1="6" x2="390" y2="344"/>
+      <line class="grid" x1="455" y1="6" x2="455" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="65" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="130" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="195" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="325" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="390" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="455" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">OpenAI&rsquo;s Skydive, day two &#8224;</text>
+      <rect x="0.5" y="22" width="496" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="503" y="34" class="barval" fill="#191510" font-weight="bold">1526 &#9733; &middot; 1288 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Arm lets Jon&rsquo;s ISA site stay</text>
+      <rect x="0.5" y="56" width="283" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="290" y="68" class="barval" fill="#191510">872 &middot; 97</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Astra&rsquo;s videos are code</text>
+      <rect x="0.5" y="90" width="238" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="245" y="102" class="barval" fill="#191510">733 &middot; 332</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Technical review at Oxide</text>
+      <rect x="0.5" y="124" width="139" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="146" y="136" class="barval" fill="#191510">429 &middot; 135</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">MacBooks feel keystrokes</text>
+      <rect x="0.5" y="158" width="126" height="15" fill="url(#applehatch)" stroke="#7a1f1f" stroke-width=".75"/>
+      <text x="133" y="170" class="barval" fill="#191510">387 &middot; 126</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">GTA Online&rsquo;s 1.98 billion</text>
+      <rect x="0.5" y="192" width="122" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="129" y="204" class="barval" fill="#191510">374 &middot; 162</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Hacked, then hardened</text>
+      <rect x="0.5" y="226" width="116" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="123" y="238" class="barval" fill="#191510">356 &middot; 148</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Kryptos Logic and Predator</text>
+      <rect x="0.5" y="260" width="90" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="97" y="272" class="barval" fill="#191510">277 &middot; 29</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">France&rsquo;s DG Tr&eacute;sor breach</text>
+      <rect x="0.5" y="294" width="87" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="94" y="306" class="barval" fill="#191510">268 &middot; 63</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Paul Graham on humanities</text>
+      <rect x="0.5" y="328" width="78" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="85" y="340" class="barval" fill="#191510">241 &middot; 351</text>
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple-hardware coverage (the MacBook keystroke study)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">Skydive more than doubled on day two to 1,526 points and 1,288 comments, Arm granted written permission for Jon&rsquo;s ISA reference, Willison traced Astra&rsquo;s &ldquo;video&rdquo; to code and an image model, and a MacBook&rsquo;s motion sensor gave up 87.9 percent of its owner&rsquo;s keystrokes without a single permission prompt.<span class="attr">Tuesday, December 15, 2026 &middot; Morning Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>5</td></tr>
+        <tr><td>Combined points</td><td>5,463</td></tr>
+        <tr><td>Combined comments</td><td>2,731</td></tr>
+        <tr><td>The lead</td><td>Skydive &middot; 1,526 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>Skydive &middot; 1,288 cmts</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Astra&rsquo;s &ldquo;video creation&rdquo; is not a video model.</b> The headline says video; the teardown says code. OpenAI retired Sora &ldquo;earlier this year,&rdquo; and Astra&rsquo;s clips are generated software &mdash; in one case a custom C++ animation engine &mdash; driving frames from a static image generator. No video-generation model is involved.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <p><b>keytremor&rsquo;s &ldquo;reads what you type&rdquo; is 68 percent right, per keystroke.</b> The 87.9% figure is character recovery on unseen sessions when key timing is known; the model&rsquo;s first guess is correct 68% of the time, against 3% for blind guessing over 31 keys. The attack was also described first, without code, by BRUTUS &mdash; the repository contributes the working implementation, the evaluation and defenses, tested on a MacBook Air M5 with M1&ndash;M4 untested.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p><b>&ldquo;I cut GTA Online loading times by 70%&rdquo; &mdash; on one machine, by the author&rsquo;s own caveat.</b> The measurements are from the author&rsquo;s dated eight-core AMD setup, and the post itself warns &ldquo;this won&rsquo;t solve everyone&rsquo;s load times.&rdquo; The 70% is his before-and-after on that box; Rockstar&rsquo;s own fix, confirmed March 15, 2021 and shipped the next day, is the one that reached every player.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+      <p><b>&ldquo;The only thing that has protected them so far is that no one reads them&rdquo; &mdash; the thread notes the humanities were punctured without AI.</b> Readers cite the Sokal affair and the replication crisis as the human-run precedents, and argue that where there is &ldquo;no objective criterion for good or bad,&rdquo; a model asked for favorable and unfavorable reviews of the same paper will produce both.<sup class="cite"><a href="#src22">[22]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 7b. DIGEST -->
+<div class="section-label"><span>Still Making the Rounds</span></div>
+<div class="statbox">
+  <div class="t">Covered within the last two editions &mdash; one-line updates, not re-typeset in full today</div>
+  <table>
+    <tr><td>DeepSeek-V4.1-Flash-1214</td><td>&#9733; 2,251 pts &middot; 945 cmts</td></tr>
+    <tr><td colspan="2" style="text-align:left; font-weight:400; border-bottom:1px solid #b7ab93">Still the page&rsquo;s biggest story. +577 points (+34%) since yesterday afternoon &mdash; past the +150-point bar but short of the +40% a follow-up requires, so it rides in digest.<sup class="cite"><a href="#src23">[23]</a></sup></td></tr>
+    <tr><td>Gemini Agent</td><td>&#9733; 580 pts &middot; 281 cmts</td></tr>
+    <tr><td colspan="2" style="text-align:left; font-weight:400; border-bottom:1px solid #b7ab93">Google&rsquo;s agent announcement keeps climbing; a Germany-based reader still gets &ldquo;no sign of anything named Gemini Agent&rdquo; on the page.<sup class="cite"><a href="#src24">[24]</a></sup></td></tr>
+    <tr><td>HCP Terraform still down</td><td>&#9733; 669 pts &middot; 414 cmts</td></tr>
+    <tr><td colspan="2" style="text-align:left; font-weight:400; border-bottom:1px solid #b7ab93">A reader counted &ldquo;5 contiguous days of downtime&rdquo; as of Monday morning and asked whether others had &ldquo;started reconstructing state and migrating yet.&rdquo;<sup class="cite"><a href="#src25">[25]</a></sup></td></tr>
+    <tr><td>No home</td><td>&#9733; 486 pts &middot; 187 cmts</td></tr>
+    <tr><td colspan="2" style="text-align:left; font-weight:400; border-bottom:1px solid #b7ab93">Ethan Marcotte&rsquo;s essay &mdash; a design app&rsquo;s glowing microphone indicator, and computing as strangers installing furniture in one&rsquo;s home &mdash; returns at more than double its morning-edition run; the thread notes macOS does at least tell you when the microphone is on.<sup class="cite"><a href="#src26">[26]</a></sup></td></tr>
+    <tr><td>Service Degradation on Microsoft 365</td><td>&#9733; 308 pts &middot; 123 cmts</td></tr>
+    <tr><td colspan="2" style="text-align:left; font-weight:400">Microsoft&rsquo;s 3:15&nbsp;p.m. UTC Monday update attributed the multi-service degradation to &ldquo;a network-level issue in West Europe&rdquo;; the thread keeps counting incidents.<sup class="cite"><a href="#src27">[27]</a></sup></td></tr>
+  </table>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The morning paper is led by both follow-ups the rules allow &mdash; Skydive, more than doubled since yesterday&rsquo;s edition, and Arm&rsquo;s written permission, up 329 &mdash; with eight fresh stories behind them. DeepSeek&rsquo;s update, still the page&rsquo;s biggest story at 2,251 points, grew only a third since coverage and so rides in digest with four other returnees, Terraform&rsquo;s fifth day among them. Six photographs; no wire was needed; the French ministry&rsquo;s communiqu&eacute; was read in the original French. Scores move; this is the 14:00&nbsp;UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">&ldquo;Meet Skydive,&rdquo; OpenAI, December 14, 2026 &mdash; <a href="https://openai.com/index/meet-skydive/">openai.com</a>.</li>
+    <li data-n="[2]" id="src2">&ldquo;Skydive&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50895017">news.ycombinator.com/item?id=50895017</a>.</li>
+    <li data-n="[3]" id="src3">Jon, &ldquo;Jon&rsquo;s Arm Instruction Set Architecture Reference&rdquo; &mdash; update notice &mdash; <a href="https://arm.jonpalmisc.com/?date=20261214">arm.jonpalmisc.com</a>.</li>
+    <li data-n="[4]" id="src4">&ldquo;Permission received from Arm to keep running this site&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50894458">news.ycombinator.com/item?id=50894458</a>.</li>
+    <li data-n="[5]" id="src5">Simon Willison, &ldquo;GPT-6.3 Astra is a beast at video creation and 3D modeling,&rdquo; December 13, 2026 &mdash; <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">simonwillison.net</a>.</li>
+    <li data-n="[6]" id="src6">&ldquo;GPT-6.3 Astra is a beast at video creation and 3D modeling&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50899404">news.ycombinator.com/item?id=50899404</a>.</li>
+    <li data-n="[7]" id="src7">&ldquo;RFD 801: Technical Review at Oxide,&rdquo; Oxide Computer Company &mdash; <a href="https://rfd.shared.oxide.computer/rfd/0801">rfd.shared.oxide.computer</a>.</li>
+    <li data-n="[8]" id="src8">&ldquo;Technical Review at Oxide&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50895419">news.ycombinator.com/item?id=50895419</a>.</li>
+    <li data-n="[9]" id="src9">&ldquo;keytremor,&rdquo; ds-kimi &mdash; repository with attack, evaluation and defenses &mdash; <a href="https://github.com/ds-kimi/keytremor">github.com</a>.</li>
+    <li data-n="[10]" id="src10">&ldquo;MacBooks can feel what you type: read keystrokes from the built-in motion sensor&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50896804">news.ycombinator.com/item?id=50896804</a>.</li>
+    <li data-n="[11]" id="src11">The original attack paper the repository credits (BRUTUS), arXiv:2609.21569 &mdash; <a href="https://arxiv.org/abs/2609.21569">arxiv.org</a>, linked on the thread.</li>
+    <li data-n="[12]" id="src12">t0st, &ldquo;How I cut GTA Online loading times by 70%,&rdquo; February 28, 2021, with updates of March 15&ndash;16, 2021 &mdash; <a href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/">nee.lv</a>.</li>
+    <li data-n="[13]" id="src13">&ldquo;I cut GTA Online loading times by 70% (2021)&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50893962">news.ycombinator.com/item?id=50893962</a>.</li>
+    <li data-n="[14]" id="src14">&ldquo;I got hacked and now treat local security with more care&rdquo; &mdash; <a href="https://mrlokans.work/posts/towards-a-more-secure-local-environment/">mrlokans.work</a>.</li>
+    <li data-n="[15]" id="src15">&ldquo;I got hacked and now treat local security with more care&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50895210">news.ycombinator.com/item?id=50895210</a>.</li>
+    <li data-n="[16]" id="src16">&ldquo;Hidden Exploits,&rdquo; Lighthouse Reports, with Amnesty International&rsquo;s Security Lab, Mother Jones, Inside Story and Haaretz, December 2026 &mdash; <a href="https://www.lighthousereports.com/investigation/hidden-exploits/">lighthousereports.com</a>.</li>
+    <li data-n="[17]" id="src17">Amnesty International Security Lab, technical analysis of exploits supplied by Kryptos Logic to Intellexa &mdash; <a href="https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/">securitylab.amnesty.org</a>, linked on the thread.</li>
+    <li data-n="[18]" id="src18">&ldquo;US cybersecurity firm Kryptos Logic provided code which powered Predator spyware&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50893491">news.ycombinator.com/item?id=50893491</a>.</li>
+    <li data-n="[19]" id="src19">French finance ministry, communiqu&eacute; de presse N&deg;1323, &ldquo;Acc&egrave;s ill&eacute;gitime au syst&egrave;me d&rsquo;information de la direction g&eacute;n&eacute;rale du Tr&eacute;sor,&rdquo; Paris, December 11, 2026 &mdash; <a href="https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/">presse.economie.gouv.fr</a> (fetched in the original French).</li>
+    <li data-n="[20]" id="src20">&ldquo;Unauthorized access to the information system of France&rsquo;s Ministry of Finance&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50897197">news.ycombinator.com/item?id=50897197</a>.</li>
+    <li data-n="[21]" id="src21">Paul Graham, post on X, December 14, 2026 &mdash; <a href="https://twitter.com/paulg/status/2132515722815316160">twitter.com/paulg</a>.</li>
+    <li data-n="[22]" id="src22">&ldquo;Wait till AI turns its attention to papers in the humanities and social sciences&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50894420">news.ycombinator.com/item?id=50894420</a>.</li>
+    <li data-n="[23]" id="src23">&ldquo;DeepSeek-v4.1-Flash-1214&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50889013">news.ycombinator.com/item?id=50889013</a> (digest).</li>
+    <li data-n="[24]" id="src24">&ldquo;Gemini Agent&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50893169">news.ycombinator.com/item?id=50893169</a> (digest).</li>
+    <li data-n="[25]" id="src25">&ldquo;HashiCorp HCP Terraform is still down after the weekend&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50889233">news.ycombinator.com/item?id=50889233</a> (digest).</li>
+    <li data-n="[26]" id="src26">&ldquo;No home&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50894248">news.ycombinator.com/item?id=50894248</a> (digest).</li>
+    <li data-n="[27]" id="src27">&ldquo;Service Degradation on Microsoft 365&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50891222">news.ycombinator.com/item?id=50891222</a> (digest).</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Tuesday, December 15, 2026 at 14:00&nbsp;UTC (08:00&nbsp;US Central, Morning Edition) via the Algolia HN Search API, with 30 candidates on the page, cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication. Ten stories were chosen: eight fresh and two follow-ups &mdash; Skydive (+850 points, +126% since the afternoon edition) and the Arm ISA reference (+329, +61%), both past the +40&thinsp;% and +150-point bar, which is also the two-follow-up maximum. Five further returnees &mdash; DeepSeek&rsquo;s V4.1-Flash-1214 (+577, +34%: past the points bar, short of the percentage), Gemini Agent, HCP Terraform, &ldquo;No home&rdquo; and Microsoft 365 &mdash; are carried in digest as one-line updates rather than articles; Gemini Agent (&ldquo;No home&rdquo; likewise) cleared the follow-up bar but the two-follower cap was already spent. No wire supplement was needed. Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; the French finance ministry&rsquo;s communiqu&eacute; was read in the original French; comments are quoted or closely paraphrased, and readers are identified by their handles. HashiCorp&rsquo;s and Microsoft&rsquo;s status pages render only with scripts, so their updates are quoted from thread transcriptions. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
