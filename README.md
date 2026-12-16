@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Morning · Wednesday | 2026-12-16 ≈14:00 | Still unfixed after five months, the hotd0g iOS escape becomes the front page's biggest story | 2,324 | 1,163 | [editions/2026-12-16-morning/](editions/2026-12-16-morning/) |
 | Afternoon · Tuesday | 2026-12-15 ≈22:00 | Five months without a fix, a researcher publishes an unfixed iOS sandbox escape | 1,410 | 682 | [editions/2026-12-15-afternoon/](editions/2026-12-15-afternoon/) |
 | Morning · Tuesday | 2026-12-15 ≈14:00 | Skydive more than doubles on day two | 1,526 | 1,288 | [editions/2026-12-15-morning/](editions/2026-12-15-morning/) |
 | Afternoon | 2026-12-14 ≈22:00 | DeepSeek's day-old V4.1 Flash update runs away with the front page at 1,674 points (+1,287 since morning, the day's most-discussed thread at 730 comments) — as the GitHub Sponsors tally nearly triples to 1,584, OpenAI ships Skydive computer use at 17× the response speed, Arm lets the community ISA reference live, HCP Terraform spends day 5 down toward an 8pm Eastern exit, the Antigravity CLI's 287 GB task-log bug gets a 70,000× repro, OSAI Defense organizes against the TRACE Act's ID checks, Google announces a geo-gated Gemini agent, Microsoft 365 degrades in West Europe, and Ethan Marcotte writes “No home” about a glowing microphone icon | 6,449 | 2,567 | [editions/2026-12-14-afternoon/](editions/2026-12-14-afternoon/) |

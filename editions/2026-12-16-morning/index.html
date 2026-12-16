@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 16, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 7,457 Points &middot; 3,545 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 16, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Security Desk &middot; The Lead &middot; Follow-Up</span><b>Day two of the unfixed iOS sandbox escape: 2,324 points</b>
+    hotd0g still reads and writes other apps&rsquo; data on iOS 15.0 through 27.3&nbsp;RC, its author reports that Apple&rsquo;s fix estimate &ldquo;just disappeared one day,&rdquo; and he now tells the thread he sent no follow-ups after filing on 24&nbsp;July &mdash; 1,163 comments, the day&rsquo;s biggest thread.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Speech &amp; Policy</span><b>1,654 signatures ask Congress to protect open-weight AI</b>
+    The Open Intelligence Foundation&rsquo;s letter targets the TRACE Act (H.R.&nbsp;11301), which would collect identifying information from downloaders of designated foreign-origin models; featured signatories include Andrew Ng, Yann LeCun, Ion Stoica and Clem Delangue &mdash; 954 points.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Hardware Desk &middot; Driver Assistance &middot; Follow-Up</span><b>openpilot 1.0 nearly triples overnight, to 965 points</b>
+    One driving model learned from 10 million minutes of humans now steers, accelerates and brakes; the thread&rsquo;s new subject is the safety record, with one reader citing an NHTSA document and counting 2 crashes and 3 fatalities &mdash; &#9650;&nbsp;+629 since the last edition.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Displays &amp; Testing</span><b>LG firmware stops naming RTINGS</b>
+    The review site&rsquo;s video found judder handling that behaved only on its test patterns; LG&rsquo;s December&nbsp;1 firmware, version 43.22.38, removes the reference and, RTINGS reports, now fixes real-world judder &mdash; 814 points, 1,117,775 video views.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; Apple Platforms &middot; Follow-Up</div>
+    <h2 class="headline">Still unfixed after five months, the hotd0g iOS escape becomes the front page&rsquo;s biggest story</h2>
+    <h3 class="deck">The sandbox escape for iOS 15.0 through 27.3&nbsp;RC &mdash; a missing permission check in a Shortcuts daemon chained with a path traversal in PhotosFileProvider &mdash; returned overnight at 2,324 points, and its author is now answering the thread directly</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 2,324 pts &#8224;</b> &middot; &#9650; +914 since the last edition &middot; 1,163 comments</span></div>
+    <figure>
+      <img src="images/hotd0g.png" alt="The repository's social card, reading 'hotd0g'">
+      <figcaption>The repository&rsquo;s social card. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">CUPERTINO, CALIF. &mdash; The iOS sandbox escape published Monday by the researcher who posts as lostfnm remained unfixed at this snapshot, its repository still carrying the note that &ldquo;as of writing, Hotd0g is a 0 day. This section will be updated once it is finally fixed.&rdquo; The story did not cool overnight: yesterday afternoon&rsquo;s edition recorded it at 1,410 points with 682 comments; by 14:00&nbsp;UTC today it stood at 2,324 points and 1,163 comments &mdash; the day&rsquo;s biggest story by both measures &mdash; which makes it this paper&rsquo;s first qualifying follow-up: up 64 percent and 914 points since coverage.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The mechanism is unchanged and specific. A bookmark-resolution method in siriactionsd, the Shortcuts daemon, skips the <i>allowFileBookmarksAccess</i> permission check its sibling methods enforce (&ldquo;It looks like Apple just forgot to add the check,&rdquo; the write-up notes), and siriactionsd resolves the bookmark&rsquo;s integrity blob on a path that never validates it. Forged bookmarks swapped onto PhotosFileProvider &mdash; separately vulnerable to a path traversal out of its own tree &mdash; reach other apps&rsquo; containers, plus /private/var/mobile/Media and Library, excluding Keychain, TCC and live Health data. Nothing in the thread indicates Apple has responded publicly since Monday.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The second day of discussion turned on the reporter&rsquo;s conduct as much as the vendor&rsquo;s. lostfnm, joining his own thread, wrote that he sent nothing after the initial report: &ldquo;I did not nag them with follow ups, I honestly don&rsquo;t think its my obligation to do that&hellip; Apple has definitely had enough time to allocate more resources to their bug bounty program.&rdquo; Readers split on where the process failed &mdash; one reports ordinary Apple bug reports &ldquo;go into some black hole&rdquo; too; another argues a researcher planning to publish should first set a date certain (&ldquo;I told you once, 5 months ago. Bombs away!&rdquo; is his summary of what not to do); a third notes the priority problem is solvable, by hashing the write-up and publishing the digest first. Whether any of it moves the fix is, five months in, the open question.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50906571">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Hardware Desk &middot; Driver Assistance &middot; Follow-Up</div>
+    <h2 class="headline">openpilot 1.0&rsquo;s second day: 965 points, and the thread turns to the safety record</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 965 pts</b> &middot; &#9650; +629 since the last edition &middot; 337 cmts</span></div>
+    <figure>
+      <img src="images/openpilot.jpg" alt="Launch artwork for openpilot 1.0">
+      <figcaption>Launch artwork for openpilot 1.0. <span class="cr">blog.comma.ai</span></figcaption>
+    </figure>
+    <p class="first">comma&rsquo;s openpilot 1.0 &mdash; one driving model learned end-to-end from 10 million minutes of human driving, now in charge of steering, gas and brakes, with sleep detection always on and 335 supported cars from 26 brands &mdash; nearly tripled overnight, from 336 points at yesterday afternoon&rsquo;s snapshot to 965 at 14:00&nbsp;UTC (up 187 percent, this paper&rsquo;s second qualifying follow-up). The launch page claims 420 million-plus miles driven, 102 releases, 64k GitHub stars, and state-of-the-art results on NVIDIA&rsquo;s driving benchmark against open peers including NVIDIA Alpamayo and Qwen-Drive.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>The second day&rsquo;s comments stress-test the launch. One reader points to the National Highway Traffic Safety Administration&rsquo;s public files and writes that the company&rsquo;s systems &ldquo;have been involved in at least 2 crashes and 3 fatalities so far,&rdquo; linking an NHTSA investigation document; another commuter calls the device &ldquo;the single-best quality-of-life improvement I&rsquo;ve ever had, for the cost.&rdquo; Others ask where the changelog is (&ldquo;big claims means big proof needed,&rdquo; one writes), whether 10 million minutes can cover the edge cases, whether an end-to-end model can meet automotive safety standards, and what jurisdictions permit it &mdash; a question the launch page leaves unanswered.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50909348">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell side">
+    <div class="kicker">Culture Desk &middot; Speech &amp; Policy</div>
+    <h2 class="headline">1,654 signatures &mdash; Andrew Ng and Yann LeCun among them &mdash; ask Congress to protect open-weight AI</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 954 pts</b> &middot; 316 cmts</span></div>
+    <p class="first">An open letter and petition from the Open Intelligence Foundation calls on Congress to reject a wave of AI legislation, naming the Ban Artificial Superintelligence Act, the SAFE AI Act, the MONITOR Act, the RSI Safety Act and, above all, the bipartisan TRACE Act (H.R.&nbsp;11301), which would require platforms to collect identifying information from anyone uploading or downloading designated foreign-origin AI models. &ldquo;Knowledge is not contraband,&rdquo; the letter opens. Its signature list, served live by the site, counted 1,654 names at press time; featured signatories include Andrew Ng, Yann LeCun, Ion Stoica, Matei Zaharia, Percy Liang, Martin Casado, Bryan Catanzaro, Clem Delangue, David Heinemeier Hansson and Eric S. Raymond.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The argument leans on First Amendment precedent &mdash; <i>Lamont v. Postmaster General</i> (1965) on receiving foreign publications, <i>Bernstein</i> (1996) and <i>Junger</i> (2000) on source code as expression, <i>Sorrell v. IMS Health</i> (2011) on data as speech, <i>McIntyre</i> (1995) on anonymity &mdash; and asks Congress to drop TRACE&rsquo;s mandatory identity registration for lawful access to models. The thread is less reverent than the signatory list: one reader calls it an &ldquo;AI-slop open letter that has attracted a whole bunch of name-brand signatures,&rdquo; another notes which labs would rather their competitors be regulated, and the letter itself concedes courts &ldquo;have not yet definitively addressed the constitutional status of AI model weights.&rdquo;<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50913048">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Displays &middot; Models &middot; The Classroom</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Displays &amp; Testing</div>
+    <h2 class="headline">LG&rsquo;s TV firmware named RTINGS in its judder code; a December 1 update removes the reference</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 814 pts</b> &middot; 238 cmts</span></div>
+    <figure>
+      <img src="images/rtings.jpg" alt="The video's thumbnail, showing RTINGS testing equipment and a television">
+      <figcaption>The video&rsquo;s thumbnail. <span class="cr">youtube.com</span></figcaption>
+    </figure>
+    <div class="videobox">
+      <div class="vt"><span>The Picture Show &mdash; Staff Screening</span><span>RTINGS R&amp;D &middot; 1,117,775 views</span></div>
+      <iframe src="https://www.youtube-nocookie.com/embed/1Lka-hNXP74" title="RTINGS: We found something suspicious..." loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="first">RTINGS, the television review site, published video evidence that TV firmware contains functions referencing the site by name &mdash; invoked, in the cases shown, only when the set recognizes the site&rsquo;s published test patterns. The video, &ldquo;We found something suspicious...,&rdquo; posted by the channel RTINGS R&D roughly a day before this snapshot, had drawn 1,117,775 views by 14:00&nbsp;UTC. In the clearest case, an LG television&rsquo;s judder handling passes RTINGS&rsquo; motion test only when it detects the test footage; the same processing applied to ordinary content shows the judder the test is meant to catch.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>LG&rsquo;s response is quoted on the thread from the site&rsquo;s update: the company &ldquo;had issued a firmware update (version 43.22.38) on December 1st,&rdquo; which RTINGS tested and which &ldquo;does now appear to fix judder when playing real-world content,&rdquo; while &ldquo;the judder function within this firmware also no longer references RTINGS.&rdquo; The thread&rsquo;s engineers also weigh the defense: several argue part of the judder test itself rewards mangling the input signal, and one reader who watched the video notes RTINGS &ldquo;is very careful&hellip; to not outright accuse LG of cheating.&rdquo; Another finds LG&rsquo;s explanation &mdash; that the code names were &ldquo;also used while incorporating improvements identified during the evaluation process&rdquo; &mdash; hard to square with pattern-specific behavior. Samsung&rsquo;s 2022 benchmark detection, cited below, is the thread&rsquo;s precedent.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50912948">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Model Release</div>
+    <h2 class="headline">Google ships Gemini Decision 2, a probability-scoring model tied for first on the Decision Index</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 494 pts</b> &middot; 144 cmts</span></div>
+    <figure>
+      <img src="images/gemini-decision-2.png" alt="Release key art for Gemini Decision 2">
+      <figcaption>Release key art for Gemini Decision 2. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google DeepMind released Gemini Decision 2 on December&nbsp;15: a &ldquo;decision model&rdquo; that takes an input &mdash; text, images, audio, video or PDF, up to a 256K-token context &mdash; and returns probability scores for fixed yes/no, multiple-choice or rubric questions in one step, instead of writing out an answer. It ties for the top of the Artificial Analysis Decision Index at 79, up 13 points, runs at 120&ndash;170&nbsp;ms end-to-end latency, and costs $0.10 per 1M input tokens with $0 output tokens. Google says teams have scored &ldquo;more than 30 billion decisions&rdquo; through the Gemini Decisions API since it launched last month; the post&rsquo;s examples include scanning 100 PDF agreements in under a second to flag 97 signed and 3 unsigned contracts.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The thread takes the category seriously and the marketing less so. &ldquo;More than twice the price of Jev is a tough sell,&rdquo; one reader writes of the competing decision model; another asks &ldquo;is there an actual definition of a &lsquo;frontier&rsquo; model? or is that just what we&rsquo;re calling releases from well-funded labs?&rdquo; An early tester reports roughly 93 percent accuracy identifying coin year and type across a larger dataset, and the practical advice that recurs is to hunt for &ldquo;decision-model-shaped problems&rdquo; &mdash; since the model scores the options but still leaves the write-up to another model.<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50911482">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Classroom</div>
+    <h2 class="headline">After 21 years, a teacher reports his phone &ldquo;hotel&rdquo; works &mdash; because he checks his own phone in too</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 458 pts</b> &middot; 361 cmts</span></div>
+    <figure>
+      <img src="images/classroom.jpg" alt="The classroom wall holding the phone hotel, with numbered pockets">
+      <figcaption>The classroom wall that holds the phone hotel. <span class="cr">jaywamsted.substack.com</span></figcaption>
+    </figure>
+    <p class="first">Jay Wamsted, a middle-school teacher of 21 years writing on his Substack, says he finally solved his classroom&rsquo;s phone problem &mdash; not by mandating the &ldquo;phone hotel&rdquo; at the front of the room, but by joining it. After what he calls &ldquo;long, boring dad speeches&rdquo; about brains and addiction research &mdash; his students can recite the closing line, &ldquo;Our brains work best when our phones are away from our bodies&rdquo; &mdash; he drops his own phone into the hotel and invites, rather than orders, students to do the same. Buy-in, he reports, soared: many students now park phones on their way through the door, and classmates enforce the rule on holdouts using his own words.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The thread &mdash; at 361 comments the day&rsquo;s second-largest &mdash; splits on whether the trick or the system is the story. Several readers ask why a teacher &ldquo;lacks authority to tell kids what is and isn&rsquo;t allowed in their own classroom&rdquo;; one points out the UK has banned phones in classrooms outright. A skeptic allows that it works but suspects &ldquo;an unusually receptive cohort of students rather than a secret solution to unlocking voluntary compliance.&rdquo; The essay&rsquo;s own conclusion sits between: teenagers &ldquo;just need some help getting on board with a plan.&rdquo;<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50915069">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, SCIENCE & BACK PAGES -->
+<div class="section-label"><span>Security &middot; Science &middot; The Bill</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Health Data</div>
+    <h2 class="headline">CVS&rsquo;s Health100 reserves a &ldquo;Consent to Sale&rdquo; toggle for personal health records</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 379 pts</b> &middot; 110 cmts</span></div>
+    <p class="first">The privacy policy for Health100 &mdash; a CVS Health personal-health-records app whose &ldquo;Haio&rdquo; assistant summarizes records and connects users to clinics &mdash; states that it does not sell, share or use personal information for targeted advertising &ldquo;unless you use the PHR Services and opt into such use,&rdquo; and names the switches that opt you out: toggle off &ldquo;Personalized offers&rdquo; and &ldquo;Consent to Sale&rdquo; on the Connections &amp; Permissions page. A separate TEFCA section is firmer for records arriving through that network &mdash; &ldquo;We do not intend to sell the individually identifiable information we obtain through our TEFCA connection&rdquo; &mdash; but adds that consent will be sought &ldquo;before engaging in the sale&rdquo; of such data. The policy also discloses that communications with users may run through bots &ldquo;powered by third party vendors and&hellip; trained on your inputs through AI-based technology.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The thread tested the practical question of whether the app is avoidable. A CVS customer quotes the in-app notice steering prescription users toward the new service; others report the phone line as the alternative, one saying their CVS &ldquo;doesn&rsquo;t even take your call.&rdquo; One reader&rsquo;s summary of the policy holds the paper&rsquo;s measure: &ldquo;it could be worse. It is not great though.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50910525">Discussion on the wire &rarr;</a></div>
+
+    <div class="kicker" style="margin-top:14px">Security Desk &middot; The Attack Economy</div>
+    <h2 class="headline">KrebsOnSecurity: ARTEX forks put tech-debt exploitation on rails</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 316 pts</b> &middot; 207 cmts</span></div>
+    <p class="first">Brian Krebs reports that ARTEX, an AI-based autonomous attack tool released on GitHub in July 2026 and pulled by its developer in October, survives in &ldquo;several dozen open-source copycat variants&rdquo; with names like CyberStrikeAI and Cairn, and that the FBI has joined security firms in warning of a spike in its use. The tooling chains low-level misconfigurations and exposed credentials into administrative control, takes natural-language instructions, and is typically wired to LLM providers with fewer guardrails. Its speed is documented in the piece: on December&nbsp;11, the firm Infrawatch described a Chinese-speaking actor planting working web shells on 81 U.S. government servers in under 13 hours using CVE-2026-142748, which Microsoft had patched 24 hours earlier; Censys found roughly 1.5 million Internet-facing Microsoft servers vulnerable, with only a low single-digit percentage showing a patched build a day after the update.<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <p>The &ldquo;margin call&rdquo; of the headline is economic: ARTEX automates the time-consuming enumeration and exploitation phases, so, as the FBI put it, &ldquo;even small shoestring-budget threat groups can now run concurrent intrusion campaigns at a scale previously unavailable to them.&rdquo; Hunt Intelligence, which ingests ARTEX platform logs, estimates five to ten percent of targets are breached and tracks nearly 12,000 unique Internet addresses running active platforms in the past 30 days &mdash; and reports acquisitions are a favorite way in, via tech debt and &ldquo;improperly scoped API keys.&rdquo; Patrick Gray of the Risky Business podcast, quoted in the piece, says the era of safety-by-scarcity is over: the underground never had the man-hours to exploit everything, and AI changes that.<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50914441">Discussion on the wire &rarr;</a></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Radiology</div>
+    <h2 class="headline">Ten years after &ldquo;stop training radiologists,&rdquo; a benchmark finds major errors in 81&ndash;93% of AI-written CT reports</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 435 pts</b> &middot; 316 cmts</span></div>
+    <figure>
+      <img src="images/radaibench.png" alt="The benchmark's summary card, showing error rates across models">
+      <figcaption>The benchmark&rsquo;s summary card. <span class="cr">radaibench.org</span></figcaption>
+    </figure>
+    <p class="first">A working radiologist who uses AI daily and builds clinical tools in his spare time published RadAIBench, a blinded, independent benchmark of eight frontier and medical models across 356 scans &mdash; and the headline number holds in the detail. On 70 paired chest and abdominal CTs, the strongest model tested, GPT-6.3 Astra, produced only 13 of 70 full clinical reports without a major clinically actionable error (81.4 percent had at least one); Claude Fable 5.2 managed 8 of 70, GPT-6.2 Astra 7, Gemini 4 Neon 5, and NVIDIA&rsquo;s native-3D NV-Reason-CT 3 of 70 (95.7 percent). Reports averaged 1.4 to 1.9 missed actionable findings per scan and 0.9 to 2.1 fabricated ones; raising reasoning effort from Low to High moved GPT-6.3 Astra from 11 to 13 clean reports and budged the others not at all.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>The same benchmark shows where the models are genuinely strong &mdash; about 90 percent fracture catch on limb X-rays, a 0.867 narrow-checklist average for GPT-6.3 Astra &mdash; and the author&rsquo;s argument is precisely the gap: text-heavy medical work is far ahead of image interpretation. The thread supplies the professional&rsquo;s caveat: an interventional radiologist writes that the tests &ldquo;aren&rsquo;t fair&rdquo; as standalone work, since real reporting draws on prior imaging and prior reports. The author&rsquo;s own limitations note concedes moderate sample sizes (30 to 120 scans per track) and automated judging &mdash; and an independent audit of Stanford&rsquo;s Merlin native-3D model in the American Journal of Roentgenology still found major errors in 62 percent of its full reports.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50917761">Discussion on the wire &rarr;</a></div>
+
+    <div class="pullquote">&ldquo;For too long people really have relied on the fact that there aren&rsquo;t enough man hours in the underground to go and exploit everything, and AI changes that.&rdquo;<span class="attr">Quote of the Day &middot; Patrick Gray, Risky Business podcast, quoted by KrebsOnSecurity, December 2026</span></div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; The Bill</div>
+    <h2 class="headline">AI stopped being cheap the day work could not happen without it</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 318 pts</b> &middot; 353 cmts</span></div>
+    <figure>
+      <img src="images/ai-was-cheap.webp" alt="Card art for the essay, showing a late-stage artificial intelligence scene">
+      <figcaption>The essay&rsquo;s card art. <span class="cr">thepricer.org</span></figcaption>
+    </figure>
+    <p class="first">ThePricer, a pricing-research site, itemizes how AI subscriptions quietly became metered utilities: OpenAI began pooling advanced ChatGPT and Codex into one shared allowance this month, Anthropic moved to weekly limits in August 2025, Google started measuring compute rather than prompts in May 2026, and none of the four major consumer policies examined &ldquo;specifies exactly how many tokens customers receive each week for advanced AI use.&rdquo; The extreme case is Skydive, OpenAI&rsquo;s real-time Mac assistant launched December&nbsp;14: at its Fastest setting it burns 500 credits a minute, credits retail at 3.6 to 4 cents, and the included allowance of a $500-per-month plan comes to about 2.7 hours a week &mdash; roughly 23 minutes a day.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The dependency evidence is experimental: an Anthropic study of 960 researchers published December&nbsp;7 gave 400 of them two free months of Claude Max; after the free access ended, 31 percent of recipients paid for the product against 14 percent of the comparison group &mdash; about 2.2 times as likely &mdash; and they started 14 percent more data-based research projects, though the study found no clear increase in papers submitted or published. The thread&rsquo;s most-repeated arithmetic is one reader&rsquo;s: AI &ldquo;looked cheap when we thought that we could spend $10 and produce something worth $100&rdquo; &mdash; until anyone could produce the same thing for $5.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50911359">Discussion on the wire &rarr;</a></div>
+
+    <div class="statbox">
+      <div class="t">Most-Discussed of the Ten</div>
+      <table>
+        <tr><td>iOS zero-day released &#8224;</td><td>1,163 cmts</td></tr>
+        <tr><td>The classroom phone hotel</td><td>361 cmts</td></tr>
+        <tr><td>AI was cheap until&hellip;</td><td>353 cmts</td></tr>
+        <tr><td>openpilot 1.0</td><td>337 cmts</td></tr>
+        <tr><td>Open letter for open AI</td><td>316 cmts</td></tr>
+      </table>
+    </div>
+
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>NOTICE &mdash; Health100 will not sell your personal health data for targeted advertising, provided you find and toggle off &ldquo;Personalized offers&rdquo; and &ldquo;Consent to Sale&rdquo; (health100.com).</p>
+      <p>LOST &mdash; 2.7 hours a week: the Fastest-speed Skydive allowance inside a $500-per-month plan; replacements sold at 3.6&ndash;4 cents per credit (thepricer.org).</p>
+      <p>WANTED &mdash; changelog for openpilot 1.0; finder already holds 102 releases, 335 supported cars and one unanswered question (blog.comma.ai).</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &middot; Snapshot 14:00 UTC &middot; Ten Stories</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 16, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="43" y1="6" x2="43" y2="344"/>
+      <line class="grid" x1="87" y1="6" x2="87" y2="344"/>
+      <line class="grid" x1="130" y1="6" x2="130" y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="217" y1="6" x2="217" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="303" y1="6" x2="303" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="390" y1="6" x2="390" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="477" y1="6" x2="477" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="43" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="87" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="130" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="217" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="303" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <text x="390" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1800</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2000</text>
+      <text x="477" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2200</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2400</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">iOS zero-day released &#8224;</text>
+      <rect x="0.5" y="22" width="504" height="15" fill="url(#applehatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="511" y="34" class="barval" fill="#191510" font-weight="bold">2324 &#9733; &middot; 1163 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">OpenPilot 1.0</text>
+      <rect x="0.5" y="56" width="209" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="216" y="68" class="barval" fill="#191510">965 &middot; 337</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Open letter for open AI</text>
+      <rect x="0.5" y="90" width="207" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="214" y="102" class="barval" fill="#191510">954 &middot; 316</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">RTINGS finds LG test mode</text>
+      <rect x="0.5" y="124" width="176" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="183" y="136" class="barval" fill="#191510">814 &middot; 238</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Gemini Decision 2</text>
+      <rect x="0.5" y="158" width="107" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="114" y="170" class="barval" fill="#191510">494 &middot; 144</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">The classroom phone hotel</text>
+      <rect x="0.5" y="192" width="99" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="106" y="204" class="barval" fill="#191510">458 &middot; 361</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Radiology AI full CT reports</text>
+      <rect x="0.5" y="226" width="94" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="101" y="238" class="barval" fill="#191510">435 &middot; 316</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Health100 Consent to Sale</text>
+      <rect x="0.5" y="260" width="82" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="89" y="272" class="barval" fill="#191510">379 &middot; 110</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">AI was cheap until&hellip;</text>
+      <rect x="0.5" y="294" width="69" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="76" y="306" class="barval" fill="#191510">318 &middot; 353</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">ARTEX vs tech debt</text>
+      <rect x="0.5" y="328" width="68" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="75" y="340" class="barval" fill="#191510">316 &middot; 207</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple-platform coverage</text>
+    </svg>
+    </figure>
+
+    <div class="statbox">
+      <div class="t">Still Making the Rounds</div>
+      <table>
+        <tr><td>Go Contributions in the LLM Era &middot; <b>&#9733; 469 pts</b> &middot; 169 cmts &mdash; the Go team&rsquo;s policy on self-reviewed contributions has nearly doubled since yesterday afternoon&rsquo;s coverage (245 pts) and would have qualified as a third follow-up; the cap being two, it rides here. New commenters still circle the enforcement question: &ldquo;I don&rsquo;t see a strong enforcement mechanism.&rdquo;<sup class="cite"><a href="#src21">[21]</a><a href="#src22">[22]</a></sup></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">An unfixed iOS escape crossed 2,300 points on day two, 1,654 signatures asked Congress to keep open-weight AI lawful to download, LG&rsquo;s firmware dropped its RTINGS references, and a radiologist&rsquo;s benchmark put major errors in 81 to 93 percent of AI-written CT reports.<span class="attr">Wednesday, December 16, 2026 &middot; Morning Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>1</td></tr>
+        <tr><td>Combined points</td><td>7,457</td></tr>
+        <tr><td>Combined comments</td><td>3,545</td></tr>
+        <tr><td>The lead</td><td>iOS zero-day &middot; 2,324 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>iOS zero-day &middot; 1,163 cmts</td></tr>
+        <tr><td>Photographs</td><td>7</td></tr>
+        <tr><td>Video length unavailable</td><td>1 of 10</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;No response&rdquo; cuts both ways.</b> The headline says Apple went silent; the repository&rsquo;s own notes say a &ldquo;Fall 2026 fix estimate&rdquo; was given and later &ldquo;disappeared one day,&rdquo; and the author told the thread this week he sent nothing after July&nbsp;24: &ldquo;I did not nag them with follow ups, I honestly don&rsquo;t think its my obligation to do that.&rdquo; The precise charge is five months without movement on a reported bug &mdash; not that no one ever wrote back.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+      <p><b>What &ldquo;cheating&rdquo; means in the RTINGS case.</b> The wire headline says the firmware was &ldquo;used to cheat during testing&rdquo;; the video is narrower &mdash; it shows test-pattern-specific behavior, and RTINGS, as one viewer notes, is &ldquo;very careful&hellip; to not outright accuse LG of cheating.&rdquo; LG&rsquo;s statement that the code names were &ldquo;also used while incorporating improvements&rdquo; is, as another reader puts it, hard to square with the pattern-specific findings. What is documented: a judder function that behaved differently on RTINGS patterns, and a December&nbsp;1 firmware that removes the reference.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+      <p><b>&ldquo;AI fails 81&ndash;93%&rdquo; is about full reports, not medical AI.</b> The benchmark&rsquo;s own numbers show the same models catching about 90 percent of fractures on narrow tasks and averaging 0.867 on narrow checklists; the failure rate applies to full standalone CT reports written without priors or clinical history. The author also flags moderate sample sizes (30 to 120 scans per track) and automated judging. &ldquo;Fails&rdquo; is a statement about one task, not the field.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+      <p><b>Health100&rsquo;s &ldquo;sale&rdquo; is opt-in &mdash; that is the story.</b> The policy states it does not sell or share personal information for targeted advertising &ldquo;unless you use the PHR Services and opt into such use.&rdquo; The finding is not that data is sold by default, but that a personal-health-records product contemplates a &ldquo;Consent to Sale&rdquo; toggle at all, alongside TEFCA language promising consent will be sought &ldquo;before engaging in the sale&rdquo; of records from that network. Thread readers also note the app itself remains optional.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The morning paper is led by a follow-up: the unfixed hotd0g iOS sandbox escape nearly doubled overnight to 2,324 points and 1,163 comments, joined by openpilot 1.0 (+629) as this edition&rsquo;s second returning story. Eight stories are fresh, led by 1,654 signatures asking Congress to protect open-weight AI; the Go project&rsquo;s LLM-era post would have made a third follow-up but the cap is two, so it rides in the digest. Seven photographs. YouTube declined to disclose the RTINGS video&rsquo;s length to this newsroom, so the screening box carries the view count instead. Scores move; this is the 14:00&nbsp;UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">lostfnm, &ldquo;hotd0g,&rdquo; repository and write-up, published December 2026 &mdash; <a href="https://github.com/lostfnm/hotd0g">github.com</a>.</li>
+    <li data-n="[2]" id="src2">&ldquo;Researcher releases iOS zero-day after no response from Apple&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50906571">news.ycombinator.com/item?id=50906571</a>.</li>
+    <li data-n="[3]" id="src3">comma, &ldquo;openpilot 1.0,&rdquo; December 2026 &mdash; <a href="https://blog.comma.ai/openpilot1.0/">blog.comma.ai</a>.</li>
+    <li data-n="[4]" id="src4">&ldquo;OpenPilot 1.0&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50909348">news.ycombinator.com/item?id=50909348</a>.</li>
+    <li data-n="[5]" id="src5">Open Intelligence Foundation, &ldquo;Protect Open Models. Protect Free Speech. Protect American Innovation,&rdquo; open letter and live petition &mdash; <a href="https://openintelligence.foundation/protect-open-models/">openintelligence.foundation</a>.</li>
+    <li data-n="[6]" id="src6">&ldquo;We call upon Congress to protect open source and open-weight A.I.&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50913048">news.ycombinator.com/item?id=50913048</a>.</li>
+    <li data-n="[7]" id="src7">RTINGS R&amp;D, &ldquo;We found something suspicious...,&rdquo; video, posted circa December 15, 2026 &mdash; <a href="https://www.youtube.com/watch?v=1Lka-hNXP74">youtube.com</a>.</li>
+    <li data-n="[8]" id="src8">&ldquo;Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50912948">news.ycombinator.com/item?id=50912948</a>.</li>
+    <li data-n="[9]" id="src9">Felix Yu and Sarah McCarthy, Google DeepMind, &ldquo;Gemini Decision 2: A frontier decision model,&rdquo; December 15, 2026 &mdash; <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">blog.google</a>.</li>
+    <li data-n="[10]" id="src10">&ldquo;Gemini Decision 2&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50911482">news.ycombinator.com/item?id=50911482</a>.</li>
+    <li data-n="[11]" id="src11">Jay Wamsted, &ldquo;I Don&rsquo;t Want to Brag But I Solved Cell Phones in the Classroom&rdquo; &mdash; <a href="https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved">jaywamsted.substack.com</a>.</li>
+    <li data-n="[12]" id="src12">&ldquo;I figured out how to handle cell phones in my classroom&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50915069">news.ycombinator.com/item?id=50915069</a>.</li>
+    <li data-n="[13]" id="src13">&ldquo;Why impressive radiology AI scores fall apart on real CT reports,&rdquo; RadAIBench, December 2026 &mdash; <a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/">radaibench.org</a>.</li>
+    <li data-n="[14]" id="src14">&ldquo;10 years after &lsquo;stop training radiologists&rsquo;, AI fails 81-93% of full CT reports&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50917761">news.ycombinator.com/item?id=50917761</a>.</li>
+    <li data-n="[15]" id="src15">Health100, &ldquo;Personal Health Records Privacy Policy&rdquo; &mdash; <a href="https://www.health100.com/phr_privacy_policy">health100.com</a> (served as a scripted application; quoted from the site&rsquo;s own application bundle as fetched this run).</li>
+    <li data-n="[16]" id="src16">&ldquo;Privacy and Security Notice: Health100 Personal Health Records Privacy Policy&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50910525">news.ycombinator.com/item?id=50910525</a>.</li>
+    <li data-n="[17]" id="src17">ThePricer, &ldquo;AI was cheap until we couldn&rsquo;t work without it,&rdquo; updated December 16, 2026 &mdash; <a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/">thepricer.org</a>.</li>
+    <li data-n="[18]" id="src18">&ldquo;AI was cheap until we couldn&rsquo;t work without it&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50911359">news.ycombinator.com/item?id=50911359</a>.</li>
+    <li data-n="[19]" id="src19">Brian Krebs, &ldquo;AI attack tools are making margin calls on tech debt,&rdquo; KrebsOnSecurity, December 2026 &mdash; <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/">krebsonsecurity.com</a>.</li>
+    <li data-n="[20]" id="src20">&ldquo;AI attack tools are making margin calls on tech debt&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50914441">news.ycombinator.com/item?id=50914441</a>.</li>
+    <li data-n="[21]" id="src21">The Go Team, &ldquo;Go Contributions in the LLM Era,&rdquo; December 14, 2026 &mdash; <a href="https://go.dev/blog/llm-era">go.dev</a>.</li>
+    <li data-n="[22]" id="src22">&ldquo;Go Contributions in the LLM Era&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50905666">news.ycombinator.com/item?id=50905666</a>.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Wednesday, December 16, 2026 at 14:00&nbsp;UTC (08:00&nbsp;US Central, Morning Edition) via the Algolia HN Search API, with 30 candidates on the page, cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication. Ten stories were chosen: eight fresh plus two follow-ups &mdash; hotd0g (+914 points, +65 percent since yesterday afternoon&rsquo;s coverage) and openpilot 1.0 (+629, +187 percent), both past the paper&rsquo;s growth bar of +40 percent and +150 points. A third qualifier, the Go project&rsquo;s LLM-era post (+224, +91 percent), exceeded the two-follow-up cap and is carried in the digest instead; no wire supplement was needed. Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; health100.com serves its pages as a scripted application that returns no text to a plain fetch, so its policy is quoted from the site&rsquo;s own application bundle as served this run; YouTube declined to disclose the RTINGS video&rsquo;s length to automated callers, so the screening box carries the view count from the video&rsquo;s page. Comments are quoted or closely paraphrased, and readers are identified by their handles. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+
+</body>
+</html>
