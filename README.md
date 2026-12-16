@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Wednesday | 2026-12-16 ≈22:00 | Anna's Archive, locked out of its servers, says this “will likely be the end” | 1,455 | 331 | [editions/2026-12-16-afternoon/](editions/2026-12-16-afternoon/) |
 | Morning · Wednesday | 2026-12-16 ≈14:00 | Still unfixed after five months, the hotd0g iOS escape becomes the front page's biggest story | 2,324 | 1,163 | [editions/2026-12-16-morning/](editions/2026-12-16-morning/) |
 | Afternoon · Tuesday | 2026-12-15 ≈22:00 | Five months without a fix, a researcher publishes an unfixed iOS sandbox escape | 1,410 | 682 | [editions/2026-12-15-afternoon/](editions/2026-12-15-afternoon/) |
 | Morning · Tuesday | 2026-12-15 ≈14:00 | Skydive more than doubles on day two | 1,526 | 1,288 | [editions/2026-12-15-morning/](editions/2026-12-15-morning/) |

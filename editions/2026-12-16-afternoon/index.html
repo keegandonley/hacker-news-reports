@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 16, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 22:00 UTC</div>
+  <div class="mid">Afternoon Edition</div>
+  <div class="r">10 Stories &middot; 4,812 Points &middot; 1,711 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 16, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Culture Desk &middot; The Archives &middot; The Lead</span><b>Anna&rsquo;s Archive posts what it expects is its final notice &mdash; 1,455 points</b>
+    Locked out of its servers and donations by &ldquo;what appears to be an enforcement action,&rdquo; the volunteer project says &ldquo;this will likely be the end,&rdquo; leaves a PGP key as the only trusted channel, and warns that unsigned claimants to its name are &ldquo;a fraudster&rdquo; &mdash; 331 comments, the day&rsquo;s biggest thread.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">AI Desk &middot; Model Release</span><b>Google ships Gemini Titanium, a frontier model for cyber defense &mdash; 575 points</b>
+    Available only to vetted partners through a new Fairwind Beacon tier; a 48-hour early test by five research groups surfaced more than 100 zero-days, and in Chromium testing it found 140 previously unknown vulnerabilities &mdash; 270 comments.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Regulation</span><b>Google to pay $1 billion in an FTC settlement and let schools opt out of AI Mode</b>
+    The wire headline sets the terms; the thread, 204 comments at snapshot, argues about classrooms more than antitrust.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; Corporate Disclosure</span><b>Allstate discloses weeks of &ldquo;almost continuous&rdquo; attacks by AI tools &mdash; 344 points</b>
+    The insurer says defenses required rolling outages, late fees were reversed and expired policies reinstated; the notice does not say data was taken &mdash; 275 comments, the day&rsquo;s second-largest thread.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Culture Desk &middot; The Archives &middot; Enforcement</div>
+    <h2 class="headline">Anna&rsquo;s Archive, locked out of its servers, says this &ldquo;will likely be the end&rdquo;</h2>
+    <h3 class="deck">The volunteer preservation project replaced its site with a final notice: data is &ldquo;for the most part&rdquo; backed up, donations are frozen and cannot be refunded, and only messages signed by a newly posted PGP key should be believed</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,455 pts &#8224;</b> &middot; 331 comments</span></div>
+    <p class="first">WORLDWIDE &mdash; The operators of Anna&rsquo;s Archive replaced the site at annas-archive.gl with a notice titled &ldquo;The end of Anna&rsquo;s Archive&rdquo;: &ldquo;Due to what appears to be an enforcement action, we are locked out of our servers. The volunteering team is fine, but without our servers or access to the data, we are unable to continue operations. This will likely be the end of Anna&rsquo;s Archive.&rdquo; No authority is named; &ldquo;appears to be&rdquo; is the operators&rsquo; own reading of what happened to them. At the 22:00&nbsp;UTC snapshot the story stood at 1,455 points and 331 comments, the day&rsquo;s largest on both measures.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The notice works through the estate. The data has &ldquo;for the most part been backed up by volunteers and a small number of companies,&rdquo; and the team says it will explore options for long-term preservation. Donations are &ldquo;for the most part locked out&rdquo; too; the monthly donations were &ldquo;barely enough to keep the servers running,&rdquo; the remaining savings go to preservation, refunds are not possible, and memberships will be honored if the project ever resumes. For future official messages the operators published Anna&rsquo;s PGP public key, asked others not to use the name, and warned that anyone claiming to be Anna&rsquo;s Archive without key-signed communications is a fraudster. A final link to the full git tree, dated 2026-12-16, was left at a bare network address.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread, which grew faster than any other today, is partly an argument about what the project was. Readers describe it as the torrent backbone of open-weight model distribution &mdash; a decentralized backup of HuggingFace&rsquo;s catalog in case model downloads become restricted or illegal, and one commenter links the bill before Congress that would require identifying information from downloaders of designated foreign-origin models, the legislation a 1,654-signature letter on yesterday&rsquo;s front page asked Congress to reject. Preservation mechanics were the practical business of the afternoon: one reader found the torrent index preserved on the Wayback Machine, one endpoint last updated today, while noting the limit &mdash; &ldquo;All of this torrent information is useless, because there&rsquo;s definitely no way to download a torrent from a website that isn&rsquo;t online any more.&rdquo; Another put the mood plainly: &ldquo;What a sad day. I wish there were some kind of super-torrent seeding network I could allocate some storage to which would ensure datasets like this remain accessible.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50924202">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; Cyber Defense</div>
+    <h2 class="headline">Google announces Gemini Titanium, a frontier cyber-defense model whose early testers found 100+ zero-days in 48 hours</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 575 pts</b> &middot; 270 cmts</span></div>
+    <figure>
+      <img src="images/titanium.png" alt="Release key art for Gemini Titanium, a dark card with the Google DeepMind wordmark">
+      <figcaption>Release key art for Gemini Titanium. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google DeepMind introduced Gemini Titanium, a cybersecurity model the company calls its frontier entry for cyber defense &mdash; and one it is not releasing broadly: it is available only to approved partners through a new Fairwind Beacon tier, a more tightly governed level of the Fairwind Program requiring additional vetting and &ldquo;the strongest security controls.&rdquo; The published evaluations are unusually concrete. Chrome&rsquo;s security team ran it through the CodeMender agent against Chromium&rsquo;s multi-process C++ codebase: five times more verified vulnerabilities than competing models in its class, including 140 previously unknown ones, and higher-quality patches in over 97 percent of cases. Wiz recorded it chaining a buried JavaScript route through an internal proxy allowlist bypass into unauthenticated cloud access in 15 minutes, where 370-plus prior agent-hours had found zero critical findings. In a 48-hour early test, five researchers and research groups reported more than 100 zero-days on critical systems, all going through responsible disclosure.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>The thread&rsquo;s question is what the numbers cost to produce. &ldquo;Since 63.5% on ExploitBench PLUS starts from known Chrome bugs, I&rsquo;m more curious how many candidate reports got triaged to find those 100+ zero-days,&rdquo; one reader writes; another estimates triage ratios of 1,000-to-1 for real zero-days. Access drew the other thread: one commenter assumes &ldquo;every model they announce is unobtainium for some lengthy period,&rdquo; and the reply &mdash; &ldquo;By the time they become obtainium they release the next unobtainium&rdquo; &mdash; is the thread&rsquo;s summary of the release pattern, while a third notes the likes of Hydrogen and Neon are already available on subscription plans and understands why a dual-use model ships more carefully.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50921547">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Regulation</div>
+    <h2 class="headline">Google will pay $1 billion and let schools opt out of AI Mode under an FTC settlement</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 491 pts</b> &middot; 204 cmts</span></div>
+    <p class="first">Google has agreed to pay $1 billion and to let schools opt out of AI Mode in a settlement with the U.S. Federal Trade Commission, per the Reuters report posted today &mdash; the headline&rsquo;s terms; the article page itself served this newsroom a bot-block instead of text, so the summary here rests on the wire headline and the thread, and the settlement&rsquo;s further detail is not verified by this paper. The story posted at 15:54&nbsp;UTC and reached 491 points and 204 comments by snapshot.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The thread argues about classrooms more than antitrust. One reader, testing what teachers actually face, asked Google&rsquo;s AI Overview for a five-paragraph essay on the causes of the Civil War and received a 445-word essay &ldquo;really very good given the constraints of the deplorable five-paragraph-essay formula,&rdquo; and &ldquo;far less obvious AI slop than 50% of LinkedIn posts.&rdquo; The proposed countermeasures run short: &ldquo;Bluebooks. Problem solved. Either do the reading or you fail the class,&rdquo; one writes &mdash; to which another notes the obvious precedent: &ldquo;we do ban calculators in most math classes.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50921426">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Graphics &middot; Silicon &middot; Research</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; Real-Time Graphics</div>
+    <h2 class="headline">Volumetric clouds rendered in real time in the browser, in WebGL 2 &mdash; without compute shaders</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 418 pts</b> &middot; 83 cmts</span></div>
+    <figure>
+      <img src="images/clouds.jpg" alt="A rendered cumulus cloud field above an open landscape, lit from one side">
+      <figcaption>Preview image from Cloud Lab. <span class="cr">cloud-lab-lovis.vercel.app</span></figcaption>
+    </figure>
+    <p class="first">Cloud Lab, a browser application at cloud-lab-lovis.vercel.app, renders volumetric clouds in real time in WebGL 2: eight cloud families, seven configurable lights, and a scripted flight &ldquo;through the heart of a cumulus,&rdquo; with controls to sculpt the wind, move the sun and fly through the results. The technical wrinkle the thread fixates on is the platform: WebGL 2 has no compute shaders, the tool most volumetric renderers reach for, so the work is done the harder way. &ldquo;WebGL lacks compute shaders so it&rsquo;s not easy to make these whereas to make volumetric cloud in webgpu is slightly easier,&rdquo; one reader notes &mdash; with a correction from another that no mainstream browser implements WebGL on top of OpenGL any more.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The reception from people who have built such things is unguarded. &ldquo;Might be the best cloud rendering I&rsquo;ve ever seen, and it&rsquo;s a web app!&rdquo; one writes; a reader who has made a toy cloud renderer calls it &ldquo;very impressive&rdquo; and asks whether the clouds are fully dynamic and whether it uses the classic Perlin-Worley noise setup, requesting a breakdown. One commenter found a CloudEngine.zip referenced in the page source, apparently the renderer itself. No author breakdown or technical write-up has been posted yet.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50917360">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Hardware Desk &middot; Silicon &amp; Supply Chains</div>
+    <h2 class="headline">Apple and Micron sign an $8.5 billion memory deal; the first U.S.-made LPDDR5X starts in Virginia in 2028</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 369 pts</b> &middot; 153 cmts</span></div>
+    <figure>
+      <img src="images/micron.jpg" alt="Apple's newsroom card for the Micron announcement">
+      <figcaption>Apple&rsquo;s newsroom card for the announcement. <span class="cr">apple.com</span></figcaption>
+    </figure>
+    <p class="first">Apple and Micron announced a set of strategic agreements centered on a memory solution for Apple&rsquo;s in-house 5G cellular modems, built on Micron&rsquo;s 1&alpha; (1-alpha) process technology &mdash; the first production of LPDDR5X in the United States and, Micron says, the most advanced low-power DRAM ever manufactured domestically. The agreements cover roughly $8.5 billion in direct financial commitments for memory purchases from Micron&rsquo;s Manassas, Virginia facility, with production expected to begin in 2028 and run beyond 2030. Micron will invest more than $1 billion to expand Manassas &mdash; more than $3.5 billion in Virginia in total &mdash; supporting over 3,100 direct manufacturing and community jobs, within a broader commitment of more than $250 billion to U.S. memory manufacturing and R&amp;D. Micron joins Apple&rsquo;s American Manufacturing Program, part of what Apple calls its $600 billion U.S. commitment: &ldquo;Apple is committed to building an end-to-end silicon supply chain in America,&rdquo; said John Ternus, Apple&rsquo;s CEO. Micron chairman and CEO Sanjay Mehrotra called it &ldquo;a defining moment for American technology.&rdquo;<sup class="cite"><a href="#src9">[9]</a><a href="#src10">[10]</a></sup></p>
+    <p>The thread got technical about the smallest part: how much memory a modem actually needs. One reader recalled Apple decoupling baseband memory from the phone&rsquo;s main RAM for security reasons and guessed &ldquo;A gigabyte or so?&rdquo;; another guessed far less, noting some Wi-Fi radio cards ship with 512&nbsp;KB, before the eSIM comparisons took over &mdash; the Infineon OC1230, one reader noted, has about one megabyte of storage. A third reader was relieved the deal covers modem memory only: &ldquo;I would hate to pay Apple premium over AI tax on SSDs and RAM.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50920167">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Research</div>
+    <h2 class="headline">fast.ai&rsquo;s essay: decades of research say finding the problem &mdash; not solving it &mdash; is the hard part, and the part AI skips</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 267 pts</b> &middot; 116 cmts</span></div>
+    <figure>
+      <img src="images/fastai.jpg" alt="A still-life triptych used to illustrate the essay">
+      <figcaption>The still-life triptych illustrating the essay. <span class="cr">fast.ai</span></figcaption>
+    </figure>
+    <p class="first">Rachel Thomas of fast.ai, publishing the first of two essays drawn from her NeurIPS 2026 Education Track keynote, argues that more than fifty years of research on problem solving contradicts how AI models are trained and used: the hardest part of most problems is not solving them but &ldquo;finding the right problem to solve,&rdquo; while models are built to take well-defined problems and output solutions. The evidence she assembles spans fields. In the 1960s, Getzels and Csikszentmihalyi had Chicago art students pick from 27 objects for a one-hour sketch: the &ldquo;problem finders&rdquo; who spent up to 50 of the 60 minutes rearranging were rated more original by art critics, had more successful careers five years after graduation, and were far less likely to have quit art &mdash; the fastest starters were the most likely to abandon the field. A molecular-biology study found the groups that asked &ldquo;what explains the anomaly?&rdquo; reached the inhibition insight while groups fixed on finding a single activator gene ran failed experiments until stuck. Industrial-design research describes problem and solution spaces that co-evolve.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The prescription draws on Princeton&rsquo;s Arvind Narayanan: automation agents suit well-defined tasks, but &ldquo;automation agents and collaboration agents should be trained, scaffolded, and evaluated differently&rdquo; &mdash; and the industry, the essay argues, is almost solely building the former. The thread tests the premise. &ldquo;This is more an indictment of how people use AI rather than what AI is capable of,&rdquo; one reader writes; another concedes he likes exactly the behavior under indictment: AI &ldquo;goes straight to work answering the question that I asked, not second-guessing my motivation for asking&rdquo; &mdash; the &ldquo;What are you really trying to do?&rdquo; question Stack Overflow was known for, which several readers defend as the XY-problem check that saved more projects than it annoyed.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50921804">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, TOOLS & BACK PAGES -->
+<div class="section-label"><span>Security &middot; Tools &middot; Rights</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Corporate Disclosure</div>
+    <h2 class="headline">Allstate discloses weeks of &ldquo;almost continuous&rdquo; attacks by AI tools, and the rolling outages it answered with</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 344 pts</b> &middot; 275 cmts</span></div>
+    <p class="first">Allstate&rsquo;s service update, dated December 15 and signed by Tom Wilson, the company&rsquo;s chair, president and CEO, describes a campaign rather than a single incident: &ldquo;Over the last several weeks, Allstate has been attacked almost continuously by artificial intelligence tools designed to break into or disable technology systems. We have aggressively defended against these AI-driven cyberattacks and strengthened cyber defenses. Unfortunately, this required rolling outages of operating systems, some of which support customer service.&rdquo; The company says it instituted operational backup plans for claims and customer service, reversed late fees and reinstated policies that expired &mdash; &ldquo;even if not related to operational disruptions&rdquo; &mdash; and will remediate further losses customers can attribute to the attacks. The notice advocates &ldquo;appropriate regulation of artificial intelligence&rdquo; and says the company expects increased cybersecurity threats &ldquo;for the foreseeable future.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>On the central question the notice is hedged: the FAQ&rsquo;s answer to &ldquo;Was my information accessed?&rdquo; is conditional &mdash; &ldquo;If we determine your sensitive information has been accessed, we will help protect you with personalized support&rdquo; &mdash; with no statement that data was taken. The thread, the day&rsquo;s second-largest, pushes on both the framing and the remedy. &ldquo;These are at their core security issues and not &lsquo;AI issues&rsquo;. They are cyberattacks which are already unlawful, regardless of whether AI is involved or not,&rdquo; one reader writes. On regulation, one argument carries the day&rsquo;s practicalities: you cannot legislate security competence, &ldquo;you legislate outcomes&rdquo; &mdash; for instance, that the insurer remains liable on policies regardless of how its systems were disrupted &mdash; with state Departments of Insurance already the tight regulator of the industry, and one reader predicting class-action exposure will make insurers adopt such customer protections on their own.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50921788">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Desktop Agents</div>
+    <h2 class="headline">Opensky, an open-source desktop agent, arrives roughly a day after the OpenAI product it stands in for</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 346 pts</b> &middot; 95 cmts</span></div>
+    <figure>
+      <img src="images/opensky.png" alt="The repository's social card, showing the Opensky logo and desktop windows">
+      <figcaption>The repository&rsquo;s social card. <span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="first">Opensky, at version 0.8.0 under an MIT license, is a free AI desktop agent for macOS, Windows and Linux: told what to do by voice or text, it opens apps, points to buttons, clicks, scrolls and types across windows. The plumbing is pluggable &mdash; ChatGPT through Codex, screen streaming through Gemini Live, or fully offline with Ollama and Whisper &mdash; across 74 languages, with signed Mac and Windows builds (Apple-notarized on the Mac side) and a try-it-without-an-account-or-API-key mode. The README&rsquo;s worked demo: asked for reviews of a pink camera, it found the only review and pointed out it was for the white version.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s stress test lands on the tagline &mdash; &ldquo;the best open-source alternative to OpenAI Skydive,&rdquo; the project&rsquo;s own words. &ldquo;It&rsquo;s just the first vibe-coded copy to be released&hellip; The trick to being the best is to be the only choice!&rdquo; one reader writes, though another counted &ldquo;at least 4 slopmissions in /new yesterday, dead on arrival,&rdquo; and a third reads &ldquo;best&rdquo; as search-engine positioning. The code itself drew both the impressed and the unimpressed: one reader found it &ldquo;pretty wild&rdquo; that the repository shows 356 commits from multiple people in about two days; another replied that the folder hierarchy &ldquo;is inexistent&rdquo; and it is untyped JavaScript throughout. One open question from the thread stands: whether it can be driven by an open-weight model at speed &mdash; the recorded demos run GPT-6.3 Astra in fast mode.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50920909">Discussion on the wire &rarr;</a></div>
+    <div class="kicker" style="margin-top:14px">Tools Desk &middot; Networking</div>
+    <h2 class="headline">Ubiquiti ships UniFi Remote: screen sharing, remote desktop and a PoE hardware KVM, license-free</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 257 pts</b> &middot; 108 cmts</span></div>
+    <figure>
+      <img src="images/unifi.jpg" alt="The UniFi hardware KVM, a compact unit with HDMI and USB-C ports">
+      <figcaption>The UniFi Remote hardware KVM. <span class="cr">blog.ui.com</span></figcaption>
+    </figure>
+    <p class="first">Ubiquiti&rsquo;s announcement, posted December 15, folds three things into its Site Manager platform with no licensing fees: UniFi Endpoint screen sharing (users share their screens with administrators for remote support, with no additional applications), the UniFi Remote Agent for Mac and Windows remote desktop across sites, and a new hardware KVM &mdash; compact, powered over Ethernet, delivering 4K video over HDMI and USB-C with BIOS-level keyboard and mouse control &ldquo;even when a computer won&rsquo;t fully boot,&rdquo; expandable with remote power control, USB file sharing, serial console access and an eight-unit rackmount. The company describes the platform as zero-trust with granular user and group permissions.<sup class="cite"><a href="#src19">[19]</a><a href="#src20">[20]</a></sup></p>
+    <p>The thread prices the convenience. &ldquo;A fancier and more expensive jetkvm,&rdquo; one reader summarizes &mdash; to which the reply is that the product is the platform: everything talks to one management system, the serial ports show &ldquo;they know who they are talking to,&rdquo; and managed service providers, estimated at 30&ndash;60 percent of Ubiquiti&rsquo;s real customers, already own the network it plugs into. The sharpest caution is about the keys all this concentrates: &ldquo;keys to the kingdom from a Ubiquiti account, literal root on any of your machines from a web interface.&rdquo; Other readers note most Ubiquiti gear works fully local and self-hosted without the cloud account, that TP-Link&rsquo;s Omada is now a direct competitor, and that Ubiquiti carries a long-earned reputation for sluggish GPL compliance.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50918356">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Digital Rights</div>
+    <h2 class="headline">A citizens&rsquo; initiative will ask the EU to guarantee bootloader unlocking &mdash; and to ban the attestation that punishes it</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 290 pts</b> &middot; 76 cmts</span></div>
+    <figure>
+      <img src="images/ownyourphone.png" alt="The initiative's hero graphic, a phone breaking out of a padlock outline">
+      <figcaption>The initiative&rsquo;s hero graphic. <span class="cr">ownyourphone.org</span></figcaption>
+    </figure>
+    <p class="first">The Own Your Phone Initiative is preparing an official European Citizens&rsquo; Initiative &mdash; the EU instrument that requires one million verified signatures to force the Commission&rsquo;s attention &mdash; demanding binding EU legislation that guarantees bootloader unlocking and software freedom on all consumer devices. Its three asks: unconditional bootloader unlocking and relocking with custom keys, without manufacturer permission or warranty loss; a ban on closed hardware attestations, naming Google&rsquo;s Play Integrity, that block alternative operating systems and custom ROMs; and guaranteed software repairability independent of the original vendor. The site&rsquo;s arguments run from e-waste (&ldquo;millions of physically functional phones and tablets are discarded annually simply because their software is outdated&rdquo;) to consumer rights: &ldquo;If you cannot modify the foundational software of a device you purchased, you are merely renting it.&rdquo;<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The thread&rsquo;s most-endorsed comment argues the target is right but the chokepoint has moved: &ldquo;The real chokepoint here isn&rsquo;t even locked bootloaders on their own anymore, it&rsquo;s Play Integrity hardware attestation becoming mandatory for basic civic life (banking, transit, government digital IDs)&rdquo; &mdash; banks block GrapheneOS installs not because the OS is insecure but because its image isn&rsquo;t signed by Google&rsquo;s OEM key. The commentariat also audits the campaign&rsquo;s own camp: one reader warns the backers, Murena and /e/OS, push their own attestation mechanism &mdash; &ldquo;same as the bad guys, but trust us we are nice&rdquo; &mdash; though two others could not find the connection on the site and traced the attestation project to a different company. A third reader reports the pressure point is widening: Google is nudging Play developers toward integrity checks, with the result that &ldquo;you can not even install stupid things like the McDonald&rsquo;s app or buy the card game Balatro.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50925154">Discussion on the wire &rarr;</a></div>
+    <div class="pullquote">&ldquo;Automation agents and collaboration agents should be trained, scaffolded, and evaluated differently.&rdquo;<span class="attr">Quote of the Day &middot; Arvind Narayanan, Princeton, at ICML 2026, quoted in fast.ai&rsquo;s essay on problem finding</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: PoE-powered hardware KVM, 4K over HDMI and USB-C, BIOS-level control, serial console optional, rackmount eight &mdash; license-free, one management platform.</p>
+      <p>WANTED: 1,000,000 verified EU signatures for binding bootloader-unlocking law; drafting now; organize on Matrix.</p>
+      <p>FOUND: the only review of the pink camera &mdash; it was for the white version.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">The Box Score &middot; Points at the 22:00 UTC Snapshot</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 22:00 UTC snapshot, December 16, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="69" y1="6" x2="69" y2="344"/>
+      <line class="grid" x1="139" y1="6" x2="139" y2="344"/>
+      <line class="grid" x1="208" y1="6" x2="208" y2="344"/>
+      <line class="grid" x1="277" y1="6" x2="277" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="416" y1="6" x2="416" y2="344"/>
+      <line class="grid" x1="485" y1="6" x2="485" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="69" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="139" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="208" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="277" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="416" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="485" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1500</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">The end of Anna&rsquo;s Archive &#8224;</text>
+      <rect x="0.5" y="22" width="504" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="511" y="34" class="barval" fill="#191510" font-weight="bold">1455 &#9733; &middot; 331 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Gemini Titanium</text>
+      <rect x="0.5" y="56" width="199" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="206" y="68" class="barval" fill="#191510">575 &middot; 270</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Google&rsquo;s $1B FTC settlement</text>
+      <rect x="0.5" y="90" width="170" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="177" y="102" class="barval" fill="#191510">491 &middot; 204</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Volumetric clouds in WebGL 2</text>
+      <rect x="0.5" y="124" width="145" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="152" y="136" class="barval" fill="#191510">418 &middot; 83</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Apple&ndash;Micron memory deal</text>
+      <rect x="0.5" y="158" width="128" height="15" fill="url(#applehatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="135" y="170" class="barval" fill="#191510">369 &middot; 153</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Opensky, Skydive alternative</text>
+      <rect x="0.5" y="192" width="120" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="127" y="204" class="barval" fill="#191510">346 &middot; 95</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Allstate under AI attack</text>
+      <rect x="0.5" y="226" width="119" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="126" y="238" class="barval" fill="#191510">344 &middot; 275</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Own Your Phone initiative</text>
+      <rect x="0.5" y="260" width="101" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="108" y="272" class="barval" fill="#191510">290 &middot; 76</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">AI vs. problem-finding</text>
+      <rect x="0.5" y="294" width="93" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="100" y="306" class="barval" fill="#191510">267 &middot; 116</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">UniFi Remote + hardware KVM</text>
+      <rect x="0.5" y="328" width="89" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="96" y="340" class="barval" fill="#191510">257 &middot; 108</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">Anna&rsquo;s Archive left what it expects is its final notice at 1,455 points, Google agreed to pay the FTC $1 billion and let schools opt out of AI Mode, a frontier cyber-defense model surfaced 100+ zero-days in a 48-hour test, and an insurer disclosed weeks of near-continuous attacks it answered with rolling outages.<span class="attr">Wednesday, December 16, 2026 &middot; Afternoon Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,812</td></tr>
+        <tr><td>Combined comments</td><td>1,711</td></tr>
+        <tr><td>The lead</td><td>Anna&rsquo;s Archive &middot; 1,455 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>Anna&rsquo;s Archive &middot; 331 cmts</td></tr>
+        <tr><td>Photographs</td><td>7</td></tr>
+        <tr><td>Article text bot-walled</td><td>1 of 10</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;The end&rdquo; is hedged twice.</b> The notice says &ldquo;this will likely be the end of Anna&rsquo;s Archive&rdquo; and hedges the backup state as well: the data is &ldquo;for the most part&rdquo; backed up, with preservation an option the team says it will explore, not an arrangement in place. No authority is named &mdash; &ldquo;appears to be an enforcement action&rdquo; is the operators&rsquo; reading of being locked out, not a confirmed actor. What is documented: servers, data and donations are inaccessible, and a key was posted for future messages.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+      <p><b>Titanium&rsquo;s 100+ zero-days came from five hands.</b> The headline statistic was produced by five researchers and research groups during a 48-hour early-access test &mdash; before even partner availability, which runs only through the vetted Fairwind Beacon tier. The count is real; the conditions producing it are narrower than the announcement&rsquo;s framing. The thread adds the uncounted side: one reader notes 63.5 percent of the model&rsquo;s ExploitBench PLUS score starts from known Chrome bugs, and asks how many candidate reports had to be triaged to yield the hundred.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+      <p><b>Allstate&rsquo;s notice does not say data was taken.</b> The FAQ&rsquo;s answer to &ldquo;Was my information accessed?&rdquo; is conditional: &ldquo;If we determine your sensitive information has been accessed, we will help protect you with personalized support.&rdquo; The document discloses attacks, outages and customer remediation &mdash; no confirmed breach of customer data. The thread&rsquo;s own precision fix, worth adopting: &ldquo;They are cyberattacks which are already unlawful, regardless of whether AI is involved or not.&rdquo;<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+      <p><b>&ldquo;Open-source alternative&rdquo; needs an asterisk.</b> Opensky&rsquo;s agent code is MIT-licensed, but its default configurations route through proprietary models &mdash; ChatGPT via Codex, or Gemini Live &mdash; with offline operation via Ollama and Whisper offered as an option. And &ldquo;best,&rdquo; the tagline&rsquo;s other word, is the project&rsquo;s own: the thread counted at least four rival copies posted the same day, and the code is disputed on its face &mdash; 356 commits in about two days against the verdict that the folder hierarchy &ldquo;is inexistent&rdquo; and it is untyped JavaScript throughout.<sup class="cite"><a href="#src11">[11]</a><a href="#src12">[12]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The afternoon paper is led by Anna&rsquo;s Archive&rsquo;s final notice, and all ten stories are fresh: no story returning from the past two days met the follow-up bar, so the ledger carries ten first appearances. Reuters served this newsroom a bot-block page instead of the settlement article, so that story rests on the wire headline and its thread. Seven photographs; no video on today&rsquo;s front page. Scores move; this is the 22:00&nbsp;UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Anna&rsquo;s Archive, &ldquo;The end of Anna&rsquo;s Archive,&rdquo; site notice, December 16, 2026 &mdash; <a href="https://annas-archive.gl/">annas-archive.gl</a>.</li>
+    <li data-n="[2]" id="src2">&ldquo;The end of Anna&rsquo;s Archive&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50924202">news.ycombinator.com/item?id=50924202</a>.</li>
+    <li data-n="[3]" id="src3">Raluca Ada Popa, Google DeepMind, &ldquo;Advancing frontier cyber defense with Gemini Titanium,&rdquo; December 16, 2026 &mdash; <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">blog.google</a>.</li>
+    <li data-n="[4]" id="src4">&ldquo;Gemini Titanium&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50921547">news.ycombinator.com/item?id=50921547</a>.</li>
+    <li data-n="[5]" id="src5">&ldquo;Google to pay $1B, let schools opt out of AI mode in FTC settlement,&rdquo; Reuters, December 16, 2026 &mdash; <a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/">reuters.com</a> (headline as carried on the wire; the article page returned a bot-block to this newsroom&rsquo;s fetch, both direct and by proxy).</li>
+    <li data-n="[6]" id="src6">&ldquo;Google to pay $1B, let schools opt out of AI mode in FTC settlement&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50921426">news.ycombinator.com/item?id=50921426</a>.</li>
+    <li data-n="[7]" id="src7">&ldquo;Cloud Lab &middot; Volumetric skies&rdquo; &mdash; <a href="https://cloud-lab-lovis.vercel.app">cloud-lab-lovis.vercel.app</a>.</li>
+    <li data-n="[8]" id="src8">&ldquo;Volumetric clouds in WebGL 2, rendered in real time in the browser&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50917360">news.ycombinator.com/item?id=50917360</a>.</li>
+    <li data-n="[9]" id="src9">Apple Newsroom, &ldquo;Micron and Apple expand partnership with American-made memory,&rdquo; press release, December 16, 2026 &mdash; <a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/">apple.com</a>.</li>
+    <li data-n="[10]" id="src10">&ldquo;Micron and Apple expand partnership with American-made memory&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50920167">news.ycombinator.com/item?id=50920167</a>.</li>
+    <li data-n="[11]" id="src11">saadkamal, &ldquo;Opensky,&rdquo; GitHub repository, version 0.8.0 &mdash; <a href="https://github.com/saadkamal/opensky">github.com</a>.</li>
+    <li data-n="[12]" id="src12">&ldquo;Opensky &ndash; Open-source alternative to OpenAI Skydive&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50920909">news.ycombinator.com/item?id=50920909</a>.</li>
+    <li data-n="[13]" id="src13">Allstate, &ldquo;Service Update &mdash; Protecting Allstate&rsquo;s Customers,&rdquo; December 15, 2026 &mdash; <a href="https://www.allstate.com/serviceupdate">allstate.com</a>.</li>
+    <li data-n="[14]" id="src14">&ldquo;Allstate has been attacked almost continuously by AI tools&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50921788">news.ycombinator.com/item?id=50921788</a>.</li>
+    <li data-n="[15]" id="src15">Own Your Phone Initiative &mdash; <a href="https://www.ownyourphone.org/">ownyourphone.org</a>.</li>
+    <li data-n="[16]" id="src16">&ldquo;Own Your Phone Initiative&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50925154">news.ycombinator.com/item?id=50925154</a>.</li>
+    <li data-n="[17]" id="src17">Rachel Thomas, fast.ai, &ldquo;AI Undermines Decades of Research on Effective Problem Solving,&rdquo; December 9, 2026 &mdash; <a href="https://www.fast.ai/posts/2026-12-09-problem-finding/">fast.ai</a>.</li>
+    <li data-n="[18]" id="src18">&ldquo;AI undermines decades of research on effective problem solving&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50921804">news.ycombinator.com/item?id=50921804</a>.</li>
+    <li data-n="[19]" id="src19">Ubiquiti, &ldquo;Introducing UniFi Remote,&rdquo; December 15, 2026 &mdash; <a href="https://blog.ui.com/article/introducing-unifi-remote">blog.ui.com</a>.</li>
+    <li data-n="[20]" id="src20">&ldquo;Ubiquiti Introduces UniFi Remote and Hardware KVM&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50918356">news.ycombinator.com/item?id=50918356</a>.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Wednesday, December 16, 2026 at 22:00&nbsp;UTC (16:00&nbsp;US Central, Afternoon Edition) via the Algolia HN Search API, with 30 candidates on the page (29 stories and one job posting), cross-checked against the paper&rsquo;s manifest of the four prior editions for deduplication. Ten stories were chosen, all fresh &mdash; none of the day&rsquo;s front-page candidates had been covered in the previous four editions, so no follow-ups qualified and no wire supplement was needed; the day&rsquo;s combined total is 4,812 points and 1,711 comments across the ten. Points and comment counts are from that instant and move afterward. Article text, comment threads and images were fetched in this same run; reuters.com returned a bot-block page to this newsroom&rsquo;s fetch, both direct and by proxy, so the FTC settlement story is drawn from the wire headline and the Hacker News thread, and its further detail is unverified by this paper; annas-archive.gl serves its notice as a plain page and is quoted directly. Comments are quoted or closely paraphrased, and readers are identified by their handles. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+</body>
+</html>

@@ -1,2087 +1,2087 @@
 {
-  "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
-  "editions": [
+ "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
+ "editions": [
+  {
+   "folder": "2026-12-16-afternoon",
+   "date": "2026-12-16",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
     {
-      "folder": "2026-12-16-morning",
-      "date": "2026-12-16",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50906571,
-          "title": "Researcher releases iOS zero-day after no response from Apple",
-          "score": 2324,
-          "comments": 1163
-        },
-        {
-          "id": 50909348,
-          "title": "OpenPilot 1.0",
-          "score": 965,
-          "comments": 337
-        },
-        {
-          "id": 50913048,
-          "title": "We call upon Congress to protect open source and open-weight A.I.",
-          "score": 954,
-          "comments": 316
-        },
-        {
-          "id": 50912948,
-          "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
-          "score": 814,
-          "comments": 238
-        },
-        {
-          "id": 50911482,
-          "title": "Gemini Decision 2",
-          "score": 494,
-          "comments": 144
-        },
-        {
-          "id": 50915069,
-          "title": "I figured out how to handle cell phones in my classroom",
-          "score": 458,
-          "comments": 361
-        },
-        {
-          "id": 50917761,
-          "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
-          "score": 435,
-          "comments": 316
-        },
-        {
-          "id": 50910525,
-          "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
-          "score": 379,
-          "comments": 110
-        },
-        {
-          "id": 50911359,
-          "title": "AI was cheap until we couldn't work without it",
-          "score": 318,
-          "comments": 353
-        },
-        {
-          "id": 50914441,
-          "title": "AI attack tools are making margin calls on tech debt",
-          "score": 316,
-          "comments": 207
-        },
-        {
-          "id": 50905666,
-          "title": "Go Contributions in the LLM Era",
-          "score": 469,
-          "comments": 169
-        }
-      ]
+     "id": 50924202,
+     "title": "The end of Anna's Archive",
+     "score": 1455,
+     "comments": 331
     },
     {
-      "folder": "2026-12-15-afternoon",
-      "date": "2026-12-15",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50906571,
-          "title": "Researcher releases iOS zero-day after no response from Apple",
-          "score": 1410,
-          "comments": 682
-        },
-        {
-          "id": 50903585,
-          "title": "Principles of Loop Engineering",
-          "score": 476,
-          "comments": 318
-        },
-        {
-          "id": 50906074,
-          "title": "Ask HN: How do I stop getting dumber",
-          "score": 468,
-          "comments": 348
-        },
-        {
-          "id": 50909348,
-          "title": "OpenPilot 1.0",
-          "score": 336,
-          "comments": 108
-        },
-        {
-          "id": 50905666,
-          "title": "Go Contributions in the LLM Era",
-          "score": 245,
-          "comments": 68
-        },
-        {
-          "id": 50906148,
-          "title": "ZRuby: A Ruby Implementation in Zig",
-          "score": 160,
-          "comments": 28
-        },
-        {
-          "id": 50870037,
-          "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
-          "score": 159,
-          "comments": 59
-        },
-        {
-          "id": 50908326,
-          "title": "Ask HN: Are you using your co-workers vibecoded tools?",
-          "score": 149,
-          "comments": 150
-        },
-        {
-          "id": 50906767,
-          "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-          "score": 129,
-          "comments": 64
-        },
-        {
-          "id": 50872035,
-          "title": "Owl attacks persist outside Boston, despite capture of top suspect",
-          "score": 122,
-          "comments": 88
-        }
-      ]
+     "id": 50921547,
+     "title": "Gemini Titanium",
+     "score": 575,
+     "comments": 270
     },
     {
-      "folder": "2026-12-15-morning",
-      "date": "2026-12-15",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50895017,
-          "title": "Skydive",
-          "score": 1526,
-          "comments": 1288
-        },
-        {
-          "id": 50894458,
-          "title": "Permission received from Arm to keep running this site",
-          "score": 872,
-          "comments": 97
-        },
-        {
-          "id": 50899404,
-          "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-          "score": 733,
-          "comments": 332
-        },
-        {
-          "id": 50895419,
-          "title": "Technical Review at Oxide",
-          "score": 429,
-          "comments": 135
-        },
-        {
-          "id": 50896804,
-          "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
-          "score": 387,
-          "comments": 126
-        },
-        {
-          "id": 50893962,
-          "title": "I cut GTA Online loading times by 70% (2021)",
-          "score": 374,
-          "comments": 162
-        },
-        {
-          "id": 50895210,
-          "title": "I got hacked and now treat local security with more care",
-          "score": 356,
-          "comments": 148
-        },
-        {
-          "id": 50893491,
-          "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
-          "score": 277,
-          "comments": 29
-        },
-        {
-          "id": 50897197,
-          "title": "Unauthorized access to the information system of France's Ministry of Finance",
-          "score": 268,
-          "comments": 63
-        },
-        {
-          "id": 50894420,
-          "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
-          "score": 241,
-          "comments": 351
-        },
-        {
-          "id": 50889013,
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "score": 2251,
-          "comments": 945
-        },
-        {
-          "id": 50893169,
-          "title": "Gemini Agent",
-          "score": 580,
-          "comments": 281
-        },
-        {
-          "id": 50889233,
-          "title": "HashiCorp HCP Terraform is still down after the weekend",
-          "score": 669,
-          "comments": 414
-        },
-        {
-          "id": 50894248,
-          "title": "No home",
-          "score": 486,
-          "comments": 187
-        },
-        {
-          "id": 50891222,
-          "title": "Service Degradation on Microsoft 365",
-          "score": 308,
-          "comments": 123
-        }
-      ]
+     "id": 50921426,
+     "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+     "score": 491,
+     "comments": 204
     },
     {
-      "folder": "2026-12-14-afternoon",
-      "date": "2026-12-14",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50889013,
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "score": 1674,
-          "comments": 730
-        },
-        {
-          "id": 50888574,
-          "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
-          "score": 1584,
-          "comments": 242
-        },
-        {
-          "id": 50895017,
-          "title": "Skydive",
-          "score": 676,
-          "comments": 657
-        },
-        {
-          "id": 50894458,
-          "title": "Permission received from Arm to keep running this site",
-          "score": 543,
-          "comments": 70
-        },
-        {
-          "id": 50889233,
-          "title": "HashiCorp HCP Terraform is still down after the weekend",
-          "score": 478,
-          "comments": 308
-        },
-        {
-          "id": 50888073,
-          "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
-          "score": 448,
-          "comments": 185
-        },
-        {
-          "id": 50892409,
-          "title": "Tell Congress: No ID Checks for Open Models",
-          "score": 313,
-          "comments": 49
-        },
-        {
-          "id": 50893169,
-          "title": "Gemini Agent",
-          "score": 302,
-          "comments": 158
-        },
-        {
-          "id": 50891222,
-          "title": "Service Degradation on Microsoft 365",
-          "score": 230,
-          "comments": 96
-        },
-        {
-          "id": 50894248,
-          "title": "No home",
-          "score": 201,
-          "comments": 72
-        }
-      ]
+     "id": 50917360,
+     "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser",
+     "score": 418,
+     "comments": 83
     },
     {
-      "folder": "2026-12-14-morning",
-      "date": "2026-12-14",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50880229,
-          "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
-          "score": 620,
-          "comments": 295
-        },
-        {
-          "id": 50876802,
-          "title": "First steps on a new server",
-          "score": 580,
-          "comments": 274
-        },
-        {
-          "id": 50888574,
-          "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
-          "score": 573,
-          "comments": 78
-        },
-        {
-          "id": 50882876,
-          "title": "I’m leaving Canonical and planning to support open source software in Namibia",
-          "score": 534,
-          "comments": 140
-        },
-        {
-          "id": 50876124,
-          "title": "Ask HN: Best podcasts of 2026?",
-          "score": 412,
-          "comments": 465
-        },
-        {
-          "id": 50839932,
-          "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
-          "score": 405,
-          "comments": 180
-        },
-        {
-          "id": 50876644,
-          "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
-          "score": 396,
-          "comments": 156
-        },
-        {
-          "id": 50889013,
-          "title": "DeepSeek-v4.1-Flash-1214",
-          "score": 387,
-          "comments": 165
-        },
-        {
-          "id": 50880426,
-          "title": "Ask HN: What are you working on? (December 2026)",
-          "score": 332,
-          "comments": 1087
-        },
-        {
-          "id": 50879762,
-          "title": "Google Fi adds Verizon as a second 5G network",
-          "score": 259,
-          "comments": 181
-        }
-      ]
+     "id": 50920167,
+     "title": "Micron and Apple expand partnership with American-made memory",
+     "score": 369,
+     "comments": 153
     },
     {
-      "folder": "2026-12-11-afternoon",
-      "date": "2026-12-11",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50852005,
-          "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-          "score": 1654,
-          "comments": 822
-        },
-        {
-          "id": 50848787,
-          "title": "Is your son an open source AI hacker?",
-          "score": 1061,
-          "comments": 184
-        },
-        {
-          "id": 50850418,
-          "title": "OpenFace – A permanent archive for open-source AI models",
-          "score": 789,
-          "comments": 159
-        },
-        {
-          "id": 50857431,
-          "title": "GPT-6.3 Astra",
-          "score": 758,
-          "comments": 423
-        },
-        {
-          "id": 50854703,
-          "title": "Stop the STOP CSAM Act",
-          "score": 704,
-          "comments": 226
-        },
-        {
-          "id": 50836838,
-          "title": "DeepSeek weighs $250B IPO, filing by February",
-          "score": 432,
-          "comments": 431
-        },
-        {
-          "id": 50850084,
-          "title": "Compromising Global Passport, Visa and Immigration Systems",
-          "score": 430,
-          "comments": 157
-        },
-        {
-          "id": 50852885,
-          "title": "HashiCorp hasn't updated about the breach since 44 hours",
-          "score": 337,
-          "comments": 127
-        },
-        {
-          "id": 50856761,
-          "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
-          "score": 312,
-          "comments": 125
-        },
-        {
-          "id": 50852427,
-          "title": "A Statement from Cryptography Researchers",
-          "score": 268,
-          "comments": 75
-        }
-      ]
+     "id": 50920909,
+     "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
+     "score": 346,
+     "comments": 95
     },
     {
-      "folder": "2026-12-11-morning",
-      "date": "2026-12-11",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50842081,
-          "title": "Evangelion UI",
-          "score": 870,
-          "comments": 152
-        },
-        {
-          "id": 50847856,
-          "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
-          "score": 749,
-          "comments": 393
-        },
-        {
-          "id": 50843521,
-          "title": "Attention really is all you need",
-          "score": 694,
-          "comments": 226
-        },
-        {
-          "id": 50843712,
-          "title": "GitLab pushes a prompt injection to every instance",
-          "score": 694,
-          "comments": 379
-        },
-        {
-          "id": 50848787,
-          "title": "Is your son an open source AI hacker?",
-          "score": 683,
-          "comments": 131
-        },
-        {
-          "id": 50841026,
-          "title": "Gemini Transcribe 1",
-          "score": 542,
-          "comments": 283
-        },
-        {
-          "id": 50844197,
-          "title": "Bring back netbooks please",
-          "score": 488,
-          "comments": 468
-        },
-        {
-          "id": 50852005,
-          "title": "Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act",
-          "score": 355,
-          "comments": 156
-        },
-        {
-          "id": 50847550,
-          "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
-          "score": 323,
-          "comments": 187
-        },
-        {
-          "id": 50843120,
-          "title": "Grafana introduces open-weight models for Observability",
-          "score": 313,
-          "comments": 27
-        }
-      ]
+     "id": 50921788,
+     "title": "Allstate has been attacked almost continuously by AI tools",
+     "score": 344,
+     "comments": 275
     },
     {
-      "folder": "2026-12-10-afternoon",
-      "date": "2026-12-10",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50837118,
-          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-          "score": 2761,
-          "comments": 749
-        },
-        {
-          "id": 50836021,
-          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-          "score": 1007,
-          "comments": 622
-        },
-        {
-          "id": 50837516,
-          "title": "Qwen-SVG",
-          "score": 569,
-          "comments": 82
-        },
-        {
-          "id": 50843242,
-          "title": "Worst. Car Rental. Ever.",
-          "score": 339,
-          "comments": 139
-        },
-        {
-          "id": 50841026,
-          "title": "Gemini Transcribe 1",
-          "score": 313,
-          "comments": 185
-        },
-        {
-          "id": 50842707,
-          "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
-          "score": 289,
-          "comments": 166
-        },
-        {
-          "id": 50838361,
-          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-          "score": 239,
-          "comments": 37
-        },
-        {
-          "id": 50798046,
-          "title": "Raspberry Pi 5 sees suspend to RAM support",
-          "score": 223,
-          "comments": 92
-        },
-        {
-          "id": 50821619,
-          "title": "Wonder where generic drug names come from? Two women in Chicago, that's where",
-          "score": 209,
-          "comments": 88
-        },
-        {
-          "id": 50843712,
-          "title": "GitLab Pushes a Prompt Injection to Every Instance",
-          "score": 208,
-          "comments": 106
-        }
-      ]
+     "id": 50925154,
+     "title": "Own Your Phone Initiative",
+     "score": 290,
+     "comments": 76
     },
     {
-      "folder": "2026-12-10-morning",
-      "date": "2026-12-10",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50826306,
-          "title": "The internet needs new locks. Don't let NSA pick them",
-          "score": 1188,
-          "comments": 469
-        },
-        {
-          "id": 50837118,
-          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-          "score": 775,
-          "comments": 116
-        },
-        {
-          "id": 50828982,
-          "title": "After Oakland installed classroom air purifiers, kids missed less school",
-          "score": 662,
-          "comments": 312
-        },
-        {
-          "id": 50836021,
-          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-          "score": 498,
-          "comments": 307
-        },
-        {
-          "id": 50829167,
-          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
-          "score": 495,
-          "comments": 234
-        },
-        {
-          "id": 50833569,
-          "title": "Run iOS 27 as an App on Android",
-          "score": 374,
-          "comments": 132
-        },
-        {
-          "id": 50836606,
-          "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
-          "score": 321,
-          "comments": 153
-        },
-        {
-          "id": 50828804,
-          "title": ".NET Framework flaw lets unauthenticated attackers run code",
-          "score": 283,
-          "comments": 111
-        },
-        {
-          "id": 50827147,
-          "title": "GPUI Has Its Own Repository",
-          "score": 269,
-          "comments": 88
-        },
-        {
-          "id": 50807851,
-          "title": "Surviving the RAMpocalypse: swap, zram and zswap on Linux",
-          "score": 228,
-          "comments": 76
-        }
-      ]
+     "id": 50921804,
+     "title": "AI undermines decades of research on effective problem solving",
+     "score": 267,
+     "comments": 116
     },
     {
-      "folder": "2026-12-09-afternoon",
-      "date": "2026-12-09",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
-          "score": 726,
-          "comments": 205
-        },
-        {
-          "id": 50818663,
-          "title": "Kodak Revives Microfilm for Long-Term Records Preservation",
-          "score": 464,
-          "comments": 241
-        },
-        {
-          "id": 50826306,
-          "title": "The internet needs new locks. Don't let NSA pick them",
-          "score": 462,
-          "comments": 136
-        },
-        {
-          "id": 50823377,
-          "title": "Theta – A foundation model trained on neural network weights directly",
-          "score": 424,
-          "comments": 153
-        },
-        {
-          "id": 50780575,
-          "title": "The 10 Levels of Shader Math",
-          "score": 332,
-          "comments": 75
-        },
-        {
-          "id": 50825254,
-          "title": "HashiCorp has identified unauthorized access to HCP Terraform",
-          "score": 292,
-          "comments": 87
-        },
-        {
-          "id": 50826766,
-          "title": "Anthropic CEO Approved Torrenting Pirated Books for AI Training",
-          "score": 251,
-          "comments": 110
-        },
-        {
-          "id": 50771154,
-          "title": "Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256",
-          "score": 248,
-          "comments": 84
-        },
-        {
-          "id": 50827884,
-          "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
-          "score": 200,
-          "comments": 51
-        },
-        {
-          "id": 50820868,
-          "title": "Ask HN: What are the best resources/examples for writing well?",
-          "score": 196,
-          "comments": 156
-        },
-        {
-          "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
-          "score": 485,
-          "comments": 190
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-09-morning",
-      "date": "2026-12-09",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50810966,
-          "title": "Nano Banana 3",
-          "score": 1156,
-          "comments": 530
-        },
-        {
-          "id": 50808749,
-          "title": "Ask HN: I'm burned out",
-          "score": 979,
-          "comments": 537
-        },
-        {
-          "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
-          "score": 493,
-          "comments": 142
-        },
-        {
-          "id": 50813095,
-          "title": "Vega",
-          "score": 447,
-          "comments": 106
-        },
-        {
-          "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
-          "score": 409,
-          "comments": 163
-        },
-        {
-          "id": 50810573,
-          "title": "Life has seven secrets but I can only remember one at a time",
-          "score": 295,
-          "comments": 105
-        },
-        {
-          "id": 50812260,
-          "title": "I am curious about the anti-AI motivations",
-          "score": 262,
-          "comments": 600
-        },
-        {
-          "id": 50818663,
-          "title": "Kodak Revives Microfilm for Long-Term Records Preservation",
-          "score": 249,
-          "comments": 114
-        },
-        {
-          "id": 50814250,
-          "title": "Cloudflare CLI (cf) 1.0 is now generally available",
-          "score": 222,
-          "comments": 68
-        },
-        {
-          "id": 50773150,
-          "title": "Why did big pharmaceutical companies abandon antibiotics?",
-          "score": 208,
-          "comments": 194
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-08-afternoon",
-      "date": "2026-12-08",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50805617,
-          "title": "Tell HN: Ten years ago I asked HN for help",
-          "score": 1352,
-          "comments": 225
-        },
-        {
-          "id": 50807594,
-          "title": "Security Update Regarding HashiCorp CI Systems",
-          "score": 725,
-          "comments": 317
-        },
-        {
-          "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
-          "score": 704,
-          "comments": 669
-        },
-        {
-          "id": 50810966,
-          "title": "Nano Banana 3",
-          "score": 680,
-          "comments": 347
-        },
-        {
-          "id": 50809071,
-          "title": "On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"",
-          "score": 531,
-          "comments": 393
-        },
-        {
-          "id": 50808749,
-          "title": "Ask HN: I'm burned out",
-          "score": 470,
-          "comments": 263
-        },
-        {
-          "id": 50810882,
-          "title": "The EU is sneaking Chat Control through the backdoor",
-          "score": 468,
-          "comments": 217
-        },
-        {
-          "id": 50810899,
-          "title": "State of AI, 2026",
-          "score": 206,
-          "comments": 78
-        },
-        {
-          "id": 50811152,
-          "title": "Frank Miller has died",
-          "score": 206,
-          "comments": 71
-        },
-        {
-          "id": 50806994,
-          "title": "Local LLM development is here?",
-          "score": 163,
-          "comments": 195
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-08-morning",
-      "date": "2026-12-08",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50798828,
-          "title": "Thank You HN: Six Years of Mathematics",
-          "score": 1143,
-          "comments": 136
-        },
-        {
-          "id": 50797973,
-          "title": "Ask HN: Is learning a waste of time?",
-          "score": 828,
-          "comments": 730
-        },
-        {
-          "id": 50805617,
-          "title": "Ten years ago I asked HN for help",
-          "score": 735,
-          "comments": 114
-        },
-        {
-          "id": 50800677,
-          "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
-          "score": 677,
-          "comments": 155
-        },
-        {
-          "id": 50797510,
-          "title": "They are vibecoding in the field",
-          "score": 616,
-          "comments": 327
-        },
-        {
-          "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
-          "score": 449,
-          "comments": 405
-        },
-        {
-          "id": 50799160,
-          "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
-          "score": 422,
-          "comments": 91
-        },
-        {
-          "id": 50796504,
-          "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-          "score": 416,
-          "comments": 369
-        },
-        {
-          "id": 50797321,
-          "title": "Small acts of kindness matter more than you think (2023)",
-          "score": 405,
-          "comments": 236
-        },
-        {
-          "id": 50799662,
-          "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-          "score": 388,
-          "comments": 115
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-07-afternoon",
-      "date": "2026-12-07",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50795676,
-          "title": "Materia-UI: A Final Fantasy VII UI component library",
-          "score": 666,
-          "comments": 134
-        },
-        {
-          "id": 50793983,
-          "title": "Critical Vulnerability Chain in TeamViewer Clients",
-          "score": 494,
-          "comments": 133
-        },
-        {
-          "id": 50793627,
-          "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-          "score": 457,
-          "comments": 160
-        },
-        {
-          "id": 50792816,
-          "title": "So all software is free as in money now?",
-          "score": 410,
-          "comments": 342
-        },
-        {
-          "id": 50798828,
-          "title": "Thank You HN: Six Years of Mathematics",
-          "score": 403,
-          "comments": 57
-        },
-        {
-          "id": 50797510,
-          "title": "They are vibecoding in the field",
-          "score": 318,
-          "comments": 194
-        },
-        {
-          "id": 50792971,
-          "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
-          "score": 285,
-          "comments": 58
-        },
-        {
-          "id": 50794287,
-          "title": "Tesla and SpaceX end talks over merger",
-          "score": 278,
-          "comments": 436
-        },
-        {
-          "id": 50794739,
-          "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
-          "score": 259,
-          "comments": 98
-        },
-        {
-          "id": 50797207,
-          "title": "Little Snitch 7 is available",
-          "score": 202,
-          "comments": 112
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-07-morning",
-      "date": "2026-12-07",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50784883,
-          "title": "Making open-source models reliable research assistants for mathematicians",
-          "score": 946,
-          "comments": 327
-        },
-        {
-          "id": 50790743,
-          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
-          "score": 595,
-          "comments": 135
-        },
-        {
-          "id": 50785014,
-          "title": "Cracking the cryptogram in a Zürich law firm's window",
-          "score": 576,
-          "comments": 95
-        },
-        {
-          "id": 50716851,
-          "title": "I randomly started caring about coconut water",
-          "score": 509,
-          "comments": 322
-        },
-        {
-          "id": 50753954,
-          "title": "Hardware design rules you should never break",
-          "score": 392,
-          "comments": 112
-        },
-        {
-          "id": 50787397,
-          "title": "NSA weighing restrictions on AI-powered cryptography work",
-          "score": 387,
-          "comments": 392
-        },
-        {
-          "id": 50781892,
-          "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
-          "score": 357,
-          "comments": 160
-        },
-        {
-          "id": 50790663,
-          "title": "FreeCAD 26.3 released, moving to three releases a year",
-          "score": 223,
-          "comments": 127
-        },
-        {
-          "id": 50793983,
-          "title": "RCE Exploit in TeamViewer",
-          "score": 211,
-          "comments": 50
-        },
-        {
-          "id": 50788025,
-          "title": "Open source firmware for MediaTek MT7601U USB WiFi cards",
-          "score": 205,
-          "comments": 71
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-04-afternoon",
-      "date": "2026-12-04",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50762585,
-          "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-          "score": 612,
-          "comments": 424
-        },
-        {
-          "id": 50759957,
-          "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
-          "score": 591,
-          "comments": 231
-        },
-        {
-          "id": 50760520,
-          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
-          "score": 528,
-          "comments": 303
-        },
-        {
-          "id": 50758376,
-          "title": "How I almost found the eMudhra d=4 Private Key",
-          "score": 328,
-          "comments": 65
-        },
-        {
-          "id": 50762368,
-          "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
-          "score": 286,
-          "comments": 119
-        },
-        {
-          "id": 50759568,
-          "title": "Got PQC?",
-          "score": 277,
-          "comments": 146
-        },
-        {
-          "id": 50758542,
-          "title": "An OS with no threads: The Actor Model",
-          "score": 265,
-          "comments": 139
-        },
-        {
-          "id": 50762554,
-          "title": "HN Jobs Trends",
-          "score": 258,
-          "comments": 153
-        },
-        {
-          "id": 50764235,
-          "title": "Into which trinitarian heresy hath ye fallen?",
-          "score": 226,
-          "comments": 141
-        },
-        {
-          "id": 50764475,
-          "title": "Claude still falls for old jailbreak exploits",
-          "score": 206,
-          "comments": 101
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-04-morning",
-      "date": "2026-12-04",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50749139,
-          "title": "Rex is now available to everyone",
-          "score": 944,
-          "comments": 326
-        },
-        {
-          "id": 50749376,
-          "title": "Prelude 9B open European model",
-          "score": 928,
-          "comments": 246
-        },
-        {
-          "id": 50755448,
-          "title": "Qwen4-35B-A3B",
-          "score": 811,
-          "comments": 192
-        },
-        {
-          "id": 50754860,
-          "title": "I quit big tech to build with AI",
-          "score": 697,
-          "comments": 350
-        },
-        {
-          "id": 50750276,
-          "title": "Post-quantum key exchange in Tailscale v1.106",
-          "score": 465,
-          "comments": 87
-        },
-        {
-          "id": 50751970,
-          "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-          "score": 363,
-          "comments": 88
-        },
-        {
-          "id": 50756729,
-          "title": "Keeping HTTPS Connections Safe in Chrome",
-          "score": 355,
-          "comments": 189
-        },
-        {
-          "id": 50756365,
-          "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
-          "score": 299,
-          "comments": 255
-        },
-        {
-          "id": 50753804,
-          "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
-          "score": 269,
-          "comments": 767
-        },
-        {
-          "id": 50757517,
-          "title": "Intellectual Debt After Generative AI",
-          "score": 257,
-          "comments": 217
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-03-afternoon",
-      "date": "2026-12-03",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50744748,
-          "title": "I wish we’d stop talking about how we’re going to cure cancer",
-          "score": 1205,
-          "comments": 714
-        },
-        {
-          "id": 50744609,
-          "title": "Cloudflare will be fully post-quantum in 2027",
-          "score": 683,
-          "comments": 382
-        },
-        {
-          "id": 50749376,
-          "title": "Prelude 9B open European model",
-          "score": 589,
-          "comments": 143
-        },
-        {
-          "id": 50746447,
-          "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
-          "score": 466,
-          "comments": 146
-        },
-        {
-          "id": 50749139,
-          "title": "Rex is now available to everyone",
-          "score": 459,
-          "comments": 185
-        },
-        {
-          "id": 50748168,
-          "title": "How Far Behind Are Open-Weight Models?",
-          "score": 394,
-          "comments": 322
-        },
-        {
-          "id": 50747624,
-          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
-          "score": 348,
-          "comments": 119
-        },
-        {
-          "id": 50748433,
-          "title": "Laravel for COBOL",
-          "score": 327,
-          "comments": 107
-        },
-        {
-          "id": 50747415,
-          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
-          "score": 256,
-          "comments": 188
-        },
-        {
-          "id": 50742379,
-          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
-          "score": 241,
-          "comments": 74
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-03-morning",
-      "date": "2026-12-03",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50730738,
-          "title": "NSA advises immediate transition to post-quantum cryptography",
-          "score": 2448,
-          "comments": 1193
-        },
-        {
-          "id": 50734452,
-          "title": "What to Make of the NSA Advisory",
-          "score": 1014,
-          "comments": 289
-        },
-        {
-          "id": 50736464,
-          "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-          "score": 895,
-          "comments": 201
-        },
-        {
-          "id": 50740554,
-          "title": "Joint statement on transition to post-quantum cryptography",
-          "score": 409,
-          "comments": 383
-        },
-        {
-          "id": 50742477,
-          "title": "Anatomy of an AI Kill Chain",
-          "score": 332,
-          "comments": 240
-        },
-        {
-          "id": 50744748,
-          "title": "Stop It. Just Stop It",
-          "score": 326,
-          "comments": 130
-        },
-        {
-          "id": 50733083,
-          "title": "Laravel Go",
-          "score": 267,
-          "comments": 193
-        },
-        {
-          "id": 50736864,
-          "title": "After a year of tinkering, my factory is finally running smoothly",
-          "score": 266,
-          "comments": 330
-        },
-        {
-          "id": 50733624,
-          "title": "Zig gets improved float parser/formatter",
-          "score": 262,
-          "comments": 60
-        },
-        {
-          "id": 50719276,
-          "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
-          "score": 250,
-          "comments": 302
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-02-afternoon",
-      "date": "2026-12-02",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50730738,
-          "title": "NSA advises immediate transition to post-quantum cryptography",
-          "score": 1297,
-          "comments": 757
-        },
-        {
-          "id": 50728302,
-          "title": "Don't Trust People Who Talk Like This",
-          "score": 845,
-          "comments": 388
-        },
-        {
-          "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-          "score": 554,
-          "comments": 108
-        },
-        {
-          "id": 50734452,
-          "title": "What to Make of the NSA Advisory",
-          "score": 281,
-          "comments": 88
-        },
-        {
-          "id": 50732263,
-          "title": "Apple honors Warren Buffett on their homepage",
-          "score": 255,
-          "comments": 79
-        },
-        {
-          "id": 50735572,
-          "title": "Anthropic and OpenAI should release their secret internal models",
-          "score": 231,
-          "comments": 80
-        },
-        {
-          "id": 50732864,
-          "title": "The end of freelance web development",
-          "score": 221,
-          "comments": 205
-        },
-        {
-          "id": 50730556,
-          "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
-          "score": 200,
-          "comments": 579
-        },
-        {
-          "id": 50732593,
-          "title": "Fortnite is now available on Linux through Proton",
-          "score": 160,
-          "comments": 82
-        },
-        {
-          "id": 50716606,
-          "title": "Ask HN: Who is hiring? (December 2026)",
-          "score": 135,
-          "comments": 186
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-02-morning",
-      "date": "2026-12-02",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50718402,
-          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-          "score": 1604,
-          "comments": 631
-        },
-        {
-          "id": 50716305,
-          "title": "Cryptopocalypse",
-          "score": 680,
-          "comments": 371
-        },
-        {
-          "id": 50719485,
-          "title": "ATProto's private data protocol is now in beta",
-          "score": 355,
-          "comments": 150
-        },
-        {
-          "id": 50724017,
-          "title": "Code-driven AI illustrations are more useful than images from image models",
-          "score": 312,
-          "comments": 160
-        },
-        {
-          "id": 50720734,
-          "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
-          "score": 312,
-          "comments": 108
-        },
-        {
-          "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-          "score": 310,
-          "comments": 71
-        },
-        {
-          "id": 50724381,
-          "title": "OpenMono: The open-source mono font",
-          "score": 256,
-          "comments": 79
-        },
-        {
-          "id": 50724771,
-          "title": "TinyGo 0.45.0",
-          "score": 231,
-          "comments": 29
-        },
-        {
-          "id": 50718594,
-          "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
-          "score": 230,
-          "comments": 170
-        },
-        {
-          "id": 50695740,
-          "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
-          "score": 229,
-          "comments": 60
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-01-afternoon",
-      "date": "2026-12-01",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50718402,
-          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-          "score": 571,
-          "comments": 254
-        },
-        {
-          "id": 50716305,
-          "title": "Cryptopocalypse",
-          "score": 384,
-          "comments": 216
-        },
-        {
-          "id": 50713342,
-          "title": "Goals don't work. Rely on your values",
-          "score": 363,
-          "comments": 147
-        },
-        {
-          "id": 50717648,
-          "title": "Michael Caine has died",
-          "score": 338,
-          "comments": 141
-        },
-        {
-          "id": 50717444,
-          "title": "Ty 1.0: Fast Python type checker and language server",
-          "score": 309,
-          "comments": 74
-        },
-        {
-          "id": 50712143,
-          "title": "C++ needs to catch up",
-          "score": 281,
-          "comments": 298
-        },
-        {
-          "id": 50717029,
-          "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-          "score": 280,
-          "comments": 120
-        },
-        {
-          "id": 50715275,
-          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
-          "score": 262,
-          "comments": 142
-        },
-        {
-          "id": 50698717,
-          "title": "Advent of Code 2026",
-          "score": 223,
-          "comments": 458
-        },
-        {
-          "id": 50717723,
-          "title": "Backblaze sending the names of files on B2 to an ad tracker again",
-          "score": 214,
-          "comments": 39
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-01-morning",
-      "date": "2026-12-01",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50707834,
-          "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-          "score": 723,
-          "comments": 371
-        },
-        {
-          "id": 50705136,
-          "title": "CrowdGPT – A Collaboratively Trained AI",
-          "score": 524,
-          "comments": 199
-        },
-        {
-          "id": 50707866,
-          "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-          "score": 523,
-          "comments": 378
-        },
-        {
-          "id": 50702171,
-          "title": "A Visual Guide to Agent Harnesses",
-          "score": 365,
-          "comments": 62
-        },
-        {
-          "id": 50706614,
-          "title": "Usb2shell: Root on Linux from a USB Plug-In",
-          "score": 317,
-          "comments": 138
-        },
-        {
-          "id": 50712416,
-          "title": "Hetzner Inference API",
-          "score": 309,
-          "comments": 113
-        },
-        {
-          "id": 50706635,
-          "title": "Writing a paper is no longer a signal",
-          "score": 300,
-          "comments": 244
-        },
-        {
-          "id": 50712373,
-          "title": "Bob's Company",
-          "score": 286,
-          "comments": 153
-        },
-        {
-          "id": 50707904,
-          "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
-          "score": 285,
-          "comments": 152
-        },
-        {
-          "id": 50708657,
-          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
-          "score": 285,
-          "comments": 64
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-30-afternoon",
-      "date": "2026-11-30",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50698903,
-          "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-          "score": 719,
-          "comments": 378
-        },
-        {
-          "id": 50699217,
-          "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
-          "score": 444,
-          "comments": 145
-        },
-        {
-          "id": 50698834,
-          "title": "Roc version 0.1.0, eight years in the making",
-          "score": 405,
-          "comments": 101
-        },
-        {
-          "id": 50701252,
-          "title": "Cryptanalytic result from Anthropic: paper title leaked",
-          "score": 400,
-          "comments": 525
-        },
-        {
-          "id": 50699391,
-          "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
-          "score": 268,
-          "comments": 27
-        },
-        {
-          "id": 50699609,
-          "title": "We Must Pace the Frontier, Part 2",
-          "score": 254,
-          "comments": 471
-        },
-        {
-          "id": 50703799,
-          "title": "A 5090 has more transistors than existed on the planet in 1972",
-          "score": 245,
-          "comments": 104
-        },
-        {
-          "id": 50704546,
-          "title": "Philip Emanuel Weidmann, developer of Heretic, found dead",
-          "score": 238,
-          "comments": 78
-        },
-        {
-          "id": 50701050,
-          "title": "Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system",
-          "score": 225,
-          "comments": 136
-        },
-        {
-          "id": 50699057,
-          "title": "AlexNot is a pure-symbolic ARC-AGI-1/2 solver",
-          "score": 175,
-          "comments": 26
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-30-morning",
-      "date": "2026-11-30",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50693315,
-          "title": "Banned from Google?",
-          "score": 729,
-          "comments": 339
-        },
-        {
-          "id": 50691466,
-          "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
-          "score": 526,
-          "comments": 454
-        },
-        {
-          "id": 50689816,
-          "title": "If you want failover to work well, use it often",
-          "score": 469,
-          "comments": 125
-        },
-        {
-          "id": 50697631,
-          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
-          "score": 468,
-          "comments": 165
-        },
-        {
-          "id": 50693649,
-          "title": "Claude and I found a dwarf planet candidate",
-          "score": 428,
-          "comments": 162
-        },
-        {
-          "id": 50693569,
-          "title": "Post-quantum encryption adoption",
-          "score": 348,
-          "comments": 178
-        },
-        {
-          "id": 50695539,
-          "title": "Sudoku's Hidden Rule",
-          "score": 335,
-          "comments": 153
-        },
-        {
-          "id": 50693701,
-          "title": "Ozempic indirectly boosts fertility, causing surprise pregnancies",
-          "score": 317,
-          "comments": 284
-        },
-        {
-          "id": 50690043,
-          "title": "Nearly 2B credentials exposed in a publicly accessible database",
-          "score": 273,
-          "comments": 149
-        },
-        {
-          "id": 50693617,
-          "title": "Self-hosted software development factory",
-          "score": 245,
-          "comments": 113
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-27-afternoon",
-      "date": "2026-11-27",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50663595,
-          "title": "Group chat where your AI talks behind your back",
-          "score": 648,
-          "comments": 277
-        },
-        {
-          "id": 50664325,
-          "title": "Claude sabotaging ML research tasks?",
-          "score": 493,
-          "comments": 251
-        },
-        {
-          "id": 50668145,
-          "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-          "score": 330,
-          "comments": 174
-        },
-        {
-          "id": 50667726,
-          "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
-          "score": 299,
-          "comments": 92
-        },
-        {
-          "id": 50663089,
-          "title": "The need for a formally verifiable mainstream programming language",
-          "score": 290,
-          "comments": 289
-        },
-        {
-          "id": 50666375,
-          "title": "US Air Force's cloud computing platform hacked",
-          "score": 288,
-          "comments": 190
-        },
-        {
-          "id": 50670757,
-          "title": "Michael Nielsen took down his book on neural nets",
-          "score": 222,
-          "comments": 134
-        },
-        {
-          "id": 50665968,
-          "title": "A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem",
-          "score": 195,
-          "comments": 88
-        },
-        {
-          "id": 50662933,
-          "title": "\"What's Claude's fursona?\" and other questions",
-          "score": 175,
-          "comments": 152
-        },
-        {
-          "id": 50657392,
-          "title": "First images of the impact of DART asteroid deflection experiment",
-          "score": 163,
-          "comments": 51
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-27-morning",
-      "date": "2026-11-27",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50660180,
-          "title": "AI made self-hosting fun again",
-          "score": 850,
-          "comments": 415
-        },
-        {
-          "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
-          "score": 451,
-          "comments": 535
-        },
-        {
-          "id": 50659640,
-          "title": "Company Culture = Slack Emoji ÷ √Headcount",
-          "score": 436,
-          "comments": 213
-        },
-        {
-          "id": 50661646,
-          "title": "Hard Drive pricing has gotten bad",
-          "score": 427,
-          "comments": 370
-        },
-        {
-          "id": 50659841,
-          "title": "Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad",
-          "score": 427,
-          "comments": 110
-        },
-        {
-          "id": 50663595,
-          "title": "The group chat where your AI talks behind your back",
-          "score": 423,
-          "comments": 187
-        },
-        {
-          "id": 50657265,
-          "title": "AMD-specific fork of llama.cpp",
-          "score": 399,
-          "comments": 97
-        },
-        {
-          "id": 50649040,
-          "title": "The USAID Files",
-          "score": 297,
-          "comments": 360
-        },
-        {
-          "id": 50657645,
-          "title": "CTO of 'RansomwareHelp' indicted for wire fraud",
-          "score": 294,
-          "comments": 142
-        },
-        {
-          "id": 50655868,
-          "title": "Show HN: I wrote an entire Vim manual over 4 years",
-          "score": 232,
-          "comments": 72
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-26-afternoon",
-      "date": "2026-11-26",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50655664,
-          "title": "Tell HN: Happy Thanksgiving",
-          "score": 528,
-          "comments": 130
-        },
-        {
-          "id": 50653667,
-          "title": "Intel One Mono font (2023)",
-          "score": 423,
-          "comments": 230
-        },
-        {
-          "id": 50654289,
-          "title": "Nextcloud Office Desktop app",
-          "score": 381,
-          "comments": 190
-        },
-        {
-          "id": 50650892,
-          "title": "Minipg: PostgreSQL as a Single Executable",
-          "score": 280,
-          "comments": 44
-        },
-        {
-          "id": 50651719,
-          "title": "Lions' Commentary on Unix: Why It Was Secretly Copied for 20 Years",
-          "score": 262,
-          "comments": 56
-        },
-        {
-          "id": 50652184,
-          "title": "Moat: OpenRouter replacement",
-          "score": 222,
-          "comments": 128
-        },
-        {
-          "id": 50657265,
-          "title": "AMD-specific fork of llama.cpp",
-          "score": 220,
-          "comments": 54
-        },
-        {
-          "id": 50651863,
-          "title": "An algebraic quantization of gravity from the null cone",
-          "score": 177,
-          "comments": 57
-        },
-        {
-          "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
-          "score": 161,
-          "comments": 228
-        },
-        {
-          "id": 50653477,
-          "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-          "score": 161,
-          "comments": 167
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-26-morning",
-      "date": "2026-11-26",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
-          "score": 1718,
-          "comments": 1554
-        },
-        {
-          "id": 50644817,
-          "title": "1Password Security Incident",
-          "score": 1523,
-          "comments": 655
-        },
-        {
-          "id": 50648050,
-          "title": "Much shorter version of GRH Lean verification from Anthropic",
-          "score": 491,
-          "comments": 286
-        },
-        {
-          "id": 50647673,
-          "title": "The New York Times warns photographers not to update Photoshop over AI features",
-          "score": 476,
-          "comments": 393
-        },
-        {
-          "id": 50601280,
-          "title": "GPT-6.2 Astra is the first model to beat Googlers' code golf records",
-          "score": 412,
-          "comments": 115
-        },
-        {
-          "id": 50651117,
-          "title": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
-          "score": 352,
-          "comments": 192
-        },
-        {
-          "id": 50647181,
-          "title": "Slow Ubuntu security response times",
-          "score": 342,
-          "comments": 183
-        },
-        {
-          "id": 50649864,
-          "title": "Tell HN: Lots of Ask HNs again",
-          "score": 320,
-          "comments": 124
-        },
-        {
-          "id": 50649834,
-          "title": "Collection of preserved UI style guides",
-          "score": 278,
-          "comments": 49
-        },
-        {
-          "id": 50589784,
-          "title": "SSH is a GUI framework",
-          "score": 219,
-          "comments": 107
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-25-afternoon",
-      "date": "2026-11-25",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50644817,
-          "title": "1Password Security Incident",
-          "score": 845,
-          "comments": 351
-        },
-        {
-          "id": 50638032,
-          "title": "Button Sounds – collection of professionally-recorded button clicks and presses",
-          "score": 805,
-          "comments": 127
-        },
-        {
-          "id": 50646108,
-          "title": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening",
-          "score": 583,
-          "comments": 422
-        },
-        {
-          "id": 50643065,
-          "title": "Rumors swirling that labs might have cracked Factoring in P",
-          "score": 417,
-          "comments": 293
-        },
-        {
-          "id": 50642086,
-          "title": "Google releases Cogentic papers on integer factorization, discrete logs and more",
-          "score": 401,
-          "comments": 314
-        },
-        {
-          "id": 50643129,
-          "title": "A few questions for the guy who went snorkeling in a Home Depot retention pond",
-          "score": 388,
-          "comments": 97
-        },
-        {
-          "id": 50641171,
-          "title": "Windows Loudness Equalization, reverse-engineered and ported to PipeWire",
-          "score": 296,
-          "comments": 166
-        },
-        {
-          "id": 50639698,
-          "title": "Smart people who give a shit use tools",
-          "score": 223,
-          "comments": 173
-        },
-        {
-          "id": 50624446,
-          "title": "Porting Rockbox to an undocumented $9 AliExpress 'YP3' MP3 player with LLMs",
-          "score": 177,
-          "comments": 74
-        },
-        {
-          "id": 50643720,
-          "title": "Investigating degraded experiences across GitHub products",
-          "score": 174,
-          "comments": 93
-        }
-      ]
+     "id": 50918356,
+     "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+     "score": 257,
+     "comments": 108
     }
-  ]
+   ]
+  },
+  {
+   "folder": "2026-12-16-morning",
+   "date": "2026-12-16",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50906571,
+     "title": "Researcher releases iOS zero-day after no response from Apple",
+     "score": 2324,
+     "comments": 1163
+    },
+    {
+     "id": 50909348,
+     "title": "OpenPilot 1.0",
+     "score": 965,
+     "comments": 337
+    },
+    {
+     "id": 50913048,
+     "title": "We call upon Congress to protect open source and open-weight A.I.",
+     "score": 954,
+     "comments": 316
+    },
+    {
+     "id": 50912948,
+     "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+     "score": 814,
+     "comments": 238
+    },
+    {
+     "id": 50911482,
+     "title": "Gemini Decision 2",
+     "score": 494,
+     "comments": 144
+    },
+    {
+     "id": 50915069,
+     "title": "I figured out how to handle cell phones in my classroom",
+     "score": 458,
+     "comments": 361
+    },
+    {
+     "id": 50917761,
+     "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+     "score": 435,
+     "comments": 316
+    },
+    {
+     "id": 50910525,
+     "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
+     "score": 379,
+     "comments": 110
+    },
+    {
+     "id": 50911359,
+     "title": "AI was cheap until we couldn't work without it",
+     "score": 318,
+     "comments": 353
+    },
+    {
+     "id": 50914441,
+     "title": "AI attack tools are making margin calls on tech debt",
+     "score": 316,
+     "comments": 207
+    },
+    {
+     "id": 50905666,
+     "title": "Go Contributions in the LLM Era",
+     "score": 469,
+     "comments": 169
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-15-afternoon",
+   "date": "2026-12-15",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50906571,
+     "title": "Researcher releases iOS zero-day after no response from Apple",
+     "score": 1410,
+     "comments": 682
+    },
+    {
+     "id": 50903585,
+     "title": "Principles of Loop Engineering",
+     "score": 476,
+     "comments": 318
+    },
+    {
+     "id": 50906074,
+     "title": "Ask HN: How do I stop getting dumber",
+     "score": 468,
+     "comments": 348
+    },
+    {
+     "id": 50909348,
+     "title": "OpenPilot 1.0",
+     "score": 336,
+     "comments": 108
+    },
+    {
+     "id": 50905666,
+     "title": "Go Contributions in the LLM Era",
+     "score": 245,
+     "comments": 68
+    },
+    {
+     "id": 50906148,
+     "title": "ZRuby: A Ruby Implementation in Zig",
+     "score": 160,
+     "comments": 28
+    },
+    {
+     "id": 50870037,
+     "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
+     "score": 159,
+     "comments": 59
+    },
+    {
+     "id": 50908326,
+     "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+     "score": 149,
+     "comments": 150
+    },
+    {
+     "id": 50906767,
+     "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+     "score": 129,
+     "comments": 64
+    },
+    {
+     "id": 50872035,
+     "title": "Owl attacks persist outside Boston, despite capture of top suspect",
+     "score": 122,
+     "comments": 88
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-15-morning",
+   "date": "2026-12-15",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50895017,
+     "title": "Skydive",
+     "score": 1526,
+     "comments": 1288
+    },
+    {
+     "id": 50894458,
+     "title": "Permission received from Arm to keep running this site",
+     "score": 872,
+     "comments": 97
+    },
+    {
+     "id": 50899404,
+     "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+     "score": 733,
+     "comments": 332
+    },
+    {
+     "id": 50895419,
+     "title": "Technical Review at Oxide",
+     "score": 429,
+     "comments": 135
+    },
+    {
+     "id": 50896804,
+     "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+     "score": 387,
+     "comments": 126
+    },
+    {
+     "id": 50893962,
+     "title": "I cut GTA Online loading times by 70% (2021)",
+     "score": 374,
+     "comments": 162
+    },
+    {
+     "id": 50895210,
+     "title": "I got hacked and now treat local security with more care",
+     "score": 356,
+     "comments": 148
+    },
+    {
+     "id": 50893491,
+     "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+     "score": 277,
+     "comments": 29
+    },
+    {
+     "id": 50897197,
+     "title": "Unauthorized access to the information system of France's Ministry of Finance",
+     "score": 268,
+     "comments": 63
+    },
+    {
+     "id": 50894420,
+     "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+     "score": 241,
+     "comments": 351
+    },
+    {
+     "id": 50889013,
+     "title": "DeepSeek-v4.1-Flash-1214",
+     "score": 2251,
+     "comments": 945
+    },
+    {
+     "id": 50893169,
+     "title": "Gemini Agent",
+     "score": 580,
+     "comments": 281
+    },
+    {
+     "id": 50889233,
+     "title": "HashiCorp HCP Terraform is still down after the weekend",
+     "score": 669,
+     "comments": 414
+    },
+    {
+     "id": 50894248,
+     "title": "No home",
+     "score": 486,
+     "comments": 187
+    },
+    {
+     "id": 50891222,
+     "title": "Service Degradation on Microsoft 365",
+     "score": 308,
+     "comments": 123
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-14-afternoon",
+   "date": "2026-12-14",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50889013,
+     "title": "DeepSeek-v4.1-Flash-1214",
+     "score": 1674,
+     "comments": 730
+    },
+    {
+     "id": 50888574,
+     "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+     "score": 1584,
+     "comments": 242
+    },
+    {
+     "id": 50895017,
+     "title": "Skydive",
+     "score": 676,
+     "comments": 657
+    },
+    {
+     "id": 50894458,
+     "title": "Permission received from Arm to keep running this site",
+     "score": 543,
+     "comments": 70
+    },
+    {
+     "id": 50889233,
+     "title": "HashiCorp HCP Terraform is still down after the weekend",
+     "score": 478,
+     "comments": 308
+    },
+    {
+     "id": 50888073,
+     "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+     "score": 448,
+     "comments": 185
+    },
+    {
+     "id": 50892409,
+     "title": "Tell Congress: No ID Checks for Open Models",
+     "score": 313,
+     "comments": 49
+    },
+    {
+     "id": 50893169,
+     "title": "Gemini Agent",
+     "score": 302,
+     "comments": 158
+    },
+    {
+     "id": 50891222,
+     "title": "Service Degradation on Microsoft 365",
+     "score": 230,
+     "comments": 96
+    },
+    {
+     "id": 50894248,
+     "title": "No home",
+     "score": 201,
+     "comments": 72
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-14-morning",
+   "date": "2026-12-14",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50880229,
+     "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+     "score": 620,
+     "comments": 295
+    },
+    {
+     "id": 50876802,
+     "title": "First steps on a new server",
+     "score": 580,
+     "comments": 274
+    },
+    {
+     "id": 50888574,
+     "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+     "score": 573,
+     "comments": 78
+    },
+    {
+     "id": 50882876,
+     "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia",
+     "score": 534,
+     "comments": 140
+    },
+    {
+     "id": 50876124,
+     "title": "Ask HN: Best podcasts of 2026?",
+     "score": 412,
+     "comments": 465
+    },
+    {
+     "id": 50839932,
+     "title": "The S\u00d8PHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
+     "score": 405,
+     "comments": 180
+    },
+    {
+     "id": 50876644,
+     "title": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
+     "score": 396,
+     "comments": 156
+    },
+    {
+     "id": 50889013,
+     "title": "DeepSeek-v4.1-Flash-1214",
+     "score": 387,
+     "comments": 165
+    },
+    {
+     "id": 50880426,
+     "title": "Ask HN: What are you working on? (December 2026)",
+     "score": 332,
+     "comments": 1087
+    },
+    {
+     "id": 50879762,
+     "title": "Google Fi adds Verizon as a second 5G network",
+     "score": 259,
+     "comments": 181
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-11-afternoon",
+   "date": "2026-12-11",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50852005,
+     "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+     "score": 1654,
+     "comments": 822
+    },
+    {
+     "id": 50848787,
+     "title": "Is your son an open source AI hacker?",
+     "score": 1061,
+     "comments": 184
+    },
+    {
+     "id": 50850418,
+     "title": "OpenFace \u2013 A permanent archive for open-source AI models",
+     "score": 789,
+     "comments": 159
+    },
+    {
+     "id": 50857431,
+     "title": "GPT-6.3 Astra",
+     "score": 758,
+     "comments": 423
+    },
+    {
+     "id": 50854703,
+     "title": "Stop the STOP CSAM Act",
+     "score": 704,
+     "comments": 226
+    },
+    {
+     "id": 50836838,
+     "title": "DeepSeek weighs $250B IPO, filing by February",
+     "score": 432,
+     "comments": 431
+    },
+    {
+     "id": 50850084,
+     "title": "Compromising Global Passport, Visa and Immigration Systems",
+     "score": 430,
+     "comments": 157
+    },
+    {
+     "id": 50852885,
+     "title": "HashiCorp hasn't updated about the breach since 44 hours",
+     "score": 337,
+     "comments": 127
+    },
+    {
+     "id": 50856761,
+     "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+     "score": 312,
+     "comments": 125
+    },
+    {
+     "id": 50852427,
+     "title": "A Statement from Cryptography Researchers",
+     "score": 268,
+     "comments": 75
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-11-morning",
+   "date": "2026-12-11",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50842081,
+     "title": "Evangelion UI",
+     "score": 870,
+     "comments": 152
+    },
+    {
+     "id": 50847856,
+     "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+     "score": 749,
+     "comments": 393
+    },
+    {
+     "id": 50843521,
+     "title": "Attention really is all you need",
+     "score": 694,
+     "comments": 226
+    },
+    {
+     "id": 50843712,
+     "title": "GitLab pushes a prompt injection to every instance",
+     "score": 694,
+     "comments": 379
+    },
+    {
+     "id": 50848787,
+     "title": "Is your son an open source AI hacker?",
+     "score": 683,
+     "comments": 131
+    },
+    {
+     "id": 50841026,
+     "title": "Gemini Transcribe 1",
+     "score": 542,
+     "comments": 283
+    },
+    {
+     "id": 50844197,
+     "title": "Bring back netbooks please",
+     "score": 488,
+     "comments": 468
+    },
+    {
+     "id": 50852005,
+     "title": "Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act",
+     "score": 355,
+     "comments": 156
+    },
+    {
+     "id": 50847550,
+     "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it",
+     "score": 323,
+     "comments": 187
+    },
+    {
+     "id": 50843120,
+     "title": "Grafana introduces open-weight models for Observability",
+     "score": 313,
+     "comments": 27
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-10-afternoon",
+   "date": "2026-12-10",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50837118,
+     "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+     "score": 2761,
+     "comments": 749
+    },
+    {
+     "id": 50836021,
+     "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+     "score": 1007,
+     "comments": 622
+    },
+    {
+     "id": 50837516,
+     "title": "Qwen-SVG",
+     "score": 569,
+     "comments": 82
+    },
+    {
+     "id": 50843242,
+     "title": "Worst. Car Rental. Ever.",
+     "score": 339,
+     "comments": 139
+    },
+    {
+     "id": 50841026,
+     "title": "Gemini Transcribe 1",
+     "score": 313,
+     "comments": 185
+    },
+    {
+     "id": 50842707,
+     "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
+     "score": 289,
+     "comments": 166
+    },
+    {
+     "id": 50838361,
+     "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+     "score": 239,
+     "comments": 37
+    },
+    {
+     "id": 50798046,
+     "title": "Raspberry Pi 5 sees suspend to RAM support",
+     "score": 223,
+     "comments": 92
+    },
+    {
+     "id": 50821619,
+     "title": "Wonder where generic drug names come from? Two women in Chicago, that's where",
+     "score": 209,
+     "comments": 88
+    },
+    {
+     "id": 50843712,
+     "title": "GitLab Pushes a Prompt Injection to Every Instance",
+     "score": 208,
+     "comments": 106
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-10-morning",
+   "date": "2026-12-10",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50826306,
+     "title": "The internet needs new locks. Don't let NSA pick them",
+     "score": 1188,
+     "comments": 469
+    },
+    {
+     "id": 50837118,
+     "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+     "score": 775,
+     "comments": 116
+    },
+    {
+     "id": 50828982,
+     "title": "After Oakland installed classroom air purifiers, kids missed less school",
+     "score": 662,
+     "comments": 312
+    },
+    {
+     "id": 50836021,
+     "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
+     "score": 498,
+     "comments": 307
+    },
+    {
+     "id": 50829167,
+     "title": "Olo \u2013 A whole desktop for Linux, in the spirit of BeOS",
+     "score": 495,
+     "comments": 234
+    },
+    {
+     "id": 50833569,
+     "title": "Run iOS 27 as an App on Android",
+     "score": 374,
+     "comments": 132
+    },
+    {
+     "id": 50836606,
+     "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
+     "score": 321,
+     "comments": 153
+    },
+    {
+     "id": 50828804,
+     "title": ".NET Framework flaw lets unauthenticated attackers run code",
+     "score": 283,
+     "comments": 111
+    },
+    {
+     "id": 50827147,
+     "title": "GPUI Has Its Own Repository",
+     "score": 269,
+     "comments": 88
+    },
+    {
+     "id": 50807851,
+     "title": "Surviving the RAMpocalypse: swap, zram and zswap on Linux",
+     "score": 228,
+     "comments": 76
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-09-afternoon",
+   "date": "2026-12-09",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50818064,
+     "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
+     "score": 726,
+     "comments": 205
+    },
+    {
+     "id": 50818663,
+     "title": "Kodak Revives Microfilm for Long-Term Records Preservation",
+     "score": 464,
+     "comments": 241
+    },
+    {
+     "id": 50826306,
+     "title": "The internet needs new locks. Don't let NSA pick them",
+     "score": 462,
+     "comments": 136
+    },
+    {
+     "id": 50823377,
+     "title": "Theta \u2013 A foundation model trained on neural network weights directly",
+     "score": 424,
+     "comments": 153
+    },
+    {
+     "id": 50780575,
+     "title": "The 10 Levels of Shader Math",
+     "score": 332,
+     "comments": 75
+    },
+    {
+     "id": 50825254,
+     "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+     "score": 292,
+     "comments": 87
+    },
+    {
+     "id": 50826766,
+     "title": "Anthropic CEO Approved Torrenting Pirated Books for AI Training",
+     "score": 251,
+     "comments": 110
+    },
+    {
+     "id": 50771154,
+     "title": "Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256",
+     "score": 248,
+     "comments": 84
+    },
+    {
+     "id": 50827884,
+     "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
+     "score": 200,
+     "comments": 51
+    },
+    {
+     "id": 50820868,
+     "title": "Ask HN: What are the best resources/examples for writing well?",
+     "score": 196,
+     "comments": 156
+    },
+    {
+     "id": 50813672,
+     "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
+     "score": 485,
+     "comments": 190
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-09-morning",
+   "date": "2026-12-09",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50810966,
+     "title": "Nano Banana 3",
+     "score": 1156,
+     "comments": 530
+    },
+    {
+     "id": 50808749,
+     "title": "Ask HN: I'm burned out",
+     "score": 979,
+     "comments": 537
+    },
+    {
+     "id": 50818064,
+     "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
+     "score": 493,
+     "comments": 142
+    },
+    {
+     "id": 50813095,
+     "title": "Vega",
+     "score": 447,
+     "comments": 106
+    },
+    {
+     "id": 50813672,
+     "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
+     "score": 409,
+     "comments": 163
+    },
+    {
+     "id": 50810573,
+     "title": "Life has seven secrets but I can only remember one at a time",
+     "score": 295,
+     "comments": 105
+    },
+    {
+     "id": 50812260,
+     "title": "I am curious about the anti-AI motivations",
+     "score": 262,
+     "comments": 600
+    },
+    {
+     "id": 50818663,
+     "title": "Kodak Revives Microfilm for Long-Term Records Preservation",
+     "score": 249,
+     "comments": 114
+    },
+    {
+     "id": 50814250,
+     "title": "Cloudflare CLI (cf) 1.0 is now generally available",
+     "score": 222,
+     "comments": 68
+    },
+    {
+     "id": 50773150,
+     "title": "Why did big pharmaceutical companies abandon antibiotics?",
+     "score": 208,
+     "comments": 194
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-08-afternoon",
+   "date": "2026-12-08",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50805617,
+     "title": "Tell HN: Ten years ago I asked HN for help",
+     "score": 1352,
+     "comments": 225
+    },
+    {
+     "id": 50807594,
+     "title": "Security Update Regarding HashiCorp CI Systems",
+     "score": 725,
+     "comments": 317
+    },
+    {
+     "id": 50802204,
+     "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
+     "score": 704,
+     "comments": 669
+    },
+    {
+     "id": 50810966,
+     "title": "Nano Banana 3",
+     "score": 680,
+     "comments": 347
+    },
+    {
+     "id": 50809071,
+     "title": "On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"",
+     "score": 531,
+     "comments": 393
+    },
+    {
+     "id": 50808749,
+     "title": "Ask HN: I'm burned out",
+     "score": 470,
+     "comments": 263
+    },
+    {
+     "id": 50810882,
+     "title": "The EU is sneaking Chat Control through the backdoor",
+     "score": 468,
+     "comments": 217
+    },
+    {
+     "id": 50810899,
+     "title": "State of AI, 2026",
+     "score": 206,
+     "comments": 78
+    },
+    {
+     "id": 50811152,
+     "title": "Frank Miller has died",
+     "score": 206,
+     "comments": 71
+    },
+    {
+     "id": 50806994,
+     "title": "Local LLM development is here?",
+     "score": 163,
+     "comments": 195
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-08-morning",
+   "date": "2026-12-08",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50798828,
+     "title": "Thank You HN: Six Years of Mathematics",
+     "score": 1143,
+     "comments": 136
+    },
+    {
+     "id": 50797973,
+     "title": "Ask HN: Is learning a waste of time?",
+     "score": 828,
+     "comments": 730
+    },
+    {
+     "id": 50805617,
+     "title": "Ten years ago I asked HN for help",
+     "score": 735,
+     "comments": 114
+    },
+    {
+     "id": 50800677,
+     "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+     "score": 677,
+     "comments": 155
+    },
+    {
+     "id": 50797510,
+     "title": "They are vibecoding in the field",
+     "score": 616,
+     "comments": 327
+    },
+    {
+     "id": 50802204,
+     "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
+     "score": 449,
+     "comments": 405
+    },
+    {
+     "id": 50799160,
+     "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+     "score": 422,
+     "comments": 91
+    },
+    {
+     "id": 50796504,
+     "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+     "score": 416,
+     "comments": 369
+    },
+    {
+     "id": 50797321,
+     "title": "Small acts of kindness matter more than you think (2023)",
+     "score": 405,
+     "comments": 236
+    },
+    {
+     "id": 50799662,
+     "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+     "score": 388,
+     "comments": 115
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-07-afternoon",
+   "date": "2026-12-07",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50795676,
+     "title": "Materia-UI: A Final Fantasy VII UI component library",
+     "score": 666,
+     "comments": 134
+    },
+    {
+     "id": 50793983,
+     "title": "Critical Vulnerability Chain in TeamViewer Clients",
+     "score": 494,
+     "comments": 133
+    },
+    {
+     "id": 50793627,
+     "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+     "score": 457,
+     "comments": 160
+    },
+    {
+     "id": 50792816,
+     "title": "So all software is free as in money now?",
+     "score": 410,
+     "comments": 342
+    },
+    {
+     "id": 50798828,
+     "title": "Thank You HN: Six Years of Mathematics",
+     "score": 403,
+     "comments": 57
+    },
+    {
+     "id": 50797510,
+     "title": "They are vibecoding in the field",
+     "score": 318,
+     "comments": 194
+    },
+    {
+     "id": 50792971,
+     "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+     "score": 285,
+     "comments": 58
+    },
+    {
+     "id": 50794287,
+     "title": "Tesla and SpaceX end talks over merger",
+     "score": 278,
+     "comments": 436
+    },
+    {
+     "id": 50794739,
+     "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+     "score": 259,
+     "comments": 98
+    },
+    {
+     "id": 50797207,
+     "title": "Little Snitch 7 is available",
+     "score": 202,
+     "comments": 112
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-07-morning",
+   "date": "2026-12-07",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50784883,
+     "title": "Making open-source models reliable research assistants for mathematicians",
+     "score": 946,
+     "comments": 327
+    },
+    {
+     "id": 50790743,
+     "title": "Pelican Ride \u2013 a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+     "score": 595,
+     "comments": 135
+    },
+    {
+     "id": 50785014,
+     "title": "Cracking the cryptogram in a Z\u00fcrich law firm's window",
+     "score": 576,
+     "comments": 95
+    },
+    {
+     "id": 50716851,
+     "title": "I randomly started caring about coconut water",
+     "score": 509,
+     "comments": 322
+    },
+    {
+     "id": 50753954,
+     "title": "Hardware design rules you should never break",
+     "score": 392,
+     "comments": 112
+    },
+    {
+     "id": 50787397,
+     "title": "NSA weighing restrictions on AI-powered cryptography work",
+     "score": 387,
+     "comments": 392
+    },
+    {
+     "id": 50781892,
+     "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
+     "score": 357,
+     "comments": 160
+    },
+    {
+     "id": 50790663,
+     "title": "FreeCAD 26.3 released, moving to three releases a year",
+     "score": 223,
+     "comments": 127
+    },
+    {
+     "id": 50793983,
+     "title": "RCE Exploit in TeamViewer",
+     "score": 211,
+     "comments": 50
+    },
+    {
+     "id": 50788025,
+     "title": "Open source firmware for MediaTek MT7601U USB WiFi cards",
+     "score": 205,
+     "comments": 71
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-04-afternoon",
+   "date": "2026-12-04",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50762585,
+     "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+     "score": 612,
+     "comments": 424
+    },
+    {
+     "id": 50759957,
+     "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+     "score": 591,
+     "comments": 231
+    },
+    {
+     "id": 50760520,
+     "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+     "score": 528,
+     "comments": 303
+    },
+    {
+     "id": 50758376,
+     "title": "How I almost found the eMudhra d=4 Private Key",
+     "score": 328,
+     "comments": 65
+    },
+    {
+     "id": 50762368,
+     "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+     "score": 286,
+     "comments": 119
+    },
+    {
+     "id": 50759568,
+     "title": "Got PQC?",
+     "score": 277,
+     "comments": 146
+    },
+    {
+     "id": 50758542,
+     "title": "An OS with no threads: The Actor Model",
+     "score": 265,
+     "comments": 139
+    },
+    {
+     "id": 50762554,
+     "title": "HN Jobs Trends",
+     "score": 258,
+     "comments": 153
+    },
+    {
+     "id": 50764235,
+     "title": "Into which trinitarian heresy hath ye fallen?",
+     "score": 226,
+     "comments": 141
+    },
+    {
+     "id": 50764475,
+     "title": "Claude still falls for old jailbreak exploits",
+     "score": 206,
+     "comments": 101
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-04-morning",
+   "date": "2026-12-04",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50749139,
+     "title": "Rex is now available to everyone",
+     "score": 944,
+     "comments": 326
+    },
+    {
+     "id": 50749376,
+     "title": "Prelude 9B open European model",
+     "score": 928,
+     "comments": 246
+    },
+    {
+     "id": 50755448,
+     "title": "Qwen4-35B-A3B",
+     "score": 811,
+     "comments": 192
+    },
+    {
+     "id": 50754860,
+     "title": "I quit big tech to build with AI",
+     "score": 697,
+     "comments": 350
+    },
+    {
+     "id": 50750276,
+     "title": "Post-quantum key exchange in Tailscale v1.106",
+     "score": 465,
+     "comments": 87
+    },
+    {
+     "id": 50751970,
+     "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+     "score": 363,
+     "comments": 88
+    },
+    {
+     "id": 50756729,
+     "title": "Keeping HTTPS Connections Safe in Chrome",
+     "score": 355,
+     "comments": 189
+    },
+    {
+     "id": 50756365,
+     "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+     "score": 299,
+     "comments": 255
+    },
+    {
+     "id": 50753804,
+     "title": "Jensen Huang\u2019s defiant approach during appearance before Senate committee",
+     "score": 269,
+     "comments": 767
+    },
+    {
+     "id": 50757517,
+     "title": "Intellectual Debt After Generative AI",
+     "score": 257,
+     "comments": 217
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-03-afternoon",
+   "date": "2026-12-03",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50744748,
+     "title": "I wish we\u2019d stop talking about how we\u2019re going to cure cancer",
+     "score": 1205,
+     "comments": 714
+    },
+    {
+     "id": 50744609,
+     "title": "Cloudflare will be fully post-quantum in 2027",
+     "score": 683,
+     "comments": 382
+    },
+    {
+     "id": 50749376,
+     "title": "Prelude 9B open European model",
+     "score": 589,
+     "comments": 143
+    },
+    {
+     "id": 50746447,
+     "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
+     "score": 466,
+     "comments": 146
+    },
+    {
+     "id": 50749139,
+     "title": "Rex is now available to everyone",
+     "score": 459,
+     "comments": 185
+    },
+    {
+     "id": 50748168,
+     "title": "How Far Behind Are Open-Weight Models?",
+     "score": 394,
+     "comments": 322
+    },
+    {
+     "id": 50747624,
+     "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+     "score": 348,
+     "comments": 119
+    },
+    {
+     "id": 50748433,
+     "title": "Laravel for COBOL",
+     "score": 327,
+     "comments": 107
+    },
+    {
+     "id": 50747415,
+     "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+     "score": 256,
+     "comments": 188
+    },
+    {
+     "id": 50742379,
+     "title": "Show HN: misa77 \u2013 Up to 3x faster decompression than zstd, with better ratios",
+     "score": 241,
+     "comments": 74
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-03-morning",
+   "date": "2026-12-03",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50730738,
+     "title": "NSA advises immediate transition to post-quantum cryptography",
+     "score": 2448,
+     "comments": 1193
+    },
+    {
+     "id": 50734452,
+     "title": "What to Make of the NSA Advisory",
+     "score": 1014,
+     "comments": 289
+    },
+    {
+     "id": 50736464,
+     "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+     "score": 895,
+     "comments": 201
+    },
+    {
+     "id": 50740554,
+     "title": "Joint statement on transition to post-quantum cryptography",
+     "score": 409,
+     "comments": 383
+    },
+    {
+     "id": 50742477,
+     "title": "Anatomy of an AI Kill Chain",
+     "score": 332,
+     "comments": 240
+    },
+    {
+     "id": 50744748,
+     "title": "Stop It. Just Stop It",
+     "score": 326,
+     "comments": 130
+    },
+    {
+     "id": 50733083,
+     "title": "Laravel Go",
+     "score": 267,
+     "comments": 193
+    },
+    {
+     "id": 50736864,
+     "title": "After a year of tinkering, my factory is finally running smoothly",
+     "score": 266,
+     "comments": 330
+    },
+    {
+     "id": 50733624,
+     "title": "Zig gets improved float parser/formatter",
+     "score": 262,
+     "comments": 60
+    },
+    {
+     "id": 50719276,
+     "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
+     "score": 250,
+     "comments": 302
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-02-afternoon",
+   "date": "2026-12-02",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50730738,
+     "title": "NSA advises immediate transition to post-quantum cryptography",
+     "score": 1297,
+     "comments": 757
+    },
+    {
+     "id": 50728302,
+     "title": "Don't Trust People Who Talk Like This",
+     "score": 845,
+     "comments": 388
+    },
+    {
+     "id": 50726701,
+     "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
+     "score": 554,
+     "comments": 108
+    },
+    {
+     "id": 50734452,
+     "title": "What to Make of the NSA Advisory",
+     "score": 281,
+     "comments": 88
+    },
+    {
+     "id": 50732263,
+     "title": "Apple honors Warren Buffett on their homepage",
+     "score": 255,
+     "comments": 79
+    },
+    {
+     "id": 50735572,
+     "title": "Anthropic and OpenAI should release their secret internal models",
+     "score": 231,
+     "comments": 80
+    },
+    {
+     "id": 50732864,
+     "title": "The end of freelance web development",
+     "score": 221,
+     "comments": 205
+    },
+    {
+     "id": 50730556,
+     "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+     "score": 200,
+     "comments": 579
+    },
+    {
+     "id": 50732593,
+     "title": "Fortnite is now available on Linux through Proton",
+     "score": 160,
+     "comments": 82
+    },
+    {
+     "id": 50716606,
+     "title": "Ask HN: Who is hiring? (December 2026)",
+     "score": 135,
+     "comments": 186
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-02-morning",
+   "date": "2026-12-02",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50718402,
+     "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+     "score": 1604,
+     "comments": 631
+    },
+    {
+     "id": 50716305,
+     "title": "Cryptopocalypse",
+     "score": 680,
+     "comments": 371
+    },
+    {
+     "id": 50719485,
+     "title": "ATProto's private data protocol is now in beta",
+     "score": 355,
+     "comments": 150
+    },
+    {
+     "id": 50724017,
+     "title": "Code-driven AI illustrations are more useful than images from image models",
+     "score": 312,
+     "comments": 160
+    },
+    {
+     "id": 50720734,
+     "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+     "score": 312,
+     "comments": 108
+    },
+    {
+     "id": 50726701,
+     "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
+     "score": 310,
+     "comments": 71
+    },
+    {
+     "id": 50724381,
+     "title": "OpenMono: The open-source mono font",
+     "score": 256,
+     "comments": 79
+    },
+    {
+     "id": 50724771,
+     "title": "TinyGo 0.45.0",
+     "score": 231,
+     "comments": 29
+    },
+    {
+     "id": 50718594,
+     "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
+     "score": 230,
+     "comments": 170
+    },
+    {
+     "id": 50695740,
+     "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+     "score": 229,
+     "comments": 60
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-01-afternoon",
+   "date": "2026-12-01",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50718402,
+     "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+     "score": 571,
+     "comments": 254
+    },
+    {
+     "id": 50716305,
+     "title": "Cryptopocalypse",
+     "score": 384,
+     "comments": 216
+    },
+    {
+     "id": 50713342,
+     "title": "Goals don't work. Rely on your values",
+     "score": 363,
+     "comments": 147
+    },
+    {
+     "id": 50717648,
+     "title": "Michael Caine has died",
+     "score": 338,
+     "comments": 141
+    },
+    {
+     "id": 50717444,
+     "title": "Ty 1.0: Fast Python type checker and language server",
+     "score": 309,
+     "comments": 74
+    },
+    {
+     "id": 50712143,
+     "title": "C++ needs to catch up",
+     "score": 281,
+     "comments": 298
+    },
+    {
+     "id": 50717029,
+     "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+     "score": 280,
+     "comments": 120
+    },
+    {
+     "id": 50715275,
+     "title": "Micromorts \u2013 visualizing your chances of dying doing everyday activities",
+     "score": 262,
+     "comments": 142
+    },
+    {
+     "id": 50698717,
+     "title": "Advent of Code 2026",
+     "score": 223,
+     "comments": 458
+    },
+    {
+     "id": 50717723,
+     "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+     "score": 214,
+     "comments": 39
+    }
+   ]
+  },
+  {
+   "folder": "2026-12-01-morning",
+   "date": "2026-12-01",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50707834,
+     "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+     "score": 723,
+     "comments": 371
+    },
+    {
+     "id": 50705136,
+     "title": "CrowdGPT \u2013 A Collaboratively Trained AI",
+     "score": 524,
+     "comments": 199
+    },
+    {
+     "id": 50707866,
+     "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
+     "score": 523,
+     "comments": 378
+    },
+    {
+     "id": 50702171,
+     "title": "A Visual Guide to Agent Harnesses",
+     "score": 365,
+     "comments": 62
+    },
+    {
+     "id": 50706614,
+     "title": "Usb2shell: Root on Linux from a USB Plug-In",
+     "score": 317,
+     "comments": 138
+    },
+    {
+     "id": 50712416,
+     "title": "Hetzner Inference API",
+     "score": 309,
+     "comments": 113
+    },
+    {
+     "id": 50706635,
+     "title": "Writing a paper is no longer a signal",
+     "score": 300,
+     "comments": 244
+    },
+    {
+     "id": 50712373,
+     "title": "Bob's Company",
+     "score": 286,
+     "comments": 153
+    },
+    {
+     "id": 50707904,
+     "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
+     "score": 285,
+     "comments": 152
+    },
+    {
+     "id": 50708657,
+     "title": "Advent of Puzzles \u2013 An advent calendar with 25 logic puzzles",
+     "score": 285,
+     "comments": 64
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-30-afternoon",
+   "date": "2026-11-30",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50698903,
+     "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+     "score": 719,
+     "comments": 378
+    },
+    {
+     "id": 50699217,
+     "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+     "score": 444,
+     "comments": 145
+    },
+    {
+     "id": 50698834,
+     "title": "Roc version 0.1.0, eight years in the making",
+     "score": 405,
+     "comments": 101
+    },
+    {
+     "id": 50701252,
+     "title": "Cryptanalytic result from Anthropic: paper title leaked",
+     "score": 400,
+     "comments": 525
+    },
+    {
+     "id": 50699391,
+     "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+     "score": 268,
+     "comments": 27
+    },
+    {
+     "id": 50699609,
+     "title": "We Must Pace the Frontier, Part 2",
+     "score": 254,
+     "comments": 471
+    },
+    {
+     "id": 50703799,
+     "title": "A 5090 has more transistors than existed on the planet in 1972",
+     "score": 245,
+     "comments": 104
+    },
+    {
+     "id": 50704546,
+     "title": "Philip Emanuel Weidmann, developer of Heretic, found dead",
+     "score": 238,
+     "comments": 78
+    },
+    {
+     "id": 50701050,
+     "title": "Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system",
+     "score": 225,
+     "comments": 136
+    },
+    {
+     "id": 50699057,
+     "title": "AlexNot is a pure-symbolic ARC-AGI-1/2 solver",
+     "score": 175,
+     "comments": 26
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-30-morning",
+   "date": "2026-11-30",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50693315,
+     "title": "Banned from Google?",
+     "score": 729,
+     "comments": 339
+    },
+    {
+     "id": 50691466,
+     "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+     "score": 526,
+     "comments": 454
+    },
+    {
+     "id": 50689816,
+     "title": "If you want failover to work well, use it often",
+     "score": 469,
+     "comments": 125
+    },
+    {
+     "id": 50697631,
+     "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+     "score": 468,
+     "comments": 165
+    },
+    {
+     "id": 50693649,
+     "title": "Claude and I found a dwarf planet candidate",
+     "score": 428,
+     "comments": 162
+    },
+    {
+     "id": 50693569,
+     "title": "Post-quantum encryption adoption",
+     "score": 348,
+     "comments": 178
+    },
+    {
+     "id": 50695539,
+     "title": "Sudoku's Hidden Rule",
+     "score": 335,
+     "comments": 153
+    },
+    {
+     "id": 50693701,
+     "title": "Ozempic indirectly boosts fertility, causing surprise pregnancies",
+     "score": 317,
+     "comments": 284
+    },
+    {
+     "id": 50690043,
+     "title": "Nearly 2B credentials exposed in a publicly accessible database",
+     "score": 273,
+     "comments": 149
+    },
+    {
+     "id": 50693617,
+     "title": "Self-hosted software development factory",
+     "score": 245,
+     "comments": 113
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-27-afternoon",
+   "date": "2026-11-27",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50663595,
+     "title": "Group chat where your AI talks behind your back",
+     "score": 648,
+     "comments": 277
+    },
+    {
+     "id": 50664325,
+     "title": "Claude sabotaging ML research tasks?",
+     "score": 493,
+     "comments": 251
+    },
+    {
+     "id": 50668145,
+     "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
+     "score": 330,
+     "comments": 174
+    },
+    {
+     "id": 50667726,
+     "title": "Show HN: bouncemarket \u2013 a live prediction market game for a bouncing ball",
+     "score": 299,
+     "comments": 92
+    },
+    {
+     "id": 50663089,
+     "title": "The need for a formally verifiable mainstream programming language",
+     "score": 290,
+     "comments": 289
+    },
+    {
+     "id": 50666375,
+     "title": "US Air Force's cloud computing platform hacked",
+     "score": 288,
+     "comments": 190
+    },
+    {
+     "id": 50670757,
+     "title": "Michael Nielsen took down his book on neural nets",
+     "score": 222,
+     "comments": 134
+    },
+    {
+     "id": 50665968,
+     "title": "A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem",
+     "score": 195,
+     "comments": 88
+    },
+    {
+     "id": 50662933,
+     "title": "\"What's Claude's fursona?\" and other questions",
+     "score": 175,
+     "comments": 152
+    },
+    {
+     "id": 50657392,
+     "title": "First images of the impact of DART asteroid deflection experiment",
+     "score": 163,
+     "comments": 51
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-27-morning",
+   "date": "2026-11-27",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50660180,
+     "title": "AI made self-hosting fun again",
+     "score": 850,
+     "comments": 415
+    },
+    {
+     "id": 50657530,
+     "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
+     "score": 451,
+     "comments": 535
+    },
+    {
+     "id": 50659640,
+     "title": "Company Culture = Slack Emoji \u00f7 \u221aHeadcount",
+     "score": 436,
+     "comments": 213
+    },
+    {
+     "id": 50661646,
+     "title": "Hard Drive pricing has gotten bad",
+     "score": 427,
+     "comments": 370
+    },
+    {
+     "id": 50659841,
+     "title": "Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad",
+     "score": 427,
+     "comments": 110
+    },
+    {
+     "id": 50663595,
+     "title": "The group chat where your AI talks behind your back",
+     "score": 423,
+     "comments": 187
+    },
+    {
+     "id": 50657265,
+     "title": "AMD-specific fork of llama.cpp",
+     "score": 399,
+     "comments": 97
+    },
+    {
+     "id": 50649040,
+     "title": "The USAID Files",
+     "score": 297,
+     "comments": 360
+    },
+    {
+     "id": 50657645,
+     "title": "CTO of 'RansomwareHelp' indicted for wire fraud",
+     "score": 294,
+     "comments": 142
+    },
+    {
+     "id": 50655868,
+     "title": "Show HN: I wrote an entire Vim manual over 4 years",
+     "score": 232,
+     "comments": 72
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-26-afternoon",
+   "date": "2026-11-26",
+   "label": "Afternoon",
+   "snapshot_utc": "22:00",
+   "items": [
+    {
+     "id": 50655664,
+     "title": "Tell HN: Happy Thanksgiving",
+     "score": 528,
+     "comments": 130
+    },
+    {
+     "id": 50653667,
+     "title": "Intel One Mono font (2023)",
+     "score": 423,
+     "comments": 230
+    },
+    {
+     "id": 50654289,
+     "title": "Nextcloud Office Desktop app",
+     "score": 381,
+     "comments": 190
+    },
+    {
+     "id": 50650892,
+     "title": "Minipg: PostgreSQL as a Single Executable",
+     "score": 280,
+     "comments": 44
+    },
+    {
+     "id": 50651719,
+     "title": "Lions' Commentary on Unix: Why It Was Secretly Copied for 20 Years",
+     "score": 262,
+     "comments": 56
+    },
+    {
+     "id": 50652184,
+     "title": "Moat: OpenRouter replacement",
+     "score": 222,
+     "comments": 128
+    },
+    {
+     "id": 50657265,
+     "title": "AMD-specific fork of llama.cpp",
+     "score": 220,
+     "comments": 54
+    },
+    {
+     "id": 50651863,
+     "title": "An algebraic quantization of gravity from the null cone",
+     "score": 177,
+     "comments": 57
+    },
+    {
+     "id": 50657530,
+     "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
+     "score": 161,
+     "comments": 228
+    },
+    {
+     "id": 50653477,
+     "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+     "score": 161,
+     "comments": 167
+    }
+   ]
+  },
+  {
+   "folder": "2026-11-26-morning",
+   "date": "2026-11-26",
+   "label": "Morning",
+   "snapshot_utc": "14:00",
+   "items": [
+    {
+     "id": 50646108,
+     "title": "Holy shit holy shit holy shit holy shit: The magnitude of what\u2019s now happening",
+     "score": 1718,
+     "comments": 1554
+    },
+    {
+     "id": 50644817,
+     "title": "1Password Security Incident",
+     "score": 1523,
+     "comments": 655
+    },
+    {
+     "id": 50648050,
+     "title": "Much shorter version of GRH Lean verification from Anthropic",
+     "score": 491,
+     "comments": 286
+    },
+    {
+     "id": 50647673,
+     "title": "The New York Times warns photographers not to update Photoshop over AI features",
+     "score": 476,
+     "comments": 393
+    },
+    {
+     "id": 50601280,
+     "title": "GPT-6.2 Astra is the first model to beat Googlers' code golf records",
+     "score": 412,
+     "comments": 115
+    },
+    {
+     "id": 50651117,
+     "title": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
+     "score": 352,
+     "comments": 192
+    },
+    {
+     "id": 50647181,
+     "title": "Slow Ubuntu security response times",
+     "score": 342,
+     "comments": 183
+    },
+    {
+     "id": 50649864,
+     "title": "Tell HN: Lots of Ask HNs again",
+     "score": 320,
+     "comments": 124
+    },
+    {
+     "id": 50649834,
+     "title": "Collection of preserved UI style guides",
+     "score": 278,
+     "comments": 49
+    },
+    {
+     "id": 50589784,
+     "title": "SSH is a GUI framework",
+     "score": 219,
+     "comments": 107
+    }
+   ]
+  }
+ ]
 }
