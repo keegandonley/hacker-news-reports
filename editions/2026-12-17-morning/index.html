@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 17, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <div class="l">Hacker News Front Page &middot; Snapshot 14:00 UTC</div>
+  <div class="mid">Morning Edition</div>
+  <div class="r">10 Stories &middot; 10,025 Points &middot; 3,015 Comments</div>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Thursday, December 17, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Culture Desk &middot; The Archives &middot; Follow-Up &middot; The Lead</span><b>Anna&rsquo;s Archive posts what it expects is its end &mdash; and holds the front page a second day, at 3,516 points</b>
+    Locked out of its servers, its data and its donations by &ldquo;what appears to be an enforcement action&rdquo; &mdash; no authority is named &mdash; the volunteer preservation project published a PGP key as its only trusted channel, warned that unsigned claimants to its name are &ldquo;a fraudster,&rdquo; and left its last source tree at a bare network address &mdash; 878 comments, the day&rsquo;s biggest thread.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></div>
+  <div class="cell"><span class="tag">Field Desk &middot; Privacy Law</span><b>Canada&rsquo;s Bill C-22 becomes law: secret orders, six months of forced metadata, no judicial authorization</b>
+    As summarized from the Canadian Civil Liberties Association&rsquo;s alert, any digital service &mdash; messaging apps, smart-home devices, a laptop or a phone &mdash; can be ordered to build in surveillance tooling and track location, contacts and app use; Apple and Meta had warned the bill compromises their ability to operate in Canada. 784 comments.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></div>
+  <div class="cell"><span class="tag">Culture Desk &middot; Digital Rights &middot; Follow-Up</span><b>Own Your Phone more than quadruples to 1,449 points on its second day</b>
+    The European Citizens&rsquo; Initiative for bootloader unlocking and software freedom, covered by this paper yesterday at 290 points, returns &mdash; up 1,159 &mdash; with its proposed ban on closed attestation, naming Google&rsquo;s Play Integrity, still the thread&rsquo;s sharpest argument.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></div>
+  <div class="cell"><span class="tag">Security Desk &middot; The Kernel</span><b>Dirty Wrap: any user becomes root in one second, on every Linux kernel since 2018</b>
+    CVE-2026-145930, CVSS 3.1 7.8, disclosed December 16 by Juan Agustin Niccolini: a kTLS page-cache overwrite, confirmed on six distributions with default configurations, escaping Docker containers on Ubuntu hosts; stable fixes shipped December 14.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Follow-Up &middot; Culture Desk &middot; The Archives &middot; Enforcement</div>
+    <h2 class="headline">Anna&rsquo;s Archive posts what it calls its end; the story doubles overnight and leads the page again</h2>
+    <h3 class="deck">The volunteer preservation project&rsquo;s notice is unchanged since yesterday&rsquo;s paper &mdash; servers, data and donations locked by &ldquo;what appears to be an enforcement action,&rdquo; with a PGP key posted as the only channel the operators will trust &mdash; and the front page has spent a second day reading it</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 3,516 pts &#8224;</b> &middot; &#9650; +2,061 since the last edition &middot; 878 cmts</span></div>
+    <p class="first">WORLDWIDE &mdash; The notice at annas-archive.gl, posted under the title &ldquo;The end of Anna&rsquo;s Archive,&rdquo; reads as it did when this paper covered it yesterday afternoon: &ldquo;Due to what appears to be an enforcement action, we are locked out of our servers. The volunteering team is fine, but without our servers or access to the data, we are unable to continue operations. This will likely be the end of Anna&rsquo;s Archive.&rdquo; No authority is named; &ldquo;appears to be&rdquo; is the operators&rsquo; own reading of what has happened to them. What has changed is the page around it: at the 14:00&nbsp;UTC snapshot the story stood at 3,516 points and 878 comments, up 2,061 points and 547 comments since yesterday&rsquo;s edition &mdash; the largest story on the front page on both measures, for a second day.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The estate, as the notice leaves it: the data has &ldquo;for the most part been backed up by volunteers and a small number of companies,&rdquo; and the team will &ldquo;explore options&rdquo; for its long-term preservation. Donations are &ldquo;for the most part&rdquo; locked out too; the monthly donations were &ldquo;barely enough to keep the servers running,&rdquo; refunds are not possible, and the remaining savings go toward preservation. Memberships will be honored if the project ever resumes. For future official messages the operators published Anna&rsquo;s PGP public key with a chain of attestations across the project&rsquo;s domains, asked others not to use the name, and warned that &ldquo;anyone claiming to be Anna&rsquo;s Archive&rdquo; without key-signed communications is &ldquo;a fraudster.&rdquo; The last full source tree, dated 2026-12-16, was left at a bare network address.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread has moved from shock to mechanics. One reader asks the obvious question &mdash; with offline backups and files seeded to partners &ldquo;across the globe,&rdquo; how hard can recovery be? Another ties the end to the project&rsquo;s Spotify-catalog fallout, calling that &ldquo;reckless in hindsight.&rdquo; A third copied the notice into the thread in full, reasoning that &ldquo;news.ycombinator.com will outlive annas-archive.gl&rdquo; &mdash; which is, in fewer words, also the operators&rsquo; own advice: check the key before believing anything.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50924202">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Privacy Law</div>
+    <h2 class="headline">Canada&rsquo;s Bill C-22 becomes law: orders for secret surveillance tooling and six months of forced metadata</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 1,989 pts</b> &middot; 784 cmts</span></div>
+    <p class="first">Canada&rsquo;s Bill C-22, the Lawful Access Act, became law on December 16, passed over the opposition of every opposition party in the legislature. As the submission summarizes it, quoting the Canadian Civil Liberties Association&rsquo;s alert: the government can order any digital service &mdash; messaging apps, smart-home devices, a laptop or a phone &mdash; to build surveillance tools into its products without judicial authorization, and can force companies to track every user&rsquo;s location, who they interacted with and what apps they use, keeping it all for up to six months. No warrant is required, and the obligations can be imposed in secret. The submission notes one more coincidence of the day: the same government advised citizens to keep cash and supplies on hand in case AI-driven cyberattacks take out critical infrastructure.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread&rsquo;s early reading runs past VPNs. One reader expects a constitutional challenge at the Supreme Court of Canada, and another flags what else passed the same day: C-39, which bypasses environmental review for designated projects and restricts the right to strike. The practical exodus is already being counted &mdash; see Windscribe across the page &mdash; and the commentariat is auditing its own toolchain for Canadian exposure: Tailscale, 1Password and every bank app that answers to a Canadian headquarters.<sup class="cite"><a href="#src3">[3]</a><a href="#src7">[7]</a></sup></p>
+    <div class="pullquote">&ldquo;We have to leave Canada in order to protect Canadians.&rdquo;<span class="attr">Windscribe, parting message &middot; windscribe.com</span></div>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50927980">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Follow-Up &middot; Culture Desk &middot; Digital Rights</div>
+    <h2 class="headline">A day after its first appearance, the Own Your Phone initiative more than quadruples to 1,449 points</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,449 pts</b> &middot; &#9650; +1,159 since the last edition &middot; 400 cmts</span></div>
+    <figure>
+      <img src="images/ownyourphone.png" alt="The initiative's hero graphic: a phone breaking free of a padlock outline">
+      <figcaption>The initiative&rsquo;s hero graphic. <span class="cr">ownyourphone.org</span></figcaption>
+    </figure>
+    <p class="first">The Own Your Phone Initiative, which this paper covered yesterday at 290 points, returns as the day&rsquo;s third-largest story: a campaign preparing an official European Citizens&rsquo; Initiative &mdash; the EU instrument that demands one million verified signatures to force the Commission&rsquo;s attention &mdash; for binding legislation guaranteeing bootloader unlocking and software freedom on all consumer devices. Its three asks are unchanged: unconditional bootloader unlocking and relocking with custom keys, without manufacturer permission or warranty loss; a ban on closed hardware attestations, naming Google&rsquo;s Play Integrity, that block alternative operating systems and custom ROMs; and guaranteed software repairability independent of the original vendor. The campaign is in its drafting phase, with EU registration and the signature drive still ahead.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The thread&rsquo;s sharpest division is over the second ask. One reader argues attestation cannot be legislated away &mdash; a new operating system &ldquo;needing to prove itself and gain trust in its security is not just it being &lsquo;blocked&rsquo;&rdquo; &mdash; and another asks the campaign&rsquo;s question back at it: if attestation is banned, how do banks and other sensitive applications trust any device, given that scammers are real? A third returns to the chokepoint yesterday&rsquo;s paper noted: Play Integrity checks are becoming a condition of civic life &mdash; banking, transit, government IDs &mdash; not just of app stores.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50925154">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Field &middot; Culture &middot; Models</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; VPNs &amp; Relocation</div>
+    <h2 class="headline">Windscribe is leaving Canada rather than keep six months of user metadata</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 594 pts</b> &middot; 136 cmts</span></div>
+    <figure>
+      <img src="images/windscribe.png" alt="A robot giving a thumbs-up in front of the Toronto skyline, from the announcement artwork">
+      <figcaption>The announcement artwork for the move. <span class="cr">windscribe.com</span></figcaption>
+    </figure>
+    <p class="first">Windscribe, a VPN provider based in Canada for nearly eleven years, will move its headquarters out of the country rather than comply with Bill C-22, the company announced on December 16, the day the bill became law. The stakes, in the company&rsquo;s own numbers: 115 million users; no logs ever kept; and 671 requests from law-enforcement agencies since the start of 2018, every one answered &ldquo;We don&rsquo;t store this data. We have nothing to hand over to you.&rdquo; C-22 lets the government order a provider to begin collecting up to six months of user metadata and stay silent about it &mdash; and Windscribe&rsquo;s warrant-canary page is the designed tell: if it stops updating, one of its statements is no longer true.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>CEO Yegor Sak testified before Canadian senators while the company&rsquo;s lawyers prepared the relocation; the new home is not yet named, chosen for lacking any law requiring VPN providers to keep logs, and the effect on users is, in the company&rsquo;s words, &ldquo;realistically&hellip; none&rdquo; &mdash; no order could arrive before the move does. The thread&rsquo;s open question is jurisdictional: whether leaving avoids C-22 entirely, or whether Canadian exit nodes and locally hosted servers could still be served. The parting message is direct: &ldquo;We have to leave Canada in order to protect Canadians.&rdquo;<sup class="cite"><a href="#src4">[4]</a><a href="#src7">[7]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50926931">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; Show HN</div>
+    <h2 class="headline">Eighty years old, a tailor and a Zen teacher &mdash; and a wisdom playground built on an iPad</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 366 pts</b> &middot; 103 cmts</span></div>
+    <figure>
+      <img src="images/wisdomtable.png" alt="The Wisdom Table's card, showing a set table with place cards">
+      <figcaption>The site&rsquo;s card, table set. <span class="cr">wisdomtable.ai</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;I&rsquo;m 80,&rdquo; the submission opens. Over a long life the author has been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Shunryu Suzuki Roshi&rsquo;s lineage &mdash; and is not a programmer. The Wisdom Table, built over a few months on an iPad &ldquo;by talking it through with Claude,&rdquo; seats a real question at a table of up to ten voices chosen from 79 &mdash; the Buddha, Jesus, Marcus Aurelius, Hannah Arendt, Freud, Mary Oliver, a hospice nurse, your grandmother &mdash; who answer together, &ldquo;nodding to or gently differing with each other,&rdquo; take follow-ups, and can sum up where they agree, where they differ, and one thing to carry with you. The replies are imagined by AI from each person&rsquo;s real teachings and way of speaking &mdash; &ldquo;they&rsquo;re not quotes, and the site says so&rdquo; &mdash; and the author calls the whole thing &ldquo;an invitation to go and read the real words.&rdquo;<sup class="cite"><a href="#src8">[8]</a><a href="#src9">[9]</a></sup></p>
+    <p>The engineering is a single HTML page on GitHub Pages plus a small Cloudflare Worker that calls Claude: no accounts, no ads, nothing stored, free, with the author covering the AI costs as a gift. The thread convened its own councils within hours &mdash; one reader&rsquo;s table of Alan Watts, the Buddha, Thich Nhat Hanh, Suzuki, Laozi and Mister Rogers felt &ldquo;like the end result of a good evening spent digging through books for an answer&rdquo; &mdash; while another remembered feeding people&rsquo;s writings into Markov chat models decades ago, and the Star Trek episode where Data plays poker with Newton, Hawking and Einstein.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50927560">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Model Release</div>
+    <h2 class="headline">Google ships Gemini Live 1 and Gemini Live Duplex 1, its first model that talks while it listens</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 336 pts</b> &middot; 127 cmts</span></div>
+    <figure>
+      <img src="images/gemini.png" alt="Release key art for Gemini Live Duplex 1 and Gemini Live 1">
+      <figcaption>Release key art for the two models. <span class="cr">blog.google</span></figcaption>
+    </figure>
+    <p class="first">Google announced Gemini Live 1 and Gemini Live Duplex 1 on December 16, both built for real-time audio and video conversation on an upgraded Gemini 4 Live foundation &mdash; warmer, more natural, expressive voices and real-time video and screen understanding. The distinction is in the names: Duplex 1 is the company&rsquo;s first full-duplex model, one that can see, listen and talk at the same time, chiming in as you show it things rather than waiting its turn, while Live 1 is the production-grade engine for voice agents at global scale &mdash; 70-plus languages, 2,000-plus voices, smoother narration while thinking through multi-step tool calls. Both can be tried today in Google AI Studio, and Live 1 in the Gemini app. The post is signed by Slav Petrov, VP of research at Google DeepMind, and Tara Sainath, distinguished research scientist.<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+    <p>The thread prices it and peers at it. One reader sees &ldquo;a big cost savings relative to OpenAI&rsquo;s GPT-Live,&rdquo; where paying by the speech adds up; another calls it a natural engine for social robots; a third reads it as a poor man&rsquo;s Skydive, and a fourth wants it in smart glasses &mdash; &ldquo;especially if one day it&rsquo;ll be running locally.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50925298">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, PRACTICAL & AI -->
+<div class="section-label"><span>Security &middot; Practical &middot; AI</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Kernel Briefing</div>
+    <h2 class="headline">Dirty Wrap: one second from any user to root, on every Linux kernel since 2018</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 518 pts</b> &middot; 213 cmts</span></div>
+    <p class="first">Juan Agustin Niccolini disclosed CVE-2026-145930 &mdash; &ldquo;Dirty Wrap,&rdquo; CVSS 3.1: 7.8 &mdash; on December 16: a bug in kTLS, the kernel&rsquo;s TLS module, that lets any unprivileged user overwrite the page cache of any file they can only read, rewrite su in memory, and become root &mdash; in less than a second, with perfect reliability, entirely in memory; a reboot or drop_caches restores su. The exploit was confirmed on six major distributions with default configurations on stock cloud images; SELinux in enforcing mode does not stop it, and Ubuntu&rsquo;s AppArmor restriction does not help, because Ubuntu loads the tls module itself &mdash; on 24.04, logging in loads it. Every kernel since v4.20 (December 2018) is affected, up to the fix in v7.4-rc6 (December 6); stable fixes shipped December 14 in 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>Two boundaries matter. Distribution kernels fall outside the nominal range in both directions: RHEL 8.10 ships a 4.18 kernel with the vulnerable code backported &mdash; the exploit works on it &mdash; while RHEL 7.9 and SLES 12 SP5 are not affected at all. And containers: a default Docker container cannot load the tls module, but on hosts that load it themselves, as Ubuntu does in some configurations, Niccolini used the bug to escape a default container, with no mounts and no added capabilities, to root on the host. Until a fixed kernel is installed, his mitigation is a modprobe blacklist &mdash; echo &ldquo;install tls /bin/false&rdquo; &mdash; with the warning that blacklisting is not enough on the AWS images that load tls at boot. The thread adds the operators&rsquo; caveat: user-namespace restrictions won&rsquo;t save you, and Android, one reader notes, does not typically enable kTLS at all.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The CVE Ledger &mdash; today&rsquo;s disclosures</div>
+      <table>
+        <tr><td>CVE-2026-145930 &middot; Dirty Wrap &middot; Linux kTLS</td><td>CVSS 3.1: 7.8</td></tr>
+        <tr><td>&mdash; fix: stable branches 6.1.195 &ndash; 7.3.9, shipped Dec 14</td><td>v7.4-rc6, Dec 6</td></tr>
+        <tr><td>CVE-2026-86990 &middot; iOS camera permission bypass</td><td>no score published</td></tr>
+        <tr><td>&mdash; fix: iOS 27.2 / 26.7.2 / 18.7.11, macOS 27.2 / 26.7.2</td><td>Oct 26, 2026</td></tr>
+      </table>
+    </div>
+    <div class="kicker" style="margin-top:14px">Security Desk &middot; Corporate Disclosure</div>
+    <h2 class="headline">Redis confirms an attacker took 8.4 MB of backups from 26 entry-level customer databases</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 395 pts</b> &middot; 99 cmts</span></div>
+    <figure>
+      <img src="images/redis.png" alt="Header image from the Redis incident post">
+      <figcaption>The incident post&rsquo;s header image. <span class="cr">redis.io</span></figcaption>
+    </figure>
+    <p class="first">Redis, in a December 16 incident report last updated at 18:00&nbsp;UTC, confirmed the path: on December 13 an attacker gained access to a service the company uses to manage software test results and read stored credentials; on December 14 the attacker used compromised GitHub tokens to add malicious workflows to public and internal repositories, running unauthorized code on Redis build and test systems and exposing credentials through job logs and, in some repositories, files. The confirmed theft is narrow &mdash; 8.4 MB of backup data from 26 entry-level databases in the third-party-services tier, all 26 owners contacted directly &mdash; and the company&rsquo;s review of December 14 audit records found no writes or deletions in its distribution storage, no confirmed attacker activity on Docker Hub through December 15, and no confirmed tampering of Redis packages or container images. Verification of the Redis Cloud Terraform provider&rsquo;s 2.21.0 release, published December 14, is explicitly still pending.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The response is supply-chain work: GitHub tokens revoked December 14, Actions disabled across 208 repositories in the incident inventory, three GitHub App keys replaced, and the APT signing key rotated &mdash; re-signed packages now at packages.redis.io, with signatures generated in AWS KMS, &ldquo;which keeps the private signing keys out of GitHub Actions.&rdquo; The thread audits the audit: KMS is not Cloud HSM, one reader replies, and the open question on the day is whether the package-signing keys were anywhere in the exposed credential set.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50923985">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Practical Tech Corner &middot; Apple Security</div>
+    <h2 class="headline">Tapping &ldquo;Don&rsquo;t Allow&rdquo; did not stop an iOS app from receiving live camera frames</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 518 pts</b> &middot; 138 cmts</span></div>
+    <figure>
+      <img src="images/ioscamera.png" alt="The proof-of-concept app showing live camera frames while its own camera permission reads denied">
+      <figcaption>The proof of concept: live frames, permission still denied. <span class="cr">dbg.re</span></figcaption>
+    </figure>
+    <p class="first">The proof of concept at dbg.re is a five-step recording: a sandboxed app with no special entitlements, its own camera permission denied the whole time, receiving live camera frames anyway. The mechanism, in Apple&rsquo;s private CMCapture framework: each camera source stores its owner&rsquo;s audit token and the owner&rsquo;s camera permission, and the daemon&rsquo;s lookup &mdash; FigCaptureSourceServerCopySourceForToken &mdash; resolves a sourceToken against every app&rsquo;s sources, in a list shared by all apps, and never checks that the sending app is the owner. The PoC opens Apple&rsquo;s Measure app, returns, and presents Measure&rsquo;s sourceToken; the daemon uses Measure&rsquo;s stored &ldquo;allowed&rdquo; answer, and frames that should have been blackened go out live.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>Apple fixed CVE-2026-86990 on October 26, 2026 &mdash; iOS and iPadOS 27.2, 26.7.2 and 18.7.11, macOS 27.2 and 26.7.2, and visionOS 27.2 &mdash; so the demo is a lesson about unpatched devices rather than a live hole in current releases, a point one reader says the post should state more up front. The thread&rsquo;s other grievance is the indicator: the green dot is meant to be the tell, and one former Apple FaceTime engineer describes the access level that controls it as effectively app-controlled in practice.<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50924548">Discussion on the wire &rarr;</a></div>
+    <div class="kicker" style="margin-top:14px">AI Desk &middot; Safeguards</div>
+    <h2 class="headline">Opus 5.5 flags a Huawei-GPU research question as &ldquo;Frontier AI,&rdquo; and readers can&rsquo;t reproduce why</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 344 pts</b> &middot; 137 cmts</span></div>
+    <p class="first">The submission is a research request, in full: two Huawei Atlas 300i cards, 192 GB of VRAM between them &mdash; what Linux drivers exist, what hardware is required, what speeds two cards reach for running local models &mdash; &ldquo;it flagged due to &lsquo;Frontier AI&rsquo; and sent me to opus5.&rdquo; Readers&rsquo; attempts to reproduce the flag disagree: one ran the same prompt verbatim in an incognito session and was flagged with the same reason, clearing it only after rewording &ldquo;on how to use&rdquo; to &ldquo;on the availability&rdquo;; another ran the same prompt in incognito without any flag at all, suggesting the trigger may depend on account history or session state.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread reads the flag as a calibration question: whose use cases the guardrails are tuned to, and where the refusal behavior bleeds. One reader&rsquo;s worry is about scope &mdash; that the refusal and sabotage behaviors are &ldquo;bleeding to other work&rdquo; past the restricted cases &mdash; and the practical split between incognito and logged-in sessions is the day&rsquo;s only hard datum.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50933107">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Quote of the Day</div>
+    <div class="pullquote">&ldquo;The real chokepoint here isn&rsquo;t even locked bootloaders on their own anymore, it&rsquo;s Play Integrity hardware attestation becoming mandatory for basic civic life (banking, transit, government digital IDs).&rdquo;<span class="attr">jsieg, on the Own Your Phone thread</span></div>
+    <p class="first">The quote earns its place by moving the day&rsquo;s digital-rights argument past its headline: the campaign for bootloader unlocking, this paper noted yesterday, is aimed at hardware permission; the thread&rsquo;s most-endorsed comment aims one level higher, at the attestation layer that decides which operating systems count at all. The same thread supplies the counterweight &mdash; attestation is how a bank knows the device in front of it hasn&rsquo;t been tampered with &mdash; which is why the argument is about where the check applies, not whether it exists.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50925154">Discussion on the wire &rarr;</a></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>MOVING: VPN headquarters out of Canada after 11 years &mdash; 115 million users, no logs kept, 671 law-enforcement requests answered &ldquo;nothing to hand over&rdquo;; destination undisclosed.</p>
+      <p>RESEARCH WANTED: two Huawei Atlas 300i cards, 192 GB VRAM, Linux drivers and reachable speeds &mdash; current quote redirected to Opus 5, flag &ldquo;Frontier AI.&rdquo;</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">The Box Score &middot; Points at the 14:00 UTC Snapshot</div>
+    <figure>
+    <svg viewBox="0 0 640 392" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of points per story on the Hacker News front page at the 14:00 UTC snapshot, December 17, 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#191510" stroke-width="2"/>
+        </pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="none"/>
+          <line x1="0" y1="0" x2="6" y2="0" stroke="#7a1f1f" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="29" y1="6" x2="29" y2="344"/>
+      <line class="grid" x1="58" y1="6" x2="58" y2="344"/>
+      <line class="grid" x1="87" y1="6" x2="87" y2="344"/>
+      <line class="grid" x1="116" y1="6" x2="116" y2="344"/>
+      <line class="grid" x1="144" y1="6" x2="144" y2="344"/>
+      <line class="grid" x1="173" y1="6" x2="173" y2="344"/>
+      <line class="grid" x1="202" y1="6" x2="202" y2="344"/>
+      <line class="grid" x1="231" y1="6" x2="231" y2="344"/>
+      <line class="grid" x1="260" y1="6" x2="260" y2="344"/>
+      <line class="grid" x1="289" y1="6" x2="289" y2="344"/>
+      <line class="grid" x1="318" y1="6" x2="318" y2="344"/>
+      <line class="grid" x1="347" y1="6" x2="347" y2="344"/>
+      <line class="grid" x1="376" y1="6" x2="376" y2="344"/>
+      <line class="grid" x1="404" y1="6" x2="404" y2="344"/>
+      <line class="grid" x1="433" y1="6" x2="433" y2="344"/>
+      <line class="grid" x1="462" y1="6" x2="462" y2="344"/>
+      <line class="grid" x1="491" y1="6" x2="491" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="29" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="58" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="87" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="116" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="144" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="173" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="202" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1400</text>
+      <text x="231" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1600</text>
+      <text x="260" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1800</text>
+      <text x="289" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2000</text>
+      <text x="318" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2200</text>
+      <text x="347" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2400</text>
+      <text x="376" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2600</text>
+      <text x="404" y="366" font-size="11" fill="#3d352a" text-anchor="middle">2800</text>
+      <text x="433" y="366" font-size="11" fill="#3d352a" text-anchor="middle">3000</text>
+      <text x="462" y="366" font-size="11" fill="#3d352a" text-anchor="middle">3200</text>
+      <text x="491" y="366" font-size="11" fill="#3d352a" text-anchor="middle">3400</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">3600</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">The end of Anna&rsquo;s Archive &#8224;</text>
+      <rect x="0.5" y="22" width="508" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="515" y="34" class="barval" fill="#191510" font-weight="bold">3516 &#9733; &middot; 878 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Canada&rsquo;s Bill C-22 becomes law</text>
+      <rect x="0.5" y="56" width="287" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="294" y="68" class="barval" fill="#191510">1989 &middot; 784</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">Own Your Phone (EU initiative)</text>
+      <rect x="0.5" y="90" width="209" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="216" y="102" class="barval" fill="#191510">1449 &middot; 400</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Windscribe leaves Canada</text>
+      <rect x="0.5" y="124" width="86" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="93" y="136" class="barval" fill="#191510">594 &middot; 136</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Dirty Wrap: Linux root</text>
+      <rect x="0.5" y="158" width="75" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="82" y="170" class="barval" fill="#191510">518 &middot; 213</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">iOS camera bypass (Apple)</text>
+      <rect x="0.5" y="192" width="75" height="15" fill="url(#applehatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="82" y="204" class="barval" fill="#191510">518 &middot; 138</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Redis breach: 8.4 MB, 26 dbs</text>
+      <rect x="0.5" y="226" width="57" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="64" y="238" class="barval" fill="#191510">395 &middot; 99</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">The Wisdom Table (Show HN)</text>
+      <rect x="0.5" y="260" width="53" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="60" y="272" class="barval" fill="#191510">366 &middot; 103</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Opus 5.5 flags Huawei research</text>
+      <rect x="0.5" y="294" width="50" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="57" y="306" class="barval" fill="#191510">344 &middot; 137</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">Gemini Live Duplex 1</text>
+      <rect x="0.5" y="328" width="49" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="56" y="340" class="barval" fill="#191510">336 &middot; 127</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <div class="pullquote">Anna&rsquo;s Archive&rsquo;s expected end doubles to lead the page at 3,516 points, Canada&rsquo;s Bill C-22 becomes law and starts a VPN packing, every Linux kernel since 2018 turns out to hand out root in one second, Apple&rsquo;s camera prompt says Don&rsquo;t Allow while a daemon uses Measure&rsquo;s permission, and an 80-year-old Zen teacher seats 79 voices at a table built on an iPad.<span class="attr">Thursday, December 17, 2026 &middot; Morning Edition</span></div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>4</td></tr>
+        <tr><td>Combined points</td><td>10,025</td></tr>
+        <tr><td>Combined comments</td><td>3,015</td></tr>
+        <tr><td>The lead</td><td>Anna&rsquo;s Archive &middot; 3,516 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>Anna&rsquo;s Archive &middot; 878 cmts</td></tr>
+        <tr><td>Follow-up deltas</td><td>+2,061 / +1,159</td></tr>
+        <tr><td>Photographs</td><td>6</td></tr>
+        <tr><td>Bot-walled articles</td><td>0 of 10</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Passed is not in force.</b> The submission, quoting the CCLA alert, describes what C-22 lets the government order &mdash; but Windscribe&rsquo;s post adds the timing: the parts affecting providers &ldquo;won&rsquo;t take effect for a while,&rdquo; and collection would begin only after a company is served with an order or covered by new regulations. The bill is law; the described surveillance is not yet running.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+      <p><b>&ldquo;The end&rdquo; is hedged twice, and the enforcement action is unnamed.</b> Anna&rsquo;s Archive says &ldquo;this will likely be the end&rdquo;; &ldquo;appears to be an enforcement action&rdquo; is the operators&rsquo; reading of being locked out, with no authority named. The data is &ldquo;for the most part&rdquo; backed up, and preservation is an option the team &ldquo;will explore&rdquo; &mdash; not an arrangement in place.<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;Every kernel from v4.20&rdquo; is a range, not a census.</b> RHEL 8.10 is affected despite shipping a 4.18 kernel, because the vulnerable code was backported; RHEL 7.9 and SLES 12 SP5 are not affected at all. And &ldquo;one second&rdquo; is the deterministic case &mdash; on several of the tested kernels the exploit instead wins a race, which losing costs nothing.<sup class="cite"><a href="#src12">[12]</a><a href="#src13">[13]</a></sup></p>
+      <p><b>A breach of 8.4 MB is not a backdoor in every Redis install.</b> The confirmed theft is 26 entry-level customer database backups. Redis&rsquo;s own review has found no tampering of packages or container images &mdash; and one release, the Cloud Terraform provider&rsquo;s 2.21.0, is still pending verification, in the company&rsquo;s words.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    </div>
+    <div class="statbox">
+      <div class="t">Still Making the Rounds &mdash; carried from the last edition</div>
+      <p style="font-size:12.5px">Opensky &mdash; <b>&#9733; 557 pts &middot; 147 cmts</b> &mdash; covered yesterday at 346; the open-source desktop agent&rsquo;s thread still argues its &ldquo;best alternative to Skydive&rdquo; tagline, and the code behind it.</p>
+      <p style="font-size:12.5px">AI vs. decades of problem-solving research (fast.ai) &mdash; <b>&#9733; 553 pts &middot; 228 cmts</b> &mdash; covered yesterday at 267; the essay&rsquo;s thread keeps testing whether finding the problem, not solving it, is the part AI skips.</p>
+      <p style="font-size:12.5px">Allstate&rsquo;s &ldquo;almost continuous&rdquo; AI attacks &mdash; <b>&#9733; 524 pts &middot; 387 cmts</b> &mdash; covered yesterday at 344; the disclosure still does not say data was taken, and the thread still separates cyberattack from &ldquo;AI issue.&rdquo;</p>
+      <p style="font-size:12.5px">Apple&ndash;Micron memory deal &mdash; <b>&#9733; 494 pts &middot; 242 cmts</b> &mdash; covered yesterday at 369; up 34 percent, under the 40-percent follow-up bar, so it rides in the digest while the thread works out how much memory a modem needs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The morning paper is led, for a second day, by Anna&rsquo;s Archive &mdash; this time as a Follow-Up, at 3,516 points, +2,061 since yesterday&rsquo;s edition. Own Your Phone returns the same way at 1,449, +1,159. Three more returning stories cleared the growth bar but hit the two-follow-up cap, so they and the Micron deal ride in the digest. Fresh stories numbered eight, so no second wire was needed; six photographs, no video, and nothing bot-walled today. Scores move; this is the 14:00&nbsp;UTC reading of them.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Anna&rsquo;s Archive, &ldquo;The end of Anna&rsquo;s Archive,&rdquo; site notice, December 16, 2026 &mdash; <a href="https://annas-archive.gl/">annas-archive.gl</a>.</li>
+    <li data-n="[2]" id="src2">&ldquo;The end of Anna&rsquo;s Archive&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50924202">news.ycombinator.com/item?id=50924202</a>.</li>
+    <li data-n="[3]" id="src3">&ldquo;Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving&rdquo; &mdash; submission text and discussion, quoting the Canadian Civil Liberties Association&rsquo;s alert &mdash; <a href="https://news.ycombinator.com/item?id=50927980">news.ycombinator.com/item?id=50927980</a>.</li>
+    <li data-n="[4]" id="src4">Curtis Chanders, Windscribe, &ldquo;Windscribe Is Leaving Canada,&rdquo; Windscribbles, December 16, 2026 &mdash; <a href="https://windscribe.com/blog/windscribe-is-leaving-canada/">windscribe.com</a>.</li>
+    <li data-n="[5]" id="src5">Own Your Phone Initiative &mdash; <a href="https://www.ownyourphone.org/">ownyourphone.org</a>.</li>
+    <li data-n="[6]" id="src6">&ldquo;Own Your Phone&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50925154">news.ycombinator.com/item?id=50925154</a>.</li>
+    <li data-n="[7]" id="src7">&ldquo;Windscribe Is Leaving Canada&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50926931">news.ycombinator.com/item?id=50926931</a>.</li>
+    <li data-n="[8]" id="src8">The Wisdom Table &mdash; <a href="https://wisdomtable.ai/">wisdomtable.ai</a>.</li>
+    <li data-n="[9]" id="src9">&ldquo;Show HN: I&rsquo;m 80 and built a wisdom playground with AI&rdquo; &mdash; submission text and discussion &mdash; <a href="https://news.ycombinator.com/item?id=50927560">news.ycombinator.com/item?id=50927560</a>.</li>
+    <li data-n="[10]" id="src10">Slav Petrov and Tara Sainath, Google DeepMind, &ldquo;Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1,&rdquo; December 16, 2026 &mdash; <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">blog.google</a>.</li>
+    <li data-n="[11]" id="src11">&ldquo;Gemini Live 1 and Gemini Live Duplex 1&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50925298">news.ycombinator.com/item?id=50925298</a>.</li>
+    <li data-n="[12]" id="src12">Juan Agustin Niccolini, &ldquo;Dirty Wrap: any user becomes root through kTLS,&rdquo; disclosed December 16, 2026 &mdash; <a href="https://agus.red/DirtyWrap">agus.red</a>.</li>
+    <li data-n="[13]" id="src13">Juan Agustin Niccolini, &ldquo;CVE-2026-145930 &lsquo;Dirty Wrap&rsquo;: Linux privilege escalation on every kernel from v4.20 (2018) to v7.4-rc6,&rdquo; oss-sec mailing list, December 16, 2026 &mdash; <a href="https://seclists.org/oss-sec/2026/q4/1214">seclists.org</a>, citing the kernel.org CNA announcement.</li>
+    <li data-n="[14]" id="src14">&ldquo;Linux privilege escalation on every kernel from v4.20&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50928210">news.ycombinator.com/item?id=50928210</a>.</li>
+    <li data-n="[15]" id="src15">Riaz Lakhani, Redis, &ldquo;Security Incident: Update on Redis development systems and software releases,&rdquo; December 16, 2026, last updated 18:00 UTC &mdash; <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">redis.io</a>.</li>
+    <li data-n="[16]" id="src16">&ldquo;Redis confirms breach: 8.4 MB of backups from 26 customer databases taken&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50923985">news.ycombinator.com/item?id=50923985</a>.</li>
+    <li data-n="[17]" id="src17">dbg.re, &ldquo;CVE-2026-86990: A Camera Permission Bypass on iOS,&rdquo; December 15, 2026 &mdash; <a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/">dbg.re</a>.</li>
+    <li data-n="[18]" id="src18">&ldquo;Tapping Don&rsquo;t Allow did not stop an app from accessing camera in iOS&rdquo; &mdash; Hacker News discussion &mdash; <a href="https://news.ycombinator.com/item?id=50924548">news.ycombinator.com/item?id=50924548</a>.</li>
+    <li data-n="[19]" id="src19">&ldquo;Opus5.5 safeguards trigger when asking about Huawei GPU and local models&rdquo; &mdash; submission text and discussion &mdash; <a href="https://news.ycombinator.com/item?id=50933107">news.ycombinator.com/item?id=50933107</a>.</li>
+  </ol>
+  <p class="method">Methodology &mdash; Snapshot of the Hacker News front page recorded Thursday, December 17, 2026 at 14:00&nbsp;UTC (08:00&nbsp;US Central, Morning Edition) via the Algolia HN Search API, with 30 candidates on the page, cross-checked against the paper&rsquo;s manifest of the four prior editions (43 items) for deduplication. Ten stories were chosen: eight fresh and two Follow-Ups &mdash; Anna&rsquo;s Archive, covered yesterday afternoon at 1,455 points, returned at 3,516 (+2,061, +141 percent), and Own Your Phone, covered at 290, returned at 1,449 (+1,159, +400 percent); both cleared the paper&rsquo;s follow-up bar of at least +40 percent and +150 points, as did Opensky (+61), the fast.ai essay (+107) and Allstate (+52), which the two-follow-up cap sent to the digest along with the Apple&ndash;Micron deal (+34, under the bar). Fresh stories numbered eight, so no second wire was needed. The ten carry 10,025 points and 3,015 comments at the snapshot. Article text, comment threads and images were fetched in this same run; every quote and number above comes from those fetches, and readers are quoted or closely paraphrased under their handles. Editions are archived at <a href="https://keegandonley.github.io/hacker-news-reports/">keegandonley.github.io/hacker-news-reports</a>.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <div>The Hacker Herald &mdash; Typeset from the Hacker News front page</div>
+  <div>&#10087; Printed on 100% recycled bandwidth &#10087;</div>
+  <div><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</div>
+</footer>
+</body>
+</html>
