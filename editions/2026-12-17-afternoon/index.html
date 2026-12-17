@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 17, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar"><span>Hacker News Front Page &middot; Snapshot 22:00&nbsp;UTC</span><span class="mid">Afternoon Edition</span><span>10 Stories &middot; 6,045 Points &middot; 2,161 Comments</span></div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate"><h1>The Hacker Herald</h1>
+<div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div></div>
+<div class="dateline"><span class="l">Compiled from news.ycombinator.com</span><span class="c">Thursday, December 17, 2026</span><span class="r">Every fact checked; every joke earned</span></div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Culture Desk &middot; The Lead</span><b>An extra-long xkcd strip takes the front page at 1,268 points</b>
+    &ldquo;Internet Friends&rdquo; runs 740 pixels wide and 12,433 tall, under a mouseover that reads, in full: &ldquo;Hello, internet friends.&rdquo;</div>
+  <div class="cell"><span class="tag">Field Desk &middot; Privacy Law</span><b>OpenMedia calls Bill C-22&rsquo;s House passage &ldquo;a generational mistake&rdquo;</b>
+    Secret surveillance orders, six months of forced metadata retention, no public registry &mdash; and a Charter challenge &ldquo;likely.&rdquo;</div>
+  <div class="cell"><span class="tag">Tools Desk &middot; Desktop</span><b>OpenCode drops Electron for Rust on Rune</b>
+    &ldquo;Zero Chromium at launch,&rdquo; up to 100&times; faster and as low as 40&nbsp;MB CPU / 90&nbsp;MB GPU, the changelog claims; the thread asks for whom.</div>
+  <div class="cell"><span class="tag">AI Desk &middot; Follow-Up</span><b>The Opus 5.5 guardrail story returns, up 313 points since the morning edition</b>
+    Now 657 points and 309 comments &mdash; the day&rsquo;s most-discussed thread, and a narrower trigger than its title claims.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Front Page</span></div>
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Culture Desk &middot; The Lead</div>
+    <h2 class="headline">xkcd posts &ldquo;Internet Friends,&rdquo; a 12,433-pixel strip about the old web &mdash; and it takes the front page</h2>
+    <h3 class="deck">Thursday&rsquo;s most-upvoted story is a comic: a scroll-format strip whose mouseover reads &ldquo;Hello, internet friends,&rdquo; and whose thread spent the day arguing over what it means &mdash; 1,268 points and 263 comments at the 22:00&nbsp;UTC snapshot</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,268 pts</b> &middot; 263 cmts</span></div>
+    <p class="first">WORLDWIDE &mdash; The front page&rsquo;s biggest story is a comic strip. xkcd number 3338, &ldquo;Internet Friends,&rdquo; measures 740 pixels wide and 12,433 pixels tall &mdash; a strip that scrolls for many screens, where a usual xkcd panel sits four panels wide &mdash; and at this edition&rsquo;s snapshot it stood at 1,268 points and 263 comments, 188 points clear of the second-place story. The strip&rsquo;s mouseover text, the single line xkcd hides under the image, reads in full: &ldquo;Hello, internet friends.&rdquo;<sup class="cite"><a href="#src1">[1]</a><a href="#src2">[2]</a></sup></p>
+    <p>The thread read the strip as a piece about the old, pre-platform web, and went looking for the catch. &ldquo;This is one of the hardest hitting ones in a while,&rdquo; one reader wrote. Another singled out &ldquo;the way it circled back to turkish delight&rdquo; &mdash; a turn, the replies suggest, that lands if you have ever been betrayed by a Narnia of your own: a third reader answered that they had thought about that one for &ldquo;the past 40 years.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure><img src="images/internet-friends.png" alt="The social-card crop of xkcd's Internet Friends strip" loading="lazy"><figcaption>The strip&rsquo;s own social-card crop; the full comic runs 740 &times; 12,433 pixels. <span class="cr">imgs.xkcd.com</span></figcaption></figure>
+    <p>The discussion kept returning to what such a strip is for. One reader asked whether &ldquo;vouching mechanisms&rdquo; &mdash; human-attested identity on the open web &mdash; had made any progress since the idea last flared up, and answered their own question: &ldquo;part of the point of this xkcd is to show how hard it is or will be for these mechanisms to garner mainstream appeal due to the prevalence of centralised services.&rdquo; A same-day essay answering the strip at length &mdash; &ldquo;Reflections on xkcd&rsquo;s &lsquo;Internet Friends&rsquo;&rdquo; &mdash; made the front page on its own at 332 points; it is set in full on this page&rsquo;s second section.<sup class="cite"><a href="#src2">[2]</a><a href="#src15">[15]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50924121">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; Privacy Law</div>
+    <h2 class="headline">Canada&rsquo;s Bill C-22 passes the House; OpenMedia calls it &ldquo;a generational mistake&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 1,080 pts</b> &middot; 292 cmts</span></div>
+    <p class="first">The House of Commons passed Bill C-22, Canada&rsquo;s Lawful Access Act, on December 9, rejecting the Senate&rsquo;s key privacy amendments, and the digital-rights group OpenMedia is calling the result &ldquo;a generational mistake.&rdquo; The bill now returns to a Senate &ldquo;expected to accept the House&rsquo;s version quickly, with royal assent likely before it breaks for the year&rdquo; &mdash; which, the release says, makes December 9&rsquo;s text &ldquo;its probable final form.&rdquo; The story stood at 1,080 points and 292 comments at the snapshot.<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <p>What passed: the Minister of Public Safety can issue renewable secret orders requiring digital services to build surveillance capabilities into their systems; the providers &ldquo;can&rsquo;t tell their users, and there&rsquo;s no public registry.&rdquo; Services can be forced to keep metadata &mdash; where people are, who they talk to, when, and for how long &mdash; for up to six months, on every user, with no suspicion of wrongdoing. The Senate&rsquo;s explicit ban on orders that weaken encryption, its necessity-and-proportionality requirement, and its annual public reporting were all rejected; one Senate fix survived, making it easier for providers to refuse orders that would compromise the security of their services.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <div class="pullquote">&ldquo;Every database breach, every abuse, and every Canadian caught up in this system is now on them.&rdquo;<span class="attr">Matt Hatfield, executive director, OpenMedia &middot; openmedia.org</span></div>
+    <p>OpenMedia counts more than 13,000 of its members as having demanded the bill be fixed or withdrawn, and notes 26 organizations and experts asked Prime Minister Carney to intervene in November (&ldquo;He chose not to&rdquo;). Courts, the group adds, have treated this kind of metadata as private &mdash; subscriber information in <i>R v Spencer</i> (2014), IP addresses in <i>R v Bykovets</i> (2024) &mdash; and calls a Charter challenge &ldquo;in the near future&rdquo; therefore &ldquo;likely.&rdquo; The thread, for its part, spent its heat one level up: one reader&rsquo;s line that Canada might as well &ldquo;join China&rdquo; drew a long Canadian rebuttal that annexation talk &ldquo;should not shift priors&rdquo; that were already &ldquo;effectively zero.&rdquo;<sup class="cite"><a href="#src3">[3]</a><a href="#src4">[4]</a></sup></p>
+    <figure><img src="images/bill-c22.png" alt="OpenMedia's social card for its Bill C-22 press release" loading="lazy"><figcaption>The press release&rsquo;s social card. <span class="cr">openmedia.org</span></figcaption></figure>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50936183">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Tools Desk &middot; Desktop</div>
+    <h2 class="headline">OpenCode says goodbye to Electron: the desktop and web UI now run on Rust</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 714 pts</b> &middot; 292 cmts</span></div>
+    <p class="first">OpenCode, the open-source coding agent, shipped version 2.6.0 with the changelog&rsquo;s own headline change: &ldquo;Goodbye Electron: Native Desktop and Web on Rune.&rdquo; The desktop app and embedded web UI now run on Rust rather than Chromium &mdash; &ldquo;zero Chromium at launch,&rdquo; in the release&rsquo;s phrasing &mdash; with claims of up to 100&times; faster, as low as 40&nbsp;MB CPU and 90&nbsp;MB GPU in Windows Task Manager, up to 40% smaller installers, and automatic migration from v2.5.1. The story stood at 714 points and 292 comments.<sup class="cite"><a href="#src5">[5]</a><a href="#src6">[6]</a></sup></p>
+    <p>The rest of the release is long: plain-JavaScript GUI plugins with a plugin.toml manifest and live reload; an automations workbench with in-place editing; auto-compaction that now matches Anthropic&rsquo;s own 367k default for long Claude sessions and OpenAI&rsquo;s 500k window; subagent nesting raised from one level to two; tab tear-out and closed-window restore; sixteen reference images for image generation; MCP servers exposing their own skills; a sandboxed built-in browser with H.264, AAC and HEVC playback; and verified binary deltas in place of full-app re-downloads.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <figure><img src="images/opencode-rune.png" alt="OpenCode's social card for the v2.6.0 release" loading="lazy"><figcaption>The release&rsquo;s social card. <span class="cr">opencode.ai</span></figcaption></figure>
+    <p>The thread&rsquo;s first question was who this is for: &ldquo;Aren&rsquo;t the majority of opencode users on TUI?&rdquo; &mdash; followed by whether that terminal UI isn&rsquo;t itself &ldquo;a giant JS spaghettifest.&rdquo; One reader answered that the code is &ldquo;all vibecoded,&rdquo; so &ldquo;you absolutely have to run it in a container&rdquo;; another praised the new GUI outright, &ldquo;especially on my phone and tablet,&rdquo; with native pairing of multiple OpenCode servers.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50936753">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The AI Desk</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Model Release</div>
+    <h2 class="headline">Mistral announces Mistral 5 Nano and Flash &mdash; &ldquo;the NemoChonks&rdquo; &mdash; with NVIDIA</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 605 pts</b> &middot; 188 cmts</span></div>
+    <p class="first">Mistral AI announced preview releases of two open-weight models, Mistral 5 Nano and Mistral 5 Flash &mdash; &ldquo;the NemoChonks,&rdquo; in the company&rsquo;s own framing &mdash; built &ldquo;in close partnership with NVIDIA and the Nemotron Coalition.&rdquo; Nano is 95B parameters with 7B active; Flash is 422B with 24B active, scores 40.4 on the Artificial Analysis Intelligence Index, and, Mistral claims, matches &ldquo;the latest models from DeepSeek, GLM, and Qwen&rdquo; while &ldquo;clearly outperforming every US-built open-weight model&rdquo; at its size. The story stood at 605 points and 188 comments at the snapshot.<sup class="cite"><a href="#src7">[7]</a><a href="#src8">[8]</a></sup></p>
+    <p>The license is a modified MIT &mdash; &ldquo;free to use unless you are making a lot of money from them&rdquo; &mdash; with testing and benchmarking explicitly permitted; API pricing runs $0.21 per million input tokens and $0.60 per million output for Flash, $0.105 and $0.30 for Nano. The release also claims Nano shows &ldquo;the industry&rsquo;s highest refusal rates for malicious tasks&rdquo; and performs strongly in agentic cyber defense and vulnerability patching.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread mostly discussed the name: &ldquo;the fourth llm provider naming a model &lsquo;flash&rsquo;?&rdquo; &mdash; which several readers preferred to &ldquo;random, grandiose names,&rdquo; one noting it is &ldquo;more like a class of model than a proper name&hellip; intended for speed over raw performance.&rdquo; Another reported watching their own agents pick &ldquo;flash&rdquo; and &ldquo;flash-lite&rdquo; as names for their subagents.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure><img src="images/mistral-5.jpg" alt="Mistral AI's social card for the Mistral 5 release" loading="lazy"><figcaption>The release&rsquo;s social card: &ldquo;Worth the weight.&rdquo; <span class="cr">mistral.ai</span></figcaption></figure>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50940325">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Follow-Up &middot; AI Desk &middot; Guardrails</div>
+    <h2 class="headline">The Opus 5.5 Huawei-GPU guardrail story doubles back &mdash; and the thread narrows the trigger</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 657 pts &#8224;</b> &middot; &#9650; +313 since the last edition &middot; 309 cmts</span></div>
+    <p class="first">This morning&rsquo;s Opus 5.5 safeguard story &mdash; a reader whose research prompt about Huawei Atlas 300i GPU boards (&ldquo;192gb VRAM should be enough for alot of things,&rdquo; Linux drivers, local models) was blocked as &ldquo;Frontier AI&rdquo; and punted to a different model &mdash; has more than doubled: 344 points at the 14:00&nbsp;UTC snapshot, 657 points and 309 comments at this one, making it the day&rsquo;s most-discussed thread.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread has been testing the title&rsquo;s claim and finding it narrower than it sounds. One reader reran the identical prompt in an incognito window and got the full research report without any flag; another ran it verbatim, was flagged &mdash; the label reads &ldquo;frontier_llm&rdquo; &mdash; and found that a reworded version asking only about &ldquo;availability for purchase&rdquo; went through. The original submitter reports being in Europe with account memory off. On this evidence, whatever fires the flag tracks the account or the session, not the topic alone.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <div class="statbox"><div class="t">Follow-Up Ledger</div>
+      <table>
+        <tr><td>This morning&rsquo;s edition (14:00 UTC)</td><td>344 pts &middot; 137 cmts</td></tr>
+        <tr><td>This edition (22:00 UTC)</td><td>657 pts &middot; 309 cmts</td></tr>
+        <tr><td>Points delta</td><td>&#9650; +313 (+91%)</td></tr>
+        <tr><td>Comments delta</td><td>+172</td></tr>
+      </table></div>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50933107">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; Science</div>
+    <h2 class="headline">Anthropic publishes Claude Conjectures: an open catalog of AI-found biology leads, with up to $100M in grants</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 383 pts</b> &middot; 220 cmts</span></div>
+    <p class="first">Anthropic has set its agents to reading genomes and published the results: &ldquo;tens of thousands of candidate discoveries&rdquo; in molecular biology over two months of work by &ldquo;teams of thousands of Claude agents&rdquo; on public genomics data, now winnowed to &ldquo;several hundred&rdquo; in an open catalog called Claude Conjectures, with up to $100 million in grants for scientists who want to test them. The company defines its term precisely: conjectures are &ldquo;statements that are supported by strong evidence, but that haven&rsquo;t been confirmed by experiment.&rdquo; The story stood at 383 points and 220 comments.<sup class="cite"><a href="#src10">[10]</a><a href="#src11">[11]</a></sup></p>
+    <p>The catalog&rsquo;s range: genetic codes &ldquo;read eight letters at a time rather than three, challenging one of biology&rsquo;s most basic rules&rdquo;; naturally occurring gene editors that &ldquo;could potentially be turned into tools for medicine&rdquo;; a form of RNA splicing in human cells that &ldquo;might contribute to some postviral autoimmune diseases&rdquo;; and a new family of olfactory receptors that &ldquo;might resolve the long-standing question of why sharks have such a keen sense of smell.&rdquo; Anthropic&rsquo;s own lab reports preliminary evidence supporting four of them, including what may be the first described &ldquo;self-splicing&rdquo; proteins in animals. The method, &ldquo;genome gazing,&rdquo; hands Claude up to 64,000 letters of raw DNA and asks for noteworthy patterns &ldquo;without using any specialist software.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread&rsquo;s practitioners pushed on the premise. One, noting that few commenters &ldquo;have experience running teams of thousands of frontier-level agents,&rdquo; listed what current frontier models still miss &mdash; &ldquo;the one glaring insight that any human would immediately point out&rdquo; &mdash; while allowing that the goalposts around &ldquo;new ideas&rdquo; keep moving. Another called the grant program &ldquo;the most important aspect of the announcement,&rdquo; with &ldquo;very high odds&rdquo; of approval for any professor or graduate student with the right lab: capital flowing &ldquo;back to humans rather than just being absorbed by hardware and infrastructure.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <figure><img src="images/claude-conjectures.jpg" alt="Anthropic's social card for the Claude Conjectures announcement" loading="lazy"><figcaption>The announcement&rsquo;s social card. <span class="cr">assets.claude.com</span></figcaption></figure>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50938868">Discussion on the wire &rarr;</a></div>
+  </div>
+</div>
+
+<!-- 6. SECURITY, PRACTICAL & CULTURE -->
+<div class="section-label"><span>Security &middot; Practical &middot; Science &amp; Culture</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Field Desk &middot; Ask HN</div>
+    <h2 class="headline">Ask HN: &ldquo;Google disabled my company&rsquo;s billing mail out of the blue&rdquo; &mdash; 557 points, no way back</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 557 pts</b> &middot; 217 cmts</span></div>
+    <p class="first">A business owner&rsquo;s Gmail account &mdash; the address &ldquo;where ALL subscriptions and bills land&rdquo; &mdash; was &ldquo;disabled out of the blue,&rdquo; and the recovery maze has no exit in sight: the SMS verification loop is broken, an appeal needs the login it blocks, a support call from the recovery address &ldquo;didn&rsquo;t work,&rdquo; and a BBB complaint &ldquo;give[s]&rdquo; back &ldquo;copy paste answers to use the recovery tool.&rdquo; Accounts reached through OAuth are locked out with it, and subscriptions &ldquo;keep charging.&rdquo; The Ask HN stood at 557 points and 217 comments at the snapshot.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s most-repeated answer is stark: &ldquo;Your account is toast. There is no way to recover a Google account &mdash; it&rsquo;s not possible. You will either deal with it or go bankrupt &mdash; there isn&rsquo;t a third option.&rdquo; (The same reader adds that Workspace accounts are not immune.) For domain mail, one reader&rsquo;s advice is to move the MX records to a dedicated provider; for this one &mdash; a free @gmail.com &mdash; there is nothing to redirect. What the thread recommends instead is prevention: buy a domain, point it wherever you like, and never let one mailbox become the recovery key for everything else. &ldquo;The loss of access to an email account effectively locks out every other product with which the address is associated.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The submitter notes the account &ldquo;was subscribed to Gemini (google one or whatever they call it)&rdquo; and asks why the lockouts keep landing on Gemini accounts, and why a free personal account was the anchor in the first place: &ldquo;I was broke when I started this.&rdquo; Another reader, following the thread, reports &ldquo;getting the creeps&rdquo; at how casually OAuth anchors sit inside accounts with no effective remedy.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50936177">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Security Desk &middot; CVE Briefing</div>
+    <h2 class="headline">PHP&rsquo;s shell escaping can be bypassed by legacy charsets into command injection (CVE-2026-128988)</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 204 pts</b> &middot; 76 cmts</span></div>
+    <p class="first">PHP can fail to escape shell metacharacters whose byte values are part of a valid multibyte character in the current locale, the project&rsquo;s advisory GHSA-8w5p-3fr7-83xp (CVE-2026-128988) explains: in a zh_CN.gbk locale, the byte pair 0xB5&nbsp;0x7C is read as one character, and the pipe byte passes through <i>escapeshellcmd()</i> unescaped &mdash; where a POSIX shell that tokenizes by bytes &ldquo;treats it as a pipeline operator.&rdquo; Applications that pass request-controlled data to <i>mail()</i>&rsquo;s fifth argument &mdash; appended unquoted to <i>sendmail_path</i> and run through <i>popen()</i> &mdash; can let &ldquo;an unauthenticated attacker&hellip; run arbitrary commands with the privileges of the PHP process.&rdquo; The story stood at 204 points and 76 comments.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <p>Until fixed releases ship per PHP branch, the advisory&rsquo;s mitigation is a C or UTF-8 locale &mdash; for PHP&rsquo;s LC_CTYPE and for whatever <i>/bin/sh</i> inherits through LANG, LC_CTYPE and LC_ALL &mdash; and no request-controlled input in <i>mail()</i>&rsquo;s fifth argument; on Windows with a double-byte ANSI code page, reject request data that is not valid UTF-8. The thread linked the ChangeLogs for PHP 8.2 through 8.6, and lit up briefly on the language&rsquo;s standing &mdash; &ldquo;It might not have been professional at times, but not slop,&rdquo; as one reader put it.<sup class="cite"><a href="#src13">[13]</a><a href="#src14">[14]</a></sup></p>
+    <figure><img src="images/php-advisory.png" alt="GitHub's social card for the php/php-src security advisory" loading="lazy"><figcaption>The advisory&rsquo;s social card. <span class="cr">github.com</span></figcaption></figure>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50936130">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Essay</div>
+    <h2 class="headline">A same-day essay answers xkcd&rsquo;s strip: nostalgic for a web its author never knew</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 332 pts</b> &middot; 244 cmts</span></div>
+    <p class="first">The lead has a same-day companion piece. &ldquo;Reflections on xkcd&rsquo;s &lsquo;Internet Friends&rsquo;&rdquo; &mdash; posted Thursday by the operator of StandingPad&rsquo;s Corner &mdash; takes the comic&rsquo;s nostalgia seriously from an odd vantage: the author was born &ldquo;towards the end of the &lsquo;old internet&rsquo;&rdquo; and never knew its forums, IRC servers and torrents firsthand, yet feels, &ldquo;for the lack of a better term, nostalgic&rdquo; for it anyway. The essay stood at 332 points and 244 comments at the snapshot.<sup class="cite"><a href="#src15">[15]</a><a href="#src16">[16]</a></sup></p>
+    <p>The argument: the old web&rsquo;s niches were &ldquo;stupid simple to access without a log-in wall,&rdquo; were centered where their people already were &mdash; BlenderArtists for Blender, #python on Libera.Chat &mdash; and were indexable, &ldquo;for the future poor soul 10 or 15 years down the line with the same question.&rdquo; The essay concedes the era &ldquo;had many, many issues,&rdquo; that nostalgia hides them, and that part of its openness &ldquo;was definitely the demographics&rdquo;; still, the author closes: &ldquo;I just like the older internet better; it seemed so much more&hellip; human.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread&rsquo;s own evidence ran both ways. One reader found that every friend has an email address and not one would check it &mdash; email as &ldquo;a 2FA medium/spam bucket&rdquo; &mdash; while another pushed back that Gmail&rsquo;s filtering leaves only mail worth reading. A third has not &ldquo;written a letter of any kind in over a decade.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50931374">Discussion on the wire &rarr;</a></div>
+    <div class="rule-thick"></div>
+    <div class="kicker">Science Desk &middot; Document Forensics</div>
+    <h2 class="headline">Unshredding the Epstein files: agents place 8,768 of an estimated 9,772 pieces of FBI evidence</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 245 pts</b> &middot; 60 cmts</span></div>
+    <p class="first">On August 12, 2019, FBI agents searching Little St. James, Jeffrey Epstein&rsquo;s island in the U.S. Virgin Islands, found shredded paper next to a desk in Building A4, Room Q; the evidence record numbers it 1B104, and, the write-up notes, &ldquo;no one knows who shredded the documents, when, or why.&rdquo; In February 2021, with Maxwell&rsquo;s trial approaching, the FBI&rsquo;s New York office had its lab mount the text-bearing strips on sixty plastic boards and scan them, reconstructing digitally with a program called Matchmaker: 2,735 fragments in 286 groups, &ldquo;most&hellip; just a few strips combined from one corner of a page.&rdquo;<sup class="cite"><a href="#src17">[17]</a><a href="#src18">[18]</a></sup></p>
+    <p>The write-up, by the developer Thijs &mdash; at 245 points and 60 comments &mdash; gave GPT-6.3 Astra the 109-page PDF of those scans (EFTA00259587), had it cut out every shred (17,637 cutouts), and matched front to back across multiple agents, checking against the FBI&rsquo;s own boards. The project placed 8,768 of an estimated 9,772 pieces across 182 panels, where the FBI&rsquo;s Matchmaker had estimated its reconstruction score at 22.11%. At least one placement is expressly tentative: two strips both reading &ldquo;Carpenter&rdquo; sat 22 rows apart until the backs of the pages showed which belonged where. Victim confidentiality is preserved &mdash; whatever the FBI&rsquo;s attempt censors, the recreation censors too, following DOJ protocol on emails and phone numbers.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <figure><img src="images/epstein-unshredded.png" alt="The unshredding project's card: shredded strips fitted back into panels" loading="lazy"><figcaption>The project&rsquo;s card: 8,768 of an estimated 9,772 pieces placed across 182 panels. <span class="cr">thijs.net</span></figcaption></figure>
+    <div class="jump"><a href="https://news.ycombinator.com/item?id=50930817">Discussion on the wire &rarr;</a></div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Quote of the Day</div>
+    <div class="pullquote">&ldquo;Your account is toast. There is no way to recover a Google account &mdash; it&rsquo;s not possible. You will either deal with it or go bankrupt &mdash; there isn&rsquo;t a third option.&rdquo;<span class="attr">mitxela, on Ask HN: Google disabled my company&rsquo;s billing mail &middot; news.ycombinator.com</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: Showa Atlas 350 nitrile gloves &mdash; what one reader&rsquo;s search for Huawei&rsquo;s Atlas 350 board returned.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p>NOTICE: OpenCode&rsquo;s new desktop imports your Electron cookies on first start.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <p>WANTED: progress on vouching mechanisms for the open web; last seen roughly a year ago.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="section-label"><span>Box Score &middot; Points</span></div>
+    <svg viewBox="0 0 640 392" style="width:100%; height:auto; display:block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Box score: points per story, ten bars, Thursday December 17 2026">
+      <defs>
+        <pattern id="inkhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#191510" stroke-width="2.4"/></pattern>
+        <pattern id="applehatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ecdd"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7a1f1f" stroke-width="2.4"/></pattern>
+      </defs>
+      <!-- gridlines -->
+      <line class="grid" x1="40" y1="6" x2="40" y2="344"/><line class="grid" x1="80" y1="6" x2="80" y2="344"/>
+      <line class="grid" x1="120" y1="6" x2="120" y2="344"/><line class="grid" x1="160" y1="6" x2="160" y2="344"/>
+      <line class="grid" x1="200" y1="6" x2="200" y2="344"/><line class="grid" x1="240" y1="6" x2="240" y2="344"/>
+      <line class="grid" x1="280" y1="6" x2="280" y2="344"/><line class="grid" x1="320" y1="6" x2="320" y2="344"/>
+      <line class="grid" x1="360" y1="6" x2="360" y2="344"/><line class="grid" x1="400" y1="6" x2="400" y2="344"/>
+      <line class="grid" x1="440" y1="6" x2="440" y2="344"/><line class="grid" x1="480" y1="6" x2="480" y2="344"/>
+      <line class="grid" x1="520" y1="6" x2="520" y2="344"/>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"/>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"/>
+      <!-- tick labels -->
+      <text x="0" y="366" font-size="11" fill="#3d352a" text-anchor="start">0</text>
+      <text x="40" y="366" font-size="11" fill="#3d352a" text-anchor="middle">100</text>
+      <text x="80" y="366" font-size="11" fill="#3d352a" text-anchor="middle">200</text>
+      <text x="120" y="366" font-size="11" fill="#3d352a" text-anchor="middle">300</text>
+      <text x="160" y="366" font-size="11" fill="#3d352a" text-anchor="middle">400</text>
+      <text x="200" y="366" font-size="11" fill="#3d352a" text-anchor="middle">500</text>
+      <text x="240" y="366" font-size="11" fill="#3d352a" text-anchor="middle">600</text>
+      <text x="280" y="366" font-size="11" fill="#3d352a" text-anchor="middle">700</text>
+      <text x="320" y="366" font-size="11" fill="#3d352a" text-anchor="middle">800</text>
+      <text x="360" y="366" font-size="11" fill="#3d352a" text-anchor="middle">900</text>
+      <text x="400" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1000</text>
+      <text x="440" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1100</text>
+      <text x="480" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1200</text>
+      <text x="520" y="366" font-size="11" fill="#3d352a" text-anchor="middle">1300</text>
+      <!-- rows -->
+      <text x="0" y="18" class="barlabel" fill="#191510">xkcd: Internet Friends</text>
+      <rect x="0.5" y="22" width="507" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="514" y="34" class="barval" fill="#191510" font-weight="bold">1268 &#9733; &middot; 263 cmts</text>
+      <text x="0" y="52" class="barlabel" fill="#191510">Bill C-22 passes the House</text>
+      <rect x="0.5" y="56" width="432" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="439" y="68" class="barval" fill="#191510">1080 &middot; 292</text>
+      <text x="0" y="86" class="barlabel" fill="#191510">OpenCode drops Electron</text>
+      <rect x="0.5" y="90" width="286" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="293" y="102" class="barval" fill="#191510">714 &middot; 292</text>
+      <text x="0" y="120" class="barlabel" fill="#191510">Opus 5.5 Huawei-GPU flag &#8224;</text>
+      <rect x="0.5" y="124" width="263" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="270" y="136" class="barval" fill="#191510">657 &middot; 309</text>
+      <text x="0" y="154" class="barlabel" fill="#191510">Mistral 5 Nano and Flash</text>
+      <rect x="0.5" y="158" width="242" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="249" y="170" class="barval" fill="#191510">605 &middot; 188</text>
+      <text x="0" y="188" class="barlabel" fill="#191510">Ask HN: Google killed billing mail</text>
+      <rect x="0.5" y="192" width="223" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="230" y="204" class="barval" fill="#191510">557 &middot; 217</text>
+      <text x="0" y="222" class="barlabel" fill="#191510">Claude Conjectures catalog</text>
+      <rect x="0.5" y="226" width="153" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="160" y="238" class="barval" fill="#191510">383 &middot; 220</text>
+      <text x="0" y="256" class="barlabel" fill="#191510">Reflections on the xkcd strip</text>
+      <rect x="0.5" y="260" width="133" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="140" y="272" class="barval" fill="#191510">332 &middot; 244</text>
+      <text x="0" y="290" class="barlabel" fill="#191510">Unshredding the Epstein Files</text>
+      <rect x="0.5" y="294" width="98" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="105" y="306" class="barval" fill="#191510">245 &middot; 60</text>
+      <text x="0" y="324" class="barlabel" fill="#191510">PHP CVE-2026-128988</text>
+      <rect x="0.5" y="328" width="82" height="15" fill="url(#inkhatch)" stroke="#191510" stroke-width=".75"/>
+      <text x="89" y="340" class="barval" fill="#191510">204 &middot; 76</text>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (none on today&rsquo;s page)</text>
+    </svg>
+    <p><b>The day in one line:</b> an extra-long xkcd strip about the old internet takes the front page at 1,268 points; Canada&rsquo;s surveillance bill and OpenCode&rsquo;s move off Chromium fill out the spread; Anthropic offers up to $100 million to test what its agents found in the genome.</p>
+  </div>
+  <div class="cell">
+    <div class="statbox"><div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,045</td></tr>
+        <tr><td>Combined comments</td><td>2,161</td></tr>
+        <tr><td>The lead</td><td>xkcd &middot; 1,268 pts</td></tr>
+        <tr><td>Most-discussed &#8224;</td><td>Opus 5.5 flag &middot; 309 cmts</td></tr>
+        <tr><td>Follow-up delta</td><td>&#9650; +313 pts (+91%)</td></tr>
+        <tr><td>Photographs</td><td>7</td></tr>
+        <tr><td>Bot-walled articles</td><td>0 of 10</td></tr>
+      </table></div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Trigger, not topic.</b> The Opus submission&rsquo;s title says safeguards fire &ldquo;when asking about Huawei GPU, local models.&rdquo; The thread&rsquo;s own tests narrow it: one reader&rsquo;s incognito rerun of the identical prompt was answered without a flag, a verbatim rerun by another reader was flagged, and a reworded version was not. The evidence points at the account or session, not the topic alone.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p><b>Preview, frontier.</b> Mistral&rsquo;s headline &mdash; &ldquo;frontier-class performance at a fraction of the size and cost&rdquo; &mdash; is scoped twice over in the release itself: these are preview models (&ldquo;more improvement coming soon&rdquo;), and Flash&rsquo;s comparisons (DeepSeek, GLM, Qwen; &ldquo;every US-built open-weight model&rdquo;) are made against open-weight models, the class the release names as its benchmark, not against frontier systems at large.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>&ldquo;Passage,&rdquo; precisely.</b> The headline word &mdash; OpenMedia&rsquo;s own &mdash; describes the House of Commons&rsquo; December 9 vote. The release records that the Senate had not yet concurred: it &ldquo;is expected to accept the House&rsquo;s version quickly, with royal assent likely&rdquo; before the chamber breaks for the year.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+      <p><b>Unshredded, mostly.</b> 8,768 of an estimated 9,772 pieces were placed &mdash; not all of them &mdash; and at least one placement is expressly tentative; the FBI&rsquo;s own Matchmaker reconstruction had estimated itself at 22.11%. The project&rsquo;s own caution stands: no one knows who shredded the documents, when, or why.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The afternoon page is led by an unusually long comic about the old internet, follows Canada&rsquo;s Bill C-22 through the House of Commons, and watches OpenCode walk away from Chromium. One story returned as a follow-up &mdash; the Opus 5.5 guardrail flag, up 313 points since the morning edition &mdash; and one image refused to download, which the page survived. The picture desk notes, without further comment, that today&rsquo;s tallest story measures 12,433 pixels.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]">xkcd, <a href="https://xkcd.com/3338/">&ldquo;Internet Friends,&rdquo;</a> xkcd.com</li>
+    <li data-n="[2]"><a href="https://news.ycombinator.com/item?id=50924121">&ldquo;Internet Friends,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[3]">OpenMedia, <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">&ldquo;Bill C-22&rsquo;s passage is a generational mistake,&rdquo;</a> openmedia.org</li>
+    <li data-n="[4]"><a href="https://news.ycombinator.com/item?id=50936183">&ldquo;Bill C-22&rsquo;s passage is a generational mistake,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[5]">OpenCode, <a href="https://opencode.ai/changelog/v2.6.0">&ldquo;Goodbye Electron: Native Desktop and Web on Rune,&rdquo;</a> opencode.ai</li>
+    <li data-n="[6]"><a href="https://news.ycombinator.com/item?id=50936753">&ldquo;Goodbye Electron: Native desktop and web on Rune,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[7]">Mistral AI, <a href="https://mistral.ai/news/mistral-5/">&ldquo;Mistral 5 Nano and Flash,&rdquo;</a> mistral.ai</li>
+    <li data-n="[8]"><a href="https://news.ycombinator.com/item?id=50940325">&ldquo;Mistral 5 Nano and Flash,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[9]"><a href="https://news.ycombinator.com/item?id=50933107">&ldquo;Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models,&rdquo;</a> submission text and discussion, news.ycombinator.com</li>
+    <li data-n="[10]">Anthropic, <a href="https://www.anthropic.com/conjectures">&ldquo;Introducing Claude Conjectures,&rdquo;</a> anthropic.com</li>
+    <li data-n="[11]"><a href="https://news.ycombinator.com/item?id=50938868">&ldquo;Claude Conjectures,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[12]"><a href="https://news.ycombinator.com/item?id=50936177">&ldquo;Ask HN: Google disabled my company&rsquo;s billing mail out of the blue,&rdquo;</a> submission text and discussion, news.ycombinator.com</li>
+    <li data-n="[13]">php/php-src, <a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">&ldquo;Shell escaping bypass with legacy charsets can lead to command injection&rdquo;</a> (GHSA-8w5p-3fr7-83xp), github.com</li>
+    <li data-n="[14]"><a href="https://news.ycombinator.com/item?id=50936130">&ldquo;CVE-2026-128988: PHP shell escaping bypass legacy charsets &mdash; command injection,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[15]">StandingPad, <a href="https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/">&ldquo;Reflections on xkcd&rsquo;s &lsquo;Internet Friends&rsquo;,&rdquo;</a> standingpad.org</li>
+    <li data-n="[16]"><a href="https://news.ycombinator.com/item?id=50931374">&ldquo;Reflections on xkcd&rsquo;s &lsquo;Internet Friends&rsquo;,&rdquo;</a> discussion, news.ycombinator.com</li>
+    <li data-n="[17]">Thijs, <a href="https://thijs.net/posts/epstein-files-unshredded">&ldquo;Unshredding the Epstein Files,&rdquo;</a> thijs.net</li>
+    <li data-n="[18]"><a href="https://news.ycombinator.com/item?id=50930817">&ldquo;Unshredding the Epstein Files,&rdquo;</a> discussion, news.ycombinator.com</li>
+  </ol>
+</div>
+<p class="method">Methodology: snapshot of the Hacker News front page taken at 22:00&nbsp;UTC (16:00&nbsp;CST) on Thursday, December 17, 2026, via the Algolia front-page search (50 candidates requested, 30 returned). Points and comment counts are as of the snapshot and move thereafter. Ten stories were typeset: nine fresh, one follow-up &mdash; the Opus 5.5 guardrail story, which had run at 344 points in this morning&rsquo;s 14:00&nbsp;UTC edition and qualified by growing +91% and +313 points. Linked articles were fetched and read; Ask HN and Tell HN stories are reported from their submission text and comment threads. Images are the sources&rsquo; own social cards, downloaded and verified by file signature; one (standingpad.org) returned an error page and was omitted. Totals in the top bar and ledger are exact sums of the ten chosen stories.</p>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-17-afternoon",
+      "date": "2026-12-17",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50924121,
+          "title": "Internet Friends",
+          "score": 1268,
+          "comments": 263
+        },
+        {
+          "id": 50936183,
+          "title": "Bill C-22's passage is a generational mistake",
+          "score": 1080,
+          "comments": 292
+        },
+        {
+          "id": 50936753,
+          "title": "Goodbye Electron: Native desktop and web on Rune",
+          "score": 714,
+          "comments": 292
+        },
+        {
+          "id": 50933107,
+          "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+          "score": 657,
+          "comments": 309
+        },
+        {
+          "id": 50940325,
+          "title": "Mistral 5 Nano and Flash",
+          "score": 605,
+          "comments": 188
+        },
+        {
+          "id": 50936177,
+          "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+          "score": 557,
+          "comments": 217
+        },
+        {
+          "id": 50938868,
+          "title": "Claude Conjectures",
+          "score": 383,
+          "comments": 220
+        },
+        {
+          "id": 50931374,
+          "title": "Reflections on xkcd's \"Internet Friends\"",
+          "score": 332,
+          "comments": 244
+        },
+        {
+          "id": 50930817,
+          "title": "Unshredding the Epstein Files",
+          "score": 245,
+          "comments": 60
+        },
+        {
+          "id": 50936130,
+          "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets \u2013 command injection",
+          "score": 204,
+          "comments": 76
+        }
+      ]
+    },
+    {
       "folder": "2026-12-17-morning",
       "date": "2026-12-17",
       "label": "Morning",
@@ -69,7 +137,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky – Open-source alternative to OpenAI Skydive",
+          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
           "score": 557,
           "comments": 147
         },
@@ -131,7 +199,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky – Open-source alternative to OpenAI Skydive",
+          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
           "score": 346,
           "comments": 95
         },
@@ -495,7 +563,7 @@
         },
         {
           "id": 50882876,
-          "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+          "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia",
           "score": 534,
           "comments": 140
         },
@@ -507,13 +575,13 @@
         },
         {
           "id": 50839932,
-          "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
+          "title": "The S\u00d8PHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
           "score": 405,
           "comments": 180
         },
         {
           "id": 50876644,
-          "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+          "title": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
           "score": 396,
           "comments": 156
         },
@@ -557,7 +625,7 @@
         },
         {
           "id": 50850418,
-          "title": "OpenFace – A permanent archive for open-source AI models",
+          "title": "OpenFace \u2013 A permanent archive for open-source AI models",
           "score": 789,
           "comments": 159
         },
@@ -773,7 +841,7 @@
         },
         {
           "id": 50829167,
-          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+          "title": "Olo \u2013 A whole desktop for Linux, in the spirit of BeOS",
           "score": 495,
           "comments": 234
         },
@@ -817,7 +885,7 @@
       "items": [
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 726,
           "comments": 205
         },
@@ -835,7 +903,7 @@
         },
         {
           "id": 50823377,
-          "title": "Theta – A foundation model trained on neural network weights directly",
+          "title": "Theta \u2013 A foundation model trained on neural network weights directly",
           "score": 424,
           "comments": 153
         },
@@ -877,7 +945,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 485,
           "comments": 190
         }
@@ -903,7 +971,7 @@
         },
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 493,
           "comments": 142
         },
@@ -915,7 +983,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 409,
           "comments": 163
         },
@@ -971,7 +1039,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 704,
           "comments": 669
         },
@@ -1057,7 +1125,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 449,
           "comments": 405
         },
@@ -1169,13 +1237,13 @@
         },
         {
           "id": 50790743,
-          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+          "title": "Pelican Ride \u2013 a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
           "score": 595,
           "comments": 135
         },
         {
           "id": 50785014,
-          "title": "Cracking the cryptogram in a Zürich law firm's window",
+          "title": "Cracking the cryptogram in a Z\u00fcrich law firm's window",
           "score": 576,
           "comments": 95
         },
@@ -1347,7 +1415,7 @@
         },
         {
           "id": 50753804,
-          "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
+          "title": "Jensen Huang\u2019s defiant approach during appearance before Senate committee",
           "score": 269,
           "comments": 767
         },
@@ -1367,7 +1435,7 @@
       "items": [
         {
           "id": 50744748,
-          "title": "I wish we’d stop talking about how we’re going to cure cancer",
+          "title": "I wish we\u2019d stop talking about how we\u2019re going to cure cancer",
           "score": 1205,
           "comments": 714
         },
@@ -1421,7 +1489,7 @@
         },
         {
           "id": 50742379,
-          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+          "title": "Show HN: misa77 \u2013 Up to 3x faster decompression than zstd, with better ratios",
           "score": 241,
           "comments": 74
         }
@@ -1515,7 +1583,7 @@
         },
         {
           "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
           "score": 554,
           "comments": 108
         },
@@ -1601,7 +1669,7 @@
         },
         {
           "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "title": "CellGemma \u2013 Model built to help accelerate discovery of new cancer therapies",
           "score": 310,
           "comments": 71
         },
@@ -1681,7 +1749,7 @@
         },
         {
           "id": 50715275,
-          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+          "title": "Micromorts \u2013 visualizing your chances of dying doing everyday activities",
           "score": 262,
           "comments": 142
         },
@@ -1713,7 +1781,7 @@
         },
         {
           "id": 50705136,
-          "title": "CrowdGPT – A Collaboratively Trained AI",
+          "title": "CrowdGPT \u2013 A Collaboratively Trained AI",
           "score": 524,
           "comments": 199
         },
@@ -1761,7 +1829,7 @@
         },
         {
           "id": 50708657,
-          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
+          "title": "Advent of Puzzles \u2013 An advent calendar with 25 logic puzzles",
           "score": 285,
           "comments": 64
         }
@@ -1929,7 +1997,7 @@
         },
         {
           "id": 50667726,
-          "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
+          "title": "Show HN: bouncemarket \u2013 a live prediction market game for a bouncing ball",
           "score": 299,
           "comments": 92
         },
@@ -1985,13 +2053,13 @@
         },
         {
           "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
+          "title": "YouTube Ad Punisher \u2013 Auto-reloads YouTube pages when an ad plays",
           "score": 451,
           "comments": 535
         },
         {
           "id": 50659640,
-          "title": "Company Culture = Slack Emoji ÷ √Headcount",
+          "title": "Company Culture = Slack Emoji \u00f7 \u221aHeadcount",
           "score": 436,
           "comments": 213
         },
@@ -2036,74 +2104,6 @@
           "title": "Show HN: I wrote an entire Vim manual over 4 years",
           "score": 232,
           "comments": 72
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-26-afternoon",
-      "date": "2026-11-26",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50655664,
-          "title": "Tell HN: Happy Thanksgiving",
-          "score": 528,
-          "comments": 130
-        },
-        {
-          "id": 50653667,
-          "title": "Intel One Mono font (2023)",
-          "score": 423,
-          "comments": 230
-        },
-        {
-          "id": 50654289,
-          "title": "Nextcloud Office Desktop app",
-          "score": 381,
-          "comments": 190
-        },
-        {
-          "id": 50650892,
-          "title": "Minipg: PostgreSQL as a Single Executable",
-          "score": 280,
-          "comments": 44
-        },
-        {
-          "id": 50651719,
-          "title": "Lions' Commentary on Unix: Why It Was Secretly Copied for 20 Years",
-          "score": 262,
-          "comments": 56
-        },
-        {
-          "id": 50652184,
-          "title": "Moat: OpenRouter replacement",
-          "score": 222,
-          "comments": 128
-        },
-        {
-          "id": 50657265,
-          "title": "AMD-specific fork of llama.cpp",
-          "score": 220,
-          "comments": 54
-        },
-        {
-          "id": 50651863,
-          "title": "An algebraic quantization of gravity from the null cone",
-          "score": 177,
-          "comments": 57
-        },
-        {
-          "id": 50657530,
-          "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
-          "score": 161,
-          "comments": 228
-        },
-        {
-          "id": 50653477,
-          "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-          "score": 161,
-          "comments": 167
         }
       ]
     }

@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Thursday | 2026-12-17 ≈22:00 | xkcd’s “Internet Friends,” a 12,433-pixel strip about the old web, takes the front page | 1,268 | 263 | [editions/2026-12-17-afternoon/](editions/2026-12-17-afternoon/) |
 | Morning · Thursday | 2026-12-17 ≈14:00 | Anna's Archive's expected end doubles to 3,516 points as Canada's Bill C-22 becomes law | 3,516 | 878 | [editions/2026-12-17-morning/](editions/2026-12-17-morning/) |
 | Afternoon · Wednesday | 2026-12-16 ≈22:00 | Anna's Archive, locked out of its servers, says this “will likely be the end” | 1,455 | 331 | [editions/2026-12-16-afternoon/](editions/2026-12-16-afternoon/) |
 | Morning · Wednesday | 2026-12-16 ≈14:00 | Still unfixed after five months, the hotd0g iOS escape becomes the front page's biggest story | 2,324 | 1,163 | [editions/2026-12-16-morning/](editions/2026-12-16-morning/) |
