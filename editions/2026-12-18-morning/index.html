@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 18, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page · Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories · 8,068 Points · 2,613 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type — a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Friday, December 18, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Second day on top</span><b>Culture</b> An xkcd strip about the old web holds the front page at 3,060 points — up 1,792 since Thursday&rsquo;s Afternoon Edition.</div>
+  <div class="cell"><span class="tag">Returning as a follow-up</span><b>Privacy Law</b> Bill C-22 climbs to 1,560 points near royal assent; OpenMedia calls it &ldquo;a generational mistake.&rdquo;</div>
+  <div class="cell"><span class="tag">Disclosure</span><b>Security</b> 1Password&rsquo;s autofill menu leaked names, emails and card digits to any web page; emails still leak by default.</div>
+  <div class="cell"><span class="tag">Westminster</span><b>Constitution</b> The prime minister&rsquo;s 10-year plan would scrap the House of Lords for an elected senate of nations and regions.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Culture Desk · Follow-Up</span>
+    <h2 class="headline">xkcd&rsquo;s &ldquo;Internet Friends&rdquo; holds the top of the front page for a second day — 3,060 points</h2>
+    <h3 class="deck">The 740-by-12,433-pixel strip about the pre-platform web is up 1,792 points since this paper&rsquo;s last look, 1,187 clear of the runner-up, and its thread is still arguing about Turkish delight.</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score">★ 3,060 pts · ▲ +1,792 since Thursday&rsquo;s Afternoon Edition</span></div>
+    <p class="first">WORLDWIDE — The front page&rsquo;s biggest story is, for the second straight day, a comic strip. xkcd number 3,338, &ldquo;Internet Friends,&rdquo; measures 740 pixels wide and 12,433 pixels tall — a strip that scrolls for many screens — and at this edition&rsquo;s 14:00 UTC snapshot it stood at 3,060 points and 638 comments, the day&rsquo;s most-discussed thread.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The strip&rsquo;s mouseover text — the single line xkcd hides under the image — reads in full: &ldquo;Hello, internet friends.&rdquo; The thread reads the strip as a piece about the old, pre-platform web, and spent a second day on what it is for. &ldquo;This is one of the hardest hitting ones in a while,&rdquo; one reader wrote. Another singled out &ldquo;the way it circled back to turkish delight&rdquo; — a turn that lands, the replies suggest, if you have ever been betrayed by a Narnia of your own; a third answered that they had thought about that one &ldquo;for the past 40 years.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The comic has been pulling related work up the page with it: a same-day essay answering it, &ldquo;Reflections on xkcd&rsquo;s &lsquo;Internet Friends,&rsquo;&rdquo; drew 332 points on Thursday, and the thread keeps returning to the question it raised on day one — whether human-attested &ldquo;vouching&rdquo; identity on the open web can ever regain mainstream appeal against centralized services.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/internet-friends.png" alt="The social-card crop of xkcd 3338, a tall black-and-white panel." loading="lazy">
+      <figcaption>The strip&rsquo;s own social-card crop; the full comic runs 740 × 12,433 pixels.<span class="cr">imgs.xkcd.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50924121">Continue reading on the wire →</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk · Privacy Law · Follow-Up</span>
+    <h2 class="headline">Bill C-22 climbs toward royal assent; OpenMedia calls it &ldquo;a generational mistake&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 1,560 pts · ▲ +480 since Thursday&rsquo;s Afternoon Edition</span></div>
+    <p class="first">OTTAWA — Canada&rsquo;s House of Commons passed Bill C-22, the Lawful Access Act, on December 9, rejecting several Senate privacy safeguards, and the bill now returns to a Senate expected to accept the House&rsquo;s version quickly, with royal assent likely before Parliament breaks for the year — which makes December 9&rsquo;s text its probable final form, OpenMedia says.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>What remains, the group says, is surveillance &ldquo;permanently secret by design&rdquo;: the Minister of Public Safety can issue renewable secret orders requiring digital services to build surveillance capabilities into their systems, with no public registry and no way for companies to tell their users. Providers can also be forced to keep metadata on every user for up to six months, without suspicion of wrongdoing. One Senate fix survived — it will be easier for providers to refuse orders that would compromise their services&rsquo; security; the rest, including a ban on orders that weaken encryption and annual public reporting, was rejected.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>OpenMedia&rsquo;s executive director, Matt Hatfield, lays the bill at the government&rsquo;s feet — &ldquo;every database breach, every abuse, and every Canadian caught up in this system is now on them&rdquo; — and expects a Charter challenge, noting the Supreme Court has treated such metadata as private (R v Spencer, 2014; R v Bykovets, 2024). In the thread, one reader warns the next bill is already waiting: C-34 defines &ldquo;chatbot service&rdquo; so broadly that internal business AI could fall under its retention rules.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50936183">Discussion on the wire →</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk · Community</span>
+    <h2 class="headline">A map plots Hacker News readers by city, and the thread becomes a roll call</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 572 pts · 204 cmts</span></div>
+    <p class="first">A site called meet.hn asks Hacker News users to paste one line into their profile&rsquo;s &ldquo;about&rdquo; field and press Join; it then plots them on a world map. &ldquo;Meet the Hacker News community in your city,&rdquo; its front page reads. &ldquo;Click the icons on the map to list hackers from a city.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The thread doubled as a bug queue and a head count: the site treats usernames as case-sensitive, one reader found after it reported no profile for an account that plainly exists. Others reported being the only marker in their city. A third proposed a real New York meetup and had a signup page live within the hour.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="pullquote">&ldquo;In my city, there is only me. This loneliness...&rdquo;<span class="attr">— jdw64, in the meet.hn thread</span></div>
+    <figure>
+      <img src="images/meet-hn.png" alt="A preview card for the meet.hn map site." loading="lazy">
+      <figcaption>The site&rsquo;s own preview card.<span class="cr">meet.hn</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50947153">The city list, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Security Desk</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Security Desk</span>
+    <h2 class="headline">1Password&rsquo;s autofill menu leaked names, emails and card digits to any web page</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">★ 511 pts · 248 cmts</span></div>
+    <p class="first">Terra Security reports that 1Password&rsquo;s autofill menu leaked your name, your email addresses and the first and last four digits of every saved card to any web page you visited while your vault was unlocked — and that a page could do all of it in the background, with its own input field and the 1Password menu completely hidden.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The page cannot read the menu&rsquo;s contents — the extension draws it inside a closed shadow root, beyond the page&rsquo;s JavaScript. But the page can still tell how tall the menu is, and that turns out to be enough: 1Password filters the menu as you type, so the page writes a guess into its own field and checks whether the menu survives. If it does, something you saved contains the guess — and the page adds one character and tries again, one render frame at a time.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>Card digits were fixed in version 8.12.48.25 and names in 8.12.50.20, but email addresses still leak on default settings; the post tells readers to update, turn off &ldquo;Show emails and usernames in autofill suggestions,&rdquo; and then open its demo page with the vault unlocked to see what still leaks. The thread&rsquo;s replies, on balance, took it as a recommendation for offline password databases.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure>
+      <img src="images/1password-autofill.png" alt="An illustration from the 1Password disclosure post." loading="lazy">
+      <figcaption>An illustration accompanying the disclosure.<span class="cr">terra.security</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50939439">The leak, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk · Westminster</span>
+    <h2 class="headline">The prime minister&rsquo;s 10-year plan would scrap the House of Lords for an elected senate</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 421 pts · 483 cmts</span></div>
+    <p class="first">LONDON — Prime Minister Andy Burnham&rsquo;s 10-year plan states &ldquo;we cannot let the House of Lords continue into the 2030s,&rdquo; and would replace the chamber with what he calls a &ldquo;senate of nations and regions&rdquo; more representative of the UK. Buckingham Palace has publicly sought assurances on how the &ldquo;existing strengths&rdquo; of the Lords would be &ldquo;safeguarded&rdquo; — a move the royal historian Anna Whitelock called a &ldquo;striking intervention&rdquo; suggesting the Palace was &ldquo;blindsided.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The constitution may turn on one word: consult. Labour&rsquo;s 2024 manifesto promised to &ldquo;consult&rdquo; on replacing the Lords; the Salisbury Convention, in which the Lords declines to block manifesto commitments, may not apply — as the parliamentary expert Dr Alice Lilly told the BBC, the manifesto &ldquo;didn&rsquo;t imply they would carry out the reform in this Parliament,&rdquo; and &ldquo;constitutional lawyers are starting to argue over it.&rdquo; Burnham has suggested the Parliament Act could push the change through without the Lords&rsquo; approval.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The opposition is not waiting: Conservative deputy leader Alex Burghart called the proposal a &ldquo;dangerous distraction,&rdquo; the Liberal Democrats&rsquo; deputy leader called it &ldquo;half-baked,&rdquo; Big Issue founder Lord Bird welcomed the change while calling the Lords &ldquo;corrupt,&rdquo; and Baroness Tanni Grey-Thompson defended the chamber as a check on government. Burnham calls the plan &ldquo;the biggest rebalancing of power this country has ever seen.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <figure>
+      <img src="images/house-of-lords.jpg" alt="The House of Lords chamber." loading="lazy">
+      <figcaption>The chamber at the centre of the plan.<span class="cr">bbc.co.uk</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50934614">The debate, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Science Desk · Cryptography</span>
+    <h2 class="headline">Geomys announces Magnolia, a free post-quantum certificate authority run from Europe</h2>
+    <div class="byline"><span>Science Desk</span><span class="score">★ 423 pts · 62 cmts</span></div>
+    <p class="first">The operator Geomys is building a public post-quantum certification authority, Magnolia, run from Europe, issuing Merkle Tree Certificates through ACME with no separate sign-up — &ldquo;free forever,&rdquo; with the stated goal of becoming a built-in option in widely used ACME clients.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The timing, the announcement argues, is forced by the arithmetic: post-quantum signatures and public keys are much larger than classical ones, and a traditional ML-DSA-44 certificate chain with Certificate Transparency would run about 13.3 kB, where an equivalent Merkle Tree Certificate can be as small as 2,300 bytes. All major browsers, it says, consider Merkle Tree Certificates &ldquo;the way forward.&rdquo; ACME-client and TLS developers can test against experimental services now, and websites can try the certificates in Google Chrome Canary. No general-availability dates: &ldquo;we won&rsquo;t commit to any specific dates because no one would believe they are realistic... we measure time in days and weeks, not months.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s cryptography readers went straight for the edges: whether the technology could delegate restricted intermediates to ccTLD operators, and whether X.509 name-constraint validation — one wrote — is &ldquo;hit-or-miss&rdquo; enough that such delegation is its own risk.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/magnolia-ca.png" alt="The Magnolia announcement illustration." loading="lazy">
+      <figcaption>The announcement&rsquo;s own illustration.<span class="cr">blog.magnolia-ca.eu</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50942178">The certificates, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Security Desk · Briefing</span>
+    <h2 class="headline">Keycloak: a brokered login can become any user, including administrators — CVSS 9.6</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">★ 414 pts · 129 cmts</span></div>
+    <p class="first">A flaw in Keycloak, CVE-2026-127227, is rated 9.6 Critical: a network attacker with low privileges and no user interaction gets high impact on confidentiality and integrity. When completing an identity-provider broker login — signing in through another provider, such as Google or Entra ID — Keycloak records that the flow was finished without tracking which user finished it. A remote attacker with a valid brokered account can then manipulate the active user in the session and log in as any local user, including realm administrators, without the victim&rsquo;s password or MFA.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The NVD record&rsquo;s &ldquo;Affected Products&rdquo; table reads strangely — its listed versions are marked &ldquo;Unaffected&rdquo; — because the listing is of patched branches: Red Hat shipped the fix in Keycloak 26.8.3, released December 15, with backports to 26.6.10 and 26.4.19. &ldquo;Worth patching now,&rdquo; one reader summed up the thread; no workaround is known.<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <div class="statbox">
+      <div class="t">Vulnerability Ledger</div>
+      <table>
+        <tr><td>CVE</td><td>2026-127227</td></tr>
+        <tr><td>CVSS v3.1</td><td>9.6 · Critical</td></tr>
+        <tr><td>Vector</td><td>AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</td></tr>
+        <tr><td>Fixed</td><td>26.8.3 (Dec 15)</td></tr>
+        <tr><td>Backports</td><td>26.6.10 · 26.4.19</td></tr>
+        <tr><td>Affected</td><td>Realms using identity brokering</td></tr>
+        <tr><td>Workaround</td><td>None known</td></tr>
+      </table>
+    </div>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50942394">Advisory, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk</span>
+    <h2 class="headline">NoModem runs LTE on a $5 ESP32-S3 — the Wi-Fi radio as a software-defined radio</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score">★ 388 pts · 108 cmts</span></div>
+    <p class="first">The project turns the S3&rsquo;s Wi-Fi radio into a 4G LTE phone: &ldquo;no modem chip. No SIM card. A real mobile network and real data.&rdquo; The radio runs as a software-defined radio, reading raw I/Q samples and playing computed samples out of the transmitter; the LTE signal processing uses parts of srsRAN; and the SIM is a SoftSIM — a profile file from a provider such as Monogoto or Onomando, not a card. The result is a normal ESP-IDF network interface: the board signs into the mobile network, gets an IP address, and speaks plain TCP and UDP, like on Wi-Fi.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>A $5 dev board suffices — the chip does everything. The cell scanner is receive-only, has no transmit code at all (the build checks it), and receiving LTE broadcasts is legal in most countries; transmitting runs on licensed frequencies, so the README restricts it to test labs. The thread inspected the fine print: the hardware is a wideband antenna on the Wi-Fi connector&rsquo;s RF jack, no photographs accompany the &ldquo;test cell,&rdquo; and one reader warns the &ldquo;documentation (and likely the code) written in extensive Claudish.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <figure>
+      <img src="images/nomodem.png" alt="The NoModem repository's preview card." loading="lazy">
+      <figcaption>The repository&rsquo;s preview card.<span class="cr">github.com</span></figcaption>
+    </figure>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Tools Desk</span>
+    <h2 class="headline">Google un-kills Gmail&rsquo;s &ldquo;Send as&rdquo; for third-party addresses</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">★ 372 pts · 154 cmts</span></div>
+    <p class="first">Gmail will no longer end support for &ldquo;Send as&rdquo; — sending mail from a different address or alias — for non-Gmail addresses, the support page updated December 16 now says: &ldquo;After reviewing feedback from our customers,&rdquo; anyone who sends from another address in Gmail &ldquo;doesn&rsquo;t need to take action for your existing setup.&rdquo; The planned January 2027 changes still stand for Gmailify and POP import on the web; mobile IMAP and third-party clients are untouched. The thread took the reversal as rare evidence that a deprecation notice is not always final: &ldquo;Is this the first time Google has unkilled something?&rdquo; one reader asked.<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50947421">Hardware, on the wire →</a> · <a href="https://news.ycombinator.com/item?id=50931799">Tools, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk · Show HN</span>
+    <h2 class="headline">&ldquo;Everything Is Shit Now&rdquo; — a tracker of the platforms&rsquo; enshittification</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score">★ 347 pts · 156 cmts</span></div>
+    <p class="first">A front-page Show HN scores the platforms&rsquo; decline with counters reading 14 days since a price rise, 51 days since new ads, and 79 days since something got taken away. Its &ldquo;worst lately&rdquo; ledger runs from Reddit ending RSS feeds and setting a date to close its public API (September 30) to PlayStation pulling purchased StudioCanal films in the UK, Ireland, France, Spain and Italy (September 1), and Office 2019 for Mac going read-only (July 13).<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p>The thread&rsquo;s sharpest question was self-directed: isn&rsquo;t &ldquo;collapse the complexity of reality down to a simple metric&rdquo; exactly the kind of thinking that drives enshittification in the first place? The author&rsquo;s answer — that the current wall of weighted &ldquo;very bad / bad / annoying&rdquo; changes doesn&rsquo;t capture degree of damage either — was still being argued when the thread closed.<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <figure>
+      <img src="images/everything-is-shit-now.png" alt="The tracker&rsquo;s preview card." loading="lazy">
+      <figcaption>The tracker&rsquo;s preview card.<span class="cr">enshittification.peng.ly</span></figcaption>
+    </figure>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;They said they will &lsquo;consult&rsquo; on it, and the manifesto didn&rsquo;t imply they would carry out the reform in this Parliament. Constitutional lawyers are starting to argue over it.&rdquo;<span class="attr">— Dr Alice Lilly, parliamentary expert, to the BBC</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds — Rates: 1 Karma per line</div>
+      <p>FOUND: 3,060 points in a single comic strip — 740 pixels wide, 12,433 tall, no ads, no tracking.</p>
+      <p>GMAIL: &ldquo;Send as&rdquo; survives; Gmailify and POP import still end January 2027. No action required.</p>
+    </div>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50950460">The ledger, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score — Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="34" y1="6" x2="34" y2="344"></line><line x1="67" y1="6" x2="67" y2="344"></line>
+        <line x1="101" y1="6" x2="101" y2="344"></line><line x1="134" y1="6" x2="134" y2="344"></line>
+        <line x1="168" y1="6" x2="168" y2="344"></line><line x1="201" y1="6" x2="201" y2="344"></line>
+        <line x1="235" y1="6" x2="235" y2="344"></line><line x1="268" y1="6" x2="268" y2="344"></line>
+        <line x1="302" y1="6" x2="302" y2="344"></line><line x1="335" y1="6" x2="335" y2="344"></line>
+        <line x1="369" y1="6" x2="369" y2="344"></line><line x1="403" y1="6" x2="403" y2="344"></line>
+        <line x1="436" y1="6" x2="436" y2="344"></line><line x1="470" y1="6" x2="470" y2="344"></line>
+        <line x1="503" y1="6" x2="503" y2="344"></line><line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="513" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="262" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="96" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="86" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="71" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="71" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="69" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="65" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="62" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="58" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="34" y="366">200</text><text x="67" y="366">400</text><text x="101" y="366">600</text>
+        <text x="134" y="366">800</text><text x="168" y="366">1000</text><text x="201" y="366">1200</text>
+        <text x="235" y="366">1400</text><text x="268" y="366">1600</text><text x="302" y="366">1800</text>
+        <text x="335" y="366">2000</text><text x="369" y="366">2200</text><text x="403" y="366">2400</text>
+        <text x="436" y="366">2600</text><text x="470" y="366">2800</text><text x="503" y="366">3000</text>
+        <text x="520" y="366">3100</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">Internet Friends &#8224;</text>
+        <text x="0" y="52">Bill C-22 nears royal assent</text>
+        <text x="0" y="86">HN community in your city</text>
+        <text x="0" y="120">1Password autofill leak</text>
+        <text x="0" y="154">Magnolia post-quantum CA</text>
+        <text x="0" y="188">UK to scrap the House of Lords</text>
+        <text x="0" y="222">Keycloak auth bypass</text>
+        <text x="0" y="256">NoModem: LTE on ESP32</text>
+        <text x="0" y="290">Gmail &ldquo;Send as&rdquo; stays</text>
+        <text x="0" y="324">Everything Is Shit Now</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="520" y="34" font-weight="700">3060 ★ · 638 cmts</text>
+        <text x="269" y="68">1560 · 431</text>
+        <text x="103" y="102">572 · 204</text>
+        <text x="93" y="136">511 · 248</text>
+        <text x="78" y="170">423 · 62</text>
+        <text x="78" y="204">421 · 483</text>
+        <text x="76" y="238">414 · 129</text>
+        <text x="72" y="272">388 · 108</text>
+        <text x="69" y="306">372 · 154</text>
+        <text x="65" y="340">347 · 156</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">★ = points · cmts = comments · &#8224; most-discussed story of the day · red hatch marks Apple coverage (none in today&rsquo;s ten)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">An xkcd strip about the old web holds the front page for a second day at 3,060 points, Canada&rsquo;s surveillance bill climbs toward royal assent, a Keycloak flaw rated 9.6 makes an administrator of anyone with a brokered login — and Google, for once, un-kills a feature.</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>8,068</td></tr>
+        <tr><td>Combined comments</td><td>2,613</td></tr>
+        <tr><td>Most-discussed (†)</td><td>Internet Friends · 638</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>1Password.</b> The headline says names, emails and card digits leaked; the post&rsquo;s own fine print adds that card digits were fixed in 8.12.48.25 and names in 8.12.50.20 — but email addresses still leak on default settings. The fix is two versions old and one toggle away.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>Keycloak.</b> The NVD record&rsquo;s &ldquo;Affected Products&rdquo; table marks the versions it lists as &ldquo;Unaffected&rdquo; — because the listed versions are the patched branches (26.8.3, backported to 26.6.10 and 26.4.19), as the thread established from the Red Hat errata. The table is right and reads backwards.<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+      <p><b>Gmail.</b> &ldquo;Send as stays&rdquo; is not &ldquo;nothing changes&rdquo;: Gmailify and POP import on the web still end in January 2027, and mobile Gmailify features (spam protection, inbox organization) go with them. Only the send-from alias survived the reversal.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+      <p><b>NoModem.</b> &ldquo;A real mobile network and real data&rdquo; is a lab claim: transmitting runs on licensed frequencies, and outside the test lab the project is a receive-only cell scanner. &ldquo;No SIM card&rdquo; also means a SoftSIM profile file from a provider such as Monogoto — the $5 board is not, by itself, a phone.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The lead returned: an xkcd strip held the top of the front page for a second day, and Bill C-22 came back as a follow-up as it nears royal assent. Two familiar climbers — Own Your Phone (1,873 points, up 424 since Wednesday) and Mistral 5 (1,490, up 885) — stayed on the front page but fell below this paper&rsquo;s follow-up bar and ceded their slots to eight fresh stories. No story was skipped for want of a source, and one source that would not open to machines was read through its API instead.</p>
+  <p class="sig">— The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">xkcd, &ldquo;Internet Friends,&rdquo; no. 3338 — <a href="https://xkcd.com/3338/">xkcd.com/3338</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Internet Friends&rdquo; — <a href="https://news.ycombinator.com/item?id=50924121">news.ycombinator.com/item?id=50924121</a></li>
+    <li data-n="[3]" id="src3">OpenMedia press release, &ldquo;Bill C-22&rsquo;s passage is a generational mistake,&rdquo; Dec. 9, 2026 — <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">openmedia.org</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Bill C-22&rsquo;s passage is a generational mistake&rdquo; — <a href="https://news.ycombinator.com/item?id=50936183">news.ycombinator.com/item?id=50936183</a></li>
+    <li data-n="[5]" id="src5">meet.hn, &ldquo;Meet the Hacker News community in your city&rdquo; — <a href="https://meet.hn">meet.hn</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;The Hacker News community in your city&rdquo; — <a href="https://news.ycombinator.com/item?id=50947153">news.ycombinator.com/item?id=50947153</a></li>
+    <li data-n="[7]" id="src7">Terra Security, &ldquo;1Password&rsquo;s Autofill Menu Leaked Your Name, Email and Card Digits to Any Web Page,&rdquo; Dec. 17, 2026 — <a href="https://www.terra.security/blog/1leak-1password-autofill-leak">terra.security</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;1Password autofill leaked name, email and partial card numbers&rdquo; — <a href="https://news.ycombinator.com/item?id=50939439">news.ycombinator.com/item?id=50939439</a></li>
+    <li data-n="[9]" id="src9">BBC News live page, &ldquo;UK House of Lords to be scrapped in Burnham&rsquo;s 10-year plan&rdquo; — <a href="https://www.bbc.co.uk/news/live/c6n4e8gd77yrt">bbc.co.uk</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;UK House of Lords to be scrapped in Burnham&rsquo;s 10-year plan&rdquo; — <a href="https://news.ycombinator.com/item?id=50934614">news.ycombinator.com/item?id=50934614</a></li>
+    <li data-n="[11]" id="src11">Geomys, &ldquo;Magnolia, a free post-quantum CA operated in Europe&rdquo; — <a href="https://blog.magnolia-ca.eu/hello/">blog.magnolia-ca.eu</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Magnolia, a free post-quantum CA operated in Europe&rdquo; — <a href="https://news.ycombinator.com/item?id=50942178">news.ycombinator.com/item?id=50942178</a></li>
+    <li data-n="[13]" id="src13">NVD, CVE-2026-127227, Keycloak authentication bypass — <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">nvd.nist.gov</a></li>
+    <li data-n="[14]" id="src14">Red Hat Security Advisory RHSA-2026:115616 — <a href="https://access.redhat.com/errata/RHSA-2026:115616">access.redhat.com</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread, &ldquo;Keycloak authentication bypass/account takeover vulnerability&rdquo; — <a href="https://news.ycombinator.com/item?id=50942394">news.ycombinator.com/item?id=50942394</a></li>
+    <li data-n="[16]" id="src16">NoModem repository, &ldquo;LTE on a $5 ESP32-S3&rdquo; — <a href="https://github.com/jonathanmuller/NoModem">github.com/jonathanmuller/NoModem</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread, &ldquo;NoModem – LTE on a $5 ESP32-S3&rdquo; — <a href="https://news.ycombinator.com/item?id=50947421">news.ycombinator.com/item?id=50947421</a></li>
+    <li data-n="[18]" id="src18">Google Workspace support, &ldquo;Learn about changes to third-party email account support in Gmail,&rdquo; updated Dec. 16, 2026 — <a href="https://support.google.com/mail/answer/17101213?hl=en">support.google.com</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;Gmail &lsquo;Send as&rsquo; for third-party accounts is staying&rdquo; — <a href="https://news.ycombinator.com/item?id=50931799">news.ycombinator.com/item?id=50931799</a></li>
+    <li data-n="[20]" id="src20">&ldquo;Everything Is Shit Now&rdquo; tracker — <a href="https://enshittification.peng.ly/">enshittification.peng.ly</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread, &ldquo;Show HN: Everything Is Shit Now&rdquo; — <a href="https://news.ycombinator.com/item?id=50950460">news.ycombinator.com/item?id=50950460</a></li>
+  </ol>
+  <p class="method">Methodology — Compiled Friday, December 18, 2026 from the Hacker News front page (Algolia search API, tags=front_page) at the 14:00 UTC snapshot; Chicago local time 08:00, hence the Morning Edition. Scores and comment counts are the API&rsquo;s values at the snapshot minute and drift afterward. Follow-up deltas compare against this paper&rsquo;s previous coverage (Thursday&rsquo;s Afternoon Edition for both follow-ups). Candidates covered in the previous four editions were set aside unless they met the follow-up bar (+40% and +150 points). Every story cites its primary source and its HN thread; comment quotes are drawn from the linked threads. The NVD page blocks automated fetching, so that record was read through the NVD API instead.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald — Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> · © 2026 Keegan · All karma reserved</span>
+</footer>
+
+</body>
+</html>
