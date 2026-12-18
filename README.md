@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Friday | 2026-12-18 ≈22:00 | A writer's eulogy for Anna's Archive tops the front page at 1,058 points | 1,058 | 285 | [editions/2026-12-18-afternoon/](editions/2026-12-18-afternoon/) |
 | Morning · Friday | 2026-12-18 ≈14:00 | xkcd's “Internet Friends” holds the top of the front page for a second day at 3,060 points (+1,792 since Thursday's paper) | 3,060 | 638 | [editions/2026-12-18-morning/](editions/2026-12-18-morning/) |
 | Afternoon · Thursday | 2026-12-17 ≈22:00 | xkcd’s “Internet Friends,” a 12,433-pixel strip about the old web, takes the front page | 1,268 | 263 | [editions/2026-12-17-afternoon/](editions/2026-12-17-afternoon/) |
 | Morning · Thursday | 2026-12-17 ≈14:00 | Anna's Archive's expected end doubles to 3,516 points as Canada's Bill C-22 becomes law | 3,516 | 878 | [editions/2026-12-17-morning/](editions/2026-12-17-morning/) |

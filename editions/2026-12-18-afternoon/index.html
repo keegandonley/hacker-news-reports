@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 18, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page · Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories · 5,095 Points · 2,268 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type — a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Friday, December 18, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Day two, no library</span><b>Culture</b> Anna&rsquo;s Archive is down &ldquo;indefinitely&rdquo;; a eulogy essay tops the page at 1,058 points while a swarm tracker recruits seeders for what&rsquo;s left.</div>
+  <div class="cell"><span class="tag">Returning as a follow-up</span><b>Hardware</b> NoModem climbs to 638 points, up 250 since the Morning Edition; 24 of 24 test runs signed into a live LTE core.</div>
+  <div class="cell"><span class="tag">DeepMind</span><b>AI</b> Gemini Helium launches at $1.50 per million input tokens, matching Hydrogen&rsquo;s top score on over 40% fewer output tokens.</div>
+  <div class="cell"><span class="tag">Berlin</span><b>Privacy Law</b> The Bundestag orders internet providers to keep assigned IP addresses for three months; experts split on whether it survives the courts.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Culture Desk</span>
+    <h2 class="headline">A writer&rsquo;s eulogy for Anna&rsquo;s Archive tops the front page at 1,058 points</h2>
+    <h3 class="deck">The library&rsquo;s takedown drew a furious essay — &ldquo;the biggest public library in recorded human history,&rdquo; locked out indefinitely — and a thread that immediately started counting what it would cost to rebuild it.</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score">★ 1,058 pts · 285 cmts</span></div>
+    <p class="first">WORLDWIDE — The top of the front page belongs, for a second day, to the loss of Anna&rsquo;s Archive. A December 17 essay titled &ldquo;Long Live Anna&rsquo;s Archive,&rdquo; by the writer who keeps murugappan.com, opens with the takedown: the site &mdash; &ldquo;the biggest public library in recorded human history&rdquo; &mdash; is &ldquo;taken down indefinitely,&rdquo; we&rsquo;re told as an anti-piracy measure, with the creators &ldquo;locked out of their servers.&rdquo; Its counterpoint is Anthropic&rsquo;s Project Panama, which the essay says bought millions of rare books, scanned their pages to train Claude and left them &ldquo;with sliced spines, making the books completely unfit for reuse or archival&rdquo; &mdash; ahead of what it calls a &ldquo;two trillion dollar IPO.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The thread went straight to the arithmetic of resurrection. One reader put the storage bill for rebuilding the collection at roughly $50&ndash;60 thousand; another, jadar, pressed the essay&rsquo;s logic &mdash; &ldquo;it seems pretty inconsistent to oppose copyright law but at the same time criticize companies for violating it&rdquo; &mdash; and drew the reply that dumb laws often criminalize good and bad behaviour alike. A third noted the asymmetry in the essay&rsquo;s terms: Project Panama &ldquo;was legal,&rdquo; while Anthropic was separately found to have downloaded pirated material.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The essay&rsquo;s own credo runs to the end of access: the author, &ldquo;a cardholding member&rdquo; of a city library, writes that having been the person who could not make rent and could not buy the hardcover is exactly why the archive mattered. The last line quotes the top comment on the Reddit thread &mdash; &ldquo;from the ashes shall a phoenix rise&rdquo; &mdash; and answers it: &ldquo;Long live Anna&rsquo;s Archive!&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <div class="pullquote">&ldquo;I will not rest until every single person in the world has access to every single book that&rsquo;s been written.&rdquo;<span class="attr">&mdash; the essay&rsquo;s author, murugappan.com</span></div>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50951237">Continue reading on the wire →</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Hardware Desk · Follow-Up</span>
+    <h2 class="headline">NoModem returns up 250 points: LTE on a $5 ESP32-S3, lab rules attached</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score">★ 638 pts · ▲ +250 since the Morning Edition</span></div>
+    <p class="first">This paper carried NoModem at 388 points this morning; at the 22:00 UTC snapshot it stood at 638 points and 168 comments &mdash; growth of 64 percent, clearing the follow-up bar. The claim unchanged from the morning: the ESP32-S3&rsquo;s Wi-Fi radio runs as a software-defined radio, reading raw I/Q samples and playing computed samples out of the transmitter, with LTE signal processing from parts of srsRAN and a SoftSIM profile file in place of a SIM card. In the project&rsquo;s latest test, 24 of 24 runs signed in with the SoftSIM, drew an IP address from the operator and exchanged DNS, UDP and TCP traffic.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The thread worked over the fine print. Transmitting runs on licensed frequencies &mdash; test lab only, off by default &mdash; and the README carries a note instructing AI coding agents to confirm a shielded or cabled lab with permission to transmit before touching anything that emits. The &ldquo;test cell&rdquo; has suspiciously no photographs, one reader allowed. The name drew a correction: &ldquo;It absolutely has a modem, which is required for radio communication&rdquo; &mdash; &ldquo;&lsquo;SoftModem&rsquo; would be a more fitting name.&rdquo; A cheaper route to a legal cell: about 300 euros of srsRAN hardware, or a ham-radio license and the 2.4&nbsp;GHz band.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <figure>
+      <img src="images/nomodem.png" alt="The NoModem repository's preview card, showing an ESP32-S3 development board." loading="lazy">
+      <figcaption>The repository&rsquo;s preview card.<span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50947421">Discussion on the wire →</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk · Preservation</span>
+    <h2 class="headline">A swarm tracker triages which Anna&rsquo;s Archive torrents still have seeders</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 636 pts · 203 cmts</span></div>
+    <p class="first">The day&rsquo;s companion piece is a tool, not an essay: &ldquo;Torrent Swarm Triage,&rdquo; &ldquo;how to help save the archive.&rdquo; Its instructions are four lines &mdash; find a torrent marked dead or critical that fits your available disk space, copy its magnet link, paste it into qBittorrent, Transmission or Deluge, and keep seeding: &ldquo;Every seeder matters.&rdquo; The tracker&rsquo;s data can be refreshed by anyone who clones the repository, runs its scraper and submits the updated JSON as a pull request.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The thread supplied both precedent and dissent. One reader recounted seeding a publisher&rsquo;s entire 100+&nbsp;GB game collection onto the Pirate Bay years ago after a security report was ignored &mdash; &ldquo;it is still alive and well despite me having gone through several computers since.&rdquo; Another proposed contributing storage without choosing which files to host; the reply: &ldquo;A protocol which exists, and which is widely supported by software that many users have installed, is much more effective than a hypothetical protocol which no one is using yet.&rdquo; A dissenter called piracy on the front page &ldquo;a weird thing to see&rdquo; and was answered with two words: &ldquo;civil disobedience.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50955002">The seed drive, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk · DeepMind</span>
+    <h2 class="headline">Google ships Gemini Helium — Hydrogen&rsquo;s top score on 40% fewer tokens</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">★ 498 pts · 425 cmts</span></div>
+    <p class="first">Google today introduced Gemini Helium, its newest model, &ldquo;built for speed, efficiency, and high-volume tasks&rdquo; &mdash; and, at its default thinking setting, matching the top intelligence score of its predecessor Hydrogen while using over 40% fewer output tokens. In Google&rsquo;s internal live coding tests it lowers estimated costs by 20&ndash;30% at medium thinking and completes coding turns up to twice as fast at xhigh. It is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a one-million-token context window, and rolls out today across the Gemini API, AI Studio, Antigravity, Gemini for business, the Gemini app and AI Mode in Search.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The numbers in the announcement: an Artificial Analysis Intelligence Index v5.1 score of 55 at xhigh &mdash; up from Hydrogen&rsquo;s 50 and &ldquo;behind only larger frontier models&rdquo;; 52.0% on Zapier&rsquo;s refreshed AutomationBench v1.5; Code Arena&rsquo;s WebDev leaderboard at 1,755 against Hydrogen&rsquo;s 1,699, making it the fastest model in the top ten; SWE-sweep at 9.1% versus 5.3% on the mini-SWE harness, and 18.9% versus 13.5% with the Antigravity CLI; 40% fewer developer cancellations or reverts; and 54% fewer repeat file reads.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread &mdash; the day&rsquo;s most-discussed at 425 comments &mdash; spent itself mostly on the periodic table. &ldquo;I look forward to Gemini Radon and Gemini Arsenic,&rdquo; one reader wrote, while another traced the scheme to its breaking point: &ldquo;At first I thought &lsquo;OK, that&rsquo;s actually kind of clever, bigger models are named after heavier elements.&rsquo; But why is Carbon bigger than Neon then????&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure>
+      <img src="images/gemini-helium.png" alt="The Gemini Helium launch post's cover card." loading="lazy">
+      <figcaption>The launch post&rsquo;s own cover card.<span class="cr">storage.googleapis.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50953587">The elements, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk</span>
+    <h2 class="headline">Anthropic&rsquo;s Rattle: dependently-typed Rust, with proofs down to the x86 bytes</h2>
+    <div class="byline"><span>Language Desk</span><span class="score">★ 465 pts · 321 cmts</span></div>
+    <p class="first">Anthropic has posted Rattle, a research preview of &ldquo;a Rust-like, dependently-typed language&rdquo; meant for &ldquo;end-to-end verification of general-purpose programs, all the way down to their executable&rsquo;s bytes running on the target processor.&rdquo; Functions carry requires and ensures contracts expressed in AnTT, the accompanying proof assistant; contracts lift into proof obligations over the compiler&rsquo;s intermediate representation, and each verified backend must prove it preserves the program&rsquo;s semantics. The stated goals include debug builds 10× faster than Rust, under 100&nbsp;ms from edit to binary in incremental mode, and a fully verified, self-hosted O3 backend &ldquo;competitive with LLVM O3.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The demonstration artifacts run from the practical to the mathematical: a verified zlib that decompresses whole files about 1.5× as fast as libdeflate &mdash; the fastest unverified library in the project&rsquo;s preliminary benchmark &mdash; with even the inline AVX-512 assembly proved; a verified ray tracer proved &ldquo;from the physics over real numbers down to floating point, SIMD and threads&rdquo;; and, in AnTT, nearly all of Lean&rsquo;s Mathlib &mdash; over 230,000 theorems translated and checked &mdash; alongside an existing Lean proof of the Generalized Riemann Hypothesis, based on Levent Alpöge&rsquo;s proof with Claude, translated into 1.4&nbsp;GB of proof terms, &ldquo;not peer-reviewed yet.&rdquo; The formal x86 model behind it boots Linux &ldquo;from reset to a shell on four processors&rdquo; and runs GCC, Python, nginx and Doom &mdash; &ldquo;even Lean runs on the model, where it checks a proof about the model while running on the model.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The README is blunt about what is not proved: the repository is &ldquo;not maintained and not accepting contributions,&rdquo; neither language is security audited, and the surface language has no defined semantics, so the frontend&rsquo;s compilation to MIR is trusted. The thread&rsquo;s sharpest readings: &ldquo;It&rsquo;s a very good sign that Anthropic needs stronger guarantees than what Rust gives them&rdquo;; and, on the business case, &ldquo;If Claude doesn&rsquo;t have to wait for the Rust compiler, it can use more tokens and create more code.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <figure>
+      <img src="images/rattle.png" alt="The Rattle repository's preview card." loading="lazy">
+      <figcaption>The repository&rsquo;s preview card.<span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50953345">The proofs, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk · Privacy Law</span>
+    <h2 class="headline">Bundestag approves three months of IP-address storage by internet providers</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 436 pts · 341 cmts</span></div>
+    <p class="first">BERLIN &mdash; The Bundestag has approved the introduction of IP-address retention: under the government&rsquo;s bill, internet access providers must store the IP addresses assigned to their customers for three months, so that law-enforcement and other authorized bodies can reliably identify a connection holder from an IP address &mdash; an instrument, the government&rsquo;s draft argues, that follows what it calls the usually single and nearly always most efficient investigative approach. The same bill creates a preservation order under which the Federal Police can have traffic data secured while the legal or factual requirements for collecting it are still being established, and it reinstates cell-tower queries for crimes of substantial significance.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The bill&rsquo;s public record shows how contested the ground is. The Bundesrat welcomed it as &ldquo;a substantial contribution to internal security&rdquo; and asked that the preservation order&rsquo;s &ldquo;first door&rdquo; be opened to the states&rsquo; own police and intelligence services &mdash; a widening the government&rsquo;s counter-statement declined for intelligence services while agreeing to review the state-police question. At the October 7 expert hearing, Niko Härting of the German Bar Association said there was no evidence at all for the three-month figure &mdash; it was &ldquo;simply pulled from thin air&rdquo; &mdash; while Gerwin Moldenhauer, a senior prosecutor at the Federal Court of Justice, called the bill &ldquo;a milestone&rdquo; with no constitutional concerns; expert Hadmut Danisch called it &ldquo;not fit for approval,&rdquo; warning it could and would &ldquo;lead to the conviction of innocents&rdquo; and be abused on a large scale.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread expects the courts. &ldquo;We&rsquo;ve been doing this for 20 years now,&rdquo; one reader wrote of German retention law. &ldquo;Will be introduced, costs money, then declared unconstitutional by court. Rinse and repeat.&rdquo; Another noted Deutsche Telekom&rsquo;s transparency reports already report handing over IP-address owner data, suggesting the law standardizes existing practice. The English-language readers passed around Interior Minister Dobrindt&rsquo;s framing &mdash; perpetrators &ldquo;could feel safe behind the anonymity of the internet for far too long&rdquo;; the law would not restrict citizens&rsquo; freedom but protect it.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/germany-ip-retention.jpg" alt="The Bundestag's image accompanying its IP-address-retention coverage." loading="lazy">
+      <figcaption>The Bundestag&rsquo;s own image for its IP-retention coverage.<span class="cr">bundestag.de</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50950000">The debate, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">AI Desk · Evaluation</span>
+    <h2 class="headline">&ldquo;Lies, Damned Lies, and AI Benchmarks&rdquo;: the case against somebody else&rsquo;s score</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">★ 432 pts · 166 cmts</span></div>
+    <p class="first">The day&rsquo;s tooling story is a rule: &ldquo;Don&rsquo;t use somebody else&rsquo;s score to choose a model.&rdquo; The essay&rsquo;s target is the index that shapes public perception of the AI race &mdash; a conglomerate of nine benchmarks with arbitrary weights &mdash; and its evidence is a stack of audits: supplying unstated requirements on Terminal-Bench 4 raised the same model from 63% to 89%; running LiveMCPBench 23 times with the same agent and judge swung scores from 58% to 77%; and of the roughly twenty evals one researcher dug into, &ldquo;some of the most cited public benchmarks are bad&rdquo; &mdash; impossible tasks, grader errors, penalizing models for care.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The named offenders run wide: AutomationBench and OfficeQA Pro v2 forced models to work from prose descriptions of tools instead of a JSON schema, and their graders rejected correct answers &mdash; once fixed, the essay reports, both benchmarks became &ldquo;immediately saturated.&rdquo; One audit found removing images from &ldquo;SWE-bench Multimodal&rdquo; barely changed scores; another found OCR benchmarks grading Markdown versus HTML rather than content. And the incentive structure is now explicit: &ldquo;an industrial-benchmark complex&rdquo; where individual tasks sell for as much as $10,000 apiece and quarterly lab contracts routinely hit seven figures &mdash; with Munger&rsquo;s maxim for a closing: &ldquo;Show me the incentive and I will show you the outcome.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <figure>
+      <img src="images/ai-benchmarks.png" alt="The cover image of the benchmarks essay." loading="lazy">
+      <figcaption>The essay&rsquo;s own cover.<span class="cr">hamel.dev</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50948647">The audit, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk · Voice</span>
+    <h2 class="headline">GPT-Live-1.2 adds full-duplex video: ChatGPT listens, speaks and sees at once</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">★ 344 pts · 155 cmts</span></div>
+    <p class="first">OpenAI&rsquo;s December 18 release extends the GPT-Live architecture from full-duplex audio to video: the model &ldquo;can listen, speak, and see &mdash; all at the same time,&rdquo; continuously processing speech and camera frames and deciding when to speak or hand harder reasoning to frontier models. Live video and screen sharing arrive on iOS and Android &mdash; the camera only active when the user turns it on &mdash; and GPT-Live-1.2 becomes the default voice model for Plus, Pro, Business and Enterprise users, with a GPT-Live-1.2 Quip variant for Free and Go. Fifteen new voices across English (UK, India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish and Turkish bring ChatGPT to 41 voices in 11 languages; the API gains full-duplex video and 40 voices. OpenAI reports it scored higher than or tied every other model on 4 of 5 video benchmarks, and higher on 4 of 5 voice benchmarks.<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The thread tested rather than celebrated: one user reported it &ldquo;can keep watching video and, without being prompted again, tell you what&rsquo;s changed,&rdquo; another compared it with voice mode&rsquo;s earlier inability to parse arbitrary audio, and a third corrected the guesses about which model powers which product &mdash; &ldquo;Skydive is using 6.1 Terra for computer control. One can wonder what will happen if they switch to Live&nbsp;1.2.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <figure>
+      <img src="images/gpt-live-12.png" alt="OpenAI's social card for the GPT-Live-1.2 launch." loading="lazy">
+      <figcaption>The launch&rsquo;s own social card.<span class="cr">images.ctfassets.net</span></figcaption>
+    </figure>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Field Desk · Community</span>
+    <h2 class="headline">Ask HN: should Hacker News itself have a /meet page?</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">★ 294 pts · 130 cmts</span></div>
+    <p class="first">The creator of meet.hn &mdash; whose map of Hacker News readers by city ran on this morning&rsquo;s front page &mdash; used the day&rsquo;s second wind to propose building the feature into the site itself: when he reached out to the moderator dang in September 2024, the answer was that he was &ldquo;open to the idea long-term.&rdquo; His argument: &ldquo;I seriously think the world is missing out just because HN doesn&rsquo;t have /meet,&rdquo; citing the Zapier co-founders who met on a similar website. The thread split three ways &mdash; &ldquo;Resounding yes. Some of the most impactful friendships and life opportunities I have had, came from meeting internet strangers&rdquo;; &ldquo;I&rsquo;m here to read news&rdquo;; and &ldquo;Can people just stop trying to change HN? It&rsquo;s perfect.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50950472">The roll call, on the wire →</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Security Desk · Incident Response</span>
+    <h2 class="headline">Contabo&rsquo;s 33-day notice: forensics &ldquo;complete,&rdquo; then an &ldquo;additional access path&rdquo;</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">★ 294 pts · 74 cmts</span></div>
+    <p class="first">MUNICH &mdash; Contabo, a hosting company with 450,000 servers on four continents and a KKR majority since 2022, told customers this month what its first email called a &ldquo;potential security incident&rdquo; &mdash; unauthorized access lasting from 13 November 15:29 to 14 November 11:28. The author of the day&rsquo;s post, whose two servers were placed in an &ldquo;elevated risk&rdquo; group, received his notification on 17 December: &ldquo;We cannot rule out that the unauthorized party was able to access them&rdquo; and &ldquo;we have no evidence that that data was altered, copied, or deleted&rdquo; &mdash; thirty-three days after the intrusion was detected.<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The incident page is titled &ldquo;[Resolved],&rdquo; but its own record runs past its label: daily updates promised, three of which said &ldquo;There are no new findings to report at this stage&rdquo;; forensics declared complete on 26 November and updates put &ldquo;on hold&rdquo;; then, three weeks later, the discovery that investigators had &ldquo;identified an additional access path that the unauthorized party may have used&rdquo; &mdash; which path, open since when, the page does not say. Meanwhile the author&rsquo;s object-storage key died the night of 13 November (InvalidAccessKeyId by the next), his six buckets vanished behind a control panel answering with a 403 banner, his app&rsquo;s backups went with them, and the support chatbot &mdash; named ContaBro &mdash; declined to open a ticket: &ldquo;There&rsquo;s no need to open a separate ticket for this, because it can&rsquo;t be answered individually right now.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s defense of the hoster quoted Contabo&rsquo;s 16 November steps &mdash; VNC password resets, rotated credentials, added monitoring &mdash; and was corrected in turn: forensics closed on 26 November, and &ldquo;the 16 November reset isn&rsquo;t really an answer to a 17 December email telling someone to change everything.&rdquo; The migration advice ran to Hetzner and OVH.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;Show me the incentive and I will show you the outcome.&rdquo;<span class="attr">&mdash; Charlie Munger, quoted in the day&rsquo;s benchmarks essay</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>WANTED: seeders. The archive&rsquo;s swarm tracker lists torrents marked dead and critical; magnet links included. Every seeder matters.</p>
+      <p>FOR SALE: one $5 ESP32-S3 signs into a real LTE network. Permission to transmit sold separately; test lab only.</p>
+    </div>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50951711">The breach, on the wire →</a></p>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="95" y1="6" x2="95" y2="344"></line><line x1="189" y1="6" x2="189" y2="344"></line>
+        <line x1="284" y1="6" x2="284" y2="344"></line><line x1="378" y1="6" x2="378" y2="344"></line>
+        <line x1="473" y1="6" x2="473" y2="344"></line><line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="500" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="302" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="301" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="235" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="220" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="206" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="204" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="163" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="139" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="139" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="95" y="366">200</text><text x="189" y="366">400</text><text x="284" y="366">600</text>
+        <text x="378" y="366">800</text><text x="473" y="366">1000</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">Long live Anna&rsquo;s Archive</text>
+        <text x="0" y="52">NoModem: LTE on ESP32</text>
+        <text x="0" y="86">Archive swarm triage</text>
+        <text x="0" y="120">Gemini Helium &#8224;</text>
+        <text x="0" y="154">Anthropic&rsquo;s Rattle</text>
+        <text x="0" y="188">German IP retention</text>
+        <text x="0" y="222">Lies and AI benchmarks</text>
+        <text x="0" y="256">GPT-Live-1.2 full-duplex video</text>
+        <text x="0" y="290">Ask HN: a /meet page</text>
+        <text x="0" y="324">Contabo breach aftermath</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="507" y="34" font-weight="700">1058 ★ · 285 cmts</text>
+        <text x="309" y="68">638 · 168</text>
+        <text x="308" y="102">636 · 203</text>
+        <text x="242" y="136">498 · 425</text>
+        <text x="227" y="170">465 · 321</text>
+        <text x="213" y="204">436 · 341</text>
+        <text x="211" y="238">432 · 166</text>
+        <text x="170" y="272">344 · 155</text>
+        <text x="146" y="306">294 · 130</text>
+        <text x="146" y="340">294 · 74</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">★ = points · cmts = comments · &#8224; most-discussed story of the day · red hatch marks Apple coverage (none in today&rsquo;s ten)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">Anna&rsquo;s Archive tops the page twice on day two of its takedown &mdash; a eulogy at 1,058 points and a seed-drive for the swarm at 636 &mdash; while Gemini Helium launches at 40% fewer tokens than Hydrogen, Rattle proposes proofs down to the x86 bytes, the Bundestag orders three months of IP-address retention, and Contabo&rsquo;s incident page still reads &ldquo;[Resolved].&rdquo;</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,095</td></tr>
+        <tr><td>Combined comments</td><td>2,268</td></tr>
+        <tr><td>Most-discussed (†)</td><td>Gemini Helium · 425</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>Gemini Helium.</b> &ldquo;Best-in-class intelligence&rdquo; is a size class, not the frontier: the launch post&rsquo;s own text puts Helium&rsquo;s Artificial Analysis Intelligence Index v5.1 score at 55 at xhigh &mdash; &ldquo;behind only larger frontier models&rdquo; &mdash; and its matching of Hydrogen&rsquo;s &ldquo;top intelligence score&rdquo; holds at the default thinking setting, not at every one.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>Rattle.</b> The thread&rsquo;s shorthand calls it a verified language; the repository&rsquo;s header reads &ldquo;Research preview. Not maintained and not accepting contributions,&rdquo; warns it is not security audited, and notes the surface language has no defined semantics &mdash; the frontend&rsquo;s compilation to the compiler&rsquo;s IR is trusted, the bootstrap runs through a yet-unverified proof checker, and the Generalized Riemann Hypothesis translation &ldquo;has not been peer-reviewed yet.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p><b>NoModem.</b> &ldquo;No modem&rdquo; is shorthand, not the claim: the project has a modem &mdash; a software one, running on the Wi-Fi radio &mdash; as the thread&rsquo;s radio engineers corrected (&ldquo;&lsquo;SoftModem&rsquo; would be a more fitting name&rdquo;). &ldquo;A real mobile network and real data&rdquo; is a lab claim: transmitting runs on licensed frequencies, off by default in every build.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+      <p><b>Contabo.</b> The incident page&rsquo;s title says &ldquo;[Resolved],&rdquo; but the same page&rsquo;s 17 December update admits an &ldquo;additional access path that the unauthorized party may have used,&rdquo; without naming the path or how long it was open; the first customer email called the matter &ldquo;potential&rdquo; in one sentence and &ldquo;detected&rdquo; unauthorized access in the next.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The front page spent a second day without its library: a eulogy essay led at 1,058 points with a seed-drive for the torrent swarm close behind at 636, and NoModem returned as the edition&rsquo;s only follow-up, up 250 points since the Morning Edition. Nine of the ten stories are fresh; nothing was skipped for want of a source, and the lead essay&rsquo;s own illustration refused download to machines, so the story runs without art.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">murugappan.com, &ldquo;Long Live Anna&rsquo;s Archive,&rdquo; Dec. 17, 2026 &mdash; <a href="https://murugappan.com/long-live-annas-archive/">murugappan.com</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Long Live Anna&rsquo;s Archive&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50951237">news.ycombinator.com/item?id=50951237</a></li>
+    <li data-n="[3]" id="src3">NoModem repository, &ldquo;LTE on a $5 ESP32-S3&rdquo; &mdash; <a href="https://github.com/jonathanmuller/NoModem">github.com/jonathanmuller/NoModem</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;NoModem &ndash; LTE on a $5 ESP32-S3&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50947421">news.ycombinator.com/item?id=50947421</a></li>
+    <li data-n="[5]" id="src5">&ldquo;Torrent Swarm Triage &mdash; how to help save the archive&rdquo; &mdash; <a href="https://project-elyx.github.io/ATor/">project-elyx.github.io/ATor</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;Anna&rsquo;s Archive Torrent Swarm Triage&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50955002">news.ycombinator.com/item?id=50955002</a></li>
+    <li data-n="[7]" id="src7">Google, &ldquo;Introducing Gemini Helium,&rdquo; Dec. 18, 2026, by Koray Kavukcuoglu &mdash; <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">blog.google</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;Gemini Helium&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50953587">news.ycombinator.com/item?id=50953587</a></li>
+    <li data-n="[9]" id="src9">Anthropic, &ldquo;Rattle&rdquo; repository &mdash; <a href="https://github.com/anthropics/rattle">github.com/anthropics/rattle</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Anthropic&rsquo;s Rattle Language&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50953345">news.ycombinator.com/item?id=50953345</a></li>
+    <li data-n="[11]" id="src11">Deutscher Bundestag, &ldquo;Einführung einer IP-Adressspeicherung,&rdquo; Textarchiv KW51/2026 &mdash; <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328">bundestag.de</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;IP address retention by ISPs approved in Germany&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50950000">news.ycombinator.com/item?id=50950000</a></li>
+    <li data-n="[13]" id="src13">Hamel Husain (&ldquo;hamel&rdquo;), &ldquo;Lies, Damned Lies, and AI Benchmarks&rdquo; &mdash; <a href="https://hamel.dev/blog/posts/benchmarks/">hamel.dev</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;Lies, Damned Lies, and AI Benchmarks&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50948647">news.ycombinator.com/item?id=50948647</a></li>
+    <li data-n="[15]" id="src15">OpenAI, &ldquo;Introducing GPT-Live-1.2 with full-duplex video,&rdquo; Dec. 18, 2026 &mdash; <a href="https://openai.com/index/introducing-gpt-live-1-2/">openai.com</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;GPT-Live-1.2 with full-duplex video&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50953208">news.ycombinator.com/item?id=50953208</a></li>
+    <li data-n="[17]" id="src17">Hacker News post, &ldquo;Ask HN: Should HN have its own /meet page?&rdquo; by sirobg, and its thread &mdash; <a href="https://news.ycombinator.com/item?id=50950472">news.ycombinator.com/item?id=50950472</a></li>
+    <li data-n="[18]" id="src18">chalmovsky.com, &ldquo;Contabo got pwned. How bad is it? They&rsquo;d like to know too,&rdquo; Dec. 18, 2026 &mdash; <a href="https://chalmovsky.com/posts/contabo">chalmovsky.com</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;Contabo got pwned&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=50951711">news.ycombinator.com/item?id=50951711</a></li>
+  </ol>
+  <p class="method">Methodology &mdash; Compiled Friday, December 18, 2026 from the Hacker News front page (Algolia search API, tags=front_page) at the 22:00 UTC snapshot; Chicago local time 16:00, hence the Afternoon Edition. Scores and comment counts are the API&rsquo;s values at the snapshot minute and drift afterward. Candidates covered in the previous four editions were set aside unless they met the follow-up bar (+40% and +150 points); NoModem, covered at 388 points this morning, cleared it (+250, +64%) and returns as this edition&rsquo;s only follow-up. The remaining nine stories are fresh; no digest was needed and no second wire was drawn. Every story cites its primary source and its HN thread; comment quotes are drawn from the linked threads. The lead essay&rsquo;s own social-card image returned &ldquo;AccessDenied&rdquo; to this newsroom&rsquo;s fetcher, so the story runs without art.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> · © 2026 Keegan · All karma reserved</span>
+</footer>
+
+</body>
+</html>

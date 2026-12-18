@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-18-afternoon",
+      "date": "2026-12-18",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 50951237,
+          "title": "Long Live Anna's Archive",
+          "score": 1058,
+          "comments": 285
+        },
+        {
+          "id": 50947421,
+          "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+          "score": 638,
+          "comments": 168
+        },
+        {
+          "id": 50955002,
+          "title": "Anna's Archive Torrent Swarm Triage",
+          "score": 636,
+          "comments": 203
+        },
+        {
+          "id": 50953587,
+          "title": "Gemini Helium",
+          "score": 498,
+          "comments": 425
+        },
+        {
+          "id": 50953345,
+          "title": "Anthropic's Rattle Language",
+          "score": 465,
+          "comments": 321
+        },
+        {
+          "id": 50950000,
+          "title": "IP address retention by ISPs approved in Germany",
+          "score": 436,
+          "comments": 341
+        },
+        {
+          "id": 50948647,
+          "title": "Lies, Damned Lies, and AI Benchmarks",
+          "score": 432,
+          "comments": 166
+        },
+        {
+          "id": 50953208,
+          "title": "GPT‑Live‑1.2 with full-duplex video",
+          "score": 344,
+          "comments": 155
+        },
+        {
+          "id": 50950472,
+          "title": "Ask HN: Should HN have its own /meet page?",
+          "score": 294,
+          "comments": 130
+        },
+        {
+          "id": 50951711,
+          "title": "Contabo got pwned. How bad is it? They'd like to know too",
+          "score": 294,
+          "comments": 74
+        }
+      ]
+    },
+    {
       "folder": "2026-12-18-morning",
       "date": "2026-12-18",
       "label": "Morning",
@@ -2036,74 +2104,6 @@
           "title": "Self-hosted software development factory",
           "score": 245,
           "comments": 113
-        }
-      ]
-    },
-    {
-      "folder": "2026-11-27-afternoon",
-      "date": "2026-11-27",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50663595,
-          "title": "Group chat where your AI talks behind your back",
-          "score": 648,
-          "comments": 277
-        },
-        {
-          "id": 50664325,
-          "title": "Claude sabotaging ML research tasks?",
-          "score": 493,
-          "comments": 251
-        },
-        {
-          "id": 50668145,
-          "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-          "score": 330,
-          "comments": 174
-        },
-        {
-          "id": 50667726,
-          "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
-          "score": 299,
-          "comments": 92
-        },
-        {
-          "id": 50663089,
-          "title": "The need for a formally verifiable mainstream programming language",
-          "score": 290,
-          "comments": 289
-        },
-        {
-          "id": 50666375,
-          "title": "US Air Force's cloud computing platform hacked",
-          "score": 288,
-          "comments": 190
-        },
-        {
-          "id": 50670757,
-          "title": "Michael Nielsen took down his book on neural nets",
-          "score": 222,
-          "comments": 134
-        },
-        {
-          "id": 50665968,
-          "title": "A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem",
-          "score": 195,
-          "comments": 88
-        },
-        {
-          "id": 50662933,
-          "title": "\"What's Claude's fursona?\" and other questions",
-          "score": 175,
-          "comments": 152
-        },
-        {
-          "id": 50657392,
-          "title": "First images of the impact of DART asteroid deflection experiment",
-          "score": 163,
-          "comments": 51
         }
       ]
     }
