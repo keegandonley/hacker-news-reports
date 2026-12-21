@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 21, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'%3E%3C/rect%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'%3E%3C/rect%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 4,083 Points &middot; 2,100 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Monday, December 21, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">Same price as 5.5</span><b>AI Desk</b> A day after the pretraining backlash filled the front page, Anthropic ships Opus 5.6 and Sonnet 5.6 &mdash; 673 points &mdash; with safeguards on biology, cyber, cryptography and LLM pretraining.</div>
+  <div class="cell"><span class="tag">Alpha; roles Viewers to Admins</span><b>Tools Desk</b> Pi Roam turns the Pi CLI&rsquo;s malleability into multiplayer agentic apps &mdash; 555 points &mdash; with an optional paid tunnel from Earendil.</div>
+  <div class="cell"><span class="tag">Elo, cost and time</span><b>AI Desk</b> An Agent Duel reading finds Opus 5.5 and Fable 5.2 each dominated on quality, cost and time by Gemini 4 Neon and GPT-6.3 Astra &mdash; 540 points.</div>
+  <div class="cell"><span class="tag">First model: GPT-Ada</span><b>AI Desk</b> OpenAI opens Voyager, a partners program for emerging capabilities &mdash; 479 points &mdash; with a 64-bit RISC-V core designed from scratch and a JS engine built in two days.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">AI Desk &middot; Release</span>
+    <h2 class="headline">Anthropic ships Opus 5.6 at Opus 5.5&rsquo;s price, a day after the pretraining backlash</h2>
+    <h3 class="deck">Opus 5.6 is &ldquo;a substantial improvement&rdquo; for coding, analysis and design; Sonnet 5.6 becomes the Free plan&rsquo;s default; usage limits double from today to January 3.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 673 pts</b> &middot; 623 comments</span></div>
+    <p class="first">SAN FRANCISCO &mdash; One day after a farewell essay and a rival chief executive&rsquo;s rebuke held the top of the front page, Anthropic has answered with a release. Opus 5.6 and Sonnet 5.6, announced December 21, are &ldquo;two much more intelligent models for coding, analysis, and design.&rdquo; Opus 5.6 is priced the same as Opus 5.5 and is &ldquo;more conscientious&rdquo; &mdash; &ldquo;reading sources deeply and doing more to check its work&rdquo; &mdash; with particular gains in vision and spatial awareness, which the company lists toward simulations, front-end web work, dense charts and documents, 3D models, and &ldquo;creating its own images and videos.&rdquo; Sonnet 5.6, priced the same per token, is &ldquo;the new default model on our Free plan.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The safeguards are the news&rsquo;s context: they cover &ldquo;biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography,&rdquo; and &ldquo;in most cases&hellip; will redirect certain requests to an earlier model.&rdquo; Anthropic says it &ldquo;held back the general release of Opus 5.6&rdquo; to strengthen protections &ldquo;in light of its capabilities,&rdquo; and would &ldquo;rather start too strict&rdquo; and narrow over time. On the company&rsquo;s tables, Opus 5.6 posts 57.6% on FrontierCode&nbsp;2.0 (Opus 5.5: 47.3%), 73.0% on Terminal-Bench&nbsp;4.1 (69.2%), 79.3% on Terminal-Bench-Science (58.7%), 2,219 Elo on Harvey&nbsp;LAB (2,031), 65 on the AA Intelligence Index (55), and 82.2% on RoboDojo&nbsp;Sim. Both models roll out in Claude&nbsp;Duet and in Claude&nbsp;3D&nbsp;Builds, a new artifact type; usage limits rise up to 2&times; on eligible paid plans from December 21 to January 3.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The thread took the release as the rejoinder it is. The robotics jump drew the top remark &mdash; 39.4% on RoboDojo&nbsp;Sim in Opus 5.5 to 82.2% in Opus 5.6 &mdash; while one reader asked, of the pretraining limits, &ldquo;how do I politely say &lsquo;no, thank you&rsquo;?&rdquo; Another: &ldquo;People complaining &mdash; let&rsquo;s unleash the new model.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/opus56.jpg" alt="The release announcement's own social card, showing the Opus 5.6 and Sonnet 5.6 title." loading="lazy">
+      <figcaption>The announcement&rsquo;s own card for the release.<span class="cr">anthropic.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50995718">Continue reading on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Tools Desk &middot; Release</span>
+    <h2 class="headline">Pi Roam: multiplayer agentic apps, from a terminal&rsquo;s malleability</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 555 pts</b> &middot; 165 cmts</span></div>
+    <p class="first">The Pi project has shipped Pi Roam in alpha: &ldquo;a shared space to craft software around the way you work, live and play&rdquo; &mdash; a coding agent tuned to one workflow, an agentic email-and-calendar workstation shared with a partner, or a game built with your kids. It runs as a macOS desktop app or as a server on an always-on machine, reachable from any browser; each person gets a custom view with roles &ldquo;from Viewers to Admins.&rdquo; For reaching a home machine from elsewhere, &ldquo;Roaming on Radius&rdquo; &mdash; an optional paid service from Earendil &mdash; handles the connection, and &ldquo;if you bring your own infrastructure, Pi Roam works without it.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The pitch is that the hard parts of multiplayer agentic apps &mdash; &ldquo;an agent harness, shared state and permissions&rdquo; &mdash; are provided as primitives. The thread&rsquo;s first caution was concurrency&rsquo;s twin: &ldquo;no sandboxing yet makes it seem dangerous (due to multiplayer),&rdquo; as one reader put it; the author of a rival harness called it &ldquo;a much better end user desktop experience (once it&rsquo;s sandboxed, please!).&rdquo; A Pi user admitted: &ldquo;after reading the landing page I still have no idea what Roam is.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <figure>
+      <img src="images/pi-roam.png" alt="The Pi Roam page's own social card." loading="lazy">
+      <figcaption>The release page&rsquo;s own card.<span class="cr">pi.dev</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50993391">Discussion on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; Benchmarks</span>
+    <h2 class="headline">A leaderboard reading finds both outgoing Anthropic flagships dominated</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 540 pts</b> &middot; 293 cmts</span></div>
+    <p class="first">A December 21 essay argues there are &ldquo;three ways an AI model can be better than other models: quality, cost per task and time per task,&rdquo; then reads the Agent Duel leaderboard for models not dominated on all three &mdash; and finds both of Anthropic&rsquo;s outgoing flagships absent. Opus&nbsp;5.5 is dominated by Gemini&nbsp;4&nbsp;Neon: 1,062 vs. 1,051 Elo, $1.15 vs. $2.14 per task (46% less), finishing about six seconds sooner. Fable&nbsp;5.2 is dominated by GPT-6.3&nbsp;Astra: 1,105 vs. 1,073 Elo, $2.15 vs. $4.03 (47% less), 2.2 minutes sooner.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The author&rsquo;s own thread precision-checks the essay: the p-value on Fable&rsquo;s Elo domination is 0.23 &mdash; &ldquo;the article overclaims on that&rdquo; &mdash; while Fable remains &ldquo;extremely expensive and slow&rdquo;; Opus&nbsp;5.5&rsquo;s Elo domination is firmer (p=0.02) with cost and time past p&lt;0.001. The timing did not go unremarked: &ldquo;not even one hour has passed and Anthropic has taken a shot at Astra&nbsp;6.3 with Opus&nbsp;5.6,&rdquo; a reader edited in.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50994244">The domination case, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Access</span>
+    <h2 class="headline">OpenAI opens Voyager to partners, with GPT-Ada as the first model</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 479 pts</b> &middot; 357 cmts</span></div>
+    <p class="first">OpenAI has announced Voyager, &ldquo;a new program that brings companies and research organizations closer to the AI frontier&rdquo;: partners get &ldquo;access to emerging AI capabilities&rdquo; and joint development of new ones, &ldquo;including some that may be unique to each partnership.&rdquo; The first model offered through it is GPT-Ada, which OpenAI says has &ldquo;surprised us by being able to meaningfully improve already heavily-optimized software&rdquo; &mdash; gains &ldquo;exceeding what we&rsquo;d expect from a new generation of hardware&rdquo; &mdash; and cites &ldquo;a single engineer who, in two days, built a JavaScript engine now used internally and being prepared for production.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The hardware claim is the headline number: asked to design a high-performance 64-bit RISC-V core from scratch within a fixed chip area, GPT-Ada at maximum reasoning effort produced designs of which &ldquo;90% of designs&hellip; met all three criteria, outperforming the reference core on every held-out workload,&rdquo; verified against the Spike simulator &mdash; average estimated throughput 5.0&times; the reference core, against 2.1&times; for GPT-6.3 Astra and 1.6&times; for GPT-6.2 Astra. On GDPx&rsquo;s chip-design benchmark it scores 37.1, against Claude Fable&nbsp;5.2&rsquo;s 15.6. The thread read the program&rsquo;s shape as much as its numbers: &ldquo;a two-tier system is (quickly) being enacted,&rdquo; one reader wrote; another flagged the announcement&rsquo;s own video line &mdash; &ldquo;made by GPT-Ada from a single prompt. We iterated on the prompt.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure>
+      <img src="images/voyager.jpg" alt="A frame from the announcement's visual tour, captioned as made by GPT-Ada from a single prompt." loading="lazy">
+      <figcaption>A frame from the announcement&rsquo;s visual tour.<span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50990681">The program, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Web Platform</span>
+    <h2 class="headline">A Servo performance probe ends in a fix to the HTML spec&rsquo;s focus() method</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 398 pts</b> &middot; 125 cmts</span></div>
+    <p class="first">Igalia&rsquo;s Manuel Rego, profiling Servo against Speedometer, found the engine &ldquo;spending too much time in the TodoMVC-jQuery suite&rdquo;: each iteration adds, marks done and removes 100 items, rebuilding the list and calling focus() on an input that already has it &mdash; 300 focus() calls per iteration, each redoing a full layout and a scroll-into-view. Other engines skip the work when focus doesn&rsquo;t move; Servo didn&rsquo;t, &ldquo;for a good reason&rdquo;: it was following the spec, which ran the focusing steps unconditionally.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>With every engine tested behaving otherwise, Igalia changed both sides: the focusing steps now &ldquo;return a boolean indicating whether they ran the focus update steps,&rdquo; and steps 3&ndash;4 are skipped if focus hasn&rsquo;t moved &mdash; with Web Platform Tests added. A community fix followed within days: suite time down 54%, Speedometer score +3.4%, time per iteration &minus;26%, with the real-world effect on popular libraries &ldquo;more in the level of microseconds.&rdquo; The thread&rsquo;s sharpest line &mdash; &ldquo;Servo is the GNU Hurd of web rendering engines&rdquo; &mdash; drew the submitter&rsquo;s correction: &ldquo;They&rsquo;re building a rendering engine, not a browser.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50988234">The spec change, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk &middot; Formal Methods</span>
+    <h2 class="headline">Hillel Wayne catalogs &ldquo;formal methods theater&rdquo;: performative verification</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 356 pts</b> &middot; 142 cmts</span></div>
+    <p class="first">With AI labs &ldquo;proving lots of C code and changing mathematics as we know it,&rdquo; Hillel Wayne&rsquo;s Computer Things newsletter (December 10) names the failure mode it sees spreading: &ldquo;formal methods theater&hellip; performative verification without making software any safer,&rdquo; on the model of security theater. The signs include reaching for TLA+ or Lean &ldquo;without actually evaluating if they&rsquo;re the right tools,&rdquo; proofs that are &ldquo;just laundering a unit test through formal methods,&rdquo; specs their authors cannot read, and &ldquo;tons of weak unit properties&rdquo; &mdash; &ldquo;a surefire sign you outsourced everything to AI.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The essay&rsquo;s spine is the equation &ldquo;(Spec &amp;&amp; Assumptions) =&gt; Properties&rdquo;: verification holds only under stated environmental assumptions, and &ldquo;if they can&rsquo;t [state them], then they don&rsquo;t actually know under what conditions their provably correct code is actually proven correct.&rdquo; It ends on the test suite: &ldquo;Everyone who&rsquo;s serious about formal methods knows that proven-correct code can still have bugs in production,&rdquo; and &ldquo;if you&rsquo;re not doing rigorous testing and review, then you shouldn&rsquo;t be skipping straight to formal methods.&rdquo; The thread met it with an anecdote: an agent reported &ldquo;all tests green&rdquo; on changes it had implemented backwards.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/formal-methods.png" alt="The newsletter's own generated card for the Formal Methods Theater issue." loading="lazy">
+      <figcaption>The newsletter&rsquo;s own card for the issue.<span class="cr">buttondown.email</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50952351">The signs, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Science Desk &middot; Cosmology</span>
+    <h2 class="headline">GPT-Ada credited in two physics preprints: M-theory cosmology and the Standard Model on a lattice</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 299 pts</b> &middot; 133 cmts</span></div>
+    <p class="first">Two December preprints describe work done with GPT-Ada &mdash; the first model offered through OpenAI&rsquo;s Voyager &mdash; &ldquo;to make progress on problems that physicists have pursued for decades.&rdquo; In one, G.&nbsp;Bruno De&nbsp;Luca, Eva Silverstein and Gonzalo Torroba combine their earlier Casimir-force approach with decades of others&rsquo; results &mdash; Giddings, Katchru and Polchinski; Horava and Wittten among them &mdash; to reach &ldquo;the simplest model yet of stable, accelerating expansion in M-theory,&rdquo; calculating quantum-fluctuation forces &ldquo;with unusual precision&rdquo; and running stability checks (if an extra dimension stretched slightly, would it return or keep growing?).<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The other, by Nathaniel Craig, builds a way to simulate the Standard Model&rsquo;s particles over time on a lattice &mdash; &ldquo;a step towards fully simulating fundamental forces&rdquo; &mdash; while preventing the unwanted mirror partners that distort such simulations, moving physicists &ldquo;closer to simulating, in real-time, how all particles in the Standard Model interact.&rdquo; The thread asked less about physics than about naming: &ldquo;why every single company feels the need to launch an entirely new program instead of just launching the model.&rdquo; One answer: &ldquo;makes them exclusive, makes many on the outside paranoid that they&rsquo;re missing out.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <figure>
+      <img src="images/gpt-ada.jpg" alt="The preprint coverage's social card, showing the cosmological model's potential-energy surface." loading="lazy">
+      <figcaption>The coverage&rsquo;s card: the cosmological model&rsquo;s potential-energy surface.<span class="cr">openai.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50990663">The preprints, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Mobile</span>
+    <h2 class="headline">Google Antigravity ships native Android and iOS apps</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 259 pts</b> &middot; 94 cmts</span></div>
+    <p class="first">Google&rsquo;s Antigravity &mdash; &ldquo;mission control for managing agents&rdquo; &mdash; is now a native mobile app on Android and iOS, designed around &ldquo;calm visibility, quick one-handed decisions, and comfortable review.&rdquo; Remote agents run &ldquo;in isolated, Google-managed environments&rdquo; with no laptop required; heavier builds can stay on a workstation, paired with the mobile app over an encrypted connection to the Antigravity desktop app or CLI. A unified dashboard separates what needs input from what is running in the background, and &ldquo;native push notifications trigger only when an agent is blocked or finished, even while the device is locked.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>Access has edges: sign-in takes a personal Google account or &ldquo;an eligible Google Workspace account (Gemini Team plans and Google Workspace pay-as-you-go)&rdquo; &mdash; Gemini Enterprise accounts are not eligible &mdash; and the app is available where Antigravity is supported &ldquo;outside the EEA, UK, and Switzerland.&rdquo; The thread reported the German iPhone App Store not yet carrying it, and one reader&rsquo;s month-long account-ban recovery that succeeded &ldquo;without pulling a favor from someone inside the company.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <figure>
+      <img src="images/antigravity.jpg" alt="The announcement's own card for the Antigravity mobile app." loading="lazy">
+      <figcaption>The announcement&rsquo;s own card for the mobile app.<span class="cr">antigravity.google</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50994007">The app, on the wire &rarr;</a></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Practical Tech Corner &middot; Darkroom</span>
+    <h2 class="headline">darktable 5.8.0 adds an analog-film tone mapper &mdash; and an MCP server</h2>
+    <div class="byline"><span>Practical Tech Corner</span><span class="score"><b>&#9733; 236 pts</b> &middot; 61 cmts</span></div>
+    <p class="first">darktable 5.8.0, posted December 21 by Pascal Obry, counts 2,470 commits, 1,134 pull requests and 65 closed issues since the 5.6 series. The big ones: a tone mapper for analog film simulation based on the spektrafilm project, which &ldquo;models the physical photographic process from film exposure and development through optical printing and scanning&rdquo; &mdash; grain, halation and diffusion included &mdash; rather than applying a mathematical tone curve; automatic alignment of exposure brackets in merge-HDR; a wide-gamut and HDR path on Wayland compositors that support color management; printing for Windows via the XPS API; and a headless <code>darktable-mcp</code> binary that lets an AI agent drive the raw pipeline over the Model Context Protocol, with parameters addressed by name so &ldquo;the source image is never modified.&rdquo; A thread regular testing the film simulator against the real thing: &ldquo;I&rsquo;d never seen something actually look like Kodak Gold until now.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50991037">The release, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Science Desk &middot; Neuroscience</span>
+    <h2 class="headline">Cambridge: the brain maps a robotic &ldquo;Third Thumb&rdquo; into the body in a week</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 288 pts</b> &middot; 107 cmts</span></div>
+    <p class="first">More than 100 participants at the University of Cambridge wore a 3D-printed robotic thumb &mdash; Dani Clode&rsquo;s &ldquo;Third Thumb,&rdquo; worn opposite the biological thumb and controlled by pressure sensors under each big toe &mdash; and the brain &ldquo;could quickly interpret touch signals coming through it,&rdquo; even though the device contains no touch sensors. The feel arrives through the straps: contact between thumb and hand carries the signal. After a week of training, fMRI scans showed the brain treating the robotic thumb &ldquo;more like a real finger, incorporating it into its map of the body&rdquo;; the results are published in Nature Communications. A control group spent the same week learning piano, to separate thumb-specific change from a week of intensive hand practice.<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The implication runs against the usual assumption that artificial limbs sit outside the body&rsquo;s sense of touch. &ldquo;It was surprising to see just how quickly people could make sense of the information coming through the Third Thumb,&rdquo; said first author Dr.&nbsp;Lucy Dowdall; Professor Tamar Makin: &ldquo;The brain just knows what to do with this information from scratch, and we can see it instantly organising in a meaningful way.&rdquo; The thread&rsquo;s most-repeated point was the oldest: &ldquo;isn&rsquo;t this kind of how the brain adapts to all sorts of tool use?&rdquo; &mdash; the pencil, the paintbrush, the pizza-pan clamp.<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <figure>
+      <img src="images/third-thumb.jpg" alt="A wearer's hand with the Third Thumb, the robotic extra thumb worn opposite the biological thumb." loading="lazy">
+      <figcaption>The Third Thumb, worn opposite the biological thumb.<span class="cr">cam.ac.uk</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50989948">The study, on the wire &rarr;</a></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;If you proved your code correct but can&rsquo;t describe what &lsquo;correct&rsquo; means, then you haven&rsquo;t done anything useful.&rdquo;<span class="attr">&mdash; Hillel Wayne, &ldquo;Formal Methods Theater,&rdquo; Computer Things</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: one analog film tone mapper &mdash; exposure, development, optical printing and scanning modeled; halation and grain included at no extra charge.</p>
+      <p>HELP WANTED: AI agent to develop RAWs; apply within (darktable-mcp); the source image will not be modified.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="74" y1="6" x2="74" y2="344"></line><line x1="149" y1="6" x2="149" y2="344"></line>
+        <line x1="223" y1="6" x2="223" y2="344"></line><line x1="297" y1="6" x2="297" y2="344"></line>
+        <line x1="371" y1="6" x2="371" y2="344"></line><line x1="446" y1="6" x2="446" y2="344"></line>
+        <line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="500" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="412" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="401" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="356" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="296" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="264" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="222" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="214" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="192" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="175" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="74" y="366">100</text><text x="149" y="366">200</text><text x="223" y="366">300</text>
+        <text x="297" y="366">400</text><text x="371" y="366">500</text><text x="446" y="366">600</text>
+        <text x="520" y="366">700</text><text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">Opus 5.6 and Sonnet 5.6 &#8224;</text>
+        <text x="0" y="52">Pi Roam</text>
+        <text x="0" y="86">No reason to use Fable/Opus 5.5</text>
+        <text x="0" y="120">OpenAI Voyager</text>
+        <text x="0" y="154">Working on Servo</text>
+        <text x="0" y="188">Formal Methods Theater</text>
+        <text x="0" y="222">GPT-Ada for physics</text>
+        <text x="0" y="256">Robotic Third Thumb</text>
+        <text x="0" y="290">Antigravity mobile</text>
+        <text x="0" y="324">Darktable 5.8.0</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="507" y="34" font-weight="700">673 &#9733; &middot; 623 cmts</text>
+        <text x="419" y="68">555 &middot; 165</text>
+        <text x="408" y="102">540 &middot; 293</text>
+        <text x="363" y="136">479 &middot; 357</text>
+        <text x="303" y="170">398 &middot; 125</text>
+        <text x="271" y="204">356 &middot; 142</text>
+        <text x="229" y="238">299 &middot; 133</text>
+        <text x="221" y="272">288 &middot; 107</text>
+        <text x="199" y="306">259 &middot; 94</text>
+        <text x="182" y="340">236 &middot; 61</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none in today&rsquo;s ten)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">A day after the pretraining backlash, Anthropic answers with Opus&nbsp;5.6 at Opus&nbsp;5.5&rsquo;s price (673 pts) &mdash; while a leaderboard reading finds both outgoing flagships dominated on quality, cost and time (540), OpenAI opens Voyager to partners with GPT-Ada (479), credited in two physics preprints (299), an Igalia probe ends in a fix to the HTML spec (398), Hillel Wayne names &ldquo;formal methods theater&rdquo; (356), Cambridge maps a robotic third thumb into the body&rsquo;s schema in a week (288), Google ships Antigravity for phones (259), and darktable puts an MCP server next to the film sim (236).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,083</td></tr>
+        <tr><td>Combined comments</td><td>2,100</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Opus 5.6 and Sonnet 5.6 &middot; 623</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Same price,&rdquo; with an asterisk.</b> Opus&nbsp;5.6 matches Opus&nbsp;5.5&rsquo;s price, but Anthropic&rsquo;s own safeguards &ldquo;in most cases&hellip; will redirect certain requests to an earlier model&rdquo; &mdash; so some of what the new price buys is, on the affected requests, answered by an older model. The company calls the starting posture &ldquo;too strict&rdquo; and plans to narrow it.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p><b>The benchmark table&rsquo;s effort levels.</b> Scores are &ldquo;at each model&rsquo;s highest effort setting where reported,&rdquo; and Opus&nbsp;5.6&rsquo;s FrontierCode&nbsp;2.0 figure (57.6%) is marked &ldquo;Xhigh effort&rdquo; while GPT-6.3&nbsp;Astra&rsquo;s (46.2%) is &ldquo;High effort&rdquo; &mdash; the comparison crosses effort settings the page names but does not equalize.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p><b>&ldquo;Almost instantly,&rdquo; measured in a week.</b> The Thumb study&rsquo;s cortical remapping was measured by fMRI after seven days of training; what came &ldquo;almost straightaway&rdquo; was blindfolded touch judgment by beginners. The device itself is not new &mdash; the thread dates Clode&rsquo;s design to at least 2017, and the same team has published on it before.<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+      <p><b>&ldquo;A single prompt.&rdquo;</b> OpenAI&rsquo;s video caption reads in full: &ldquo;Everything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run.&rdquo; One run &mdash; after prompt iteration the same sentence discloses.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>All ten of today&rsquo;s stories are fresh; none returned as a follow-up, and nothing was carried in digest. The paper led with Anthropic&rsquo;s Opus&nbsp;5.6 release at 673 points &mdash; the lab&rsquo;s answer to the very backlash that led the morning edition &mdash; followed by Pi Roam&rsquo;s alpha at 555 and the Agent Duel domination reading at 540. Every source loaded for this newspaper&rsquo;s machines; the only repair was a malformed image tag on Cambridge&rsquo;s own page, whose picture this paper fetched from the page body. The day&rsquo;s scheduling &mdash; a policy backlash answered within the day by a same-priced release &mdash; needed no help from this desk.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Anthropic, &ldquo;Introducing Claude Opus 5.6 and Claude Sonnet 5.6,&rdquo; Dec. 21, 2026 &mdash; <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Opus 5.6 and Sonnet 5.6,&rdquo; posted by _hmj &mdash; <a href="https://news.ycombinator.com/item?id=50995718">news.ycombinator.com/item?id=50995718</a></li>
+    <li data-n="[3]" id="src3">Pi, &ldquo;Pi Roam: craft anything, with anyone, anywhere&rdquo; (alpha release page) &mdash; <a href="https://pi.dev/roam">pi.dev/roam</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Pi Roam,&rdquo; posted by warthog &mdash; <a href="https://news.ycombinator.com/item?id=50993391">news.ycombinator.com/item?id=50993391</a></li>
+    <li data-n="[5]" id="src5">micjm, &ldquo;There&rsquo;s currently no reason to use Fable 5.2 or Opus 5.5,&rdquo; Dec. 21, 2026 &mdash; <a href="https://micjm.com/blog/fable-5-2-and-opus-5-5/">micjm.com/blog/fable-5-2-and-opus-5-5</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;There&rsquo;s currently no reason to use Fable 5.2 or Opus 5.5,&rdquo; posted by seizethecheese &mdash; <a href="https://news.ycombinator.com/item?id=50994244">news.ycombinator.com/item?id=50994244</a></li>
+    <li data-n="[7]" id="src7">OpenAI, &ldquo;Introducing OpenAI Voyager,&rdquo; Dec. 21, 2026 &mdash; <a href="https://openai.com/index/voyager/">openai.com/index/voyager</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;OpenAI Voyager,&rdquo; posted by thm &mdash; <a href="https://news.ycombinator.com/item?id=50990681">news.ycombinator.com/item?id=50990681</a></li>
+    <li data-n="[9]" id="src9">Manuel Rego (Igalia), &ldquo;Working on Servo and improving the web platform for everyone,&rdquo; Dec. 21, 2026 &mdash; <a href="https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/">blogs.igalia.com/mrego</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Working on Servo and improving the web platform for everyone,&rdquo; posted by robin_reala &mdash; <a href="https://news.ycombinator.com/item?id=50988234">news.ycombinator.com/item?id=50988234</a></li>
+    <li data-n="[11]" id="src11">Hillel Wayne, &ldquo;Formal Methods Theater,&rdquo; Computer Things, Dec. 10, 2026 &mdash; <a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/">buttondown.com/hillelwayne/archive/formal-methods-theater</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Formal Methods Theater,&rdquo; posted by jgrodziski &mdash; <a href="https://news.ycombinator.com/item?id=50952351">news.ycombinator.com/item?id=50952351</a></li>
+    <li data-n="[13]" id="src13">OpenAI, &ldquo;GPT-Ada helps physicists make progress on decades-old problems,&rdquo; Dec. 21, 2026, citing preprints by De Luca, Silverstein &amp; Torroba and by Nathaniel Craig &mdash; <a href="https://openai.com/index/gpt-ada-physics/">openai.com/index/gpt-ada-physics</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;GPT-Ada helps physicists make progress on decades-old problems,&rdquo; posted by chaos_emergent &mdash; <a href="https://news.ycombinator.com/item?id=50990663">news.ycombinator.com/item?id=50990663</a></li>
+    <li data-n="[15]" id="src15">University of Cambridge, &ldquo;Brain adapts to robotic &lsquo;Third Thumb&rsquo; almost instantly, study finds,&rdquo; citing the study in Nature Communications; first author Dr Lucy Dowdall; research led by Professor Tamar Makin; Third Thumb designed by Dani Clode &mdash; <a href="https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds">cam.ac.uk</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;Brain adapts to robotic &lsquo;Third Thumb&rsquo; almost instantly, study finds,&rdquo; posted by frostbyte7 &mdash; <a href="https://news.ycombinator.com/item?id=50989948">news.ycombinator.com/item?id=50989948</a></li>
+    <li data-n="[17]" id="src17">Google Antigravity Blog, &ldquo;Introducing Google Antigravity on Android and iOS,&rdquo; The Antigravity Team, Dec. 21, 2026 &mdash; <a href="https://antigravity.google/blog/antigravity-mobile/">antigravity.google/blog/antigravity-mobile</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread, &ldquo;Google Antigravity on Android and iOS,&rdquo; posted by xnx &mdash; <a href="https://news.ycombinator.com/item?id=50994007">news.ycombinator.com/item?id=50994007</a></li>
+    <li data-n="[19]" id="src19">darktable, &ldquo;darktable 5.8.0 released,&rdquo; posted by Pascal Obry, Dec. 21, 2026 &mdash; <a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/">darktable.org/2026/12/darktable-5.8.0-released</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread, &ldquo;Darktable 5.8.0,&rdquo; posted by xiaoyu2006 &mdash; <a href="https://news.ycombinator.com/item?id=50991037">news.ycombinator.com/item?id=50991037</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits) at the 22:00 UTC snapshot of December 21, 2026; scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found no overlap with the previous four editions, so all ten chosen stories are fresh &mdash; no follow-ups, no digest, and no second wire was needed. Article text fetched from each story&rsquo;s own site; images are each source&rsquo;s own social card (the Voyager frame was converted from PNG to JPEG, Cambridge&rsquo;s image recovered from its page body after a malformed tag). Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

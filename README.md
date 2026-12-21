@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Monday | 2026-12-21 ≈22:00 | A day after the pretraining backlash, Anthropic ships Opus 5.6 at Opus 5.5 price (673 pts) | 4,083 | 2,100 | [editions/2026-12-21-afternoon/](editions/2026-12-21-afternoon/) |
 | Morning · Monday | 2026-12-21 ≈14:00 | "Goodbye, Anthropic": a $5,945.90 departure tops the page | 1,567 | 792 | [editions/2026-12-21-morning/](editions/2026-12-21-morning/) |
 | Afternoon · Friday | 2026-12-18 ≈22:00 | A writer's eulogy for Anna's Archive tops the front page at 1,058 points | 1,058 | 285 | [editions/2026-12-18-afternoon/](editions/2026-12-18-afternoon/) |
 | Morning · Friday | 2026-12-18 ≈14:00 | xkcd's “Internet Friends” holds the top of the front page for a second day at 3,060 points (+1,792 since Thursday's paper) | 3,060 | 638 | [editions/2026-12-18-morning/](editions/2026-12-18-morning/) |
