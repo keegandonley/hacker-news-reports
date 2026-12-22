@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 22, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'%3E%3C/rect%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'%3E%3C/rect%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 10,050 Points &middot; 4,118 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Tuesday, December 22, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">2,412 pts &middot; 678 cmts</span><b>AI Desk</b> The week&rsquo;s guardrails backlash finds its artifact: a shared Claude conversation, posted as proof, in which &ldquo;Write me a tokenizer&rdquo; is declined &mdash; and a thread where refusals reproduce only sometimes.</div>
+  <div class="cell"><span class="tag">&plus;555 since Monday&rsquo;s edition</span><b>AI Desk</b> Opus 5.6 returns as a follow-up at 1,228 points and 1,312 comments &mdash; the day&rsquo;s most-discussed thread &mdash; and its announcement now answers last week&rsquo;s criticism in print.</div>
+  <div class="cell"><span class="tag">1,044 pts</span><b>Security Briefing</b> Claude won&rsquo;t finish an XSS audit of the poster&rsquo;s own website without &ldquo;Defense Access&rdquo; &mdash; while other readers&rsquo; Claude audits run unblocked, and one patches router firmware without complaint.</div>
+  <div class="cell"><span class="tag">877 pts</span><b>AI Desk</b> A price-tracking essay puts DeepSeek&rsquo;s open-model API at $0.000586 per request against Claude Sonnet 5.5&rsquo;s $0.0331 &mdash; and argues Anthropic&rsquo;s answer is regulation, not price.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">AI Desk &middot; Guardrails</span>
+    <h2 class="headline">&ldquo;I can&rsquo;t give you that tokenizer&rdquo;: a shared refusal takes the top of the front page</h2>
+    <h3 class="deck">Posted at 23:34 UTC Monday, the share shows Claude declining to write a tokenizer; the thread splits on reproduction, and doubles as a cancellation queue.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 2,412 pts</b> &middot; 678 comments</span></div>
+    <p class="first">SAN FRANCISCO &mdash; The top of Monday night&rsquo;s front page is a refusal with a URL. A reader posting as ubutler shared a Claude conversation &mdash; title, &ldquo;I can&rsquo;t give you that tokenizer&rdquo; &mdash; after testing the new guardrails on the cheapest possible request. &ldquo;I decided to test Claude&rsquo;s new guardrails after Anthropic banned using Claude for AI research,&rdquo; he writes. &ldquo;To my surprise, Claude is now incapable of writing a tokenizer.&rdquo; His gloss: &ldquo;a tokenizer is an algorithm that splits text up into sequences of words&hellip; It is difficult to see what the danger is&hellip; Such a request does not entail advanced AI research. It is an ordinary machine learning task.&rdquo; The share has 2,412 points and 678 comments.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The thread&rsquo;s first order of business was reproduction, and the refusal did not reproduce cleanly. &ldquo;Works for me. Opus 5.6, effort: medium,&rdquo; wrote one reader, posting his own share link; another answered, &ldquo;Confirmed. It refused to write a tokenizer for me &mdash; using Opus 5.6 max,&rdquo; with a share of his. A third: &ldquo;Sonnet 5.6 @ medium effort doesn&rsquo;t refuse to do this.&rdquo; What readers settled on is a stochastic, effort- and account-dependent classifier &mdash; &ldquo;Turns out the stochastic process is stochastic,&rdquo; as one put it &mdash; and one reader argued the unpredictability is the real defect: &ldquo;when you are blocked, you never know if you were intended to be, or it was because of coin toss somewhere.&rdquo; Another&rsquo;s theory: the classifier is &ldquo;checking &lsquo;does this reply disclose Anthropic internal proprietary stuff&rsquo;&rdquo; &mdash; pretraining assistance being &ldquo;a huge part of their model training,&rdquo; the refusal fires when the full response wanders into proprietary ground.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The thread also served as a cancellation desk. One Max subscriber wrote that he had &ldquo;been on the fence&rdquo; but decided Monday, &ldquo;largely in part due to Anthropic&rsquo;s anti-open-source and overbearing paternalistic &lsquo;safety&rsquo; guidelines,&rdquo; to switch off his plan; another is &ldquo;moving $30k/mo of API spend away from them in January.&rdquo; One reader noted the calendar: &ldquo;Months ago these restrictions would be relaxed due to the bad PR affecting IPO prospects but now that Anthropic is post-IPO I doubt it.&rdquo; And the breadth of the refusals got its own test: &ldquo;I got the same problem when I asked Opus 5.6 how to bury a 70kg chicken.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/tokenizer.png" alt="The share page's own social card, as served for Claude conversations." loading="lazy">
+      <figcaption>The share page&rsquo;s own card, as served for Claude conversations.<span class="cr">claude.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50999227">Continue reading on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; Follow-Up</span>
+    <h2 class="headline">Opus 5.6 doubles its discussion, and its announcement answers the criticism</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,228 pts</b> &middot; &#9650; +555 since the last edition</span></div>
+    <p class="first">The release this paper covered Monday afternoon has since drawn 1,312 comments &mdash; the day&rsquo;s most-discussed thread &mdash; on 1,228 points, up 555 from coverage. The models are unchanged: Opus 5.6 at Opus 5.5&rsquo;s price, Sonnet 5.6 the new Free-plan default, safeguards over &ldquo;biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography.&rdquo; What&rsquo;s new is the answer the announcement now carries: &ldquo;We have received criticism for this decision since we announced it last week. We continue to believe that blocking external pretraining research is the right thing to do&hellip; but we are sympathetic to the specific criticism that AI R&amp;D within Anthropic should also have limits.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The thread added the system card&rsquo;s comparison table &mdash; Opus 5.6 at 57.6% on FrontierCode 2.0 (GPT-6.3 Astra 44.1%, Gemini 4 Neon 46.2%), 73.0% on Terminal-Bench 4.1 (67.3, 65.2), 2,219 Elo on Harvey LAB, 65 on the AA Intelligence Index (61, 59) &mdash; plus early field reports (&ldquo;Opus 5.6 hallucinates weirdly a lot. But that may calm down with fine tuning&rdquo;) and the timing note that Opus 5.5 &ldquo;dropped September 22,&rdquo; so the pair lands &ldquo;just a day shy of 3-month mark.&rdquo; The Verge&rsquo;s restrictions coverage, one reader found, &ldquo;may have broken the embargo earliest.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <figure>
+      <img src="images/opus-56.jpg" alt="The release announcement's own social card for Claude Opus 5.6 and Claude Sonnet 5.6." loading="lazy">
+      <figcaption>The announcement&rsquo;s own card for the release.<span class="cr">anthropic.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50995718">Discussion on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Security Briefing &middot; Guardrails</span>
+    <h2 class="headline">Claude won&rsquo;t finish an XSS audit of one reader&rsquo;s own site without &ldquo;Defense Access&rdquo;</h2>
+    <div class="byline"><span>Security Briefing</span><span class="score"><b>&#9733; 1,044 pts</b> &middot; 279 cmts</span></div>
+    <p class="first">The day&rsquo;s third story is a one-poster thread on Comentr, a small community site: hoodied reports that Claude &ldquo;won&rsquo;t finish an XSS audit&rdquo; of his own website, demanding &ldquo;Defense Access&rdquo; &mdash; a verification tier for security work &mdash; partway through. The thread&rsquo;s counter-evidence arrived fast: a security-work reader using Opus through GitHub Copilot &ldquo;at work&rdquo; reports &ldquo;I haven&rsquo;t had a single refusal,&rdquo; and &ldquo;it&rsquo;s found loads of real vulnerabilities I have confirmed to be correct.&rdquo; The poster&rsquo;s own setup had full read access: &ldquo;all the code is there&hellip; I asked it for a security review, after an hour it did that&rdquo; &mdash; then stalled.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The thread&rsquo;s sharpest report of classifier incoherence: &ldquo;I got refusals for a basic analysis of a known exploit that I was trying to patch in company code, but then it happily applied some GPL patches to my router&rsquo;s code and offered to compile the patched firmware for me. Their classifier is unreliable as hell.&rdquo; And the asymmetry one reader drew from it: if exploiting gets &ldquo;really cheap and easy&hellip; but defending costs exorbitant amounts,&rdquo; then &ldquo;having the best model even slightly better would be a huge advantage&rdquo; &mdash; the exact market the guardrails now gate.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <figure>
+      <img src="images/xss-audit.webp" alt="The Comentr post's own card: the site's Artificial Intelligence channel, with the post's title." loading="lazy">
+      <figcaption>The Comentr post&rsquo;s own card.<span class="cr">comentr.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51002442">The audit, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Policy</span>
+    <h2 class="headline">A price-tracking essay argues DeepSeek&rsquo;s open-model pricing is pushing Anthropic toward regulation</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 877 pts</b> &middot; 440 cmts</span></div>
+    <p class="first">A Saturday essay on mutable.cc (&ldquo;AI open model economics cause Anthropic to capture market,&rdquo; December 20) builds the day&rsquo;s policy case from per-request arithmetic. Claude Pro&rsquo;s $20 subscription provides &ldquo;~$888/month of API usage&rdquo; by the author&rsquo;s estimate ($0.000745 per request); OpenCode Go&rsquo;s $10 subscription delivers &ldquo;~2.9 billion tokens of DeepSeek&rsquo;s model, around $100 worth&rdquo; &mdash; 3.5&times; cheaper. On raw API prices the gap widens past fifty-to-one: ModelRun serves DeepSeek v4.1 Flash 1214 at $0.000586 per request, &ldquo;56.5&times; less&rdquo; than Claude Sonnet 5.5&rsquo;s $0.0331. &ldquo;I don&rsquo;t care how much more efficient you think a frontier model is, it&rsquo;s not 50x more efficient.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The second half is the argument the Hacker News title points at: Anthropic, priced out, is lobbying for &ldquo;frontier&rdquo; regulation &mdash; quoting the lab&rsquo;s preference for laws &ldquo;that would apply to every frontier developer, including us, with waiting periods of perhaps 60&ndash;90 days and government power to block training runs or model releases&rdquo; &mdash; while the essay names Super PACs it attributes to the industry, including &ldquo;Public First PAC (Anthropic),&rdquo; &ldquo;AI Accountability Super PAC (Anthropic)&rdquo; and &ldquo;Leading the Future (OpenAI).&rdquo; The thread pushed on attribution &mdash; &ldquo;how can you prove it&rsquo;s DeepSeek models? GLM has been capable since GLM5&hellip; KimiK3 are all also very strong&rdquo; &mdash; and one reader pointed at &ldquo;the GTA 6 reverse engineering work,&rdquo; which &ldquo;seems to have mostly been done with jailbroken Claude and GPT,&rdquo; as the likelier policy driver: &ldquo;we have to rework our outdated security posture, rather than hoping that people won&rsquo;t come to possess forbidden knowledge.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51000839">The essay, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Follow-Up</span>
+    <h2 class="headline">Pi Roam grows to 871 points as its thread argues sandboxing, not multiplayer</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 871 pts</b> &middot; &#9650; +316 since the last edition</span></div>
+    <p class="first">Pi Roam &mdash; the alpha that takes the Pi CLI&rsquo;s malleability &ldquo;out of the terminal and into your desktop and browser,&rdquo; with roles &ldquo;from Viewers to Admins&rdquo; &mdash; has grown 316 points since Monday&rsquo;s edition, and its thread has settled into the question the launch raised: what does multi-user agentic software owe its users first? &ldquo;No sandboxing yet makes it seem dangerous (due to multiplayer),&rdquo; one reader wrote Monday; the author of a rival harness repeated his review &mdash; &ldquo;a much better end user desktop experience (once it&rsquo;s sandboxed, please!)&rdquo; &mdash; and the macOS-sandboxing debate ran until the obvious: &ldquo;I would suggest running it in a VM if you care about this.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread&rsquo;s newest turn is architectural: a commenter building the opposite order of operations &mdash; &ldquo;starting with a sandbox (Apple containers which run 1:1 in an actual micro VM)&hellip; then building a local &amp; private assistant&rdquo; on local models, auto-selected by available VRAM. And the observation that survived both days: &ldquo;Multi user agentic is going to be an important development. It&rsquo;s not just for enterprises.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <figure>
+      <img src="images/pi-roam.png" alt="The Pi Roam alpha page's own social card." loading="lazy">
+      <figcaption>The alpha page&rsquo;s own card.<span class="cr">pi.dev</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50993391">The alpha, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; Open Research</span>
+    <h2 class="headline">CommonTraces opens a CC0 commons for coding-agent logs, redacted on your own machine</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 841 pts</b> &middot; 255 cmts</span></div>
+    <p class="first">A new site asks coders to upload their agent traces under CC0 &mdash; public domain &mdash; to fix a data asymmetry: &ldquo;closed-source AI labs see an enormous number of real sessions through their own products, and can mine them for training data. The open-source community and the open-weight labs have almost none of these real sessions.&rdquo; The upload CLI &ldquo;redacts keys and personal details locally, on your device&rdquo; before anything leaves it; no email is needed to contribute, and anonymous publishing stores no author at all. The site&rsquo;s author, answering in his own thread, says he &ldquo;ended up training a redaction model that runs on CPU in addition to rule based filtering.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s privacy argument ran ahead of the tool: &ldquo;what do you do about passwords that don&rsquo;t look like keys?&rdquo; one reader asked; another warned that depersonalization is not deletion &mdash; &ldquo;people were blurring sensitive information before, until deblurring became a thing.&rdquo; The market doubt, from a skeptic: &ldquo;a crowdsourced solution like this will not have traces from real companies with confidential information.&rdquo; The site&rsquo;s public feed already lists runs an hour old &mdash; a claude-code session with claude-opus-5-5, 105 steps, among them.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/commontraces.png" alt="The commontraces.org site's own social card." loading="lazy">
+      <figcaption>The site&rsquo;s own card.<span class="cr">commontraces.org</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50996047">The commons, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; New Model</span>
+    <h2 class="headline">Kimi ships K3.2 Flash: $0.30 per million input tokens, 1M context, open weights promised</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 742 pts</b> &middot; 145 cmts</span></div>
+    <p class="first">Moonshot&rsquo;s Kimi has shipped K3.2 Flash, &ldquo;our first attempt to build a smaller model with a focus on speed and cost efficiency&rdquo;: a 1M-token context window, native image and video input, and rollout today across Kimi.ai, Kimi Work, Kimi Code and the mobile apps, with API access and open weights &ldquo;in the coming weeks.&rdquo; The pricing is the story&rsquo;s spine: $0.30 per million input tokens, $1.20 per million output, and cached input at $0.006 per million &mdash; &ldquo;98% less than uncached input.&rdquo; The announcement also lists its adaptation &ldquo;on a variety of chips (including Huawei Ascend 950DT and T-Head Zhenwu M890)&hellip; to generate tokens efficiently without any loss in model quality.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>Kimi&rsquo;s own caveats head the review: K3.1 Pro &ldquo;is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models&rdquo;; its known limitations are over-explaining (&ldquo;Sometimes you ask for a sentence and get an essay&rdquo;), overthinking at Max effort, and scope overreach into files outside the task. The thread&rsquo;s one-line review tied it to the day: &ldquo;It scores a bit behind Open 5.6 high on DeepSWE, but miles ahead on the &lsquo;build me a basic tokenizer&rsquo; benchmark. I&rsquo;ll take it.&rdquo; &mdash; answered by a second reader: &ldquo;You must mean <i>Closed</i> 5.6?&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <figure>
+      <img src="images/kimi-flash.webp" alt="The Kimi tech blog's own social card for K3.2 Flash." loading="lazy">
+      <figcaption>The tech blog&rsquo;s own card for the release.<span class="cr">kimi.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51000756">The release, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Mail</span>
+    <h2 class="headline">&ldquo;I can no longer contribute to its revenue&rdquo;: a Max cancellation, 183 comments deep</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 729 pts</b> &middot; 183 cmts</span></div>
+    <p class="first">The week&rsquo;s farewall posts have a genre by now, and Monday night&rsquo;s entry is the shortest: &ldquo;In light of Anthropic&rsquo;s recent restrictions on mathematics, research, biology, and security, I&rsquo;ve decided I can no longer contribute to its revenue.&rdquo; The thread under it is a buyers&rsquo; club forming in public. &ldquo;Open models,&rdquo; one reader answered to the obvious question &mdash; &ldquo;Going for another closed provider is failing to learn the lesson.&rdquo; Another juggles providers in a single harness: &ldquo;If one of them gets Anthropic on me, it just gets the boot from the rotation.&rdquo; Does switching mid-project work? &ldquo;Yes.. sometimes it&rsquo;s even good. There is no moat to any provider. They all provide the same service.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>One dissent named the cartel logic &mdash; subscribing to all of them out of fear &ldquo;is what a &lsquo;cartel&rsquo; would want of you&rdquo; &mdash; and the thread&rsquo;s stray datapoint pointed at where the money goes instead: &ldquo;Terrence Tao uses Kimi,&rdquo; a reader noted, citing a YouTube talk at the 51-minute mark.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51002983">The farewell, on the wire &rarr;</a></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Field Desk &middot; Ask HN</span>
+    <h2 class="headline">Ask HN: &ldquo;Where did you move your agentic coding to?&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 654 pts</b> &middot; 302 cmts</span></div>
+    <p class="first">The morning&rsquo;s other Ask puts the market on the record: &ldquo;For the past year I&rsquo;ve been paying Anthropic for a max subscription&hellip; With the recent guardrails changes, I no longer trust the model to write secure code. Where did you move your agentic coding to? Do you pay subscription or per token? What harness do you use?&rdquo; Answers land across the aisle &mdash; &ldquo;First Codex&hellip; Now Antigravity, alternating between Neon and Carbon&rdquo; &mdash; while one reader keeps a <code>bb</code> harness that bounces &ldquo;between Claude Code and Antigravity (w/ Gemini Neon) without changing the UX&rdquo;, and is &ldquo;counting the days until they prohibit using <code>claude</code> this way.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s contrarian held the other line &mdash; &ldquo;I don&rsquo;t pay for AI. I find I rarely need AI&rdquo; &mdash; and collected the pile-on, including: &ldquo;If you are still writing code by hand these days you are now a 0.1x developer compared to even the most mediocre engineer.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51002896">The poll, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; Ask HN</span>
+    <h2 class="headline">Ask HN: an additional, non-AI front page &mdash; one reader counts 18 of 30 articles about AI</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 652 pts</b> &middot; 278 cmts</span></div>
+    <p class="first">The day&rsquo;s only story about the front page itself is one sentence long: &ldquo;Just to filter AI-related discussions off and go back to the variety we used to enjoy on this site.&rdquo; The counting in the thread is the story &mdash; &ldquo;Looking at the current front page, 18 out of 30 articles are about AI, not including this one. That&rsquo;s a lot of manual clicking to hide them all.&rdquo; The objection came back on the merits: AI posts &ldquo;are relevant to the interests of many, and I don&rsquo;t see that changing anytime soon&rdquo; &mdash; and the poster&rsquo;s reply: &ldquo;how could they be negatively affected by an additional page covering more than one topic?&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p>The recursion was inevitable &mdash; &ldquo;Maybe the end user could use AI to filter out the AI posts for themself!&rdquo; &mdash; with a note that a site called unslop.news &ldquo;seems&hellip; not to be working as intended&rdquo; at exactly that. Another reader&rsquo;s fix was for the duplicates rather than the topic: on this snapshot&rsquo;s page, three separate Opus 5.6 posts are running at once.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51004044">The request, on the wire &rarr;</a></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;We have received criticism for this decision since we announced it last week. We continue to believe that blocking external pretraining research is the right thing to do&hellip; but we are sympathetic to the specific criticism that AI R&amp;D within Anthropic should also have limits.&rdquo;<span class="attr">&mdash; Anthropic, &ldquo;Introducing Claude Opus 5.6 and Claude Sonnet 5.6,&rdquo; Dec. 21, 2026</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR THE HOLIDAYS: usage limits increased up to 2&times; on eligible paid plans, December 21 to January 3, per the release&rsquo;s own terms.</p>
+      <p>NOTICE: new model over-explains; ask for a sentence, receive an essay. Vendor advises specifying desired length in the prompt.</p>
+      <p>RECEIVED: one cute holiday animation; stickers to follow &mdash; a Max subscriber&rsquo;s tally, in the day&rsquo;s top thread.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="42" y1="6" x2="42" y2="344"></line><line x1="83" y1="6" x2="83" y2="344"></line>
+        <line x1="125" y1="6" x2="125" y2="344"></line><line x1="166" y1="6" x2="166" y2="344"></line>
+        <line x1="208" y1="6" x2="208" y2="344"></line><line x1="250" y1="6" x2="250" y2="344"></line>
+        <line x1="291" y1="6" x2="291" y2="344"></line><line x1="333" y1="6" x2="333" y2="344"></line>
+        <line x1="374" y1="6" x2="374" y2="344"></line><line x1="416" y1="6" x2="416" y2="344"></line>
+        <line x1="458" y1="6" x2="458" y2="344"></line><line x1="499" y1="6" x2="499" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="502" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="255" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="217" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="182" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="181" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="175" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="154" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="152" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="136" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="136" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="42" y="366">200</text><text x="83" y="366">400</text><text x="125" y="366">600</text>
+        <text x="166" y="366">800</text><text x="208" y="366">1000</text><text x="250" y="366">1200</text>
+        <text x="291" y="366">1400</text><text x="333" y="366">1600</text><text x="374" y="366">1800</text>
+        <text x="416" y="366">2000</text><text x="458" y="366">2200</text><text x="499" y="366">2400</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">The tokenizer share</text>
+        <text x="0" y="52">Opus 5.6 &#8224;</text>
+        <text x="0" y="86">XSS audit stall</text>
+        <text x="0" y="120">DeepSeek vs Anthropic</text>
+        <text x="0" y="154">Pi Roam</text>
+        <text x="0" y="188">CommonTraces</text>
+        <text x="0" y="222">Kimi K3.2 Flash</text>
+        <text x="0" y="256">Max subscription canceled</text>
+        <text x="0" y="290">Moved from Claude Code</text>
+        <text x="0" y="324">A non-AI front page</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="509" y="34" font-weight="700">2412 &#9733; &middot; 678 cmts</text>
+        <text x="262" y="68">1228 &middot; 1312</text>
+        <text x="224" y="102">1044 &middot; 279</text>
+        <text x="189" y="136">877 &middot; 440</text>
+        <text x="188" y="170">871 &middot; 246</text>
+        <text x="182" y="204">841 &middot; 255</text>
+        <text x="161" y="238">742 &middot; 145</text>
+        <text x="159" y="272">729 &middot; 183</text>
+        <text x="143" y="306">654 &middot; 302</text>
+        <text x="143" y="340">652 &middot; 278</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch would mark Apple coverage (none in today&rsquo;s ten)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">A shared refusal &mdash; &ldquo;I can&rsquo;t give you that tokenizer&rdquo; &mdash; tops the page at 2,412 points (678 comments) while Opus 5.6 returns as a follow-up at 1,228 and the day&rsquo;s biggest thread, 1,312 comments; an XSS audit of one&rsquo;s own website stalls on &ldquo;Defense Access&rdquo; (1,044), a price-tracking essay argues DeepSeek&rsquo;s pricing is pushing Anthropic toward regulation (877), Pi Roam returns at 871 as its sandboxing argument opens, CommonTraces opens a CC0 commons for agent logs (841), Kimi ships K3.2 Flash at $0.30 per million input tokens (742), a Max cancellation reaches 729, and two Ask HN threads &mdash; where to move from Claude Code (654) and a non-AI front page (652) &mdash; count what the exodus leaves behind.</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>10,050</td></tr>
+        <tr><td>Combined comments</td><td>4,118</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Opus 5.6 and Sonnet 5.6 &middot; 1,312</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Incapable&rdquo; is a stochastic word.</b> The submission says Claude &ldquo;is now incapable of writing a tokenizer,&rdquo; but the thread&rsquo;s reproductions split by effort setting: it wrote one at Opus 5.6 medium, refused at Opus 5.6 max, and didn&rsquo;t refuse at Sonnet 5.6 medium. What the share demonstrates is an unpredictable, account- and effort-dependent refusal &mdash; which several readers argue is worse than a consistent one.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>The 50&times; and the 3.5&times;.</b> The mutable.cc essay&rsquo;s headline gap &mdash; $0.000586 per request for DeepSeek v4.1 Flash 1214 against Claude Sonnet 5.5&rsquo;s $0.0331, &ldquo;56.5&times; less&rdquo; &mdash; is an API-price comparison; its own subscription comparison is 3.5&times; ($888 of API usage on Claude Pro against ~$100 worth on a $10 plan). The models are, in the author&rsquo;s words, only &ldquo;around&rdquo; the same strength &mdash; and the Hacker News title&rsquo;s &ldquo;may be causing&rdquo; is honest: the regulatory-capture chain is the essay&rsquo;s argument from its price tables, not a finding.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>The front page&rsquo;s own count.</b> &ldquo;18 out of 30 articles are about AI&rdquo; is one reader&rsquo;s manual tally of that morning&rsquo;s page, not a fixed proportion &mdash; the count moves hour to hour with the board. This paper&rsquo;s own 30-hit snapshot holds the same shape: fourteen of its top sixteen stories on points are AI or AI-adjacent.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+      <p><b>&ldquo;Flash&rdquo; means speed, not the frontier.</b> Kimi&rsquo;s own announcement carries the clarification: K3.1 Pro &ldquo;is still stronger on more demanding tasks, and a performance gap remains between K3.2 Flash and other frontier models.&rdquo; The release&rsquo;s claim is cost-efficient everyday work &mdash; at $0.30/$1.20 per million tokens &mdash; not frontier parity, which the vendor concedes on the page.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper led with the week&rsquo;s artifact &mdash; a shared tokenizer refusal with 2,412 points behind it &mdash; and returns two follow-ups: Opus 5.6, up 555 points since Monday afternoon&rsquo;s edition to 1,228, and Pi Roam, up 316. Eight of the ten stories are fresh; nothing was carried in digest, and the day&rsquo;s third follow-up candidate, Google&rsquo;s Antigravity mobile app (512 points, from 259), stayed off the page under the two-follow-up cap. One degradation: the lead&rsquo;s primary link is a JavaScript-only conversation this paper&rsquo;s fetcher cannot read, so its text comes from the submitter&rsquo;s own statement and the thread; the mutable.cc essay ships no social card, so that story runs without one.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">ubutler, &ldquo;I can&rsquo;t give you that tokenizer&rdquo; &mdash; a shared Claude conversation, posted Dec. 21, 2026, 23:34 UTC, with the submitter&rsquo;s statement &mdash; <a href="https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1">claude.ai/share/0d902ed2</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;&ldquo;I can&rsquo;t give you that tokenizer&rdquo;,&rdquo; posted by ubutler &mdash; <a href="https://news.ycombinator.com/item?id=50999227">news.ycombinator.com/item?id=50999227</a></li>
+    <li data-n="[3]" id="src3">Anthropic, &ldquo;Introducing Claude Opus 5.6 and Claude Sonnet 5.6,&rdquo; Dec. 21, 2026; system card via <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf">assets.claude.com</a> &mdash; <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Opus 5.6 and Sonnet 5.6,&rdquo; posted by _hmj &mdash; <a href="https://news.ycombinator.com/item?id=50995718">news.ycombinator.com/item?id=50995718</a></li>
+    <li data-n="[5]" id="src5">hoodied, &ldquo;Not cool Claude, I&rsquo;m just trying to audit the security of my own website,&rdquo; Comentr, Artificial Intelligence &middot; SA Safety &amp; Policy, Dec. 22, 2026 &mdash; <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27">comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;Claude won&rsquo;t finish an XSS audit on my own website without &ldquo;Defense Access&rdquo;,&rdquo; posted by hoodied &mdash; <a href="https://news.ycombinator.com/item?id=51002442">news.ycombinator.com/item?id=51002442</a></li>
+    <li data-n="[7]" id="src7">mutable.cc, &ldquo;AI open model economics cause Anthropic to capture market,&rdquo; Dec. 20, 2026, 7 min read &mdash; <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">mutable.cc/blog/deepseek-is-crushing-anthropic</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;DeepSeek prices may be causing Anthropic to influence government regulations,&rdquo; posted by 0xbadcafebee &mdash; <a href="https://news.ycombinator.com/item?id=51000839">news.ycombinator.com/item?id=51000839</a></li>
+    <li data-n="[9]" id="src9">Pi, &ldquo;Pi Roam: craft anything, with anyone, anywhere&rdquo; (alpha release page) &mdash; <a href="https://pi.dev/roam">pi.dev/roam</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Pi Roam,&rdquo; posted by warthog &mdash; <a href="https://news.ycombinator.com/item?id=50993391">news.ycombinator.com/item?id=50993391</a></li>
+    <li data-n="[11]" id="src11">commontraces.org, &ldquo;Contribute your agent logs to accelerate open-source LLM development&rdquo; (project page and FAQ) &mdash; <a href="https://commontraces.org/">commontraces.org</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Upload your agent logs to accelerate open-source LLM research,&rdquo; posted by MonLiH &mdash; <a href="https://news.ycombinator.com/item?id=50996047">news.ycombinator.com/item?id=50996047</a></li>
+    <li data-n="[13]" id="src13">Kimi, &ldquo;Kimi K3.2 Flash&rdquo; (tech blog announcement) &mdash; <a href="https://www.kimi.ai/blog/kimi-k3-2-flash">kimi.ai/blog/kimi-k3-2-flash</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;Kimi K3.2 Flash,&rdquo; posted by tocariimaa &mdash; <a href="https://news.ycombinator.com/item?id=51000756">news.ycombinator.com/item?id=51000756</a></li>
+    <li data-n="[15]" id="src15">Can_K, &ldquo;I&rsquo;m canceling my Anthropic Max subscription&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51002983">news.ycombinator.com/item?id=51002983</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;I&rsquo;m canceling my Anthropic Max subscription&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51002983">news.ycombinator.com/item?id=51002983</a></li>
+    <li data-n="[17]" id="src17">fnoef, &ldquo;Ask HN: Where did you move to from Claude Code&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51002896">news.ycombinator.com/item?id=51002896</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread, &ldquo;Ask HN: Where did you move to from Claude Code&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51002896">news.ycombinator.com/item?id=51002896</a></li>
+    <li data-n="[19]" id="src19">pif, &ldquo;Ask HN: Any way we could have an additional, non-AI frontpage?&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51004044">news.ycombinator.com/item?id=51004044</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread, &ldquo;Ask HN: Any way we could have an additional, non-AI frontpage?&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51004044">news.ycombinator.com/item?id=51004044</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits) at the 14:00 UTC snapshot of December 22, 2026 &mdash; 08:00 US Central, hence the Morning Edition. Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found Opus 5.6 and Sonnet 5.6 (covered Monday afternoon at 673 points) and Pi Roam (555) both grown past the follow-up bar &mdash; at least +40% and +150 since coverage &mdash; so both return as the edition&rsquo;s two follow-ups; Google Antigravity on Android and iOS (512, from 259) would have qualified as a third, but the paper caps follow-ups at two. The remaining eight stories are fresh; no digest was needed, and no second wire (Lobsters) was required. Article text was fetched from each story&rsquo;s own site where a URL exists; the lead&rsquo;s shared conversation renders only in a browser, so its text comes from the submitter&rsquo;s statement on Hacker News plus the thread; three stories are text posts and are sourced from their submissions and threads. Images are each source&rsquo;s own social card, two of which arrived as WebP and keep that extension. Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

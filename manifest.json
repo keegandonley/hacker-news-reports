@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-22-morning",
+      "date": "2026-12-22",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 50999227,
+          "title": "\"I can't give you that tokenizer\"",
+          "score": 2412,
+          "comments": 678
+        },
+        {
+          "id": 50995718,
+          "title": "Opus 5.6 and Sonnet 5.6",
+          "score": 1228,
+          "comments": 1312
+        },
+        {
+          "id": 51002442,
+          "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+          "score": 1044,
+          "comments": 279
+        },
+        {
+          "id": 51000839,
+          "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "score": 877,
+          "comments": 440
+        },
+        {
+          "id": 50993391,
+          "title": "Pi Roam",
+          "score": 871,
+          "comments": 246
+        },
+        {
+          "id": 50996047,
+          "title": "Upload your agent logs to accelerate open-source LLM research",
+          "score": 841,
+          "comments": 255
+        },
+        {
+          "id": 51000756,
+          "title": "Kimi K3.2 Flash",
+          "score": 742,
+          "comments": 145
+        },
+        {
+          "id": 51002983,
+          "title": "I'm canceling my Anthropic Max subscription",
+          "score": 729,
+          "comments": 183
+        },
+        {
+          "id": 51002896,
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "score": 654,
+          "comments": 302
+        },
+        {
+          "id": 51004044,
+          "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+          "score": 652,
+          "comments": 278
+        }
+      ]
+    },
+    {
       "folder": "2026-12-21-afternoon",
       "date": "2026-12-21",
       "label": "Afternoon",
@@ -2036,74 +2104,6 @@
           "title": "Backblaze sending the names of files on B2 to an ad tracker again",
           "score": 214,
           "comments": 39
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-01-morning",
-      "date": "2026-12-01",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50707834,
-          "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-          "score": 723,
-          "comments": 371
-        },
-        {
-          "id": 50705136,
-          "title": "CrowdGPT – A Collaboratively Trained AI",
-          "score": 524,
-          "comments": 199
-        },
-        {
-          "id": 50707866,
-          "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-          "score": 523,
-          "comments": 378
-        },
-        {
-          "id": 50702171,
-          "title": "A Visual Guide to Agent Harnesses",
-          "score": 365,
-          "comments": 62
-        },
-        {
-          "id": 50706614,
-          "title": "Usb2shell: Root on Linux from a USB Plug-In",
-          "score": 317,
-          "comments": 138
-        },
-        {
-          "id": 50712416,
-          "title": "Hetzner Inference API",
-          "score": 309,
-          "comments": 113
-        },
-        {
-          "id": 50706635,
-          "title": "Writing a paper is no longer a signal",
-          "score": 300,
-          "comments": 244
-        },
-        {
-          "id": 50712373,
-          "title": "Bob's Company",
-          "score": 286,
-          "comments": 153
-        },
-        {
-          "id": 50707904,
-          "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
-          "score": 285,
-          "comments": 152
-        },
-        {
-          "id": 50708657,
-          "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
-          "score": 285,
-          "comments": 64
         }
       ]
     }
