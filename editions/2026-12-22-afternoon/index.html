@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 22, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 7,237 Points &middot; 3,233 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Tuesday, December 22, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,658 pts &middot; &#9650; +614 since morning</span><b>Security Briefing</b> The XSS audit that stalled on &ldquo;Defense Access&rdquo; returns to the top of the page &mdash; its poster has now applied, and the verification portal wanted a face scan and government ID.</div>
+  <div class="cell"><span class="tag">1,196 pts &middot; &#9650; +542 since morning</span><b>Field Desk</b> The Claude Code migration Ask doubles in a day: 492 answers of harnesses, token bills and two-vendor migrations &mdash; plus one reader who still writes code by hand.</div>
+  <div class="cell"><span class="tag">1,091 pts &middot; 221 cmts</span><b>AI Desk</b> Mistral opens Discovery &mdash; a dozen scientists &ldquo;in the spirit of Bell Labs,&rdquo; partnerships with CNRS, INRIA, CERN, ASML and Samsung, and open-weight benchmark claims ahead of Claude Fable 5.1.</div>
+  <div class="cell"><span class="tag">656 pts &middot; 560 cmts &middot; most-discussed</span><b>Hardware Desk</b> Aurora Silicon&rsquo;s Linux beta reaches Apple&rsquo;s M1 through M6 &mdash; installers for Fedora, Arch ARM, Debian and NixOS, with field testers calling it &ldquo;daily drivable today.&rdquo;</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Security Briefing &middot; Follow-Up</span>
+    <h2 class="headline">The XSS audit that Claude wouldn&rsquo;t finish now demands a face scan to proceed</h2>
+    <h3 class="deck">Day two of hoodied&rsquo;s &ldquo;Defense Access&rdquo; stall: the verification form describes security work done by staff for customers, the portal wanted biometrics and ID &mdash; and the thread still can&rsquo;t say when the guardrail fires.</h3>
+    <div class="byline"><span>Security Briefing</span><span class="score"><b>&#9733; 1,658 pts</b> &middot; &#9650; +614 since the last edition &middot; 503 cmts</span></div>
+    <p class="first">SAN FRANCISCO &mdash; The audit that would not finish has become the audit that would not leave. hoodied&rsquo;s Comentr post &mdash; Claude refusing to complete a cross-site-scripting audit of his own website without &ldquo;Defense Access&rdquo; &mdash; returned to the top of the front page Tuesday at 1,658 points and 503 comments, up 614 points, 59 percent, since this paper&rsquo;s morning edition. The day&rsquo;s new material is his own: he applied. The form, he found, &ldquo;says stuff like: &lsquo;Your staff use Claude to do security work for a customer. The customer receives only finished deliverables reviewed by your staff and never prompts the model or sees its raw output.&rsquo;&rdquo; His gloss: &ldquo;I&rsquo;m just one person working on this site, not a team of people, nor am I a company.&rdquo; And the application itself: &ldquo;Edit 2: I applied, I had to do a face scan and show them my ID. Not a fan&hellip;&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>His own theory of why his audit stalled: the test-driven method. &ldquo;Is it possible it&rsquo;s the TDD approach I took? It&rsquo;s basically adversarial, I ask it to prove the bug with code, then fix the bug, then re-run the test to prove its fixed&rdquo; &mdash; a method he adopted because models insist something is a bug and then &ldquo;couldn&rsquo;t prove it with a test.&rdquo; Against that, the thread&rsquo;s counter-evidence held up a second day: a security worker running Opus audits through GitHub Copilot reports &ldquo;not a single refusal,&rdquo; and &ldquo;loads of real vulnerabilities I have confirmed to be correct.&rdquo; The sharpest reply cut both ways: &ldquo;If you aren&rsquo;t getting refusal, how confident are you in your results?&rdquo; &mdash; the thread&rsquo;s unresolved question, since no one can tell a clean audit from a silently narrowed one.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The asymmetry the thread keeps returning to: offense and defense read the same code. &ldquo;The controls being applied in the name of cyber safety are undermining virtually all defensive use of them for security, because the practical application of offense and defense are trivially different,&rdquo; one reader wrote &mdash; and even readers inside the vendors&rsquo; cyber programs hit the wall: &ldquo;I can trivially prove ownership of my domain, hardware, etc but Codex/Claude still give refusals even being in their cyber programs.&rdquo; The line the thread kept for last was jacquesm&rsquo;s: &ldquo;A defender that runs away when there is battle is called a deserter.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/xss-audit.webp" alt="The Comentr post's own social card, showing the site's Artificial Intelligence channel and the post's title." loading="lazy">
+      <figcaption>The Comentr post&rsquo;s own card, from the site&rsquo;s Artificial Intelligence channel.<span class="cr">comentr.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51002442">The audit, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; Follow-Up</span>
+    <h2 class="headline">The Claude Code migration Ask doubles in a day, and the answers name names</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 1,196 pts</b> &middot; &#9650; +542 since morning &middot; 492 cmts</span></div>
+    <p class="first">fnoef&rsquo;s question &mdash; &ldquo;Where did you move to from Claude Code?&rdquo; &mdash; ran in this paper&rsquo;s morning edition at 654 points; by the 22:00 UTC snapshot it had nearly doubled to 1,196, up 542, with 492 comments. The premise: a year of Max subscriptions, then &ldquo;with the recent guardrails changes, I no longer trust the model to write secure code.&rdquo; The answers are a buyers&rsquo; guide. The top reply is a two-vendor migration: &ldquo;First Codex, doing a lot with the old GPT-6 Astra. Now Antigravity, alternating between Neon and Carbon.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The harness answers stayed vendor-agnostic: one reader&rsquo;s <code>bb</code> setup &ldquo;lets me bounce easily between Claude Code and Antigravity (w/ Gemini Neon) without changing the UX&rdquo; &mdash; &ldquo;I&rsquo;m counting the days until they prohibit using claude this way.&rdquo; The thread&rsquo;s contrarian held the other pole &mdash; &ldquo;I don&rsquo;t pay for AI&hellip; the AI on search result from Google and DuckDuckGo is enough 95% of the time&rdquo; &mdash; and drew the pile-on&rsquo;s sharpest line back: &ldquo;If you are still writing code by hand these days you are now a 0.1x developer compared to even the most mediocre engineer.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51002896">The poll, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; Science</span>
+    <h2 class="headline">Mistral opens Discovery: a Bell Labs-spirited team for open-weight science</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,091 pts</b> &middot; 221 cmts</span></div>
+    <p class="first">Mistral AI announced &ldquo;Mistral Discovery, a new research team and partnership inside Mistral dedicated to scientific discovery,&rdquo; bringing together &ldquo;domain scientists, AI researchers, and engineers to work on hard fundamental problems, in the spirit of Bell Labs.&rdquo; The team &ldquo;has already been operating for a few months,&rdquo; &ldquo;numbers a dozen scientists and will grow significantly in the coming year,&rdquo; backed by Mistral&rsquo;s compute, with partnerships across &ldquo;CNRS, INRIA, universities, CERN, ASML and Samsung.&rdquo; With CERN, Mistral &ldquo;signed a statement of intent to build a specialized physical model trained on billions of simulated LHC collisions&rdquo; to help drive particle physics and detector design.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The open-weight claims are the announcement&rsquo;s spine: &ldquo;Mistral 5 Flash and Nano lead open-weight models on frontier physics and mathematics benchmarks, ahead of Claude Fable 5.1 on CritPt and RiemannBench,&rdquo; at models &ldquo;7&times; smaller than our open weights competitor Kimi K3.1.&rdquo; On this year&rsquo;s International Mathematical Olympiad, &ldquo;Mistral 5 Flash and Claude Fable 5 both earned a perfect 42/42, for less than $1 for Flash versus $51 for Claude&rdquo;; on the December 5 Putnam, both models solved 11 of 12 problems. The smallest: &ldquo;Mistral 5 Nano produced four solutions to Erdős problems on a student laptop for under $3.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread added the provenance notes: Mistral 5 &mdash; &ldquo;the NemoChonks&rdquo; &mdash; &ldquo;were created with NVIDIA on the DSX AI Factory Platform as part of the Nemotron Coalition,&rdquo; pre-trained with the Nemotron team and post-trained by Mistral. On the openness pledge &mdash; &ldquo;we release what underpins our results: methodologies, datasets, and thinking traces&rdquo; &mdash; one reader spoke for a camp: &ldquo;I can&rsquo;t wait for them to release a competitive model!&rdquo; The answer came back in one line: &ldquo;Mistral 5 Flash is competitive.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <figure>
+      <img src="images/mistral-discovery.png" alt="The announcement's own social card for Mistral Discovery." loading="lazy">
+      <figcaption>The announcement&rsquo;s own card.<span class="cr">mistral.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51008586">The team, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; Apple Silicon</span>
+    <h2 class="headline">Aurora Silicon&rsquo;s Linux beta reaches Apple&rsquo;s M1 through M6, with Windows drivers in the works</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 656 pts</b> &middot; 560 cmts &middot; &#8224;</span></div>
+    <p class="first">Aurora Silicon&rsquo;s first release brings Linux to Apple&rsquo;s laptops: &ldquo;We build installers for several Linux distributions and adapt the kernel and drivers so you can use your Mac&rsquo;s display, speakers, and Wi-Fi.&rdquo; Omagy is the flagship distribution, and the installer also sets up Fedora, Arch Linux ARM, Debian and NixOS &mdash; each with KDE Plasma, GNOME or a minimal shell &mdash; plus an Ubuntu-based edition with GNOME. Windows is next: &ldquo;We&rsquo;re developing the drivers that will let you boot Windows directly on your Mac.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread&rsquo;s field report, from a tester months into the alphas on &ldquo;a M1 Air, an M4 Air, and an M5 Max MBP&rdquo;: &ldquo;Everything works, it&rsquo;s fast, battery is great, deep sleep works&hellip; in my experience this is daily drivable today&rdquo; &mdash; including, on the M4 Air, &ldquo;dual 120Hz 4K screens with DSC through a TB4 dock.&rdquo; The caveats are per-model: M3 machines &ldquo;aren&rsquo;t yet great gamers,&rdquo; and a maintainer&rsquo;s explanation was blunt: &ldquo;There were no developers with a m3 so it got less love than other models.&rdquo; The day&rsquo;s most-discussed thread (560 comments) also recorded the new support workflow: &ldquo;Whenever I have a problem, I ask AI to fix it. In 99% of cases it delivered.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure>
+      <img src="images/aurora-silicon.png" alt="The project's own social card for Aurora Silicon." loading="lazy">
+      <figcaption>The project&rsquo;s own card.<span class="cr">aurorasilicon.org</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51006486">The beta, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Security Briefing &middot; Privacy</span>
+    <h2 class="headline">Opus 5.6&rsquo;s retention default: 30 days for self-serve API users, zero for enterprises that qualify</h2>
+    <div class="byline"><span>Security Briefing</span><span class="score"><b>&#9733; 567 pts</b> &middot; 252 cmts</span></div>
+    <p class="first">The changelog Claude shipped Tuesday scopes a change the thread title renders as &ldquo;data retention by default.&rdquo; Consumer plans are untouched: &ldquo;There are no changes to data retention for Claude Free, Pro, Max, or Ultra plans, including on Claude Code.&rdquo; Self-serve platform use is what changes: &ldquo;For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider. It is then deleted, except in limited cases.&rdquo; Zero Data Retention remains available &ldquo;for enterprise customers on the Claude Platform or through cloud platforms that have a relationship with Anthropic or our partners,&rdquo; and companies without an account team &ldquo;can apply for ZDR through our Verification Portal.&rdquo; The safety case: retention &ldquo;allows us to identify and interrupt sophisticated attacks that are often spread across multiple sessions,&rdquo; backed by a new mechanism the page names &ldquo;Enterprise Frontier Safeguards (EFS).&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>Switchers read the same changelog&rsquo;s breaking changes: &ldquo;Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6&rdquo;; thinking summaries &ldquo;now arrive all at once&rdquo; rather than streaming; and Sonnet 5.6 &ldquo;always has thinking on.&rdquo; The thread ran the comparisons &mdash; &ldquo;Doesn&rsquo;t OpenAI do the same thing? I saw a post on HN that indicated that data retention is on for certain Codex usages&rdquo; &mdash; and one reader pointed at where retention ends up: the logs Anthropic produced for investigators in a recent Canadian criminal case. The top comment named the day&rsquo;s juxtaposition: &ldquo;Funny requirement when the model won&rsquo;t work on anything considered dangerous.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <figure>
+      <img src="images/opus-data-retention.jpg" alt="The Claude changelog's own social card for the Opus 5.6 data retention change." loading="lazy">
+      <figcaption>The changelog&rsquo;s own card.<span class="cr">claude.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51009951">The changelog, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Science Desk &middot; Spaceflight</span>
+    <h2 class="headline">Ship 43 lands in the tower arms: SpaceX recovers both stages of one orbital mission</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 560 pts</b> &middot; 287 cmts</span></div>
+    <p class="first">SpaceX caught Ship 43, the Starship Flight 16 upper stage, in the arms of the Starbase, Texas launch tower on Tuesday at about 2:45 p.m. EST (19:45 GMT) &mdash; one day after the same arms caught the Super Heavy booster on launch day. The mission: 22.5 hours, 14 orbits, 24 Starlink V3 satellites deployed, a 10-second single-Raptor deorbit burn, and reentry slowing from about 26,000 kilometers per hour. The heat shield held: an early examination found the spacecraft lost &ldquo;just two tiles out of the nearly 19,000&rdquo; on its belly, per SpaceX&rsquo;s Dan Huot. On the webcast, Kate Tice called it what the company has all year: &ldquo;There it is, the holy grail&hellip;&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>What it means, in the company&rsquo;s own accounting: &ldquo;Today marks the first time in history that an orbital rocket has been recovered in its entirety!! Both ship and booster are in good shape and will be reflown,&rdquo; Elon Musk wrote, adding that &ldquo;reusability is the fundamental breakthrough needed to make life multiplanetary&hellip; for practical purposes, impossible to do so with expendable rockets.&rdquo; NASA Administrator Jared Isaacson, at Starbase for both launch and landing, posted: &ldquo;An extraordinary threshold crossed in space exploration. What a way to end the year.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s history desk tested the precedent against the shuttle: &ldquo;The shuttle could also be reused, but it was a total disaster because heat shield repair took the better part of a year to do&rdquo; &mdash; with the counterpoint that the shuttle &ldquo;still had throwaway parts though. That big ol&rsquo; main tank was expended every flight: by design.&rdquo; Flight 16 is the first recovery of both stages of a single orbital mission, and the first step toward proving the refurbishment the shuttle never achieved.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/starship-flight-16.png" alt="The live-coverage page's own social card for the Starship Flight 16 double landing attempt." loading="lazy">
+      <figcaption>The live-coverage page&rsquo;s own card.<span class="cr">space.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51012156">The catch, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Health Desk &middot; Research</span>
+    <h2 class="headline">Endometriosis, the benign disease that behaves like cancer, gets its accounting</h2>
+    <div class="byline"><span>Health Desk</span><span class="score"><b>&#9733; 448 pts</b> &middot; 137 cmts</span></div>
+    <p class="first">The chapter &mdash; &ldquo;Endometriosis: A Cancer-Like Phenomenon,&rdquo; in IntechOpen&rsquo;s <i>Endometriosis &mdash; Medical Aspects and Modern Approaches</i>, open access, published April 20, 2026 &mdash; opens with scale: &ldquo;an enigmatic disease affecting approximately 10% of the population,&rdquo; chronic and inflammatory, in which endometrium-like tissue grows outside the uterus, from surface lesions to ovarian cysts to nodules penetrating more than five millimeters. It is benign &mdash; but it &ldquo;shares several natural characteristics similar to malignant tumors, such as decreased apoptosis, higher proliferative activity, invasiveness, neuroangiogenesis, and the ability to spread to surrounding organs as well as distant sites.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The mechanism chapter runs past the classic explanation: Sampson&rsquo;s retrograde-menstruation theory &ldquo;cannot explain&rdquo; deep endometriosis alone, since &ldquo;the physiological process of retrograde menstruation occurs in 90% of women&rdquo; while the disease appears in about 10%. The genetics are where the &ldquo;cancer-like&rdquo; title earns itself: recurrent mutations shared with gynecologic cancers &mdash; KRAS, PIK3CA, ARID1A, PTEN, p53 &mdash; and a &ldquo;well-established association between ovarian endometriosis&hellip; and the development of ovarian endometrioid and clear cell carcinomas.&rdquo; Among infertile patients, prevalence reaches 38 percent.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread under it is the diagnosis gap: &ldquo;over 10% of women suffering from it and doctors struggling to diagnose it accurately. The few specialists in the country that focus on excision surgery are rockstars in the community and are booked up for months. Wife is trying to get in with one now,&rdquo; one reader wrote. Another: &ldquo;there&rsquo;s plenty of doctors who don&rsquo;t take female problems seriously.&rdquo; A reader who works in medicine added that rising female enrollment in medical school &ldquo;hasn&rsquo;t automatically fixed the massive funding gap in women&rsquo;s health research.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <figure>
+      <img src="images/endometriosis.jpg" alt="The open-access chapter's cover image, from the publisher's site." loading="lazy">
+      <figcaption>The chapter&rsquo;s cover, as served by the publisher.<span class="cr">cdnintech.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51006911">The chapter, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; Ask HN</span>
+    <h2 class="headline">Ask HN: &ldquo;Are you going to stop using Claude at work?&rdquo; &mdash; a leverage question, 450 replies in</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 443 pts</b> &middot; 450 cmts</span></div>
+    <p class="first">iamdamian&rsquo;s argument is about where the money is: personal cancellations are loud, but &ldquo;if more of Anthropic&rsquo;s revenue comes from Enterprise consumption by API&hellip; switching to use Neon or Astra at work could give nice leverage. If you&rsquo;ve cancelled Claude for yourself, are you planning to try this out, too?&rdquo; The thread&rsquo;s 450 answers run from committed to preemptively defeated.<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>One reader canceled his subscription and the virtual credit card under it &mdash; &ldquo;I can have up to 20 &lsquo;virtual&rsquo; credit cards&hellip; one per subscription, so in case they try to charge me after &mdash; Adobe, I&rsquo;m looking at you!&rdquo; Another flagged the exits: &ldquo;Many reports of users cancelling Claude, and then Anthropic blocking them, even though there are weeks remaining on the subscription.&rdquo; A third can&rsquo;t tell what he&rsquo;d be quitting: &ldquo;My company keeps the AI chat assistant opaque, so I have no idea what I&rsquo;m actually using.&rdquo; And the shortest reply of the day: &ldquo;Can&rsquo;t stop what you never started.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51010756">The question, on the wire &rarr;</a></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">AI Desk &middot; Essay</span>
+    <h2 class="headline">An essay charges Anthropic with &ldquo;speedrunning the trust problem&rdquo;</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 193 pts</b> &middot; 97 cmts</span></div>
+    <p class="first">bennydog224&rsquo;s text post traces the arc &mdash; &ldquo;Anthropic was once the golden child; the antithesis to OpenAI&rdquo; &mdash; through this year&rsquo;s report of &ldquo;silently sabotaging tasks for ML research (something that is incredibly hard to get back from)&rdquo; and Opus 5.6&rsquo;s guardrails expansion, to the business reading: since &ldquo;LLMs are a commodity and not a moat in themselves,&rdquo; the guardrails &ldquo;have not helped the train of thought that [Anthropic] is doing this to protect their business (anti-competition).&rdquo; The close: &ldquo;Anthropic is at serious risk of losing its consumer &amp; enterprise trust (see, $$$), and once trust is lost, it&rsquo;s incredibly hard to regain.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p>The thread&rsquo;s strongest counter was the equilibrium case: &ldquo;Gemini and OpenAI are going to be bringing the same kinds of guardrails&hellip; We&rsquo;re going to quickly reach an equilibrium where all of the main commercial American models have relatively comparable guardrails&rdquo; &mdash; against another reader&rsquo;s prisoner&rsquo;s dilemma: &ldquo;every company is incentivized not to implement these guardrails.&rdquo; The market check came from a third: &ldquo;Anthropic will not be punished for this financially, they&rsquo;re most likely going to be rewarded for it&hellip; If you only read HN you might come away with the impression&rdquo; that the money is angrier than it is.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51010557">The essay, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Smart Home</span>
+    <h2 class="headline">Bosch opens official heat pump APIs: local reads without internet, remote control through its servers</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 425 pts</b> &middot; 234 cmts</span></div>
+    <p class="first">Bosch&rsquo;s Home Comfort Group developer platform pitches official access to heat pumps, boilers, air conditioners and purifiers in four lanes: personal apps that &ldquo;read live data and change settings&rdquo;; local-network control &mdash; &ldquo;Read live values straight from your system, no internet connection required&rdquo;; remote control &mdash; &ldquo;adjust temperatures, modes and schedules remotely, wherever you are&rdquo;; and energy management that can &ldquo;share power data and follow power limits, compliant with &sect;14a EnWG,&rdquo; Germany&rsquo;s grid statute &mdash; plus KNX and on-site building automation for installers.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread read the fine print within the hour: &ldquo;Open local API&hellip; read only? WTF?&rdquo; &mdash; local access reads values, and writing them runs through the vendor. &ldquo;Maybe remote should be READ ONLY considering how things are going these days. Remote sounds like &lsquo;via their servers,&rsquo;&rdquo; one reader answered; another flagged the new collective attack surface: &ldquo;More infrastructure to maliciously shut off at the same time via a wire.&rdquo; The alternatives thread ran long &mdash; OpenTherm boilers, Honeywell T6 Pro Z-Wave thermostats, matter-over-wifi line-voltage units, and a Proliphix NT100h with &ldquo;a simple REST API&rdquo; running since 2014: &ldquo;I got three for $100. Dead reliable.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <figure>
+      <img src="images/bosch-heat-pump.png" alt="The Bosch developer platform's own social card." loading="lazy">
+      <figcaption>The developer platform&rsquo;s own card.<span class="cr">developer.bosch-homecomfortgroup.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51005157">The APIs, on the wire &rarr;</a></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;Access, and what one is permitted to ask, is decided by a handful of companies gatekeeping the tools of discovery.&rdquo;<span class="attr">&mdash; Mistral AI, &ldquo;Mistral Discovery,&rdquo; Dec. 22, 2026</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>VERIFICATION: one government ID and one face scan, to audit the security of one&rsquo;s own website. The applicant reports he is &ldquo;not a fan.&rdquo;</p>
+      <p>RECOVERED, BOTH STAGES: in good shape, will be reflown. Seller notes the first full recovery of an orbital rocket in history.</p>
+      <p>LOCAL ACCESS: read live values from your own heat pump, no internet required. Writing to it may require the vendor&rsquo;s servers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="61" y1="6" x2="61" y2="344"></line><line x1="122" y1="6" x2="122" y2="344"></line>
+        <line x1="184" y1="6" x2="184" y2="344"></line><line x1="245" y1="6" x2="245" y2="344"></line>
+        <line x1="306" y1="6" x2="306" y2="344"></line><line x1="367" y1="6" x2="367" y2="344"></line>
+        <line x1="428" y1="6" x2="428" y2="344"></line><line x1="489" y1="6" x2="489" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="507" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="366" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="334" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="201" height="15" fill="url(#hatchred)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="173" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="171" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="137" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="136" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="130" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="59" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="61" y="366">200</text><text x="122" y="366">400</text><text x="184" y="366">600</text>
+        <text x="245" y="366">800</text><text x="306" y="366">1000</text><text x="367" y="366">1200</text>
+        <text x="428" y="366">1400</text><text x="489" y="366">1600</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">The XSS audit stall</text>
+        <text x="0" y="52">Moved from Claude Code</text>
+        <text x="0" y="86">Mistral Discovery</text>
+        <text x="0" y="120">Linux on Apple Silicon &#8224;</text>
+        <text x="0" y="154">Opus 5.6 data retention</text>
+        <text x="0" y="188">Starship caught</text>
+        <text x="0" y="222">Endometriosis chapter</text>
+        <text x="0" y="256">Claude at work (Ask HN)</text>
+        <text x="0" y="290">Bosch heat pump APIs</text>
+        <text x="0" y="324">The &ldquo;trust&rdquo; essay</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="514" y="34" font-weight="700">1658 &#9733; &middot; 503 cmts</text>
+        <text x="373" y="68">1196 &middot; 492</text>
+        <text x="341" y="102">1091 &middot; 221</text>
+        <text x="208" y="136">656 &middot; 560</text>
+        <text x="180" y="170">567 &middot; 252</text>
+        <text x="178" y="204">560 &middot; 287</text>
+        <text x="144" y="238">448 &middot; 137</text>
+        <text x="143" y="272">443 &middot; 450</text>
+        <text x="137" y="306">425 &middot; 234</text>
+        <text x="66" y="340">193 &middot; 97</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (Linux on Apple Silicon)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">The XSS audit that stalled on &ldquo;Defense Access&rdquo; returns to the top at 1,658 points (+614 since morning, 503 comments) as its poster clears a face-scan-and-ID application; the Claude Code migration Ask follows at 1,196 (+542, 492 answers); Mistral opens a Bell Labs-spirited science team at 1,091 with CNRS, INRIA and CERN; Aurora Silicon&rsquo;s Linux beta reaches Apple&rsquo;s M1 through M6 (656 points, the day&rsquo;s most-discussed thread at 560 comments); Opus 5.6 ships a 30-day retention default for self-serve API users (567); Ship 43 lands in the tower arms to complete the first full orbital-rocket recovery (560); an open-access chapter tallies endometriosis&rsquo;s cancer-like traits (448); an Ask HN polls whether the cancellers will hit Anthropic at work (443, 450 replies); Bosch opens heat pump APIs with a local-read, remote-write split (425); and an essay charges Anthropic with speedrunning the trust problem (193).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>7,237</td></tr>
+        <tr><td>Combined comments</td><td>3,233</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Linux on Apple Silicon M1&ndash;M6 &middot; 560</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;By default&rdquo; has a short reach.</b> The Hacker News title says Opus 5.6 &ldquo;requires data retention by default,&rdquo; but the changelog&rsquo;s own text scopes it: consumer plans &mdash; Free, Pro, Max, Ultra, &ldquo;including on Claude Code&rdquo; &mdash; see &ldquo;no changes&rdquo;; enterprise customers can get Zero Data Retention. What retention-by-default covers is self-serve Claude Platform usage: 30 days of storage, &ldquo;then deleted, except in limited cases,&rdquo; with ZDR available by application through the Verification Portal.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+      <p><b>&ldquo;Cancer-like&rdquo; means like, not is.</b> The chapter&rsquo;s title says &ldquo;cancer-like,&rdquo; and its body keeps the distinction: endometriosis and adenomyosis are benign, sharing traits with malignant tumors &mdash; decreased apoptosis, invasiveness, neuroangiogenesis, distant spread &mdash; while &ldquo;the cell structure of endometriosis remains different from malignant tumor cells.&rdquo; The documented cancer link is specific: ovarian endometriosis with endometrioid and clear-cell ovarian carcinomas.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <p><b>M1&ndash;M6 is a range, not a guarantee.</b> The headline spans Apple&rsquo;s whole laptop line, but the thread&rsquo;s field reports are per-model: &ldquo;daily drivable today&rdquo; on M1 Air, M4 Air and M5 Max, while M3 &ldquo;isn&rsquo;t yet great gamers&rdquo; &mdash; &ldquo;there were no developers with a m3 so it got less love.&rdquo; The site&rsquo;s Windows claim, likewise, is a plan: the drivers are still &ldquo;in the works.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <p><b>The &ldquo;double catch&rdquo; took two days.</b> The thread celebrates a &ldquo;double catch,&rdquo; and the booster was indeed caught &mdash; but on Monday, launch day; Ship 43 landed Tuesday at about 2:45 p.m. EST. The first full recovery of an orbital rocket is one mission, both stages, recovered across two calendar days.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper leads with its own follow-up: the &ldquo;Defense Access&rdquo; audit returned at 1,658 points, +614 since the morning edition, with a face scan and a government ID appended to the story; the Claude Code migration Ask returned as the second follow-up at +542. Eight fresh stories follow, led by Mistral&rsquo;s Discovery announcement. All seven linked articles and all seven social cards fetched cleanly; the three text posts are sourced from their submissions and threads; nothing was carried in digest, and no second wire was needed.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">hoodied, &ldquo;Not cool Claude, I&rsquo;m just trying to audit the security of my own website,&rdquo; Comentr, Artificial Intelligence &middot; SA Safety &amp; Policy, Dec. 22, 2026 &mdash; <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27">comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Claude won&rsquo;t finish an XSS audit on my own website without &lsquo;Defense Access&rsquo;,&rdquo; posted by hoodied &mdash; <a href="https://news.ycombinator.com/item?id=51002442">news.ycombinator.com/item?id=51002442</a></li>
+    <li data-n="[3]" id="src3">fnoef, &ldquo;Ask HN: Where did you move to from Claude Code&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51002896">news.ycombinator.com/item?id=51002896</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Ask HN: Where did you move to from Claude Code&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51002896">news.ycombinator.com/item?id=51002896</a></li>
+    <li data-n="[5]" id="src5">Mistral AI, &ldquo;Mistral Discovery: Frontier AI in the hands of scientists,&rdquo; Dec. 22, 2026 &mdash; <a href="https://mistral.ai/news/mistral-discovery/">mistral.ai/news/mistral-discovery</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;Mistral Discovery: Frontier AI in the hands of scientists,&rdquo; posted by notfried &mdash; <a href="https://news.ycombinator.com/item?id=51008586">news.ycombinator.com/item?id=51008586</a></li>
+    <li data-n="[7]" id="src7">Aurora Silicon, &ldquo;Linux and Windows on Apple Silicon&rdquo; (project page and first-release announcement) &mdash; <a href="https://aurorasilicon.org/">aurorasilicon.org</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;Linux on Apple Silicon M1-M6,&rdquo; posted by jgoyvaerts &mdash; <a href="https://news.ycombinator.com/item?id=51006486">news.ycombinator.com/item?id=51006486</a></li>
+    <li data-n="[9]" id="src9">Claude changelog, &ldquo;Claude Opus 5.6 and data retention,&rdquo; updated Dec. 22, 2026 &mdash; <a href="https://claude.com/changelog/claude-opus-5-6-data-retention">claude.com/changelog/claude-opus-5-6-data-retention</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Claude Opus 5.6 requires data retention by default,&rdquo; posted by borisjabes &mdash; <a href="https://news.ycombinator.com/item?id=51009951">news.ycombinator.com/item?id=51009951</a></li>
+    <li data-n="[11]" id="src11">Space.com, &ldquo;Starship Caught&rdquo; &mdash; Starship Flight 16 live updates, Dec. 22, 2026 &mdash; <a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt">space.com &middot; Starship Flight 16 live updates</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Starship Caught,&rdquo; posted by iamronaldo &mdash; <a href="https://news.ycombinator.com/item?id=51012156">news.ycombinator.com/item?id=51012156</a></li>
+    <li data-n="[13]" id="src13">&ldquo;Endometriosis: A Cancer-Like Phenomenon,&rdquo; in <i>Endometriosis &mdash; Medical Aspects and Modern Approaches</i>, IntechOpen, published Apr. 20, 2026, DOI 10.5772/intechopen.1015068 (open access) &mdash; <a href="https://www.intechopen.com/chapters/1241764">intechopen.com/chapters/1241764</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;Endometriosis: A cancer-like phenomenon,&rdquo; posted by Topfi &mdash; <a href="https://news.ycombinator.com/item?id=51006911">news.ycombinator.com/item?id=51006911</a></li>
+    <li data-n="[15]" id="src15">iamdamian, &ldquo;Ask HN: Are you going to stop using Claude at work?&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51010756">news.ycombinator.com/item?id=51010756</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;Ask HN: Are you going to stop using Claude at work?&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51010756">news.ycombinator.com/item?id=51010756</a></li>
+    <li data-n="[17]" id="src17">Bosch Home Comfort Group, developer platform for heat pump and boiler APIs &mdash; <a href="https://developer.bosch-homecomfortgroup.com/">developer.bosch-homecomfortgroup.com</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread, &ldquo;Bosch launches official heat pump APIs for local and remote access,&rdquo; posted by n03dic0de3 &mdash; <a href="https://news.ycombinator.com/item?id=51005157">news.ycombinator.com/item?id=51005157</a></li>
+    <li data-n="[19]" id="src19">bennydog224, &ldquo;Anthropic is speedrunning the &lsquo;trust&rsquo; problem&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51010557">news.ycombinator.com/item?id=51010557</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread, &ldquo;Anthropic is speedrunning the &lsquo;trust&rsquo; problem&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51010557">news.ycombinator.com/item?id=51010557</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits at the 22:00 UTC snapshot of December 22, 2026) and, as a supplement, the first 40 entries of Hacker News&rsquo; own topstories list with per-item fetches &mdash; 16:00 US Central, hence the Afternoon Edition. Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found two of today&rsquo;s top stories covered this morning: the &ldquo;Defense Access&rdquo; XSS audit (1,044 points at the morning edition, 1,658 now &mdash; +614, +59%) and the Claude Code migration Ask (654 then, 1,196 now &mdash; +542, +83%); both cleared the follow-up bar of at least +40% and +150, and both return as the edition&rsquo;s two follow-ups. The remaining eight stories are fresh; no digest was needed, and no second wire (Lobsters) was required. Article text was fetched from each story&rsquo;s own site where a URL exists; three stories are text posts and are sourced from their submissions and threads. Images are each source&rsquo;s own social card, fetched from its declared og:image; the Comentr card arrived as WebP and keeps that extension, and the Claude changelog card as JPEG. Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

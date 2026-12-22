@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Tuesday | 2026-12-22 ≈22:00 | The “Defense Access” XSS audit returns to the top at 1,658 points (+614 since the morning edition) — a face scan appended | 7,237 | 3,233 | [editions/2026-12-22-afternoon/](editions/2026-12-22-afternoon/) |
 | Morning · Tuesday | 2026-12-22 ≈14:00 | “I can’t give you that tokenizer”: a shared refusal takes the top of the front page (2,412 pts) | 10,050 | 4,118 | [editions/2026-12-22-morning/](editions/2026-12-22-morning/) |
 | Afternoon · Monday | 2026-12-21 ≈22:00 | A day after the pretraining backlash, Anthropic ships Opus 5.6 at Opus 5.5 price (673 pts) | 4,083 | 2,100 | [editions/2026-12-21-afternoon/](editions/2026-12-21-afternoon/) |
 | Morning · Monday | 2026-12-21 ≈14:00 | "Goodbye, Anthropic": a $5,945.90 departure tops the page | 1,567 | 792 | [editions/2026-12-21-morning/](editions/2026-12-21-morning/) |

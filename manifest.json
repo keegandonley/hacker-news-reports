@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-22-afternoon",
+      "date": "2026-12-22",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51002442,
+          "title": "Claude won’t finish an XSS audit on my own website without “Defense Access”",
+          "score": 1658,
+          "comments": 503
+        },
+        {
+          "id": 51002896,
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "score": 1196,
+          "comments": 492
+        },
+        {
+          "id": 51008586,
+          "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+          "score": 1091,
+          "comments": 221
+        },
+        {
+          "id": 51006486,
+          "title": "Linux on Apple Silicon M1-M6",
+          "score": 656,
+          "comments": 560
+        },
+        {
+          "id": 51009951,
+          "title": "Claude Opus 5.6 requires data retention by default",
+          "score": 567,
+          "comments": 252
+        },
+        {
+          "id": 51012156,
+          "title": "Starship Caught",
+          "score": 560,
+          "comments": 287
+        },
+        {
+          "id": 51006911,
+          "title": "Endometriosis: A cancer-like phenomenon",
+          "score": 448,
+          "comments": 137
+        },
+        {
+          "id": 51010756,
+          "title": "Ask HN: Are you going to stop using Claude at work?",
+          "score": 443,
+          "comments": 450
+        },
+        {
+          "id": 51005157,
+          "title": "Bosch launches official heat pump APIs for local and remote access",
+          "score": 425,
+          "comments": 234
+        },
+        {
+          "id": 51010557,
+          "title": "Anthropic is speedrunning the “trust” problem",
+          "score": 193,
+          "comments": 97
+        }
+      ]
+    },
+    {
       "folder": "2026-12-22-morning",
       "date": "2026-12-22",
       "label": "Morning",
@@ -2036,74 +2104,6 @@
           "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
           "score": 229,
           "comments": 60
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-01-afternoon",
-      "date": "2026-12-01",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50718402,
-          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-          "score": 571,
-          "comments": 254
-        },
-        {
-          "id": 50716305,
-          "title": "Cryptopocalypse",
-          "score": 384,
-          "comments": 216
-        },
-        {
-          "id": 50713342,
-          "title": "Goals don't work. Rely on your values",
-          "score": 363,
-          "comments": 147
-        },
-        {
-          "id": 50717648,
-          "title": "Michael Caine has died",
-          "score": 338,
-          "comments": 141
-        },
-        {
-          "id": 50717444,
-          "title": "Ty 1.0: Fast Python type checker and language server",
-          "score": 309,
-          "comments": 74
-        },
-        {
-          "id": 50712143,
-          "title": "C++ needs to catch up",
-          "score": 281,
-          "comments": 298
-        },
-        {
-          "id": 50717029,
-          "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-          "score": 280,
-          "comments": 120
-        },
-        {
-          "id": 50715275,
-          "title": "Micromorts – visualizing your chances of dying doing everyday activities",
-          "score": 262,
-          "comments": 142
-        },
-        {
-          "id": 50698717,
-          "title": "Advent of Code 2026",
-          "score": 223,
-          "comments": 458
-        },
-        {
-          "id": 50717723,
-          "title": "Backblaze sending the names of files on B2 to an ad tracker again",
-          "score": 214,
-          "comments": 39
         }
       ]
     }
