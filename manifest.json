@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-23-afternoon",
+      "date": "2026-12-23",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51025885,
+          "title": "Shellvetica",
+          "score": 722,
+          "comments": 110
+        },
+        {
+          "id": 51022690,
+          "title": "Undocumented Hacker News Features",
+          "score": 496,
+          "comments": 154
+        },
+        {
+          "id": 51019176,
+          "title": "Moonshot Kimi 3.2 Flash",
+          "score": 451,
+          "comments": 147
+        },
+        {
+          "id": 51022963,
+          "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "score": 284,
+          "comments": 79
+        },
+        {
+          "id": 51023153,
+          "title": "Air Force shoots down probable drone suspected of violating Finnish airspace",
+          "score": 261,
+          "comments": 262
+        },
+        {
+          "id": 51026332,
+          "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+          "score": 252,
+          "comments": 122
+        },
+        {
+          "id": 51025260,
+          "title": "Beating optimized CUDA with ordinary Rust",
+          "score": 241,
+          "comments": 99
+        },
+        {
+          "id": 51027707,
+          "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+          "score": 146,
+          "comments": 54
+        },
+        {
+          "id": 51001215,
+          "title": "C Appreciation: Curl",
+          "score": 137,
+          "comments": 38
+        },
+        {
+          "id": 51022194,
+          "title": "The UK Web Archive: continuing our work behind the scenes",
+          "score": 112,
+          "comments": 16
+        }
+      ]
+    },
+    {
       "folder": "2026-12-23-morning",
       "date": "2026-12-23",
       "label": "Morning",
@@ -2036,74 +2104,6 @@
           "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
           "score": 250,
           "comments": 302
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-02-afternoon",
-      "date": "2026-12-02",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50730738,
-          "title": "NSA advises immediate transition to post-quantum cryptography",
-          "score": 1297,
-          "comments": 757
-        },
-        {
-          "id": 50728302,
-          "title": "Don't Trust People Who Talk Like This",
-          "score": 845,
-          "comments": 388
-        },
-        {
-          "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-          "score": 554,
-          "comments": 108
-        },
-        {
-          "id": 50734452,
-          "title": "What to Make of the NSA Advisory",
-          "score": 281,
-          "comments": 88
-        },
-        {
-          "id": 50732263,
-          "title": "Apple honors Warren Buffett on their homepage",
-          "score": 255,
-          "comments": 79
-        },
-        {
-          "id": 50735572,
-          "title": "Anthropic and OpenAI should release their secret internal models",
-          "score": 231,
-          "comments": 80
-        },
-        {
-          "id": 50732864,
-          "title": "The end of freelance web development",
-          "score": 221,
-          "comments": 205
-        },
-        {
-          "id": 50730556,
-          "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
-          "score": 200,
-          "comments": 579
-        },
-        {
-          "id": 50732593,
-          "title": "Fortnite is now available on Linux through Proton",
-          "score": 160,
-          "comments": 82
-        },
-        {
-          "id": 50716606,
-          "title": "Ask HN: Who is hiring? (December 2026)",
-          "score": 135,
-          "comments": 186
         }
       ]
     }

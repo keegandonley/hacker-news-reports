@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 23, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 3,102 Points &middot; 1,081 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Wednesday, December 23, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">722 pts &middot; 110 cmts</span><b>Tools Desk</b> An entire Unix-like operating system ships inside a .ttf file: Shellvetica runs cut, grep and ed through TrueType shaping, with no JavaScript anywhere on the page.</div>
+  <div class="cell"><span class="tag">496 pts &middot; 154 cmts</span><b>Field Desk</b> A 96-commit repository collects the front page&rsquo;s unwritten rules: two full-time moderators, 501-karma comment downvotes, 31-karma flags, and a second-chance pool for flagged submissions.</div>
+  <div class="cell"><span class="tag">451 pts &middot; &#9650; +187 since the morning edition &middot; 147 cmts</span><b>AI Desk</b> Moonshot&rsquo;s K3.2 Flash documentation returns with full pricing and benchmarks &mdash; and a plain note that the model is not yet available on the API platform.</div>
+  <div class="cell"><span class="tag">261 pts &middot; 262 cmts &middot; most-discussed of the day</span><b>Field Desk</b> Finland shoots down a probable drone over Central Finland &mdash; per one expert, the first object downed in Finnish airspace since the Second World War.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Field Desk &middot; Air Defense</span>
+    <h2 class="headline">Finland shoots down a probable drone that crossed its eastern border into Central Finland</h2>
+    <h3 class="deck">F/A-18 Hornets followed the object from the moment it entered Finnish airspace at 11.18am and destroyed it near Pihtipudas at 11.55am &mdash; the day&rsquo;s most-discussed thread, at 262 comments.</h3>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 261 pts</b> &middot; 262 comments</span></div>
+    <p class="first">PIHTIPUDAS, FINLAND &mdash; The Finnish Air Force shot down a suspected drone over Central Finland on Wednesday afternoon, the first such interception in the country&rsquo;s airspace in more than 80 years, according to security policy expert Henri Vanhanen, who told Yle the last object shot down over Finland was reportedly destroyed during the Second World War. The Air Force tracked the object &mdash; understood to be a drone or missile &mdash; from the moment it crossed Finland&rsquo;s eastern border at 11.18am, and F/A-18 Hornet fighter jets followed it until it was brought down at 11.55am in the Havukkam&auml;ki area, about 20 kilometres northeast of Pihtipudas. &ldquo;We had good surveillance and situational awareness throughout, and were ready to use weapons to destroy the target from the moment it crossed the border,&rdquo; Air Force Commander Timo Herranen said, adding that he gave the order to open fire at 11.43am. The interception was carried out under Section 34 of Finland&rsquo;s Territorial Surveillance Act.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>Brigadier General Aki Heikkinen said authorities did not yet have specific information about the type of object, but that it was likely an unmanned aerial vehicle or a missile; it did not fly over any populated areas, and &ldquo;there is no military threat to Finland,&rdquo; he stated. The head of preparedness at the Ministry of the Interior, Jussi Korhonen, said a public warning was considered and not issued: &ldquo;According to information received from the Defence Forces, the threat assessment was of a type that there was no reason to warn the public this time.&rdquo; Defence Minister Antti H&auml;kk&auml;nen (NCP) said he had authorised the Air Force to open fire and that information was shared immediately with allies; President Alexander Stubb wrote that the Air Force &ldquo;had acted quickly and decisively&rdquo; &mdash; &ldquo;This was another indication that we are alert and prepared at all times.&rdquo; The object is believed to have crossed from the east; an investigation into its exact origins is ongoing, the Finnish Border Guard has opened a preliminary investigation into the suspected airspace violation, and it said it has contacted Russia&rsquo;s Border Guard Service.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread beneath the story &mdash; the day&rsquo;s most-discussed at 262 comments &mdash; worked the rules-of-engagement question: one reader noted that crewed aircraft violating airspace are intercepted and escorted out, while &ldquo;unlike crewed aircraft, drones can&rsquo;t be escorted out or forced to land,&rdquo; and another observed that several European air forces are likely re-examining their rules of engagement. Whether the drone was Russian or a lost Ukrainian one remained the thread&rsquo;s running dispute.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/finland-drone.jpg" alt="The report's own social card, for the interception over Central Finland." loading="lazy">
+      <figcaption>The report&rsquo;s own card, for the interception over Central Finland.<span class="cr">yle.fi</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51023153">The interception, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Tools Desk</span>
+    <h2 class="headline">The day&rsquo;s top story: an entire Unix-like operating system distributed as a font file</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 722 pts</b> &middot; 110 cmts</span></div>
+    <p class="first">Shellvetica, posted Tuesday by samwho of eieio.games, is &ldquo;a modern, portable, Unix-like operating system that runs in a font using TrueType shaping&rdquo; &mdash; and it is &ldquo;distributed entirely via a font file; there is no JavaScript on this page.&rdquo; Unix users will feel at home, the page says: the system is &ldquo;appropriate for basic data processing (cut, grep, etc.) and text editing (using ed, the standard Unix text editor),&rdquo; and it &ldquo;respects Unix conventions for file and directory permissions.&rdquo; Commands are typed with a <b>$</b> prefix; enter is a space followed by a backslash &mdash; &ldquo;Using enter directly does not work. Do not press enter.&rdquo; The page carries a licence, a download link, glyphs from Wei Huang&rsquo;s Fragment Mono, a video of the system running inside Apple&rsquo;s Pages app, and a bug-contact address whose mail the team &ldquo;does not guarantee a response&rdquo; to.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The thread&rsquo;s most-upvoted technical reply explains the mechanism &mdash; and corrects the impression of scripting inside a font: &ldquo;It&rsquo;s OpenType GSUB contextual substitution tables (not actual scripting, just a giant state machine disguised as ligatures),&rdquo; with the font shaper (HarfBuzz or CoreText) running a string-rewriting loop over the glyph stream; a real newline &ldquo;splits the shaping run and wipes the state machine,&rdquo; which is why enter is space-plus-backslash. The same reader&rsquo;s parting observation: font parsers &ldquo;live inside basically every browser, PDF viewer, and OS text stack on earth,&rdquo; which &ldquo;explains why font-shaping CVEs keep showing up every couple years.&rdquo; The rest of the thread is admiration in one-line installments &mdash; &ldquo;bonkers&rdquo;; &ldquo;Unhinged project. I love it.&rdquo; &mdash; with one reader calling it &ldquo;absolutely one of the most outright ridiculous and unnecessary projects I&rsquo;ve seen in years. But I too love it.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51025885">The operating system, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; Meta</span>
+    <h2 class="headline">A repository collects the front page&rsquo;s undocumented features, from flag thresholds to the second-chance pool</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 496 pts</b> &middot; 154 cmts</span></div>
+    <p class="first">minimaxir&rsquo;s &ldquo;hacker-news-undocumented,&rdquo; a 96-commit repository subtitled &ldquo;Some of the hidden norms about Hacker News not otherwise covered in the Guidelines and the FAQ,&rdquo; documents the site the paper is typeset from. Among the entries: two full-time moderators, Dan Gackle (dang) and Tom Howard (tomhow) &mdash; formerly Scott Bell (sctb) &mdash; whose comment replies form &ldquo;a pseudo-log of Hacker News moderation&rdquo;; comment downvotes, unlocked at 501 karma, with comment scores hidden from everyone but the author &ldquo;to prevent bandwagoning,&rdquo; a floor of &minus;4 points, and no downvoting one&rsquo;s own replies or anything older than 24 hours; flags, unlocked at 31 karma, working as a &ldquo;&lsquo;super&rsquo; downvote&rdquo; on submissions; the <b>/latest?id=</b> endpoint that lists a thread&rsquo;s comments in reverse chronological order; a second-chance pool, shadowbanning, a flame-war detector and anti-voting-manipulation measures.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The thread adds behaviours the list does not carry: submissions&rsquo; titles are edited automatically &mdash; leading numbers are dropped (&ldquo;10 Ways to use AI&rdquo; becomes &ldquo;Ways to use AI&rdquo;) and ampersands are always replaced with &ldquo;and&rdquo; &mdash; and the top reply sets the recurring question: &ldquo;Maybe they should be documented, so we don&rsquo;t have someone posting this story every year.&rdquo; The poster&rsquo;s defence is that he was asked to post it, linking the request. One reader&rsquo;s summary of the undocumented-by-design policy: &ldquo;Keeping some features undocumented seems to be pretty effective at reducing their abuse,&rdquo; answered by another with the two words the whole policy rests on &mdash; &ldquo;security by obscurity.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51022690">The list, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Follow-Up</span>
+    <h2 class="headline">Moonshot&rsquo;s K3.2 Flash documentation returns with pricing and benchmarks &mdash; and a note that the model is not yet on the API platform</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 451 pts</b> &middot; &#9650; +187 since the last edition &middot; 147 cmts</span></div>
+    <p class="first">The K3.2 Flash quickstart, carried in this morning&rsquo;s edition at 264 points, returned to the front page and now stands at 451. What the page adds is a full published rate card: $0.30 per million input tokens, $1.20 per million output, $0.006 per million cached input &mdash; &ldquo;98% less than uncached input&rdquo; &mdash; flat across the full 1M-token context window. The model is &ldquo;Kimi&rsquo;s first Flash model,&rdquo; built &ldquo;with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads,&rdquo; with native image and video input; among compared models it &ldquo;leads on APEX-Agents (76.2), AutomationBench-AA (76.0), GDP.pdf v1.1 - AA (49.0), SWE-sweep (13.8)&rdquo; and internal benchmarks, while holding &ldquo;strong scores on GPQA-Diamond (93.2), MMMU-Pro (83.9), and OSWorld v2.1 (82.1).&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The same page prices its own limits: Flash &ldquo;tends to over-explain,&rdquo; &ldquo;tends to overthink at max reasoning effort,&rdquo; and in agentic settings &ldquo;may occasionally inspect files or directories outside the assigned scope,&rdquo; paired with sandboxing and approval controls. The access note is the plainest sentence on the page: &ldquo;kimi-k3.2-flash isn&rsquo;t available on the Kimi API Platform yet. Please contact sales for access.&rdquo; The thread confirms the second gap &mdash; &ldquo;The weights are not released yet,&rdquo; one reader answered to the OpenRouter question &mdash; and rates the release as a whole: &ldquo;What a nice chrismas gift,&rdquo; the poster wrote, while another asked &ldquo;Does it beat Deepseek at cost per task?&rdquo; and got the thread&rsquo;s shortest answer: &ldquo;No.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <figure>
+      <img src="images/kimi-flash.png" alt="The API platform's own social card." loading="lazy">
+      <figcaption>The API platform&rsquo;s own card, for the Flash quickstart.<span class="cr">platform.kimi.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51019176">The documentation, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; Show HN</span>
+    <h2 class="headline">Inferrax hosts a 95-billion-parameter MoE model in ~23 GiB of unified memory on Apple Silicon</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 284 pts</b> &middot; 79 cmts</span></div>
+    <p class="first">Inferrax, an &ldquo;inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1&rdquo; for Apple Silicon, reads MLX SafeTensors checkpoints directly via read-only mmap &mdash; &ldquo;without Python, the MLX runtime, or llama.cpp&rdquo; &mdash; and hosts 95B-A7B MoE models in about 23 GiB of memory. The author&rsquo;s motivation was the memory bill of the naive approach: on a 95B-A7B checkpoint of 46.55 GiB on disk, &ldquo;512 routed experts per layer, 10 active per token,&rdquo; full loading in Apple MLX &ldquo;peaks around 42.6 GiB&rdquo; &mdash; past a 32&ndash;36 GiB M5 Pro&rsquo;s GPU wired-memory ceiling, and enough to push 5.2 GiB of macOS swap even on a 64 GiB M5 Max. Inferrax keeps SafeTensors mmap&rsquo;d, loads only the expert planes a route needs into fixed-size Metal slabs under SLRU eviction (0 bytes of swap across all tested caps), requantizes shared weights to MXFP4 or NVFP4 (4.31 GiB &rarr; 2.27 GiB), and runs a ~0.8 ms Metal routing pass before prefill.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The resulting footprint on an M5 Pro is 23.19 GiB at peak, &ldquo;1.55&times; faster than full-RAM Apple MLX,&rdquo; and the bundled OpenAI-compatible server also speaks the Anthropic messages API &mdash; the docs show pointing Claude Code straight at it. The engine is macOS-only, inference-only and text-only. The thread&rsquo;s field reports cut both ways: &ldquo;If this actually works, that&rsquo;s great news!&rdquo; one reader wrote of consumer-Mac MoE hosting &mdash; and another: &ldquo;fwiw I tried this on my macbook pro m3, and it&rsquo;s slower than Splash.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <figure>
+      <img src="images/inferrax.png" alt="The repository's own social card, for the Apple Silicon engine." loading="lazy">
+      <figcaption>The repository&rsquo;s own card, for the Apple Silicon engine.<span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51022963">The engine, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Show HN</span>
+    <h2 class="headline">A tracker charts front-page sentiment toward AI labs, and finds the labs disliked while their models are liked</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 252 pts</b> &middot; 122 cmts</span></div>
+    <p class="first">The Show HN at adriankrebs.ch measures &ldquo;the share of the comments naming a lab that praise or criticize the company,&rdquo; net score being positive minus negative, month by month since 2023, across OpenAI, Anthropic, Google, DeepSeek, Qwen, Kimi, GLM, MiniMax, xAI, Meta and Mistral. A second table rates models rather than companies &mdash; &ldquo;How good people say each model is, not what they think of the company behind it&rdquo; &mdash; where the current front-runners of this page&rsquo;s own coverage all appear: Claude Opus 5.6, released Dec. 21, carries a net score of &minus;10 on 150 ratings, 47% negative against 37% positive, &ldquo;&minus;57 vs Opus 5.5&rdquo;; Claude Sonnet 5.6 nets +44 on 23 ratings; Gemini Helium +45; Mistral 5 +68 on 96; and Kimi K3.2 Flash, two days old at this writing, +20 on a low-sample 5 comments, a figure the page itself flags can &ldquo;still change during a model&rsquo;s first 45 days.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s sharpest reply is one sentence long: &ldquo;Interesting that net sentiment on labs is almost universally negative while net sentiment on models is almost universally positive.&rdquo; Others took the measure of the measure &mdash; one reader was surprised that Google&rsquo;s line &ldquo;is relatively stable&rdquo; while Anthropic&rsquo;s fell; another asked how a lab is separated from its models at all; and the author fielded a period-filter bug in-thread (&ldquo;thanks for flagging, fixed!&rdquo;). One reader&rsquo;s reading of the only positive lab line, DeepSeek&rsquo;s: the framing is &ldquo;less about how good they are and how bad everything else is.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/hn-sentiment.png" alt="The tracker's own social card: net sentiment by lab, monthly since 2023." loading="lazy">
+      <figcaption>The tracker&rsquo;s own card: sentiment by lab, monthly.<span class="cr">adriankrebs.ch</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51026332">The tracker, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Graphics</span>
+    <h2 class="headline">Plain Rust, using only std threads and portable SIMD, beats hand-tuned CUDA on Smith&ndash;Waterman across five NVIDIA GPUs</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 241 pts</b> &middot; 99 cmts</span></div>
+    <p class="first">VectorWare&rsquo;s post maps Rust&rsquo;s standard library onto the GPU &mdash; &ldquo;each std::thread runs on a warp and each SIMD lane maps to one of the warp&rsquo;s lanes&rdquo; &mdash; so that CPU performance practice translates directly: an unmodified Mandelbrot program that splits its rows across threads and computes 32 pixels at once with portable SIMD runs &ldquo;about 10 times faster on the GPU than on the CPU&rdquo; on an NVIDIA DGX Spark. The harder test is against experts: the team took the Smith&ndash;Waterman sequence-alignment kernel from hyalite, an open-source Rust library written for CPUs, added the search method used by CUDASW++ 4.0 &mdash; the fastest known GPU implementation, &ldquo;built [by] researchers at Johannes Gutenberg University Mainz&hellip; with NVIDIA engineers&rdquo; and described in a 2024 paper &mdash; and ran both under that paper&rsquo;s own benchmark setup. The changes &ldquo;used only std::thread and std::simd and contained no unsafe, GPU intrinsics, or other GPU-specific code.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The result, in GCUPS: GB10 (DGX Spark) 1,629 &rarr; 1,925, 18% faster; H100 4,073 &rarr; 4,727, 16%; B200 4,325 &rarr; 5,009, 16%; L40S 3,850 &rarr; 4,076, 6%; A100 1,694 &rarr; 1,758, 4% &mdash; hyalite ahead on all five. The same portability runs the other way: the portable-SIMD blake3 changes written for the GPU also beat the crate&rsquo;s hand-written NEON code on the CPU by about 20% on one core and ten. The thread&rsquo;s technical argument is over the framing &mdash; one reader praised the authors as &ldquo;one of the few people to have noticed that a GPU warp <i>is</i> a CPU vector unit,&rdquo; another called that &ldquo;a simplistic view&rdquo; that leaves out shared memory, sub-warp operations, warp scheduling and register-bank partitioning &mdash; and one reader ported the benchmark to standard C++26 std::simd, reporting &ldquo;the same checksum (66468411924) and about the same speed: 5.0&ndash;5.2 s for C++ and 5.2&ndash;5.8 s for Rust.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51025260">The benchmark, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Tell HN</span>
+    <h2 class="headline">A Tell HN reports OpenAI&rsquo;s 6.1-Sol refusing CTF crypto analysis even with Daybreak enabled</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 146 pts</b> &middot; 54 cmts</span></div>
+    <p class="first">stackghost&rsquo;s text post runs a two-step test. First, a Christmas-themed mini CTF: &ldquo;Even with Daybreak enabled, 6.1-Sol refused to break the XOR &lsquo;encryption&rsquo; in challenge 2,&rdquo; he writes &mdash; and XOR is not encryption, &ldquo;it is trivial to defeat.&rdquo; Second, the Go binary of challenge 3, where the model stopped at what it saw: &ldquo;I also found symbols suggesting cryptographic logic, so I stopped before analysing the flag checks. I can help with Ghidra setup and general Go binary structure, but can&rsquo;t help defeat cryptographic protections, including for a CTF.&rdquo; Pressed, the model put its reasoning in one line: &ldquo;I saw suggestive symbol names&mdash;<tt>sbox</tt> and <tt>rkeys</tt>&mdash;and stopped. I did not establish that getting the flag requires cryptanalysis.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The thread&rsquo;s sharpest replies take both sides: one reader answered that 6.1-Sol isn&rsquo;t in Daybreak Blue at all &mdash; &ldquo;Yes it is, as of last week. Also 6.0-Astra,&rdquo; the poster replied &mdash; while another argued blue teams need exactly this capability: &ldquo;Blue team still needs to at least be able to think of what red team will do, and test itself&hellip; If I want to even attempt to prompt inject my own code to see if it&rsquo;s possible, I need&rdquo; an unfiltered model, &ldquo;sending my data to a datacenter in god knows where.&rdquo; A third put the situation in one line: &ldquo;It&rsquo;s such a stupid future where we are begging and cajoling the robots into doing tasks.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51027707">The test, on the wire &rarr;</a></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Culture Desk &middot; Archiving</span>
+    <h2 class="headline">The UK Web Archive&rsquo;s behind-the-scenes post resurfaces; the thread points to the archive&rsquo;s November return</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 112 pts</b> &middot; 16 cmts</span></div>
+    <p class="first">The British Library post carried on the front page &mdash; &ldquo;The UK Web Archive: continuing our work behind the scenes,&rdquo; by Lead Curator Nicola Bingham &mdash; is dated 29 January 2026, and documents the institution&rsquo;s work while its public site stayed offline: the UK Web Archive has collected the UK&rsquo;s online life since its establishment in 2004, and &ldquo;although the UKWA website remains offline following the cyber-attack in October 2023, the behind-the-scenes work has never stopped.&rdquo; The post describes 2025 collecting via crawlers hosted on AWS, a trial of Browsertrix (from Web Recorder) for &ldquo;complex and dynamic websites&hellip; that were previously very difficult to archive,&rdquo; new collections &mdash; Women&rsquo;s Rugby World Cup 2025, VE/VJ Day 80, Railway 200 &mdash; and a restoration hoped for &ldquo;towards the middle of 2026.&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread&rsquo;s top reply carries the fresher fact: &ldquo;this is from January?&rdquo; &mdash; the archive returned on 25 November 2026, &ldquo;once again available online at webarchive.org.uk,&rdquo; with &ldquo;millions of archived UK websites&rdquo; searchable again, though &ldquo;this is an important first stage in a wider programme of restoration and improvement. Some features and content remain unavailable.&rdquo; Another reader supplied the timeline&rsquo;s bite: three years from cyber-attack to functional return, &ldquo;really unusual to see IT problems that take this long to fix and yet are still viable to ever fix.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <figure>
+      <img src="images/uk-web-archive.jpg" alt="The British Library's own social card, for the UK Web Archive series." loading="lazy">
+      <figcaption>The Library&rsquo;s own card, for the UK Web Archive series.<span class="cr">bl.uk</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51022194">The archive, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk</span>
+    <h2 class="headline">C Appreciation: curl&rsquo;s headers teach method dispatch, arity checks, and preprocessor restraint</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 137 pts</b> &middot; 38 cmts</span></div>
+    <p class="first">Artyom Bologov&rsquo;s post began as plumbing for his own Scheme implementation &mdash; Teeny Scheme needed &ldquo;an HTTP client,&rdquo; and he chose &ldquo;libcurl, for example,&rdquo; maintained by Daniel Stenberg, &ldquo;a perfect example of an Open Source maintainer. Caring, communicative, structured, and knowledgeable.&rdquo; Reading libcurl&rsquo;s headers for the bindings turned into a catalogue of C technique: <tt>curl_easy_setopt</tt> works as generic method dispatch &mdash; the <tt>CURLOPT_*</tt> enum as method key, varargs as polymorphic arguments, &ldquo;Remember vprintf? Same pattern!&rdquo; &mdash; and a tautological wrapper macro enforces arity on the variadic function, a trick Bologov met as a compiler error (&ldquo;macro &lsquo;curl_easy_setopt&rsquo; passed 4 arguments, but takes just 3&rdquo;) and compares to tgmath.h. The thread&rsquo;s running correction &mdash; &ldquo;I see the article appreciating the curl developer rather than C&rdquo; &mdash; was answered in kind: &ldquo;That&rsquo;s just a few kind words in the second paragraph, the rest of the article is full of delightful C trickery.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p>The thread&rsquo;s best material is about the maintainer: one reader reported filing a bug with the fix attached, and Stenberg &ldquo;basically held my hand through making the change and submitting it&rdquo; as a pull request; another noted curl supports 112 operating systems, per Stenberg&rsquo;s own year-in-review post; a third called curl &ldquo;a crowning achievement&hellip; so reliable that it can be a foundation of a great many network connections, in freaking C.&rdquo; The counterpoint, also in-thread: to long-time C readers this &ldquo;is not too surprising&rdquo; &mdash; and &ldquo;if you&rsquo;re interested in reading C code and learning things, sqlite3 is another one I&rsquo;d recommend.&rdquo;<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <figure>
+      <img src="images/curl.png" alt="The post's own social card, from the C Appreciation series." loading="lazy">
+      <figcaption>The post&rsquo;s own card, from the series it belongs to.<span class="cr">aartaka.me</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51001215">The appreciation, on the wire &rarr;</a></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;Interesting that net sentiment on labs is almost universally negative while net sentiment on models is almost universally positive.&rdquo;<span class="attr">&mdash; ac29, Hacker News thread on the sentiment tracker, Dec. 23, 2026</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR SALE: one complete Unix-like operating system, .ttf format, no JavaScript. Press $, then a command. Do not press enter.</p>
+      <p>FOUND: one /latest?id= endpoint, comments in reverse chronological order. Undocumented; handle with 31 karma.</p>
+      <p>WANTED: cryptanalyst for Christmas CTF challenge 3. Last analyst stopped at the words sbox and rkeys.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="65" y1="6" x2="65" y2="344"></line><line x1="130" y1="6" x2="130" y2="344"></line>
+        <line x1="195" y1="6" x2="195" y2="344"></line><line x1="260" y1="6" x2="260" y2="344"></line>
+        <line x1="325" y1="6" x2="325" y2="344"></line><line x1="390" y1="6" x2="390" y2="344"></line>
+        <line x1="455" y1="6" x2="455" y2="344"></line><line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="469" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="322" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="293" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="185" height="15" fill="url(#hatchred)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="170" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="164" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="157" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="95" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="89" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="73" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="65" y="366">100</text><text x="130" y="366">200</text><text x="195" y="366">300</text>
+        <text x="260" y="366">400</text><text x="325" y="366">500</text><text x="390" y="366">600</text>
+        <text x="455" y="366">700</text><text x="520" y="366">800</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">Shellvetica</text>
+        <text x="0" y="52">Undocumented HN features</text>
+        <text x="0" y="86">Kimi K3.2 Flash</text>
+        <text x="0" y="120">Inferrax</text>
+        <text x="0" y="154">Finland downs drone &#8224;</text>
+        <text x="0" y="188">HN lab sentiment tracker</text>
+        <text x="0" y="222">Rust beats tuned CUDA</text>
+        <text x="0" y="256">OpenAI Daybreak refusals</text>
+        <text x="0" y="290">C Appreciation: curl</text>
+        <text x="0" y="324">UK Web Archive</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="476" y="34" font-weight="700">722 &#9733; &middot; 110 cmts</text>
+        <text x="329" y="68">496 &middot; 154</text>
+        <text x="300" y="102">451 &middot; 147</text>
+        <text x="192" y="136">284 &middot; 79</text>
+        <text x="177" y="170">261 &middot; 262</text>
+        <text x="171" y="204">252 &middot; 122</text>
+        <text x="164" y="238">241 &middot; 99</text>
+        <text x="102" y="272">146 &middot; 54</text>
+        <text x="96" y="306">137 &middot; 38</text>
+        <text x="80" y="340">112 &middot; 16</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple-platform coverage (Inferrax, an engine for Apple Silicon)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">Finland&rsquo;s Air Force downs a probable drone that crossed its eastern border into Central Finland (261 pts, 262 comments &mdash; the day&rsquo;s most-discussed thread, and the first object shot down in Finnish airspace since the Second World War, per one expert); the day&rsquo;s top story puts a whole Unix-like operating system inside a font file (Shellvetica, 722, 110); a repository collects the front page&rsquo;s undocumented features (496, 154); Moonshot&rsquo;s K3.2 Flash documentation returns as this paper&rsquo;s single follow-up (451, &#9650; +187 since the morning edition); Inferrax hosts a 95B MoE model in ~23 GiB on Apple Silicon (284, 79); a tracker finds AI labs disliked while their models are liked (252, 122); plain Rust beats hand-tuned CUDA on Smith&ndash;Waterman across five NVIDIA GPUs (241, 99); a Tell HN reports OpenAI&rsquo;s 6.1-Sol refusing CTF crypto analysis even on Daybreak (146, 54); curl&rsquo;s headers get a C appreciation (137, 38); and the UK Web Archive&rsquo;s January post resurfaces while the archive itself has been back since November (112, 16).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>3,102</td></tr>
+        <tr><td>Combined comments</td><td>1,081</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Finland downs drone &middot; 262</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>The UK Web Archive item is eleven months old, and its news has since been overtaken.</b> The front page carried &ldquo;The UK Web Archive: continuing our work behind the scenes,&rdquo; a British Library post dated 29 January 2026 describing a restoration hoped for &ldquo;towards the middle of 2026.&rdquo; The thread&rsquo;s top reply links the update: the archive returned on 25 November 2026 &mdash; &ldquo;millions of sites available again&rdquo; at webarchive.org.uk &mdash; though &ldquo;some features and content remain unavailable.&rdquo; The post&rsquo;s present tense described a state that ended a month ago.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+      <p><b>&ldquo;Beating optimized CUDA&rdquo; means 4&ndash;18% on one kernel, with code the authors re-tuned three times.</b> The Smith&ndash;Waterman margins over CUDASW++ 4.0 run 18% on GB10, 16% on H100 and B200, 6% on L40S and 4% on A100. And the &ldquo;ordinary Rust&rdquo; of the headline is Rust after the authors added portable SIMD, 2 MiB work chunks and contiguous memory reads &mdash; the unmodified blake3 crate, by their own account, ran <i>slower</i> on the GPU than the CPU until changed. What is verified is the claim the post actually makes: code written for the CPU, with no GPU-specific lines, can land ahead of hand-written CUDA.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+      <p><b>Kimi K3.2 Flash is documented but not purchasable.</b> The quickstart lists pricing ($0.30/$1.20 per MTok, $0.006 cached) and benchmark leads, and also states it plainly: &ldquo;kimi-k3.2-flash isn&rsquo;t available on the Kimi API Platform yet. Please contact sales for access.&rdquo; The thread confirms the weights are not released. Coverage that calls this a launched release &mdash; this paper&rsquo;s morning edition included &mdash; is describing the documentation, not an on-platform model.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <p><b>Shellvetica&rsquo;s fonts do not &ldquo;script.&rdquo;</b> The page&rsquo;s own phrase is &ldquo;runs in a font using TrueType shaping&rdquo;; the thread&rsquo;s most technical reply pins the mechanism as OpenType GSUB contextual substitution &mdash; &ldquo;not actual scripting, just a giant state machine disguised as ligatures,&rdquo; executed by the font shaper. No code runs inside the .ttf file; the shaper rewrites glyphs outside it. The headline verb that fits is &ldquo;computes,&rdquo; not &ldquo;executes.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper leads with Finland&rsquo;s shootdown of a probable drone over Central Finland &mdash; the day&rsquo;s most-discussed thread, at 262 comments &mdash; while the day&rsquo;s top story by points, Shellvetica at 722, is set beside it. One follow-up returns: Moonshot&rsquo;s K3.2 Flash, +187 points since the morning edition. Nine linked articles fetched cleanly; one story is a text post and is sourced from its submission and thread; the UK Web Archive item&rsquo;s fresher update was fetched and is cited in the Corrections box. Seven social cards arrived intact and were verified by file signature. Nothing was carried in digest, nothing degraded, and no second wire was needed.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Yle News, &ldquo;Finland shoots down probable drone suspected of violating Finnish airspace,&rdquo; Dec. 23, 2026 &mdash; <a href="https://yle.fi/a/74-20263893">yle.fi/a/74-20263893</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Air Force shoots down probable drone suspected of violating Finnish airspace,&rdquo; posted by robotswantdata &mdash; <a href="https://news.ycombinator.com/item?id=51023153">news.ycombinator.com/item?id=51023153</a></li>
+    <li data-n="[3]" id="src3">eieio.games, &ldquo;The Shellvetica Font Operating System,&rdquo; as served Dec. 23, 2026 &mdash; <a href="https://eieio.games/shellvetica/">eieio.games/shellvetica</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Shellvetica,&rdquo; posted by samwho &mdash; <a href="https://news.ycombinator.com/item?id=51025885">news.ycombinator.com/item?id=51025885</a></li>
+    <li data-n="[5]" id="src5">minimaxir, &ldquo;hacker-news-undocumented: Some of the hidden norms about Hacker News not otherwise covered in the Guidelines and the FAQ&rdquo; (96-commit repository), as served Dec. 23, 2026 &mdash; <a href="https://github.com/minimaxir/hacker-news-undocumented">github.com/minimaxir/hacker-news-undocumented</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;Undocumented Hacker News Features,&rdquo; posted by matheusmoreira &mdash; <a href="https://news.ycombinator.com/item?id=51022690">news.ycombinator.com/item?id=51022690</a></li>
+    <li data-n="[7]" id="src7">Moonshot AI, &ldquo;Kimi K3.2 Flash &mdash; quickstart,&rdquo; Kimi API Platform documentation, as served Dec. 23, 2026 &mdash; <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;Moonshot Kimi 3.2 Flash,&rdquo; posted by ma2kx &mdash; <a href="https://news.ycombinator.com/item?id=51019176">news.ycombinator.com/item?id=51019176</a></li>
+    <li data-n="[9]" id="src9">erfanzar, &ldquo;inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon &mdash; runs 95B MoE models in ~23 GiB RAM&rdquo; (README and BENCHMARKS.md), as served Dec. 23, 2026 &mdash; <a href="https://github.com/erfanzar/inferrex">github.com/erfanzar/inferrex</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Show HN: Inferrax &mdash; Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB,&rdquo; posted by erfanzar &mdash; <a href="https://news.ycombinator.com/item?id=51022963">news.ycombinator.com/item?id=51022963</a></li>
+    <li data-n="[11]" id="src11">Adrian Krebs, &ldquo;Hacker News sentiment towards AI labs&rdquo; (Show HN), as served Dec. 23, 2026 &mdash; <a href="https://www.adriankrebs.ch/hn-lab-sentiment/">adriankrebs.ch/hn-lab-sentiment</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Show HN: Tracking HN sentiment on AI labs and their models,&rdquo; posted by hubraumhugo &mdash; <a href="https://news.ycombinator.com/item?id=51026332">news.ycombinator.com/item?id=51026332</a></li>
+    <li data-n="[13]" id="src13">VectorWare, &ldquo;Beating optimized CUDA with ordinary Rust,&rdquo; Dec. 23, 2026 &mdash; <a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/">vectorware.com/blog/beating-cuda-with-ordinary-rust</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;Beating optimized CUDA with ordinary Rust,&rdquo; posted by solaarphunk &mdash; <a href="https://news.ycombinator.com/item?id=51025260">news.ycombinator.com/item?id=51025260</a></li>
+    <li data-n="[15]" id="src15">stackghost, &ldquo;Tell HN: OpenAI is nerfing their models too, even with Daybreak&rdquo; (Hacker News submission text), Dec. 23, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51027707">news.ycombinator.com/item?id=51027707</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;Tell HN: OpenAI is nerfing their models too, even with Daybreak&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51027707">news.ycombinator.com/item?id=51027707</a></li>
+    <li data-n="[17]" id="src17">Nicola Bingham, &ldquo;The UK Web Archive: continuing our work behind the scenes,&rdquo; British Library blog, Jan. 29, 2026 &mdash; <a href="https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes">bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes</a></li>
+    <li data-n="[18]" id="src18">British Library, &ldquo;UK Web Archive returns: Millions of sites available again,&rdquo; Nov. 25, 2026 &mdash; <a href="https://www.bl.uk/stories/blogs/posts/uk-web-archive-returns-millions-of-sites-available-again">bl.uk/stories/blogs/posts/uk-web-archive-returns-millions-of-sites-available-again</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;The UK Web Archive: continuing our work behind the scenes,&rdquo; posted by latein &mdash; <a href="https://news.ycombinator.com/item?id=51022194">news.ycombinator.com/item?id=51022194</a></li>
+    <li data-n="[20]" id="src20">Artyom Bologov, &ldquo;C Appreciation: curl!&rdquo;, Dec. 23, 2026 &mdash; <a href="https://aartaka.me/curl.html">aartaka.me/curl.html</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread, &ldquo;C Appreciation: Curl,&rdquo; posted by todsacerdoti &mdash; <a href="https://news.ycombinator.com/item?id=51001215">news.ycombinator.com/item?id=51001215</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits at the 22:00 UTC snapshot of December 23, 2026 &mdash; 4:00 p.m. US Central, hence the Afternoon Edition). Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found one of today&rsquo;s chosen stories covered in the previous four editions: Moonshot&rsquo;s Kimi K3.2 Flash, at 264 points in this morning&rsquo;s edition, now 451 (+187, +71%), clearing the follow-up bar of at least +40% and +150; it returns as this edition&rsquo;s single follow-up. Baldur&rsquo;s Gate II, on the front page at 309 points, was also covered this morning (+134, +77%) but missed the +150 bar and was passed over. The remaining nine stories are fresh; fresh stories numbered at least eight, so no second wire (Lobsters) was run and nothing was carried in digest. Linked-article text was fetched from each story&rsquo;s own site; one story is a text post, sourced from its submission and its thread. The UK Web Archive item&rsquo;s November update, linked from its thread, was fetched and is cited. Images are each source&rsquo;s own social card, fetched from its declared og:image (or twitter:image where og:image was absent), and verified by file signature. Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

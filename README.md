@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Wednesday | 2026-12-23 ≈22:00 | Finland downs a probable drone that crossed its eastern border into Central Finland — the first object shot down in Finnish airspace since the Second World War (261 pts; 262 cmts, the day's most-discussed); Shellvetica tops the page at 722 | 3,102 | 1,081 | [editions/2026-12-23-afternoon/](editions/2026-12-23-afternoon/) |
 | Morning · Wednesday | 2026-12-23 ≈14:00 | Ship 43 lands in the tower arms a day after the booster, completing the first full recovery of an orbital rocket (1,572 pts, +1,012 since the last edition) | 5,794 | 1,976 | [editions/2026-12-23-morning/](editions/2026-12-23-morning/) |
 | Afternoon · Tuesday | 2026-12-22 ≈22:00 | The “Defense Access” XSS audit returns to the top at 1,658 points (+614 since the morning edition) — a face scan appended | 7,237 | 3,233 | [editions/2026-12-22-afternoon/](editions/2026-12-22-afternoon/) |
 | Morning · Tuesday | 2026-12-22 ≈14:00 | “I can’t give you that tokenizer”: a shared refusal takes the top of the front page (2,412 pts) | 10,050 | 4,118 | [editions/2026-12-22-morning/](editions/2026-12-22-morning/) |
