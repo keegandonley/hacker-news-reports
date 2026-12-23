@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-23-morning",
+      "date": "2026-12-23",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51012156,
+          "title": "Starship Caught",
+          "score": 1572,
+          "comments": 843
+        },
+        {
+          "id": 51008888,
+          "title": "Tell HN: Upvote interesting stories on /newest",
+          "score": 940,
+          "comments": 107
+        },
+        {
+          "id": 51019938,
+          "title": "Tell HN: Claude Is Stopping My Everything",
+          "score": 796,
+          "comments": 295
+        },
+        {
+          "id": 51016411,
+          "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+          "score": 641,
+          "comments": 71
+        },
+        {
+          "id": 51012951,
+          "title": "Verified ZDR",
+          "score": 509,
+          "comments": 220
+        },
+        {
+          "id": 51014479,
+          "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+          "score": 380,
+          "comments": 108
+        },
+        {
+          "id": 51018472,
+          "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
+          "score": 269,
+          "comments": 24
+        },
+        {
+          "id": 51019176,
+          "title": "Moonshot Kimi 3.2 Flash",
+          "score": 264,
+          "comments": 80
+        },
+        {
+          "id": 51020354,
+          "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+          "score": 248,
+          "comments": 158
+        },
+        {
+          "id": 51019482,
+          "title": "Baldur's Gate II",
+          "score": 175,
+          "comments": 70
+        }
+      ]
+    },
+    {
       "folder": "2026-12-22-afternoon",
       "date": "2026-12-22",
       "label": "Afternoon",
@@ -2036,74 +2104,6 @@
           "title": "Ask HN: Who is hiring? (December 2026)",
           "score": 135,
           "comments": 186
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-02-morning",
-      "date": "2026-12-02",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50718402,
-          "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-          "score": 1604,
-          "comments": 631
-        },
-        {
-          "id": 50716305,
-          "title": "Cryptopocalypse",
-          "score": 680,
-          "comments": 371
-        },
-        {
-          "id": 50719485,
-          "title": "ATProto's private data protocol is now in beta",
-          "score": 355,
-          "comments": 150
-        },
-        {
-          "id": 50724017,
-          "title": "Code-driven AI illustrations are more useful than images from image models",
-          "score": 312,
-          "comments": 160
-        },
-        {
-          "id": 50720734,
-          "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
-          "score": 312,
-          "comments": 108
-        },
-        {
-          "id": 50726701,
-          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-          "score": 310,
-          "comments": 71
-        },
-        {
-          "id": 50724381,
-          "title": "OpenMono: The open-source mono font",
-          "score": 256,
-          "comments": 79
-        },
-        {
-          "id": 50724771,
-          "title": "TinyGo 0.45.0",
-          "score": 231,
-          "comments": 29
-        },
-        {
-          "id": 50718594,
-          "title": "Michael Levin's \"Platonic Space Hypothesis\" aims to explain emergent behavior",
-          "score": 230,
-          "comments": 170
-        },
-        {
-          "id": 50695740,
-          "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
-          "score": 229,
-          "comments": 60
         }
       ]
     }

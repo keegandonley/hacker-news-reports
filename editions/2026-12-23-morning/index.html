@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 23, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 5,794 Points &middot; 1,976 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Wednesday, December 23, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,572 pts &middot; &#9650; +1,012 since the last edition &middot; 843 cmts</span><b>Science Briefing</b> Both stages of one orbital mission are home: Ship 43 follows the booster into the tower arms, and both are to be reflown &mdash; the first full recovery of an orbital rocket.</div>
+  <div class="cell"><span class="tag">940 pts &middot; 107 cmts</span><b>Field Desk</b> A Tell HN lays out the front page&rsquo;s own mechanics: upvote triangles, /newest, /submit &mdash; and the thread works out the flag thresholds the reminder leaves out.</div>
+  <div class="cell"><span class="tag">796 pts &middot; 295 cmts</span><b>AI Desk</b> A protocol author quits Claude after it refuses to fuzz the protocol he built; 295 replies bring AGENTS.md bans, mitigation refusals and open-weight migrations.</div>
+  <div class="cell"><span class="tag">641 pts &middot; 71 cmts</span><b>Privacy Desk</b> Cloudflare&rsquo;s Responsible AI page drops &ldquo;we do not train LLMs on your data&rdquo; between two archive snapshots, Dec. 8 and Dec. 15 &mdash; removal documented, reason not.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Science Desk &middot; Spaceflight &middot; Follow-Up</span>
+    <h2 class="headline">Ship 43 lands in the tower arms a day after the booster: the first full recovery of an orbital rocket</h2>
+    <h3 class="deck">Starship Flight 16&rsquo;s upper stage came back to Starbase, Texas on Tuesday, completing a recovery no orbital mission had made before &mdash; and the thread this paper carried at 560 points yesterday afternoon now stands at 1,572, with 843 comments.</h3>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 1,572 pts</b> &middot; &#9650; +1,012 since the last edition &middot; 843 cmts</span></div>
+    <p class="first">STARBASE, TEXAS &mdash; SpaceX completed the first full recovery of an orbital rocket on Tuesday, catching the Ship 43 upper stage of Starship Flight 16 in the launch tower&rsquo;s arms at Starbase, Texas, one day after the same arms caught the Super Heavy booster on launch day. Both stages are to fly again: &ldquo;Today marks the first time in history that an orbital rocket has been recovered in its entirety!! Both ship and booster are in good shape and will be reflown,&rdquo; Elon Musk wrote, adding that &ldquo;reusability is the fundamental breakthrough needed to make life multiplanetary&hellip; for practical purposes, impossible to do so with expendable rockets.&rdquo; NASA Administrator Jared Isaacman, at Starbase for both the Monday launch and Tuesday&rsquo;s landing, posted: &ldquo;An extraordinary threshold crossed in space exploration. What a way to end the year.&rdquo; The mission flew 22.5 hours, deployed 24 Starlink V3 satellites, and followed a launch try on Dec. 20 that was aborted.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The thread&rsquo;s running ledger now counts four booster catches and two ship catches: Flights 5, 7 and 8 caught Boosters 12, 14 and 15; Flight 15, on Nov. 14, caught the first upper stage, Ship 42, after its booster aborted to the Gulf; Flight 16 adds the second ship catch and the fourth booster. The number one reader is already waiting for is turnaround: &ldquo;A ship that needs months of tile work is reusable on paper, while one that needs a few days changes what&rsquo;s worth launching,&rdquo; one reader wrote &mdash; the Shuttle&rsquo;s lesson. Another detailed the ground rules that shape operations: NASA &ldquo;straight up won&rsquo;t let you move a rocket on the ground with liquid fuel in it,&rdquo; which is why this mission &ldquo;was siphoning the residual fuel back into the tank farm rather than venting it.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>Space.com&rsquo;s Josh Dinner, watching from the Rocket Ranch &mdash; the closest public viewing site to the pad &mdash; reported &ldquo;picture perfect descent and earlier-than-expected double sonic boom,&rdquo; and &ldquo;an absolutely incredible sight to see&rdquo; as the ship came to rest in the tower&rsquo;s arms. This paper carried the catch in yesterday&rsquo;s Afternoon Edition at 560 points; at the 14:00 UTC snapshot it leads the page at 1,572 points and 843 comments, the day&rsquo;s most-discussed thread.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/starship-catch.png" alt="The live coverage page's own social card for the Starship Flight 16 double landing attempt." loading="lazy">
+      <figcaption>The live coverage page&rsquo;s own card, for the double landing attempt.<span class="cr">space.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51012156">The catch, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; Meta</span>
+    <h2 class="headline">A Tell HN reminds the front page that it is a vote: &ldquo;You can influence what appears on the HN frontpage&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 940 pts</b> &middot; 107 cmts</span></div>
+    <p class="first">surprisetalk&rsquo;s text post, filed Tuesday, is a two-paragraph civics lesson for the front page it sits on: &ldquo;Use the &lsquo;upvote&rsquo; triangle button next to any story to boost its points. The /newest page is the best place to catch stories early.&rdquo; There are no downvote buttons on stories, the post notes, &ldquo;but you can promote content that you personally prefer&rdquo; &mdash; and if nothing on /newest is interesting, &ldquo;consider sharing some on /submit.&rdquo; At 940 points and 107 comments it is the day&rsquo;s top fresh story.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The thread&rsquo;s first addition is the lever the reminder leaves out. &ldquo;Don&rsquo;t forget to flag off topic rage-bait as well,&rdquo; one reader wrote &mdash; and the replies under it work out the thresholds: the flag link appears beside a title only above a karma floor (&ldquo;Nah, I see it at ~100. Downvoting comments requires 500,&rdquo; one reader put it; another guessed 500 for the flag itself), and hiding a story from one&rsquo;s own view, one reader cautioned, is not the same as flagging it. The post describes the page&rsquo;s accelerator; the thread documents its brakes.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51008888">The reminder, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk</span>
+    <h2 class="headline">A protocol author quits Claude after it refuses to fuzz the protocol he built</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 796 pts</b> &middot; 295 cmts</span></div>
+    <p class="first">cik&rsquo;s Tell HN, filed this morning, is a one-man exit interview: &ldquo;Claude has gotten out of control. I too am quitting it&rdquo; &mdash; as a user and, he writes, a past investor, &ldquo;annoyed enough to now explore open weight models, which I wasn&rsquo;t doing earlier.&rdquo; The refusal that broke him is his own toolchain: &ldquo;Claude will no longer allow me, as the developer of my protocol to fuzz my protocol, my board, across all models.&rdquo; The post ends where it began: &ldquo;There&rsquo;s no reason that I should have to fight with tools to do basic things in nigh 2027. Share your frustrations, I need the cathartic release.&rdquo; At 796 points and 295 comments it is the day&rsquo;s second-biggest thread.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The replies run from paperwork to exits. One reader drafted an AGENTS.md clause for open-source repos: &ldquo;Code in this repository may not be read, executed, imported, sent to inference, used for training or evaluation, or otherwise accessed by any model developed, operated, or controlled by Anthropic, PBC.&rdquo; The first reply to it punctured the mechanism &mdash; &ldquo;Agents don&rsquo;t really know what they are and you don&rsquo;t want every session to start with a number of web searches for the parent company&rdquo; &mdash; and a security worker reported the same wall as yesterday&rsquo;s audit threads: &ldquo;We found a vuln in the wild. An nginx regex was all that was needed to mitigate and it flat out refused.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51019938">The exit, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Privacy Desk</span>
+    <h2 class="headline">Cloudflare&rsquo;s Responsible AI page drops its &ldquo;we do not train LLMs&rdquo; sentence between two archive snapshots</h2>
+    <div class="byline"><span>Privacy Desk</span><span class="score"><b>&#9733; 641 pts</b> &middot; 71 cmts</span></div>
+    <p class="first">The sentence, as the Wayback Machine captured Cloudflare&rsquo;s trust hub on Dec. 8: &ldquo;What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs.&rdquo; By the next snapshot, Dec. 15, it was gone. brushfoot&rsquo;s post asks the natural question &mdash; &ldquo;Does anyone know what LLMs they&rsquo;re now training on customers&rsquo; data?&rdquo; &mdash; and carries 641 points with 71 comments.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread&rsquo;s most-upvoted read is gentler than the headline: &ldquo;Sounds like it became factually untrue when they started training their own models, not necessarily the training on user data part.&rdquo; The page today says Cloudflare builds &ldquo;machine learning models we build in-house&rdquo; for threat detection, allows that a detected botnet &ldquo;may be used as a data point that is used to train our ML models,&rdquo; and offers &ldquo;leading large language models in our Workers AI Catalog&rdquo; &mdash; models it serves, not ones it says it trains on customer content. One reader still priced the old sentence&rsquo;s scrape value: &ldquo;a particularly enterprising lawyer can argue that training on even common crawl counts as training on &lsquo;customer/user data&rsquo;.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51016411">The edit, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Security Desk</span>
+    <h2 class="headline">OpenRouter opens Verified ZDR: quarterly audits across 127 models, and &ldquo;you cannot buy Verified status&rdquo;</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 509 pts</b> &middot; 220 cmts</span></div>
+    <p class="first">OpenRouter&rsquo;s new tier, announced Monday by Abhinav Pola, is a contractual promise with an inspection regime on top: &ldquo;Turn it on, and your requests only go to those providers, across 127 models on day one.&rdquo; Standard ZDR providers give OpenRouter &ldquo;contractual commitments not to keep your data&rdquo;; the post&rsquo;s own diagnosis of why that is thin is the sharpest thing in it &mdash; a prompt crosses &ldquo;load balancers, gateways, proxies, inference engines, and monitoring stack,&rdquo; where &ldquo;any one of those can keep a copy&hellip; A provider can attest to ZDR in good faith and still retain data by accident.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup><sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>Two doors into the tier: a quarterly independent audit against one written ZDR definition &mdash; Modal is the first provider through it &mdash; or, for platforms that don&rsquo;t open their serving code, passing &ldquo;Stripe&rsquo;s stringent vendor security assessment&hellip; like Google Vertex, Amazon Bedrock, and OpenAI.&rdquo; The fine print carries the teeth: approved auditors only, re-audit every three months, &ldquo;providers pay the auditor directly&hellip; You cannot buy Verified status from us,&rdquo; full reports to OpenRouter unedited, conflict disclosures reaching back 24 months. The thread&rsquo;s verdict was short &mdash; &ldquo;Very useful, though this should have been how it always was&rdquo; &mdash; with one reader rebranding the tiers &ldquo;ZDR Lite&rdquo; and &ldquo;ZDR Pro,&rdquo; and another naming the endgame: &ldquo;encrypted inference would be better than ZDR.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <figure>
+      <img src="images/verified-zdr.png" alt="The announcement's own social card for OpenRouter's Verified ZDR tier." loading="lazy">
+      <figcaption>The announcement&rsquo;s own card, for the new tier.<span class="cr">openrouter.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51012951">The audits, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Pricing</span>
+    <h2 class="headline">Mistral posts a Max tier over Pro: $74.99 a month for &ldquo;5x Pro&rsquo;s usage in Vibe&rdquo;</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 380 pts</b> &middot; 108 cmts</span></div>
+    <p class="first">The thread title prices the new tier at &ldquo;$1.8k in Vibe usage&rdquo;; the pricing page itself lists Max at $74.99 a month, against Pro&rsquo;s $14.99 and Team&rsquo;s $24.99 per user, with Max defined as &ldquo;Everything in Pro. Faster responses and priority access at peak times. 5x Pro&rsquo;s usage in Vibe, in the CLI, IDE, or on web.&rdquo; All paid tiers run &ldquo;Mistral 5 Flash and Nano, our newest models,&rdquo; and usage past a plan&rsquo;s limit extends &ldquo;at API rate.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread spent its morning on the table below that: the usage columns &mdash; &ldquo;messages (up to 6x free),&rdquo; &ldquo;web searches (up to 5x free),&rdquo; &ldquo;image generation (up to 40x free)&rdquo; &mdash; carry the same multipliers of the Free plan on every tier, which is what &ldquo;Why are the features between Pro and Max identical? Even down to the usage limits&rdquo; was asking. One reader called it &ldquo;probably a copy-paste mistake,&rdquo; reading the tier as &ldquo;decided on a rush to welcome people who were using a Claude Max subscription and ditched Claude but wouldn&rsquo;t have used Mistral otherwise.&rdquo; The arithmetic objection was plainer: five times the usage for five times the price is &ldquo;literally zero more usage per dollar.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <figure>
+      <img src="images/mistral-vibe.jpg" alt="The pricing page's own cover card." loading="lazy">
+      <figcaption>The pricing page&rsquo;s own cover card.<span class="cr">mistral.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51014479">The tiers, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Tools Desk</span>
+    <h2 class="headline">UTM 5.0.8 ships snapshots, disposable Apple Virtualization VMs, and DirectX for Windows guests</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 269 pts</b> &middot; 24 cmts</span></div>
+    <p class="first">The release&rsquo;s headliners: a Snapshots tab &mdash; &ldquo;Save your VM at any point and go back to it later&rdquo; &mdash; working with QEMU VMs on macOS and iOS 26 and with Apple Virtualization VMs on macOS 27, where the framework&rsquo;s new options also pass USB devices through, turn on Secure Boot for Linux, &ldquo;run a VM without saving changes&rdquo; (the disposable VMs of the thread title), and let VMs talk to each other with new networking modes. On graphics, DirectX comes to Windows 11 guests for the first time (&ldquo;The driver is still experimental and games compatibility is currently limited&rdquo;), Vulkan 1.3 reaches Linux guests through VirtIO Venus drivers in Mesa, and OpenGL 4.1 arrives via a new Apple CoreGL backend. Minimums rose to macOS 12 and iOS 15, and the notes warn that suspended VMs &ldquo;may not resume correctly after updating.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread&rsquo;s field report is a caution for that new tab: one tester&rsquo;s 120 GB VM &ldquo;is now taking up almost 400gb footprint&rdquo; after snapshots began creating &ldquo;new intermediate .asif disk images&rdquo; that survived deletion from the UI &mdash; &ldquo;once you snapshot, they seem to be forever required to use that VM.&rdquo; A reply points at the underlying format, Apple&rsquo;s sparse image format, and the series has already moved on: the latest release is 5.0.9-2.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <figure>
+      <img src="images/utm-release.png" alt="The release page's own social card for UTM v5.0.8." loading="lazy">
+      <figcaption>The release page&rsquo;s own card, for v5.0.8.<span class="cr">github.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51018472">The release, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk</span>
+    <h2 class="headline">Moonshot documents Kimi K3.2 Flash: a 1M-token window, thinking always on, subagents in parallel</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 264 pts</b> &middot; 80 cmts</span></div>
+    <p class="first">The quickstart pitches K3.2 Flash as &ldquo;a fast, cost-efficient model for everyday work&rdquo; &mdash; reasoning effort in five levels (low, medium, high, xhigh, max, defaulting to max), thinking that cannot be turned off, vision input, tool calling, structured output, and a 1M-token context, with max_completion_tokens defaulting to 131,072 and settable to 1,048,576. The pitch for parallel work is an orchestrator-executor split: K3.1 Pro plans and reviews while Flash subagents &ldquo;explore codebases, implement changes, and run tests in parallel&rdquo; &mdash; in a 72-scene Blender reconstruction, ten Flash subagents cut execution from 3.5 hours to 1.8, &ldquo;with roughly 65% fewer tokens than using K3.1 Pro alone.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The same page lists its own limits: a tendency to over-explain (&ldquo;specify the desired length or format&rdquo;), to &ldquo;overthink at max&rdquo; (&ldquo;reserve xhigh or max for the most challenging tasks&rdquo;), and to reach outside its assigned workspace, which the docs pair with sandboxing and approval controls. Sampling is fixed (temperature=1.0, top_p=0.95, &ldquo;omit them&rdquo;), vision input takes no public image URLs, and &ldquo;web search is being updated and is not recommended for production workflows in the near term.&rdquo; The thread is short &mdash; &ldquo;What a nice chrismas gift,&rdquo; the poster wrote &mdash; with one reply linking yesterday&rsquo;s bigger K3.2 Flash thread and another asking the buying question: &ldquo;Does it beat Deepseek at cost per task?&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <figure>
+      <img src="images/kimi-flash.png" alt="The API platform's own social card." loading="lazy">
+      <figcaption>The documentation platform&rsquo;s own card.<span class="cr">platform.kimi.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51019176">The docs, on the wire &rarr;</a></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Culture Desk &middot; Ask HN</span>
+    <h2 class="headline">Ask HN: if AI becomes the OS, do its guardrails become limits on the people at the keyboard?</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 248 pts</b> &middot; 158 cmts</span></div>
+    <p class="first">fouc&rsquo;s submission walks a decade out: &ldquo;AI will become the OS, and the OS will become an AI model that speaks machine language on one side and human language on the other,&rdquo; with apps, banking and messages all mediated through it. His worry is the safety layer on top: a &ldquo;DMCA-style setup where only a blessed class of &lsquo;safe&rsquo; AI models get to run as the interface / OS on your devices,&rdquo; and guardrails that &ldquo;are sure to get more and more strict&rdquo; &mdash; until &ldquo;refusals in chat will eventually become refusals of access to computers and the internet.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The sharpest reply reframes the target: &ldquo;Is the issue &lsquo;AI Safety and Guardrails&rsquo; generally, or is the issue training models to behave like they are person with equivalent ethical rights and superior ethical judgement to the user?&rdquo; Against the OS premise itself, one reader asked why anyone would put AI where &ldquo;all actions done by your computer become completely unauditable by humans&rdquo; and a deterministic abstraction becomes &ldquo;a non-deterministic agent with unbounded behavior.&rdquo; The exchange that followed is the thread in miniature: &ldquo;Because it works.&rdquo; &mdash; &ldquo;Heroin works too, doesn&rsquo;t mean it&rsquo;s the best choice.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51020354">The question, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; Retrospective</span>
+    <h2 class="headline">The Digital Antiquarian retells Baldur&rsquo;s Gate II: eighteen months, a scope &ldquo;revolt,&rdquo; and a classic</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 175 pts</b> &middot; 70 cmts</span></div>
+    <p class="first">Jimmy Maher&rsquo;s history of the 2000 sequel &mdash; published &ldquo;26 years and one week&rdquo; after Shadows of Amn shipped on Sept. 21, 2000 &mdash; is a scope-creep study: BioWare built it in under a year and a half after the first game&rsquo;s late-1998 release, with lead designer James Ohlen, recruited out of a comics shop, reviewing everything personally. &ldquo;Baldur&rsquo;s Gate II was a classic case of scoping just running out of control,&rdquo; writer David Gaider recalls &mdash; &ldquo;it was the worst crunch I ever worked in my life.&rdquo; Designer Trent Oster&rsquo;s summary: &ldquo;It was bubble-gum-and-duct-taped together by people who really understood the bubble gum and duct tape.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p>What saved it, per Maher, was an internal &ldquo;revolt&rdquo; &mdash; Ohlen&rsquo;s own word &mdash; plus Interplay&rsquo;s Feargus Urquhart and Chris Parker, who &ldquo;cut ruthlessly,&rdquo; leaving Gaider&rsquo;s line about the mood inside: &ldquo;We ended up cutting so much that by the time the game came out, I think a lot of people on the team thought it was a piece of crap.&rdquo; Computer Gaming World&rsquo;s review of what shipped: &ldquo;the best role-playing game you can buy today.&rdquo; The thread&rsquo;s favorite detail is a reader&rsquo;s: at ten he learned programming from the game&rsquo;s script folder, casting spells his characters never knew &mdash; &ldquo;I could walk around with my warrior and insta cast 15 chromatic orbs.&rdquo;<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51019482">The retrospective, on the wire &rarr;</a></p>
+    <span class="kicker" style="display:block;margin-top:12px">Quote of the Day</span>
+    <div class="pullquote">&ldquo;Refusals in chat will eventually become refusals of access to computers and the internet.&rdquo;<span class="attr">&mdash; fouc, Ask HN submission, Dec. 23, 2026</span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>VERIFIED: Zero Data Retention, quarterly independent audit, 127 models. Auditors bill the provider; the label itself, OpenRouter says, cannot be bought.</p>
+      <p>FOUND: flag link beside a story title, visible from roughly 100 karma. The reminder to upvote /newest does not mention it.</p>
+      <p>FOR SALE: one 120 GB virtual machine, now occupying almost 400 GB after one snapshot. The snapshots, per one owner, appear permanent.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="65" y1="6" x2="65" y2="344"></line><line x1="130" y1="6" x2="130" y2="344"></line>
+        <line x1="195" y1="6" x2="195" y2="344"></line><line x1="260" y1="6" x2="260" y2="344"></line>
+        <line x1="325" y1="6" x2="325" y2="344"></line><line x1="390" y1="6" x2="390" y2="344"></line>
+        <line x1="455" y1="6" x2="455" y2="344"></line><line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="511" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="306" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="259" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="208" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="165" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="124" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="87" height="15" fill="url(#hatchred)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="86" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="81" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="57" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="65" y="366">200</text><text x="130" y="366">400</text><text x="195" y="366">600</text>
+        <text x="260" y="366">800</text><text x="325" y="366">1000</text><text x="390" y="366">1200</text>
+        <text x="455" y="366">1400</text><text x="520" y="366">1600</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- row labels -->
+      <g class="barlabel" fill="#191510">
+        <text x="0" y="18">Starship caught &#8224;</text>
+        <text x="0" y="52">Upvote /newest (Tell HN)</text>
+        <text x="0" y="86">Claude stopping everything</text>
+        <text x="0" y="120">Cloudflare&rsquo;s AI page edit</text>
+        <text x="0" y="154">Verified ZDR</text>
+        <text x="0" y="188">Mistral Max tier</text>
+        <text x="0" y="222">UTM 5.0.8</text>
+        <text x="0" y="256">Kimi K3.2 Flash</text>
+        <text x="0" y="290">AI-as-OS dystopia (Ask HN)</text>
+        <text x="0" y="324">Baldur&rsquo;s Gate II</text>
+      </g>
+      <!-- values -->
+      <g class="barval" fill="#191510">
+        <text x="518" y="34" font-weight="700">1572 &#9733; &middot; 843 cmts</text>
+        <text x="313" y="68">940 &middot; 107</text>
+        <text x="266" y="102">796 &middot; 295</text>
+        <text x="215" y="136">641 &middot; 71</text>
+        <text x="172" y="170">509 &middot; 220</text>
+        <text x="131" y="204">380 &middot; 108</text>
+        <text x="94" y="238">269 &middot; 24</text>
+        <text x="93" y="272">264 &middot; 80</text>
+        <text x="88" y="306">248 &middot; 158</text>
+        <text x="64" y="340">175 &middot; 70</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#191510">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple-platform coverage (UTM on Apple&rsquo;s Virtualization)</text>
+    </svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">Ship 43 follows the booster into the tower arms and the thread returns at 1,572 points (&#9650; +1,012 since yesterday&rsquo;s edition, 843 comments, the day&rsquo;s most-discussed) as SpaceX completes the first full recovery of an orbital rocket; a Tell HN reminds the front page that it is a vote (940, 107); a protocol author quits Claude over fuzzing refusals (796, 295); Cloudflare&rsquo;s Responsible AI page drops its no-LLM-training sentence between two archive snapshots (641, 71); OpenRouter opens audited Verified ZDR across 127 models (509, 220); Mistral posts a $74.99 Max tier the thread prices at zero extra usage per dollar (380, 108); UTM 5.0.8 ships snapshots and disposable VMs (269, 24); Moonshot documents Kimi K3.2 Flash&rsquo;s 1M-token window (264, 80); an Ask HN asks whether AI safety ends in refusals of access (248, 158); and the Digital Antiquarian retells Baldur&rsquo;s Gate II (175, 70).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,794</td></tr>
+        <tr><td>Combined comments</td><td>1,976</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Starship Caught &middot; 843</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>The &ldquo;$1.8k&rdquo; is the poster&rsquo;s arithmetic, not the page&rsquo;s.</b> The thread title prices Mistral&rsquo;s new Max tier at &ldquo;$1.8k in Vibe usage&rdquo;; the pricing page lists Max at $74.99 a month with &ldquo;5x Pro&rsquo;s usage in Vibe&rdquo; and no other figure. The page&rsquo;s usage table also shows the same multipliers of the Free plan (&ldquo;up to 6x free&rdquo; messages, &ldquo;up to 5x free&rdquo; searches, &ldquo;up to 40x free&rdquo; image generation) on every paid tier &mdash; the differentiators Max actually names are speed, peak-time priority and the 5x usage line.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <p><b>The Cloudflare headline runs two claims together.</b> &ldquo;Stops saying they don&rsquo;t train LLMs on your data&rdquo; folds the page&rsquo;s old sentence &mdash; Cloudflare did not train LLMs itself, so customer data could not become LLM training data &mdash; into the question of whose data trains what. The thread&rsquo;s top reply separates them: the sentence likely fell when Cloudflare&rsquo;s own in-house ML work made it untrue, &ldquo;not necessarily the training on user data part&rdquo;; no statement in the thread says customer content now trains models. What is documented is the removal, between the Dec. 8 and Dec. 15 snapshots &mdash; not the reason.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+      <p><b>&ldquo;UTM 5&rdquo; is 5.0.8, and its Apple features carry OS asterisks.</b> The changelog scopes snapshots to QEMU VMs on macOS and iOS 26 and to Apple Virtualization VMs on macOS 27 &mdash; which is also where the &ldquo;run a VM without saving changes&rdquo; disposable VMs sit, under that same macOS 27 heading. The thread&rsquo;s first reply notes the series has already moved on, to 5.0.9-2.<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+      <p><b>The &ldquo;double catch&rdquo; took two calendar days.</b> The booster landed in the tower arms Monday, launch day; Ship 43 landed Tuesday. The first full recovery of an orbital rocket is one mission, both stages, recovered across two days.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper&rsquo;s one follow-up leads: Starship Caught returned at 1,572 points, +1,012 since yesterday afternoon&rsquo;s edition, as SpaceX completed the first full recovery of an orbital rocket. Nine fresh stories follow, led by a Tell HN about the front page&rsquo;s own voting. Six linked articles fetched cleanly; four text posts are sourced from their submissions and threads; five social cards arrived intact, one served as JPEG under a .webp address. Nothing was carried in digest, nothing degraded, and no second wire was needed.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Space.com, &ldquo;SpaceX Starship Flight 16 live updates: TOWER CATCH! SpaceX celebrates Starship double landing success,&rdquo; Dec. 21&ndash;22, 2026 &mdash; <a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt">space.com &middot; Starship Flight 16 live updates</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Starship Caught,&rdquo; posted by iamronaldo &mdash; <a href="https://news.ycombinator.com/item?id=51012156">news.ycombinator.com/item?id=51012156</a></li>
+    <li data-n="[3]" id="src3">surprisetalk, &ldquo;Tell HN: Upvote interesting stories on /newest&rdquo; (Hacker News submission text), Dec. 22, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51008888">news.ycombinator.com/item?id=51008888</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Tell HN: Upvote interesting stories on /newest&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51008888">news.ycombinator.com/item?id=51008888</a></li>
+    <li data-n="[5]" id="src5">cik, &ldquo;Tell HN: Claude Is Stopping My Everything&rdquo; (Hacker News submission text), Dec. 23, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51019938">news.ycombinator.com/item?id=51019938</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;Tell HN: Claude Is Stopping My Everything&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51019938">news.ycombinator.com/item?id=51019938</a></li>
+    <li data-n="[7]" id="src7">brushfoot, &ldquo;Cloudflare&rsquo;s Responsible AI page stops saying they don&rsquo;t train LLMs on your data&rdquo; (Hacker News submission text, with Wayback Machine snapshots of Dec. 8 and Dec. 15, 2026), Dec. 23, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51016411">news.ycombinator.com/item?id=51016411</a></li>
+    <li data-n="[8]" id="src8">Cloudflare, &ldquo;Cloudflare&rsquo;s approach to responsible AI&rdquo; (trust hub, responsible-ai), as served Dec. 23, 2026 &mdash; <a href="https://www.cloudflare.com/trust-hub/responsible-ai/">cloudflare.com/trust-hub/responsible-ai</a></li>
+    <li data-n="[9]" id="src9">Hacker News thread, &ldquo;Cloudflare&rsquo;s Responsible AI page stops saying they don&rsquo;t train LLMs on your data&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51016411">news.ycombinator.com/item?id=51016411</a></li>
+    <li data-n="[10]" id="src10">Abhinav Pola, &ldquo;Introducing Verified ZDR on OpenRouter,&rdquo; OpenRouter Blog, Dec. 21, 2026 &mdash; <a href="https://openrouter.ai/blog/announcements/verified-zdr/">openrouter.ai/blog/announcements/verified-zdr</a></li>
+    <li data-n="[11]" id="src11">Hacker News thread, &ldquo;Verified ZDR,&rdquo; posted by Seattle3503 &mdash; <a href="https://news.ycombinator.com/item?id=51012951">news.ycombinator.com/item?id=51012951</a></li>
+    <li data-n="[12]" id="src12">Mistral AI, pricing page (Free, Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo), as served Dec. 23, 2026 &mdash; <a href="https://mistral.ai/pricing/">mistral.ai/pricing</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread, &ldquo;Mistral launching new Max-Tier: $1.8k in Vibe usage,&rdquo; posted by perks_12 &mdash; <a href="https://news.ycombinator.com/item?id=51014479">news.ycombinator.com/item?id=51014479</a></li>
+    <li data-n="[14]" id="src14">utmapp, &ldquo;Release v5.0.8 &middot; utmapp/UTM&rdquo; (release notes), Dec. 23, 2026 &mdash; <a href="https://github.com/utmapp/UTM/releases/tag/v5.0.8">github.com/utmapp/UTM/releases/tag/v5.0.8</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread, &ldquo;UTM 5 brings snapshots and disposable VMs to Apple Virtualization,&rdquo; posted by BOOSTERHIDROGEN &mdash; <a href="https://news.ycombinator.com/item?id=51018472">news.ycombinator.com/item?id=51018472</a></li>
+    <li data-n="[16]" id="src16">Moonshot AI, &ldquo;Kimi K3.2 Flash &mdash; quickstart,&rdquo; Kimi API Platform documentation, as served Dec. 23, 2026 &mdash; <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread, &ldquo;Moonshot Kimi 3.2 Flash,&rdquo; posted by ma2kx &mdash; <a href="https://news.ycombinator.com/item?id=51019176">news.ycombinator.com/item?id=51019176</a></li>
+    <li data-n="[18]" id="src18">fouc, &ldquo;Ask HN: Will &lsquo;AI Safety and Guardrails&rsquo; ultimately lead us to a dystopia?&rdquo; (Hacker News submission text), Dec. 23, 2026 &mdash; <a href="https://news.ycombinator.com/item?id=51020354">news.ycombinator.com/item?id=51020354</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;Ask HN: Will &lsquo;AI Safety and Guardrails&rsquo; ultimately lead us to a dystopia?&rdquo; &mdash; <a href="https://news.ycombinator.com/item?id=51020354">news.ycombinator.com/item?id=51020354</a></li>
+    <li data-n="[20]" id="src20">Jimmy Maher, &ldquo;Baldur&rsquo;s Gate II,&rdquo; The Digital Antiquarian, Dec. 22, 2026 &mdash; <a href="https://www.filfre.net/2026/12/baldurs-gate-ii/">filfre.net/2026/12/baldurs-gate-ii</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread, &ldquo;Baldur&rsquo;s Gate II,&rdquo; posted by doppp &mdash; <a href="https://news.ycombinator.com/item?id=51019482">news.ycombinator.com/item?id=51019482</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits at the 14:00 UTC snapshot of December 23, 2026 &mdash; 8:00 a.m. US Central, hence the Morning Edition). Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found one of today&rsquo;s stories covered in the previous four editions: Starship Caught, at 560 points in yesterday&rsquo;s Afternoon Edition, now 1,572 (+1,012, +181%), clearing the follow-up bar of at least +40% and +150; it returns as this edition&rsquo;s single follow-up. The other nine stories are fresh; no digest was needed, and fresh stories numbered at least eight, so no second wire (Lobsters) was required. Article text was fetched from each story&rsquo;s own site where a URL exists; four stories are text posts and are sourced from their submissions and threads (Cloudflare&rsquo;s current Responsible AI page was fetched for context). Images are each source&rsquo;s own social card, fetched from its declared og:image; the Mistral card was served as JPEG under a .webp address and keeps its true extension. Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

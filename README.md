@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Morning · Wednesday | 2026-12-23 ≈14:00 | Ship 43 lands in the tower arms a day after the booster, completing the first full recovery of an orbital rocket (1,572 pts, +1,012 since the last edition) | 5,794 | 1,976 | [editions/2026-12-23-morning/](editions/2026-12-23-morning/) |
 | Afternoon · Tuesday | 2026-12-22 ≈22:00 | The “Defense Access” XSS audit returns to the top at 1,658 points (+614 since the morning edition) — a face scan appended | 7,237 | 3,233 | [editions/2026-12-22-afternoon/](editions/2026-12-22-afternoon/) |
 | Morning · Tuesday | 2026-12-22 ≈14:00 | “I can’t give you that tokenizer”: a shared refusal takes the top of the front page (2,412 pts) | 10,050 | 4,118 | [editions/2026-12-22-morning/](editions/2026-12-22-morning/) |
 | Afternoon · Monday | 2026-12-21 ≈22:00 | A day after the pretraining backlash, Anthropic ships Opus 5.6 at Opus 5.5 price (673 pts) | 4,083 | 2,100 | [editions/2026-12-21-afternoon/](editions/2026-12-21-afternoon/) |
