@@ -2,6 +2,92 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-24-afternoon",
+      "date": "2026-12-24",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51036170,
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "score": 992,
+          "comments": 613
+        },
+        {
+          "id": 51027595,
+          "title": "Open-source AI backers are organizing for a Washington fight",
+          "score": 639,
+          "comments": 259
+        },
+        {
+          "id": 51039205,
+          "title": "Tell HN: Merry Christmas",
+          "score": 639,
+          "comments": 193
+        },
+        {
+          "id": 51039008,
+          "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+          "score": 346,
+          "comments": 163
+        },
+        {
+          "id": 50991550,
+          "title": "Getting Started with Open Models",
+          "score": 345,
+          "comments": 45
+        },
+        {
+          "id": 51042083,
+          "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+          "score": 237,
+          "comments": 72
+        },
+        {
+          "id": 51035653,
+          "title": "New technology can diagnose four deadly diseases in an hour with little blood",
+          "score": 199,
+          "comments": 90
+        },
+        {
+          "id": 51035998,
+          "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+          "score": 182,
+          "comments": 77
+        },
+        {
+          "id": 51040075,
+          "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
+          "score": 143,
+          "comments": 58
+        },
+        {
+          "id": 51028540,
+          "title": "Show HN: Say Sans – see how English sounds",
+          "score": 112,
+          "comments": 54
+        },
+        {
+          "id": 51041924,
+          "title": "Backdoor in upstream anacron since Dec 2025",
+          "score": 62,
+          "comments": 20
+        },
+        {
+          "id": 51025885,
+          "title": "Shellvetica",
+          "score": 1314,
+          "comments": 163
+        },
+        {
+          "id": 51036098,
+          "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+          "score": 559,
+          "comments": 952
+        }
+      ]
+    },
+    {
       "folder": "2026-12-24-morning",
       "date": "2026-12-24",
       "label": "Morning",
@@ -2036,74 +2122,6 @@
           "title": "Intellectual Debt After Generative AI",
           "score": 257,
           "comments": 217
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-03-afternoon",
-      "date": "2026-12-03",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50744748,
-          "title": "I wish we’d stop talking about how we’re going to cure cancer",
-          "score": 1205,
-          "comments": 714
-        },
-        {
-          "id": 50744609,
-          "title": "Cloudflare will be fully post-quantum in 2027",
-          "score": 683,
-          "comments": 382
-        },
-        {
-          "id": 50749376,
-          "title": "Prelude 9B open European model",
-          "score": 589,
-          "comments": 143
-        },
-        {
-          "id": 50746447,
-          "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
-          "score": 466,
-          "comments": 146
-        },
-        {
-          "id": 50749139,
-          "title": "Rex is now available to everyone",
-          "score": 459,
-          "comments": 185
-        },
-        {
-          "id": 50748168,
-          "title": "How Far Behind Are Open-Weight Models?",
-          "score": 394,
-          "comments": 322
-        },
-        {
-          "id": 50747624,
-          "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
-          "score": 348,
-          "comments": 119
-        },
-        {
-          "id": 50748433,
-          "title": "Laravel for COBOL",
-          "score": 327,
-          "comments": 107
-        },
-        {
-          "id": 50747415,
-          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
-          "score": 256,
-          "comments": 188
-        },
-        {
-          "id": 50742379,
-          "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
-          "score": 241,
-          "comments": 74
         }
       ]
     }

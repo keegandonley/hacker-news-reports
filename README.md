@@ -12,6 +12,7 @@ Newest first. Each edition is fully self-contained — open its `index.html` (or
 
 | Edition | Snapshot (UTC) | Top story | Pts | Cmts | Open |
 |---|---|---|---|---|---|
+| Afternoon · Thursday | 2026-12-24 ≈22:00 | Jensen Huang recasts Nvidia as a frontier AI-model company — and will rent, not sell, its chips (992 pts, +665 since the morning edition, the day's biggest mover); Shellvetica still tops the page at 1,314, carried in digest | 3,834 | 1,624 | [editions/2026-12-24-afternoon/](editions/2026-12-24-afternoon/) |
 | Morning · Thursday | 2026-12-24 ≈14:00 | An Amsterdam court bans the sale of Meta's camera glasses in the Netherlands, effective immediately, under existing GDPR (474 pts); Shellvetica tops the board at 1,195 (+473 since the afternoon edition) | 5,192 | 2,702 | [editions/2026-12-24-morning/](editions/2026-12-24-morning/) |
 | Afternoon · Wednesday | 2026-12-23 ≈22:00 | Finland downs a probable drone that crossed its eastern border into Central Finland — the first object shot down in Finnish airspace since the Second World War (261 pts; 262 cmts, the day's most-discussed); Shellvetica tops the page at 722 | 3,102 | 1,081 | [editions/2026-12-23-afternoon/](editions/2026-12-23-afternoon/) |
 | Morning · Wednesday | 2026-12-23 ≈14:00 | Ship 43 lands in the tower arms a day after the booster, completing the first full recovery of an orbital rocket (1,572 pts, +1,012 since the last edition) | 5,794 | 1,976 | [editions/2026-12-23-morning/](editions/2026-12-23-morning/) |

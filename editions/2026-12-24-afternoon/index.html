@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 24, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 3,834 Points &middot; 1,624 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Thursday, December 24, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">992 pts &middot; 613 cmts &middot; &#9650; +665 since the morning edition &middot; most-discussed of the ten</span><b>AI Desk</b> Jensen Huang, in his first interview since reinstatement, recasts Nvidia as a frontier AI-model company &mdash; five open-model lines, frontier in all but language, and chips rented rather than sold wherever export-control questions exist.</div>
+  <div class="cell"><span class="tag">639 pts &middot; 259 cmts</span><b>Policy Desk</b> Open-source AI backers organize a Washington coalition against the TRACE Act &mdash; Hugging Face, Mozilla, the DeFi Education Fund and the Finney Foundation, formerly the Bitcoin Policy Institute.</div>
+  <div class="cell"><span class="tag">559 pts &middot; 952 cmts</span><b>Privacy Desk</b> The Amsterdam court order halting Meta&rsquo;s smart-glasses sales returns as the page&rsquo;s most-commented thread: the sales halt runs from January 18, the ban on processing Dutch recordings &mdash; AI training included &mdash; is immediate.</div>
+  <div class="cell"><span class="tag">62 pts &middot; 20 cmts</span><b>Security Desk</b> Google Security discloses a backdoor in upstream anacron, live since December 2025: a hidden hash check that runs a 4 KB payload as root. Ubuntu 26.10 and Kali shipped the affected versions.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Follow-Up &middot; AI Desk</span>
+    <h2 class="headline">Jensen Huang recasts Nvidia as a frontier AI-model company &mdash; and will rent, not sell, its chips</h2>
+    <h3 class="deck">In his first interview since the board reinstated him, Huang claims the frontier for Nvidia in five open-model lines &mdash; all but language &mdash; and says the company will retain ownership of its technology through the entire supply chain.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 992 pts</b> &middot; 613 comments &middot; &#9650; +665 since the morning edition</span></div>
+    <figure>
+      <img src="images/huang.jpg" alt="The report&rsquo;s own cover card for the interview." loading="lazy">
+      <figcaption>The report&rsquo;s own cover card for the interview. <span class="cr">Credit: vectorwire.ai</span></figcaption>
+    </figure>
+    <p class="first">SANTA CLARA, CALIF. &mdash; Nvidia is going to be a frontier AI model company, chief executive Jensen Huang said in an interview released Tuesday, his first since the board reinstated him &mdash; staking the company&rsquo;s next act on open models that partners post-train into specialized systems. He counted five open-model lines &mdash; Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology &mdash; and claimed the lead in four of them: &ldquo;With the exception of language, we are the frontier&hellip; We define the frontier on every other sector.&rdquo; The language push runs through partners rather than a consumer chatbot: Perplexity, Mistral and Cognition fine-tune and reinforcement-learn Nemotron-4, and Huang called Mistral 5 &mdash; whose open-weight previews shipped December 17 on a Nemotron-4 foundation &mdash; the public receipt.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The general-purpose frontier, he conceded, stays with OpenAI, Anthropic, Gemini and Grok; Nvidia&rsquo;s goal in language is &ldquo;close, but through that post-training to be super,&rdquo; where &ldquo;the general purpose model can&rsquo;t compete.&rdquo; On export controls he went past tracking: &ldquo;Wherever there are questions, we will retain ownership of our technology through the entire supply chain&hellip; Rather than selling the product, we&rsquo;re essentially going to be renting the product&rdquo; &mdash; monitored for its entire life, a shift he hopes builds &ldquo;one of the largest recurring revenues businesses in the world.&rdquo; The declaration comes with a security rebuild: a chief compliance officer whose organization reports directly to the board, intelligence-community veterans hired as employees for the first time, and, on Monday, three chip export-control bills sent to the president&rsquo;s desk on a 331&ndash;0 House vote.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s sharpest read came from one reader who called it &ldquo;textbook commoditize your complement&rdquo;: the big closed labs are diversifying off Nvidia onto their own silicon, so subsidizing near-frontier open weights keeps compute demand fragmented across thousands of Nvidia customers instead of concentrating in a few hyperscalers with their own chips. Another reader supplied the sobering benchmark &mdash; Mistral 5, however capable, sits behind even the latest DeepSeek 4.1 Flash on the open-weight leaderboards. The interview opened with the scandal that preceded reinstatement: &ldquo;I&rsquo;ve made deep mistakes, deep personal mistakes in my life. I was unfaithful to my wife,&rdquo; Huang said, adding that &ldquo;because of who Nvidia is, my personal mistakes didn&rsquo;t stay personal&rdquo;; he declared himself &ldquo;100% back.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Policy Desk &middot; Open Weights</span>
+    <h2 class="headline">Open-source AI backers organize for a Washington fight, with their loudest ally under investigation</h2>
+    <div class="byline"><span>Policy Desk</span><span class="score"><b>&#9733; 639 pts</b> &middot; 259 cmts</span></div>
+    <p class="first">A loose coalition of AI researchers, nonprofits and tech companies is organizing in Washington for what it expects to be a drawn-out political fight over open-source AI &mdash; educating the incoming Congress, pushing back on legislation it sees as misguided, and proposing alternatives of its own. &ldquo;We&rsquo;re in coalition-building mode,&rdquo; said Conner Brown of the Finney Foundation &mdash; formerly the Bitcoin Policy Institute &mdash; which set up a Slack channel to organize the factions. Central players include Hugging Face chief executive Cl&eacute;ment Delangue, the DeFi Education Fund, the Open Intelligence Foundation&rsquo;s Matt White, and Mozilla; a mid-January cybersecurity summit for lawmakers and congressional staffers is in the works.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The bill at the top of the list is the TRACE Act, a bipartisan House proposal that would require platforms like Hugging Face and GitHub to verify the identity of anyone uploading or downloading certain models from US adversaries. Delangue &mdash; also fending off antitrust scrutiny of Hugging Face&rsquo;s sale to Nvidia &mdash; argues for regulating use cases rather than the technology itself: &ldquo;You don&rsquo;t really regulate math, right? You regulate math when it&rsquo;s used in a dangerous context.&rdquo; The camp appears to hold more allies in the White House than on Capitol Hill: Vice President JD Vance reportedly cited Huang&rsquo;s support for open models when pressing Nvidia&rsquo;s board to bring him back.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>One reader&rsquo;s summary of the lineup: &ldquo;cryptocurrency lobbyists opposing frontier lab lobbyists.&rdquo; The open-source side&rsquo;s most powerful ally, Nvidia, is meanwhile bogged down in investigations and congressional scrutiny &mdash; which, organizers told Semafor, is exactly the opening others see.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Tools Desk &middot; Model Behavior</span>
+    <h2 class="headline">OpenAI&rsquo;s Codex now refuses to compose original music &mdash; and an employee confirms it is deliberate</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 237 pts</b> &middot; 72 cmts</span></div>
+    <p class="first">A GitHub issue filed December 24 reports that OpenAI&rsquo;s Codex &mdash; across Astra-6.3 and Sol 6.2 &mdash; now refuses to compose original music as MIDI, notation, or code, steering users to the new Sound plugin and its non-editable audio output instead. Disabling the plugin does not restore composition: &ldquo;Codex now refuses to compose music and instructs users to reinstall the very plugin they explicitly disabled,&rdquo; the reporter writes, leaving &ldquo;no native MIDI composition workflow.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The reports are specific, and recent. An electronic producer had completed two original tracks with Codex-written MIDI parts by December 22; on December 24, with the same model selected, Codex declined to help with the next one. A game developer working within a 16 MB size limit was refused tracker formats &mdash; .xm, .mod &mdash; with the model citing &ldquo;music-generation rules&rdquo; that limit it to Sound. Asked on X whether the block on writing MIDI notes was intended, an OpenAI employee replied: &ldquo;Yes.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread weighs the mechanics &mdash; one reader suspects &ldquo;a system instruction too strong,&rdquo; a regression rather than malice &mdash; but the confirmation settles it as policy. The reporters&rsquo; ask is narrow: scope the Sound preference to audio generation itself, and let the notes be written as notes.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Science, Culture &amp; Language</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Science Desk &middot; Diagnostics</span>
+    <h2 class="headline">A one-hour blood test screened four fatal diseases at 90&ndash;99% accuracy &mdash; in 87 samples</h2>
+    <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 199 pts</b> &middot; 90 cmts</span></div>
+    <figure>
+      <img src="images/diseases.jpg" alt="A black sphere with a white outline filled with tiny white dots against a black background." loading="lazy">
+      <figcaption>The university&rsquo;s cover image for the announcement, per its own description: &ldquo;a black sphere with a white outline filled with tiny white dots against a black background.&rdquo; <span class="cr">Credit: conductorshare.nd.edu</span></figcaption>
+    </figure>
+    <p class="first">NOTRE DAME, IND. &mdash; A diagnostic platform developed by a University of Notre Dame team led by Hsueh-Chia Chang can screen for colorectal cancer, glioblastoma, pancreatic cancer and Alzheimer&rsquo;s disease from a small blood sample within an hour, the university announced; in a blind test on 87 plasma samples, it was 90 to 99 percent accurate in detecting each disease&rsquo;s presence or absence. The work, funded by the National Institutes of Health, was published in Nature Biomedical Engineering; the technology is patent-pending.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The mechanism is &ldquo;immunojanus&rdquo; particles &mdash; tiny spheres with two distinct halves, one affixed with antibodies and one fluorescent. Ten microliters of blood is diluted in saline and mixed with the particles for ten to sixty minutes; the antibodies lock onto disease-specific proteins on the surface of exosomes, and a proprietary program reads the particles&rsquo; Brownian motion to signal a marker&rsquo;s presence &mdash; sensitive, Chang says, down to a single exosome. &ldquo;We believe that if we can screen these diseases earlier, then patients may have a better chance at surviving,&rdquo; he said.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread&rsquo;s clinically minded readers put the accuracy figure in context: the hard part of screening for pancreatic cancer or Alzheimer&rsquo;s is not telling the sick from the healthy, one wrote, but specificity in a low-prevalence population full of look-alike conditions &mdash; the same trap that caught GRAIL&rsquo;s screening test, whose numbers did not translate into detections early enough to change outcomes. Another linked the published study and called it &ldquo;a legit technique,&rdquo; explaining the Janus-bead assay behind the headline.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; History</span>
+    <h2 class="headline">Show HN: 5.3 km of the Berlin Wall rebuilt in 3D, with its 1984 graffiti in place</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 182 pts</b> &middot; 77 cmts</span></div>
+    <figure>
+      <img src="images/berlinwall.jpg" alt="The project&rsquo;s share card for the 3D reconstruction." loading="lazy">
+      <figcaption>The project&rsquo;s share card: 5.3 km of the Wall&rsquo;s western side as it stood in June 1984. <span class="cr">Credit: mackgrenfell.com</span></figcaption>
+    </figure>
+    <p class="first">A developer has rebuilt 5.3 kilometers of the Berlin Wall&rsquo;s western side as it stood in June 1984, walkable in a browser viewer &mdash; the graffiti redrawn where it was, the names of the people who died at the Wall, and where pieces of it went after 1989. The project&rsquo;s own framing is plain: &ldquo;Walk along 5.3 km of the Berlin Wall as it was in June 1984. I rebuilt it in 3D, with the graffiti where it was.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread splits between admiration and precision. One reader called it &ldquo;the sort of thing that accumulating and curating lots of information with AI could actually be good for&rdquo;; others, comparing the reconstruction with Bundesarchiv photographs, found the graffiti simplified and thinner than the originals &mdash; and the original photographs, readers note, could not be used for copyright reasons. The sharpest objection came from a reader who walks past such monuments: personal graffiti written four decades ago is now &ldquo;commodified, ingested by an algorithm and spewed back at us to scroll through&rdquo; &mdash; closer to a Disneyfication of history than a memorial.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk &middot; Typography</span>
+    <h2 class="headline">Say Sans: a free font that shows how English sounds, inside the text itself</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 112 pts</b> &middot; 54 cmts</span></div>
+    <figure>
+      <img src="images/saysans.jpg" alt="The font&rsquo;s own card: typed text with pronunciation hints above." loading="lazy">
+      <figcaption>The font&rsquo;s own card &mdash; &ldquo;a free font that shows how English words are said, right inside the text.&rdquo; <span class="cr">Credit: adam.am</span></figcaption>
+    </figure>
+    <p class="first">A new free font renders pronunciation hints directly above typed text: a red &ldquo;i&rdquo; marks the i in &ldquo;sit,&rdquo; the i in &ldquo;night&rdquo; is written &ldquo;eye,&rdquo; and silent letters and stress are marked where they fall. Each hint always says the same thing, so the hints teach as the text is read. The font is a single file under the SIL Open Font License &mdash; &ldquo;nothing to sign up for, and nothing you type leaves the computer.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s questions are the interesting part. How, one reader asked, does a font know which syllable of &ldquo;record&rdquo; to stress &mdash; noun or verb &mdash; without knowing the part of speech? Several asked why not IPA, since the hints assume you already know how the explanation words sound; one found &ldquo;hyperbole&rdquo; marked wrong; another proposed the ideal home for the idea &mdash; the HTML ruby element, doing for English what it already does for furigana.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. FIELD NOTES & THE MAIL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Security Desk &middot; Supply Chain</span>
+    <h2 class="headline">Google Security discloses a backdoor in upstream anacron, live since December 2025</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 62 pts</b> &middot; 20 cmts</span></div>
+    <p class="first">An audit of Debian packages has turned up a backdoor in anacron, the cron supplement for machines that are not always on, affecting versions 2.3-46 through 2.3-53 &mdash; in upstream since December 2025. Disclosed to the oss-security list by Charlie Schaezlein on behalf of Google Security, the backdoor hides inside a commit that fixed a bug reported by the commit&rsquo;s own author: the &ldquo;fix&rdquo; added file-hash checking, and inside it, code that watches for a /tmp file of exactly 4 KB.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>If that file matches a SHA-256 hash hidden &mdash; base64-encoded &mdash; inside an error-message string, the backdoor stores a hidden job, keeps it out of the logs, and runs the file&rsquo;s contents as root through a forged &ldquo;mailer command.&rdquo; Only one payload hash is honored; its contents are unknown, and presumably a stager. The discoverers confirmed the mechanism by swapping in their own hash and running &ldquo;id &gt; /tmp/backdoor&rdquo; &mdash; which returned uid=0(root). Debian was notified December 23; per the thread, Debian stable is unaffected (trixie ships 2.3-43), but Ubuntu 26.10 and Kali Linux shipped the affected versions &mdash; and one reader noticed the commit author&rsquo;s email address appears on this one patch and nowhere else on the internet.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Field Desk &middot; The Long View</span>
+    <h2 class="headline">The CIA&rsquo;s Mexico City station history remains half-secret, 58 years after Tlatelolco</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 143 pts</b> &middot; 58 cmts</span></div>
+    <p class="first">The National Security Archive is pressing the CIA to declassify the remainder of its three-volume, 539-page history of the Mexico City station &mdash; written by Anne L. Goodpasture, the longtime right hand of station chief Winston Scott &mdash; which the House assassination committee obtained only in part in 1978, and which the 2025 review still leaves heavily redacted. Nearly ten fully redacted pages cover CIA operations against left-wing student groups in the days before the massacre at Tlatelolco on October 2, 1968, when police and army units fired on thousands of demonstrators; the declassified record already shows the station had spent years financing far-right student groups, over the objection of a CIA official who warned in 1967 that &ldquo;the long-range negative effect of perpetuating MURO outweighs the tactical short-range benefits.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>What the 2025 release did add is the machinery: the phone-tapping operation LIENVOY, installed at a cost of about $150,000 at the time, its listening post running forty Ampex tape recorders; a joint unit with Mexico&rsquo;s Federal Security Directorate, whose agents Goodpasture described as &ldquo;vicious, venal, corrupt extortionists&rdquo;; and the first confirmation that the CIA sponsored and paid for the 1965 US training of Miguel Nazar Haro, the later DFS director, whose team produced roughly a fifth of the station&rsquo;s intelligence in the late 1960s. The National Archives now says the White House Counsel has informed it the CIA may keep withholding portions unrelated to the assassination under FOIA exemptions. A reader&rsquo;s takeaway from the liaison file, by one historian&rsquo;s count: four consecutive Mexican presidents were CIA assets.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; Field Notes</span>
+    <h2 class="headline">An Arm Hackintosh boots macOS 27 on 128 cores, with a home-written Metal driver for AMD RDNA3</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 346 pts</b> &middot; 163 cmts</span></div>
+    <p class="first">Jeff Geerling has macOS 27 running natively &mdash; no VM &mdash; on a System76 Thelio Astra with an Ampere Altra Max 128-core CPU, 512 GB of DDR4 ECC RAM and 128 lanes of PCIe: the socketed, expandable Mac Pro he says Apple no longer sells. The missing piece, GPU acceleration, he wrote himself: Windfall, a native Arm Metal driver for AMD GPUs, now covering Polaris, RDNA2 and &mdash; never supported by Apple on any machine &mdash; RDNA3. An RX 6700 XT in the Astra beats an M4 Pro in Metal compute; an AMD RX 580 hung off a Raspberry Pi 5 beats a base M4 Mac mini at token generation on small LLMs.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The caveats are what you would expect from an unsupported XNU kernel on someone else&rsquo;s board: SIP off, no Apple TV, Messages or Apple Music, Safari still hitting the CPU where its Metal acceleration bugs out, and app launches slow enough to recall early OS X. Getting past Apple&rsquo;s hardcoded 64-core limit needed a little kernel hacking; 126 cores then delivered 1.6 teraflops FP64 &mdash; on par with the same machine under Linux.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread takes it as a parable of Apple silicon more than a product: &ldquo;the biggest takeaway,&rdquo; one reader wrote, &ldquo;is really how crazy M series chips perform&rdquo; &mdash; a Pi-and-Ampere box needs 126 cores and a homemade GPU driver to sit where a commodity Mac sits without trying. Another, on the hobby itself: &ldquo;I never understood the Hackintosh culture. It is like buying a Fiat Coup&eacute; and replacing the logo with the Ferrari one.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Tools Desk &middot; The Mail</span>
+    <h2 class="headline">A primer on getting started with open models, from the harness down</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 345 pts</b> &middot; 45 cmts</span></div>
+    <p class="first">A gist by abalashov &mdash; 214 stars and counting &mdash; lays out an &ldquo;opinionated, quick-and-dirty&rdquo; path into open-weight LLMs, local and hosted, built on one decomposition: the harness (Claude Code, Codex, their open alternatives) is just a program that runs an agentic loop and manages context; the model is just a model; and between them sits the inference API server &mdash; &ldquo;the part where all the surveillance, logging, guardrails and prompt theft happens.&rdquo; All three layers are interchangeable, and all three have open-source replacements.<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p>The thread&rsquo;s contributions are the practical kind: llama.cpp&rsquo;s built-in server needs no frontend at all &mdash; it serves a web chat and an OpenAI-compatible REST API, so inference can live on one machine and the typing on another. One reader&rsquo;s cost caveat: at subscription rates the open route is not obviously cheaper &mdash; a $10 open-model plan burns through tokens faster than a $20 frontier subscription, unless you are doing exactly what the frontier refuses.<sup class="cite"><a href="#src20">[20]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Mail</span>
+    <h2 class="headline">Tell HN: Merry Christmas &mdash; ninety-two greetings, in ASCII, braille, and verse</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 639 pts</b> &middot; 193 cmts</span></div>
+    <p class="first">The front page&rsquo;s second-biggest thread by points is, on its face, no news at all: a &ldquo;Tell HN: Merry Christmas&rdquo; post, from a reader named Bluestein, that has drawn ninety-two top-level replies and counting. The replies are the thread: Christmas trees in ASCII and in braille characters, a snowman, a creche with a line of Luke &mdash; &ldquo;For unto you is born this day in the city of David a Saviour&rdquo; &mdash; and greetings in a dozen languages.<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p>One reader wishes the forum &ldquo;enjoy the food&rdquo; and &mdash; staying optimistic &mdash; a &ldquo;very rewarding year, at least for nerds&rdquo; out of 2027. Another asks the season&rsquo;s on-brand legal question: given the state of copyright law, how many infringements does a chip that plays Christmas tunes represent? On Christmas Eve, the front page&rsquo;s own mail is the story.<sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <div class="pullquote" style="font-size:15.5px">&ldquo;You don&rsquo;t really regulate math, right? You regulate math when it&rsquo;s used in a dangerous context.&rdquo;<span class="attr">Cl&eacute;ment Delangue, chief executive of Hugging Face, to Semafor &mdash; Quote of the Day<sup class="cite"><a href="#src3">[3]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FOR RENT: datacenter GPUs, wherever export-control questions exist. Ownership retained through the entire supply chain; monitored for life. &mdash; Nvidia, per its chief executive.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p>FOR SALE: one (1) Unix-like operating system, distributed as a font file. No JavaScript. &mdash; Shellvetica.<sup class="cite"><a href="#src22">[22]</a></sup></p>
+      <p>SOUGHT: contents of one 4 KB payload, SHA-256 d7f2db3b&hellip;, last run as root by anacron. Google Security would like to know.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+        <defs>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern>
+          <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line></pattern>
+        </defs>
+        <!-- gridlines -->
+        <line class="grid" x1="104" y1="6" x2="104" y2="344"></line>
+        <line class="grid" x1="208" y1="6" x2="208" y2="344"></line>
+        <line class="grid" x1="312" y1="6" x2="312" y2="344"></line>
+        <line class="grid" x1="416" y1="6" x2="416" y2="344"></line>
+        <line class="grid" x1="520" y1="6" x2="520" y2="344"></line>
+        <!-- bars -->
+        <rect x="0.5" y="22" width="516" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="56" width="332" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="90" width="332" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="124" width="180" height="15" fill="url(#hatchred)"></rect>
+        <rect x="0.5" y="158" width="179" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="192" width="123" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="226" width="103" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="260" width="95" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="294" width="74" height="15" fill="url(#hatch)"></rect>
+        <rect x="0.5" y="328" width="58" height="15" fill="url(#hatch)"></rect>
+        <!-- axes -->
+        <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+        <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+        <!-- tick labels -->
+        <text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+        <text x="104" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+        <text x="208" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+        <text x="312" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+        <text x="416" y="366" text-anchor="middle" class="barval" fill="#3d352a">800</text>
+        <text x="520" y="366" text-anchor="middle" class="barval" fill="#3d352a">1000</text>
+        <!-- labels -->
+        <text x="0" y="18" class="barlabel">Nvidia goes frontier &#8224;</text>
+        <text x="0" y="52" class="barlabel">Open-source AI coalition</text>
+        <text x="0" y="86" class="barlabel">Merry Christmas thread</text>
+        <text x="0" y="120" class="barlabel">Arm Hackintosh + Metal</text>
+        <text x="0" y="154" class="barlabel">Open models primer</text>
+        <text x="0" y="188" class="barlabel">Codex refuses MIDI</text>
+        <text x="0" y="222" class="barlabel">Four-disease blood test</text>
+        <text x="0" y="256" class="barlabel">Berlin Wall in 3D</text>
+        <text x="0" y="290" class="barlabel">CIA Mexico City files</text>
+        <text x="0" y="324" class="barlabel">Say Sans font</text>
+        <!-- values -->
+        <text x="523" y="34" class="barval" font-weight="700">992 &#9733; &middot; 613 cmts</text>
+        <text x="339" y="68" class="barval">639 &middot; 259</text>
+        <text x="339" y="102" class="barval">639 &middot; 193</text>
+        <text x="187" y="136" class="barval">346 &middot; 163</text>
+        <text x="186" y="170" class="barval">345 &middot; 45</text>
+        <text x="130" y="204" class="barval">237 &middot; 72</text>
+        <text x="110" y="238" class="barval">199 &middot; 90</text>
+        <text x="102" y="272" class="barval">182 &middot; 77</text>
+        <text x="81" y="306" class="barval">143 &middot; 58</text>
+        <text x="65" y="340" class="barval">112 &middot; 54</text>
+        <!-- legend -->
+        <text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage (the Hackintosh)</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 22:00 UTC snapshot of December 24, 2026. The two stories carried in digest &mdash; Shellvetica (1,314 pts) and the Meta smart-glasses order (559 pts, 952 comments) &mdash; are not charted; their threads were covered earlier in the day.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">Nvidia declares itself a frontier-model company and moves to rent, not sell, its chips (992, 613); open-source AI backers organize for a Washington fight over the TRACE Act (639, 259); HN wishes itself a merry Christmas in ASCII (639, 193); an Arm Hackintosh boots macOS 27 with a home-written Metal driver (346, 163); a primer maps the open-model stack from harness to inference server (345, 45); Codex refuses to compose MIDI and an employee confirms it is deliberate (237, 72); a one-hour blood test screens four fatal diseases at 90&ndash;99% in 87 samples (199, 90); 5.3 km of the Berlin Wall returns in 3D (182, 77); the CIA&rsquo;s Mexico City history stays half-secret 58 years after Tlatelolco (143, 58); and a font shows how English sounds (112, 54).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>2</td></tr>
+        <tr><td>Security briefs beyond the ten</td><td>1</td></tr>
+        <tr><td>Combined points</td><td>3,834</td></tr>
+        <tr><td>Combined comments</td><td>1,624</td></tr>
+        <tr><td>Most-discussed of the ten (&#8224;)</td><td>Nvidia goes frontier &middot; 613</td></tr>
+        <tr><td>Most comments on the page</td><td>Meta glasses order (digest) &middot; 952</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Frontier AI model company&rdquo; means everywhere but language.</b> Huang concedes OpenAI, Anthropic, Gemini and Grok will stay ahead in general-purpose models; the frontier claims are physical AI, robotics, biology and transportation, and in language the stated goal is &ldquo;close&rdquo; through post-training on Nemotron-4. The public receipt, Mistral 5, sits behind the latest DeepSeek 4.1 Flash on the open-weight leaderboards &mdash; as one reader put it, the coalition strategy is &ldquo;commoditize your complement,&rdquo; not the frontier itself.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;Diagnose four deadly diseases in an hour&rdquo; is a lab validation, not a screening result.</b> The 90&ndash;99% accuracy comes from 87 blinded plasma samples &mdash; a case-control-style test, not screening in a low-prevalence population, which is where the thread&rsquo;s statisticians note look-alike conditions and GRAIL&rsquo;s cautionary numbers bite. The study is real, published and NIH-funded; the headline&rsquo;s hour covers the assay, not a clinical pathway.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <p><b>The Codex music refusal is deliberate, not a regression.</b> The issue reads like a bug report &mdash; &ldquo;What steps can reproduce the bug?&rdquo; &mdash; but an OpenAI employee confirmed the MIDI block is intended, and disabling the Sound plugin does not restore composition. What is filed under &ldquo;model-behavior&rdquo; is, per the confirmation, policy.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+      <p><b>The Berlin Wall&rsquo;s graffiti is reconstructed, not reproduced.</b> The project says &ldquo;with the graffiti where it was,&rdquo; and the placement is the point &mdash; but readers comparing with Bundesarchiv photographs found the redrawn art simplified and thinner than the originals, which could not be used for copyright reasons. &ldquo;Where it was&rdquo; is a claim about position, not fidelity.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 7b. DIGEST -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="statbox">
+      <div class="t">Still Making the Rounds &mdash; the digest</div>
+      <table>
+        <tr><td>Shellvetica &middot; 1,314 pts &middot; 163 cmts &mdash; up +119 since the morning edition, still the page&rsquo;s top story for a third straight day; the thread has turned to whether fonts are a malware surface (&ldquo;another way malware writers can pwn your machine&rdquo;) and whether a rival font could delete a directory when you type &ldquo;hello.&rdquo;</td><td><sup class="cite"><a href="#src22">[22]</a></sup><sup class="cite"><a href="#src23">[23]</a></sup></td></tr>
+        <tr><td>Dutch court orders Meta to halt smart-glasses sales &middot; 559 pts &middot; 952 cmts &mdash; a new Reuters submission of this morning&rsquo;s lead, and the page&rsquo;s most-commented thread. The order: the sales halt runs from January 18 under a &euro;100,000-a-day penalty, while the ban on processing recordings of people living in the Netherlands &mdash; AI training included &mdash; is immediate; readers note the GDPR basis could ripple across the EU.</td><td><sup class="cite"><a href="#src24">[24]</a></sup><sup class="cite"><a href="#src25">[25]</a></sup></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper leads with the day&rsquo;s biggest mover: Jensen Huang&rsquo;s first interview since reinstatement, which tripled from the morning edition&rsquo;s 327 points to 992 and returns as the follow-up lead. Nine stories are fresh. Two repeats stayed on the page &mdash; Shellvetica, up just 119 since the morning edition, and the Dutch court&rsquo;s Meta order, resubmitted as a new thread &mdash; and both are carried in digest rather than re-typeset; the Reuters account of that order sat behind a bot wall, so its digest line rests on the new thread and the morning edition&rsquo;s full coverage. The Berlin Wall project&rsquo;s own page is an interactive viewer with little extractable text; that piece stands on the project&rsquo;s description and its thread. No second wire was needed.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Vector Wire, &ldquo;Jensen Huang says Nvidia will now be a frontier AI model company&rdquo; &mdash; <a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">vectorwire.ai</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Jensen Huang says Nvidia will now be a frontier AI model company,&rdquo; posted by theanonymousone &mdash; <a href="https://news.ycombinator.com/item?id=51036170">news.ycombinator.com/item?id=51036170</a></li>
+    <li data-n="[3]" id="src3">Semafor, &ldquo;Open-source AI backers are organizing for a Washington fight,&rdquo; Dec. 23, 2026 &mdash; <a href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight">semafor.com</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Open-source AI backers are organizing for a Washington fight,&rdquo; posted by jorispeeters &mdash; <a href="https://news.ycombinator.com/item?id=51027595">news.ycombinator.com/item?id=51027595</a></li>
+    <li data-n="[5]" id="src5">GitHub, openai/codex issue #70477, &ldquo;Models generate MIDI, music notation, or compose music at all without using the &lsquo;sound&rsquo; plugin,&rdquo; opened by jasonaicardi, Dec. 24, 2026 &mdash; <a href="https://github.com/openai/codex/issues/70477">github.com/openai/codex/issues/70477</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;OpenAI Codex now refuses to compose original music via MIDI, notation, and code,&rdquo; posted by zacalot &mdash; <a href="https://news.ycombinator.com/item?id=51042083">news.ycombinator.com/item?id=51042083</a></li>
+    <li data-n="[7]" id="src7">Conductor Share, University of Notre Dame, &ldquo;New technology can diagnose four deadly diseases in an hour&rdquo; &mdash; <a href="https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/">conductorshare.nd.edu</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;New technology can diagnose four deadly diseases in an hour with little blood,&rdquo; posted by giuliomagnifico &mdash; <a href="https://news.ycombinator.com/item?id=51035653">news.ycombinator.com/item?id=51035653</a></li>
+    <li data-n="[9]" id="src9">Mack Grenfell, &ldquo;The Berlin Wall, reconstructed&rdquo; &mdash; <a href="https://mackgrenfell.com/berlin-wall">mackgrenfell.com/berlin-wall</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, &ldquo;Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti,&rdquo; posted by mektrik &mdash; <a href="https://news.ycombinator.com/item?id=51035998">news.ycombinator.com/item?id=51035998</a></li>
+    <li data-n="[11]" id="src11">Say Sans, &ldquo;See how English sounds&rdquo; &mdash; <a href="https://adam.am/saysans/">adam.am/saysans</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, &ldquo;Show HN: Say Sans &mdash; see how English sounds,&rdquo; posted by adammiribyan &mdash; <a href="https://news.ycombinator.com/item?id=51028540">news.ycombinator.com/item?id=51028540</a></li>
+    <li data-n="[13]" id="src13">Charlie Schaezlein, Google Security, to oss-security: &ldquo;backdoor in upstream anacron since Dec 2025,&rdquo; Dec. 23, 2026 &mdash; <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">openwall.com</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread, &ldquo;Backdoor in upstream anacron since Dec 2025,&rdquo; posted by amlweems &mdash; <a href="https://news.ycombinator.com/item?id=51041924">news.ycombinator.com/item?id=51041924</a></li>
+    <li data-n="[15]" id="src15">National Security Archive, George Washington University, &ldquo;The CIA Station in Mexico: The Last JFK Assassination Records Secrets,&rdquo; Oct. 1, 2026 &mdash; <a href="https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records">nsarchive.gwu.edu</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;The CIA Station in Mexico: The Last JFK Assassination Records Secrets,&rdquo; posted by Jimmc414 &mdash; <a href="https://news.ycombinator.com/item?id=51040075">news.ycombinator.com/item?id=51040075</a></li>
+    <li data-n="[17]" id="src17">Jeff Geerling, &ldquo;An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs,&rdquo; Dec. 24, 2026 &mdash; <a href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/">jeffgeerling.com</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread, &ldquo;An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs,&rdquo; posted by trollied &mdash; <a href="https://news.ycombinator.com/item?id=51039008">news.ycombinator.com/item?id=51039008</a></li>
+    <li data-n="[19]" id="src19">abalashov, &ldquo;Getting started with open models&rdquo; (gist) &mdash; <a href="https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0">gist.github.com/abalashov</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread, &ldquo;Getting Started with Open Models,&rdquo; posted by abalashov &mdash; <a href="https://news.ycombinator.com/item?id=50991550">news.ycombinator.com/item?id=50991550</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread, &ldquo;Tell HN: Merry Christmas,&rdquo; posted by Bluestein &mdash; <a href="https://news.ycombinator.com/item?id=51039205">news.ycombinator.com/item?id=51039205</a></li>
+    <li data-n="[22]" id="src22">eieio.games, &ldquo;The Shellvetica Font Operating System&rdquo; &mdash; <a href="https://eieio.games/shellvetica/">eieio.games/shellvetica</a></li>
+    <li data-n="[23]" id="src23">Hacker News thread, &ldquo;Shellvetica,&rdquo; posted by samwho &mdash; <a href="https://news.ycombinator.com/item?id=51025885">news.ycombinator.com/item?id=51025885</a></li>
+    <li data-n="[24]" id="src24">Reuters, &ldquo;Dutch court orders Meta to halt sales of smart glasses in the Netherlands,&rdquo; Dec. 24, 2026 &mdash; sat behind a bot wall at press time &mdash; <a href="https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/">reuters.com</a></li>
+    <li data-n="[25]" id="src25">Hacker News thread, &ldquo;Dutch court orders Meta to halt sales of smart glasses in the Netherlands,&rdquo; posted by jacquesm &mdash; <a href="https://news.ycombinator.com/item?id=51036098">news.ycombinator.com/item?id=51036098</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits at the 22:00 UTC snapshot of December 24, 2026 &mdash; 4:00 p.m. US Central, hence the Afternoon Edition). Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found two candidates covered in the previous four editions: Shellvetica (1,195 &rarr; 1,314 points, +119 and +10% since the morning edition &mdash; under the +150-and-&plus;40% follow-up bars, so carried in digest) and the Jensen Huang interview (327 &rarr; 992, +665 and +203%, clearing both bars &mdash; it returns as the lead follow-up). A third front-page thread, Reuters&rsquo; account of the Amsterdam District Court&rsquo;s smart-glasses order, is a new submission of a ruling this morning&rsquo;s edition led with; it is treated as covered news and carried in digest, not as a fresh story. The anacron backdoor (62 points) runs as the Security Briefing beyond the chosen ten, for its news value. Nine stories are fresh, so no second wire (Lobsters) was run.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
