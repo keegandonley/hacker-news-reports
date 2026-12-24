@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 24, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 5,192 Points &middot; 2,702 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Thursday, December 24, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">474 pts &middot; 200 cmts</span><b>Security Desk</b> An Amsterdam court bans the sale of Meta&rsquo;s camera glasses in the Netherlands with immediate effect &mdash; a global first under existing privacy law, per the plaintiffs, with a daily penalty of &euro;100,000 for noncompliance.</div>
+  <div class="cell"><span class="tag">1,195 pts &middot; &#9650; +473 since the afternoon edition &middot; 157 cmts</span><b>Tools Desk</b> Shellvetica holds the board for a second day, and the thread has moved to whether fonts are Turing-complete &mdash; with Fontemon&rsquo;s creator weighing in.</div>
+  <div class="cell"><span class="tag">783 pts &middot; 1,138 cmts &middot; most-discussed of the day</span><b>AI Desk</b> Boris Cherny&rsquo;s &ldquo;We are entering the software singularity&rdquo; draws the day&rsquo;s biggest thread: friction down an order of magnitude, task length from fifty minutes to thirty-plus hours.</div>
+  <div class="cell"><span class="tag">488 pts &middot; 228 cmts</span><b>Hardware Desk</b> Neutrino-2 compresses a 26.4B-parameter reasoning model into a 4.8 GB file &mdash; 11&times; smaller than its 16-bit weights &mdash; keeping 98.8% of the original&rsquo;s nine-benchmark average.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Security Desk &middot; Privacy</span>
+    <h2 class="headline">Amsterdam court bans the sale of Meta&rsquo;s camera glasses in the Netherlands, effective immediately</h2>
+    <h3 class="deck">A preliminary ruling holds that the glasses&rsquo; design violates the GDPR; further processing of recordings of people living in the Netherlands &mdash; including for AI training &mdash; is barred as well.</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 474 pts</b> &middot; 200 comments</span></div>
+    <p class="first">AMSTERDAM, NETHERLANDS &mdash; The Amsterdam District Court on Thursday banned Meta from selling camera-equipped smart glasses in the Netherlands with immediate effect, ruling in preliminary injunction proceedings that the glasses&rsquo; design violates the General Data Protection Regulation because bystanders&rsquo; personal data reaches Meta&rsquo;s servers without a legal basis. The case was brought by the foundations Offlimits and The Firewall &mdash; with the Dutch Consumers&rsquo; Association joining &mdash; against Meta and EssilorLuxottica, after September 29 demands went unmet and a November 26 hearing. &ldquo;In these preliminary relief proceedings, Meta has failed entirely to account for the manner in which it processes personal data (captured with Meta glasses and uploaded by users),&rdquo; the judge wrote. The court also barred further processing of video and audio of people living in the Netherlands that was recorded with the glasses and stored on Meta&rsquo;s servers &mdash; including use for training AI models.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup><sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The reasoning is the design itself. The glasses&rsquo; discreet form and the &ldquo;poor effectiveness of the LED light&rdquo; that flashes during recording lower the threshold for recording people unnoticed, the court found, so that anyone must &ldquo;henceforth take into account that any &lsquo;normal-looking glasses&rsquo; could potentially be Meta glasses&rdquo; &mdash; undermining the sense of security that privacy protects, and making &ldquo;large-scale and structural unlawful infringements of privacy&rdquo; likely. Meta&rsquo;s defense &mdash; that faces are obscured by &ldquo;gray ovals&rdquo; before upload &mdash; was contradicted by the plaintiffs&rsquo; research, including post-hearing tests in which the glasses recognized well-known individuals and answered questions about their facial features; the companies submitted no documents on the glasses&rsquo; technical functioning. Claims against EssilorLuxottica were dismissed. The judgment is enforceable provisionally, meaning it holds even under appeal; noncompliance costs &euro;100,000 per day from Monday, January 18, 2027, up to &euro;10 million, payable to the foundations.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The Firewall bills the ban as a global first &mdash; achieved on existing law, while European lawmakers still debate new legislation for exactly this class of device. Offlimits CEO Robbert Hoving: &ldquo;This ruling is fantastic news for all of us. The judge makes it very clear that tech companies are not above the law.&rdquo; Eric Smit, chairman of The Firewall, called it &ldquo;of fundamental importance to our democratic constitutional state.&rdquo; In the thread, one reader noted the ruling rests on the EU-wide GDPR, so it &ldquo;may have repercussions across the EU.&rdquo; The same judgment drew two further front-page threads today &mdash; one linking the ruling text itself (ECLI:NL:RBAMS:2026:12602), one carrying Reuters&rsquo; report &mdash; both cited below and consolidated into this single story.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup><sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <figure>
+      <img src="images/metaglasses.jpg" alt="Pedestrians in London walk past posters critical of AI smart glasses placed by the activist group Everyone Hates Elon, November 16, 2026." loading="lazy">
+      <figcaption>Posters critical of AI smart glasses in London, November 16, 2026, placed by the activist group &ldquo;Everyone Hates Elon&rdquo; &mdash; the photograph The Firewall used to illustrate its report on the Dutch ruling.<span class="cr">thefirewall.eu</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51036197">The ban, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Tools Desk &middot; Follow-Up</span>
+    <h2 class="headline">Shellvetica, the operating system in a font, holds the front page &mdash; up 473 points since the last edition</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 1,195 pts</b> &middot; &#9650; +473 since the last edition</span></div>
+    <p class="first">Shellvetica &mdash; Nolen Royalty&rsquo;s Unix-like operating system distributed as a TrueType font, from eieio.games, submitted to Hacker News by samwho &mdash; stood at 1,195 points and 157 comments in this snapshot, up from 722 points when the paper carried it in yesterday afternoon&rsquo;s edition: a gain of 473 points, 66 percent, in under a day. The system runs entirely through font shaping: commands are typed with a <b>$</b> prefix, enter is a space and a backslash (&ldquo;Using enter directly does not work. Do not press enter.&rdquo;), <i>ed</i> is the standard editor, and sessions longer than about twenty lines can exhaust a text editor&rsquo;s memory. There is no JavaScript on the page; the glyphs come from Wei Huang&rsquo;s Fragment Mono.<sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The second day of the thread turned to computability. One reader recalled that the takeaway from Fontemon, an earlier game-in-a-font, &ldquo;was that fonts were <i>not</i> Turing-complete, but they <i>could</i> implement finite state machines&rdquo; &mdash; then corrected himself: &ldquo;on a closer read, it turns out that&rsquo;s false &mdash; the designer of Fontemon just chose to implement a finite state machine, rather than a Turing complete language.&rdquo; Fontemon&rsquo;s creator, mmulet, put a finer point on it: &ldquo;the way the spec was written it&rsquo;s Turing complete, but the way people actually implement otf is not,&rdquo; though that was &ldquo;almost 6 years ago, so maybe the situation has changed.&rdquo; The author, answering in the thread as eieio, named the real ceiling: &ldquo;the restrictions that actual editors and browsers place on what you can do,&rdquo; and the speed of running thousands of replacement rules &mdash; crediting Litherum&rsquo;s Addition Font (2019) as a reference and inspiration.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51025885">The operating system, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; Analysis</span>
+    <h2 class="headline">&ldquo;We are entering the software singularity&rdquo;: the Claude Code founder&rsquo;s essay is the day&rsquo;s most-discussed thread</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 783 pts</b> &middot; 1,138 cmts &middot; &#8224;</span></div>
+    <p class="first">Boris Cherny, who writes that he started the Claude Code team at Anthropic, argues in an essay published December 21 that software has entered its third era &mdash; machine code (1948&ndash;1957), high-level languages (1957&ndash;2024), prompting AI (2024&ndash;present) &mdash; each dropping the &ldquo;friction&rdquo; of willing a program into existence by an order of magnitude. His numbers: the longest task a model finishes unassisted, in skilled human time, was about fifty minutes in March 2025 and is now roughly thirty to forty hours; Claude wrote a low single-digit percentage of the code merged at Anthropic when Claude Code launched in February 2025, more than 80 percent fifteen months later, and &ldquo;nearly 100%&rdquo; today, with the author not having &ldquo;written a line by hand in over a year&rdquo;; at Google, AI&rsquo;s share of new code tripled to three-quarters in about a year and a half. What took hundreds of engineers years, he writes, now takes a handful of engineers months &mdash; and the team has given up long-term roadmaps, because &ldquo;most of the work it takes to build software is no longer the coding.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread &mdash; the day&rsquo;s most-discussed at 1,138 comments &mdash; split on whether less friction is a gain. One reader argued that in &ldquo;exactly zero (0%) of cases&rdquo; does more software produce a solution rather than new complexity, and cited &ldquo;~$11T in combined security-specific IT spend, lost productivity, and direct financial losses from cybercrime annually.&rdquo; Another answered with the historical pattern: opening a gated profession to the less-skilled lowers average quality but creates work that otherwise &ldquo;wouldn&rsquo;t happen at all&rdquo; &mdash; a process engineer&rsquo;s rough 3D factory simulation is worse than a robotics team&rsquo;s, and far better than nothing. A third recalled what the office looked like before software ate it: entire departments of well-paid typists, xerox rooms and pensions.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=50999769">The essay, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>The Desks</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Measurement</span>
+    <h2 class="headline">An Elo ranking crowns Opus 5.6 &ldquo;most condescending model&rdquo; &mdash; and its own author&rsquo;s objectivity test disagrees</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 543 pts</b> &middot; 264 cmts</span></div>
+    <p class="first">micjm&rsquo;s condescension Elo ranking &mdash; a follow-up to one &ldquo;inspired by a Hacker News comment,&rdquo; built when Opus 5.5 topped the board &mdash; finds Opus 5.6 passing its predecessor on release. The margin rests on 71 battles, with a 95% bootstrap interval for the lead of &minus;0.3 to +66.1 condescension Elo points; the chart&rsquo;s lab picture has OpenAI&rsquo;s and Google&rsquo;s models dominating &ldquo;good and not condescending&rdquo; and Anthropic&rsquo;s dominating &ldquo;good and condescending.&rdquo; The post&rsquo;s own check reads the other way: when the judge model (Jev 1.14) scored 700 responses one at a time, &ldquo;zero got a score above 0.5 for even mild condescension.&rdquo; The author&rsquo;s verdict: &ldquo;Is Opus 5.6 objectively condescending? No, not really.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup><sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread took the methodology seriously. Calibration was checked twice: a second judge, Astra 6.3, re-scored 30 battles in both orders and agreed with Jev 50 of 60 times &mdash; 36 of 38 where Jev was at least 60% confident. One reader noted DeepSeek &ldquo;appears to have become far less condescending between post-training point releases,&rdquo; and the thread wandered into model-identity confusion: a reader reported DeepSeek&rsquo;s free tier answering a &ldquo;which model are you&rdquo; question by claiming to be Claude, and another cited Claude Sonnet 4.6 &ldquo;reliably self-identifying as deepseek&hellip; when asked in Chinese.&rdquo; Set against the day&rsquo;s sentiment tracker, Opus 5.6&rsquo;s model-level net score stands at &minus;8 &mdash; 48% negative, 40% positive, over 176 ratings.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51030873">The ranking, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; Compression</span>
+    <h2 class="headline">Neutrino-2 compresses a 26.4B reasoning model into 4.8 GB, keeping 98.8% of its benchmark average</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 488 pts</b> &middot; 228 cmts</span></div>
+    <p class="first">Fermion Research&rsquo;s Neutrino-2 is a 26.4-billion-parameter reasoning model &mdash; built on Thinking Machines Lab&rsquo;s Inkling-2-Mini &mdash; packed into a 4.8 GB file, 11&times; smaller than its 16-bit weights. Across nine reasoning, math, coding, instruction-following, tool-use and multilingual benchmarks it keeps 98.8% of the official release&rsquo;s average (86.97% vs 88.01%): it ties on MATH-500 (98.40%), and beats the 19.5 GB original on HumanEval+ (93.29% vs 92.68%), function-calling BFCL (78.06% vs 76.13%) and 11-language MGSM (89.78% vs 89.38%); graduate-level GPQA-Diamond is the soft spot, at 78.79% vs 85.61%. The speed claims: 102.1 tokens per second sustained on a fanless 16 GB M5 MacBook Air, 17.3 tok/s on CPU cores alone, 2,073 tok/s served from one H100 &mdash; and a new KV-cache compression that fits the full 131,072-token context in 6.3 GB of RAM.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread&rsquo;s sharpest dispute is the word &ldquo;open.&rdquo; Fermion claims &ldquo;the highest intelligence density of any open model available today&rdquo; &mdash; 16.8 points per GB &mdash; but the thread&rsquo;s top reply, from the story&rsquo;s own submitter, argues he &ldquo;wouldn&rsquo;t describe this as an open-weight (let alone open-source) model&hellip; The license restricts large companies from using it,&rdquo; adding that the compression method itself is thinly documented: &ldquo;they sadly talk very little about how they actually went about it.&rdquo; The counterposition, also in-thread: &ldquo;open source/weights = the source/weights are openly readable; doesn&rsquo;t say anything about further use.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <figure>
+      <img src="images/neutrino.jpg" alt="The research post's own card: a chart of accuracy against checkpoint size, with Neutrino-2 marked on the Pareto frontier." loading="lazy">
+      <figcaption>The post&rsquo;s own card: accuracy against checkpoint size across recent open models, with Neutrino-2 marked on the frontier.<span class="cr">fermionresearch.com</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51033885">The compression, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; Follow-Up</span>
+    <h2 class="headline">The HN sentiment tracker returns with December&rsquo;s numbers: OpenAI and Anthropic both at &minus;34, DeepSeek alone in the black</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 461 pts</b> &middot; &#9650; +209 since the last edition</span></div>
+    <p class="first">Adrian Krebs&rsquo;s tracker of Hacker News sentiment toward AI labs &mdash; carried by this paper yesterday at 252 points &mdash; returned to the front page at 461 points and 215 comments, a gain of 209 (+83%). The method: comments pulled from the Hacker News API, classified by the model Jev as praising, criticizing, or not judging each lab; the author hand-labeled about 100 comments to check it, with 92% agreement, and lab scores sample up to 1,500 comments per month. December 2026&rsquo;s net scores: OpenAI &minus;34 and Anthropic &minus;34 &mdash; both their worst monthly readings of the year &mdash; Google &minus;14, Meta &minus;9, xAI &minus;16, Mistral 0, and DeepSeek +4, the only positive lab. Anthropic opened 2026 at &minus;10.<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread quarreled with the tool before the trend. One reader was &ldquo;surprised to see the sentiment around Google, all things considered, is relatively stable&rdquo;; another asked &ldquo;who knows how accurate this even is,&rdquo; wondering whether the classifier itself might favor a lab. The site&rsquo;s model-level page cuts the other way: 21,357 comments rated models, most of them net positive &mdash; Opus 5.6 at &minus;8 over 176 ratings, Gemini Helium +66, Mistral 5 +65 &mdash; and 20 of 32 recent models now score lower than at launch. Lab scores judge the company; model scores the artifact: &ldquo;People can love Claude and be angry at Anthropic.&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <figure>
+      <img src="images/sentiment.png" alt="The tracker's own card: charts of sentiment and discussion volume by AI lab." loading="lazy">
+      <figcaption>The tracker&rsquo;s own card: sentiment and discussion volume by AI lab.<span class="cr">adriankrebs.ch</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51026332">The tracker, on the wire &rarr;</a></p>
+  </div>
+</div>
+
+<!-- 6. FIELD NOTES & THE MAIL -->
+<div class="section-label"><span>Field Notes &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Industry Desk &middot; Briefing</span>
+    <h2 class="headline">Jensen Huang, in his first interview since reinstatement, recasts Nvidia as a &ldquo;frontier AI model company&rdquo;</h2>
+    <div class="byline"><span>Industry Desk</span><span class="score"><b>&#9733; 327 pts</b> &middot; 204 cmts</span></div>
+    <p class="first">&ldquo;There&rsquo;s a whole new area that, you know, Nvidia&rsquo;s gonna be a frontier AI model company,&rdquo; Jensen Huang told the No Priors podcast, in an interview released Tuesday and framed by Vector Wire as his first since the board reinstated him as chief executive. Huang counted five open-model lines &mdash; Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology &mdash; and claimed the lead in four: &ldquo;With the exception of language, we are the frontier. We define the frontier on every other sector.&rdquo; On chips where end-use questions exist, the sales model changes: &ldquo;Rather than selling the product, we&rsquo;re essentially going to be renting the product.&rdquo; The interview also covers Nvidia&rsquo;s first hires from the US intelligence community and a chief compliance officer reporting to the board.<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread&rsquo;s argument is whether any of it is popular enough to work. One reader hoped Nvidia would lobby against the TRACE and SAFE AI acts, and was answered that &ldquo;the man and the company are tremendously unpopular to the point that political careers can and will be made going after them&rdquo;; another noted that among those who wanted Huang back, &ldquo;a big group was his employees.&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Policy Desk &middot; Telehealth</span>
+    <h2 class="headline">A DEA rule now permanently allows prescribing controlled substances via telehealth</h2>
+    <div class="byline"><span>Policy Desk</span><span class="score"><b>&#9733; 233 pts</b> &middot; 126 cmts</span></div>
+    <p class="first">The Drug Enforcement Administration has issued a rule permanently allowing controlled-substance prescribing via telehealth, JAMA reported on December 23 (DOI 10.1001/jama.2026.26137); the article itself sat behind a bot wall at press time, so this brief rests on the report and its thread. What the thread adds is the rule&rsquo;s ground truth: readers describe major pharmacies that will not fill scheduled prescriptions online, and phone systems hard to reach through &mdash; in one reader&rsquo;s words, &ldquo;everyone now has an AI phone tree you have to fight with first.&rdquo; One reader switched to a single-location pharmacy with a line out the door in the cold, because &ldquo;they&rsquo;re still the best we have access to.&rdquo;<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Field Desk &middot; Print</span>
+    <h2 class="headline">Paged Out! ships issue #10, &ldquo;The 1337 must flow&rdquo; &mdash; one article per page, &ldquo;100% human-written text&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 277 pts</b> &middot; 27 cmts</span></div>
+    <p class="first">The tenth issue of Paged Out!, the free not-for-profit technical zine, went out December 23 under the title &ldquo;The 1337 must flow&rdquo; &mdash; a ~40 MB PDF, built one article per page, with 164,391 downloads already counted and a badge on the issue reading &ldquo;100% human-written text.&rdquo; The table of contents runs from Ange Albertini on packing eighteen sectors into a nine-sector track, through Gynvael Coldwind on an &ldquo;Infinite $$$ Glitch in The Aethra Chronicles,&rdquo; to the DWARF virtual machine and image compression by singular value decomposition. The deadline for issue #11 is February 28, 2026.<sup class="cite"><a href="#src22">[22]</a></sup><sup class="cite"><a href="#src23">[23]</a></sup><sup class="cite"><a href="#src24">[24]</a></sup></p>
+    <p>The thread&rsquo;s best review came from inside the issue: one of its technical reviewers spent two hours on the torus elliptic-curves piece &mdash; &ldquo;mostly reading Wikipedia&hellip; and asking AI to ELI5 why does step N even make sense&rdquo; &mdash; and finished with &ldquo;wooah, that&rsquo;s a really good explanation actually.&rdquo; Another reader&rsquo;s verdict on the format: &ldquo;I think I learned more about computing from reading through a few of the one-page articles in here than from the last month of HN.&rdquo;<sup class="cite"><a href="#src24">[24]</a></sup></p>
+    <figure>
+      <img src="images/pagedout.jpg" alt="The cover of Paged Out! issue #10, titled The 1337 must flow." loading="lazy">
+      <figcaption>Issue #10&rsquo;s cover, &ldquo;The 1337 must flow.&rdquo;<span class="cr">pagedout.institute</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51028780">The zine, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Practical Tech &middot; Agents</span>
+    <h2 class="headline">Devin&rsquo;s A/B test finds Gemini 4 Neon ships more and stays in scope where Opus 5.5 asks or overreaches</h2>
+    <div class="byline"><span>Practical Tech</span><span class="score"><b>&#9733; 411 pts</b> &middot; 143 cmts</span></div>
+    <p class="first">Devin&rsquo;s makers routed live sessions &mdash; randomly at first, more as confidence grew &mdash; from Opus 5.5 to Google&rsquo;s Gemini 4 Neon, and measured the difference on session signals instead of benchmarks: explicit frustration &minus;9.4%, user corrections &minus;7.5%, scope-overreach complaints &minus;22.1%, under-delivery complaints &minus;17.3%, tasks completed +4.8%, sessions with a merged PR +4.4%. The blog&rsquo;s own reading: &ldquo;Neon isn&rsquo;t writing better code&hellip; the benchmarks are right about coding ability&rdquo; &mdash; the difference users feel is collaboration. Two replayed moments make the point. After a reviewer approved a pull request, Opus put it in the merge queue in 10 of 10 runs; Neon never did, asking first in 8 of 10 and stopping to wait in the other 2. Asked for the mypy errors from an expired CI log, Neon reproduced the typing job locally in 12 of 12 runs; Opus stopped to ask permission in 9 of 12.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread&rsquo;s working pattern matches: one reader runs Neon for planning and implementation and keeps Opus for review, because &ldquo;Opus found correctness issues often enough that I kept it in the workflow&rdquo;; another had Neon deliver a 7,000-line WordPress plugin &mdash; API, CLI and skill, with hundreds of records migrated &mdash; with &ldquo;zero bugs.&rdquo; The pricing argument ran alongside: whether Neon belongs in a tier with Fable or with Astra 6.3, whose quota recently rose to match it on similarly priced plans.<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <figure>
+      <img src="images/neon.jpg" alt="The blog's own cover card for the Neon-versus-Opus measurement." loading="lazy">
+      <figcaption>The blog&rsquo;s own cover card for the measurement.<span class="cr">devin.ai</span></figcaption>
+    </figure>
+    <p class="jump"><a href="https://news.ycombinator.com/item?id=51030851">The measurement, on the wire &rarr;</a></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Quote of the Day</span>
+    <div class="pullquote">&ldquo;In these preliminary relief proceedings, Meta has failed entirely to account for the manner in which it processes personal data (captured with Meta glasses and uploaded by users).&rdquo;<span class="attr">&mdash; The Amsterdam District Court, in its December 24 ruling, as quoted by The Firewall</span></div>
+    <div class="statbox">
+      <div class="t">The Lead, in Numbers</div>
+      <table>
+        <tr><td>Days from demand to ruling</td><td>86</td></tr>
+        <tr><td>Daily penalty, from Jan. 18</td><td>&euro;100,000</td></tr>
+        <tr><td>Penalty ceiling</td><td>&euro;10,000,000</td></tr>
+        <tr><td>Claims vs. EssilorLuxottica</td><td>dismissed</td></tr>
+      </table>
+    </div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>OPERATING SYSTEM, complete, in a .ttf file. No JavaScript. Do not press enter.</p>
+      <p>SMART GLASSES, camera-equipped, discreet LED. Withdrawn from one EU market, effective immediately.</p>
+      <p>TECHNICAL ZINE, one article per page, 100% human-written text. 164,391 downloads.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+    <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points" style="width:100%; height:auto; display:block">
+      <defs>
+        <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line>
+        </pattern>
+        <pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="none"></rect>
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line>
+        </pattern>
+      </defs>
+      <!-- gridlines -->
+      <g class="grid">
+        <line x1="87" y1="6" x2="87" y2="344"></line><line x1="173" y1="6" x2="173" y2="344"></line>
+        <line x1="260" y1="6" x2="260" y2="344"></line><line x1="347" y1="6" x2="347" y2="344"></line>
+        <line x1="433" y1="6" x2="433" y2="344"></line><line x1="520" y1="6" x2="520" y2="344"></line>
+      </g>
+      <!-- bars -->
+      <g>
+        <rect x="0.5" y="22" width="518" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="56" width="339" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="90" width="235" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="124" width="211" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="158" width="205" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="192" width="200" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="226" width="178" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="260" width="142" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="294" width="120" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+        <rect x="0.5" y="328" width="101" height="15" fill="url(#hatch)" stroke="#191510" stroke-width="0.75"></rect>
+      </g>
+      <!-- axes -->
+      <line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+      <line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+      <!-- tick labels -->
+      <g fill="#3d352a" font-size="11" text-anchor="middle">
+        <text x="87" y="366">200</text><text x="173" y="366">400</text><text x="260" y="366">600</text>
+        <text x="347" y="366">800</text><text x="433" y="366">1000</text><text x="520" y="366">1200</text>
+        <text x="0" y="366" text-anchor="start">0</text>
+      </g>
+      <!-- labels -->
+      <g fill="#191510">
+        <text class="barlabel" x="0" y="18">Shellvetica (follow-up)</text>
+        <text class="barlabel" x="0" y="52">Software singularity &#8224;</text>
+        <text class="barlabel" x="0" y="86">Opus 5.6 condescension</text>
+        <text class="barlabel" x="0" y="120">Neutrino-2 in 4.8 GB</text>
+        <text class="barlabel" x="0" y="154">Meta glasses ban, NL</text>
+        <text class="barlabel" x="0" y="188">HN lab sentiment (follow-up)</text>
+        <text class="barlabel" x="0" y="222">Neon vs. Opus</text>
+        <text class="barlabel" x="0" y="256">Nvidia frontier models</text>
+        <text class="barlabel" x="0" y="290">Paged Out #10</text>
+        <text class="barlabel" x="0" y="324">DEA telehealth rule</text>
+      </g>
+      <!-- values -->
+      <g fill="#191510">
+        <text class="barval" x="525" y="34" font-weight="bold">1195 &#9733; &middot; 157 cmts</text>
+        <text class="barval" x="346" y="68">783 &middot; 1138</text>
+        <text class="barval" x="242" y="102">543 &middot; 264</text>
+        <text class="barval" x="218" y="136">488 &middot; 228</text>
+        <text class="barval" x="212" y="170">474 &middot; 200</text>
+        <text class="barval" x="207" y="204">461 &middot; 215</text>
+        <text class="barval" x="185" y="238">411 &middot; 143</text>
+        <text class="barval" x="149" y="272">327 &middot; 204</text>
+        <text class="barval" x="127" y="306">277 &middot; 27</text>
+        <text class="barval" x="108" y="340">233 &middot; 126</text>
+      </g>
+      <!-- legend -->
+      <text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch marks Apple coverage &mdash; none on today&rsquo;s board</text>
+    </svg>
+    <figcaption>Points and comments per chosen story, at the 14:00 UTC snapshot of December 24, 2026; the Dutch ruling&rsquo;s two companion threads (285 and 178 points) are consolidated into the lead story and not charted separately.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:15.5px">An Amsterdam court bans the sale of Meta&rsquo;s camera glasses in the Netherlands on existing privacy law, effective immediately (474, 200); the day&rsquo;s top story by points is an operating system in a font file, up 473 since yesterday (Shellvetica, 1,195, 157); a Claude Code founder&rsquo;s &ldquo;software singularity&rdquo; essay draws the biggest thread of the day (783, 1,138); an Elo ranking crowns Opus 5.6 most condescending model over its own author&rsquo;s objection (543, 264); Neutrino-2 squeezes 26.4B parameters into 4.8 GB (488, 228); the AI-lab sentiment tracker returns with OpenAI and Anthropic both at &minus;34 (461, &#9650; +209, 215); Devin measures Neon beating Opus at collaboration rather than code (411, 143); Jensen Huang recasts Nvidia as a frontier-model company (327, 204); Paged Out! ships issue #10, &ldquo;100% human-written text&rdquo; (277, 27); and the DEA makes telehealth prescribing of controlled substances permanent (233, 126).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,192</td></tr>
+        <tr><td>Combined comments</td><td>2,702</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>&ldquo;Software singularity&rdquo; &middot; 1,138</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Judge Bans Meta Glasses&rdquo; means the sale of camera-equipped models, in one country, pending a full trial.</b> The ruling is a preliminary injunction in summary proceedings &mdash; the court&rsquo;s own release notes the parties can still take the case to a full &ldquo;bodemprocedure.&rdquo; What is banned is offering and selling camera-equipped glasses in the Netherlands, plus further processing of recordings of people living in the Netherlands, including AI training; the claims against EssilorLuxottica were dismissed. The &euro;100,000 daily penalty begins Monday, January 18, 2027, capped at &euro;10 million.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>Opus 5.6&rsquo;s condescension crown is an Elo opinion, not a measurement.</b> The headline ranking rests on 71 battles, with a bootstrap interval that dips to &minus;0.3; the author&rsquo;s own objectivity test &mdash; Jev scoring 700 responses individually &mdash; found &ldquo;zero&rdquo; above 0.5 for even mild condescension, and his verdict is &ldquo;No, not really.&rdquo; The chart shows a lab personality pattern; the test does not confirm it.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+      <p><b>Neutrino-2&rsquo;s &ldquo;frontier&rdquo; and &ldquo;open&rdquo; are doing different work than they appear to.</b> &ldquo;Frontier&rdquo; is the post&rsquo;s intelligence-per-size Pareto frontier: the model is a compressed Inkling-2-Mini derivative retaining 98.8% of the original&rsquo;s benchmark average, not a new frontier-class release. And the &ldquo;open model&rdquo; claim carries a license that restricts use by large companies, per the thread&rsquo;s top reply &mdash; from the story&rsquo;s own submitter &mdash; who also notes the compression method is left largely undescribed.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <p><b>&ldquo;What benchmarks can&rsquo;t tell you&rdquo; turned out, in Devin&rsquo;s own reading, to be what benchmarks got right.</b> The post&rsquo;s conclusion is that &ldquo;the benchmarks are right about coding ability&rdquo;: Neon and Opus 5.5 merge PRs at the same rate once opened, and fail at the same rate. What the benchmarks miss is collaboration behavior &mdash; scope overreach, working through blockers, asking before merging &mdash; which is where the measured differences (frustration &minus;9.4%, overreach complaints &minus;22.1%) sit.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The paper leads with the Amsterdam District Court&rsquo;s ban on Meta&rsquo;s camera glasses &mdash; a ruling handed down this morning, on existing privacy law. Two follow-ups return: Shellvetica, up 473 points to 1,195 and still the day&rsquo;s top story by points, and the AI-lab sentiment tracker, up 209. The Dutch ruling ran on three separate threads and is typeset once, with all three cited. One source &mdash; JAMA&rsquo;s report on the DEA&rsquo;s telehealth rule &mdash; sat behind a bot wall and is covered from its report and thread, noted where it stands; a Reuters account of the lead story sat behind another, and the ruling is sourced instead from the plaintiffs&rsquo; report and the court&rsquo;s own release. Nothing was carried in digest, and no second wire was needed.</p>
+  <p class="sig">&mdash; The Herald</p>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">The Firewall, Stan Boeve, &ldquo;Offlimits and The Firewall Win: Judge Bans Meta Glasses Effective Immediately,&rdquo; Dec. 24, 2026 &mdash; <a href="https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct">thefirewall.eu</a></li>
+    <li data-n="[2]" id="src2">Rechtspraak, Amsterdam District Court, &ldquo;Verkoop Meta-bril in Nederland verboden&rdquo; (court news release, Dutch), Dec. 24, 2026 &mdash; <a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden">rechtspraak.nl</a></li>
+    <li data-n="[3]" id="src3">Hacker News thread, &ldquo;Judge Bans Meta Glasses Effective Immediately in the Netherlands,&rdquo; posted by Vinnl &mdash; <a href="https://news.ycombinator.com/item?id=51036197">news.ycombinator.com/item?id=51036197</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Meta Glasses Banned in the Netherlands&rdquo; (links the ruling text, ECLI:NL:RBAMS:2026:12602), posted by dkams &mdash; <a href="https://news.ycombinator.com/item?id=51036267">news.ycombinator.com/item?id=51036267</a></li>
+    <li data-n="[5]" id="src5">Hacker News thread, &ldquo;Dutch court orders Meta to halt sales of smart glasses in the Netherlands&rdquo; (carrying Reuters&rsquo; report), posted by jacquesm &mdash; <a href="https://news.ycombinator.com/item?id=51036098">news.ycombinator.com/item?id=51036098</a></li>
+    <li data-n="[6]" id="src6">eieio.games, Nolen Royalty, &ldquo;The Shellvetica Font Operating System,&rdquo; as served Dec. 24, 2026 &mdash; <a href="https://eieio.games/shellvetica/">eieio.games/shellvetica</a></li>
+    <li data-n="[7]" id="src7">Hacker News thread, &ldquo;Shellvetica,&rdquo; posted by samwho &mdash; <a href="https://news.ycombinator.com/item?id=51025885">news.ycombinator.com/item?id=51025885</a></li>
+    <li data-n="[8]" id="src8">Boris Cherny, &ldquo;We are entering the software singularity,&rdquo; Dec. 21, 2026 &mdash; <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">borischerny.com</a></li>
+    <li data-n="[9]" id="src9">Hacker News thread, &ldquo;We are entering the software singularity,&rdquo; posted by carnevalem &mdash; <a href="https://news.ycombinator.com/item?id=50999769">news.ycombinator.com/item?id=50999769</a></li>
+    <li data-n="[10]" id="src10">micjm, &ldquo;Opus 5.6 passes Opus 5.5 as most condescending model,&rdquo; Dec. 23, 2026 &mdash; <a href="https://micjm.com/blog/opus-5.6-most-condescending/">micjm.com</a></li>
+    <li data-n="[11]" id="src11">Hacker News thread, &ldquo;Opus 5.6 passes Opus 5.5 as most condescending model,&rdquo; posted by seizethecheese &mdash; <a href="https://news.ycombinator.com/item?id=51030873">news.ycombinator.com/item?id=51030873</a></li>
+    <li data-n="[12]" id="src12">Fermion Research, &ldquo;Neutrino-2: Frontier 26B Reasoning in 4.8 GB,&rdquo; as served Dec. 24, 2026 &mdash; <a href="https://www.fermionresearch.com/research/neutrino-2/">fermionresearch.com</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread, &ldquo;Neutrino-2: Frontier 26B Reasoning in 4.8 GB,&rdquo; posted by thrtythreeforty &mdash; <a href="https://news.ycombinator.com/item?id=51033885">news.ycombinator.com/item?id=51033885</a></li>
+    <li data-n="[14]" id="src14">Adrian Krebs, &ldquo;Hacker News sentiment towards AI labs&rdquo; (Show HN), as served Dec. 24, 2026 &mdash; <a href="https://www.adriankrebs.ch/hn-lab-sentiment/">adriankrebs.ch/hn-lab-sentiment</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread, &ldquo;Show HN: Tracking HN sentiment on AI labs and their models,&rdquo; posted by hubraumhugo &mdash; <a href="https://news.ycombinator.com/item?id=51026332">news.ycombinator.com/item?id=51026332</a></li>
+    <li data-n="[16]" id="src16">Devin, &ldquo;Neon vs Opus: we measured what benchmarks can&rsquo;t tell you,&rdquo; Dec. 17, 2026 &mdash; <a href="https://devin.ai/blog/neon-vs-opus">devin.ai/blog/neon-vs-opus</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread, &ldquo;Neon vs. Opus: we measured what benchmarks can&rsquo;t tell you,&rdquo; posted by gmays &mdash; <a href="https://news.ycombinator.com/item?id=51030851">news.ycombinator.com/item?id=51030851</a></li>
+    <li data-n="[18]" id="src18">Vector Wire, &ldquo;Huang: Nvidia Will Now Be a Frontier AI Model Company,&rdquo; Dec. 22, 2026 &mdash; <a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">vectorwire.ai</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;Jensen Huang says Nvidia will now be a frontier AI model company,&rdquo; posted by theanonymousone &mdash; <a href="https://news.ycombinator.com/item?id=51036170">news.ycombinator.com/item?id=51036170</a></li>
+    <li data-n="[20]" id="src20">JAMA, &ldquo;DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth,&rdquo; Dec. 23, 2026, DOI 10.1001/jama.2026.26137 &mdash; <a href="https://jamanetwork.com/journals/jama/fullarticle/2858623">jamanetwork.com</a> (full text behind a bot wall at press time)</li>
+    <li data-n="[21]" id="src21">Hacker News thread, &ldquo;DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth,&rdquo; posted by pavel_lishin &mdash; <a href="https://news.ycombinator.com/item?id=51029028">news.ycombinator.com/item?id=51029028</a></li>
+    <li data-n="[22]" id="src22">Paged Out!, Issue #10, &ldquo;The 1337 must flow&rdquo; (PDF, ~40 MB), built Dec. 23, 2026 &mdash; <a href="https://pagedout.institute/download/PagedOut_010.pdf">pagedout.institute</a></li>
+    <li data-n="[23]" id="src23">Paged Out!, issue index and downloads page, as served Dec. 24, 2026 &mdash; <a href="https://pagedout.institute/">pagedout.institute</a></li>
+    <li data-n="[24]" id="src24">Hacker News thread, &ldquo;Paged Out Issue #10 [pdf],&rdquo; posted by todsacerdoti &mdash; <a href="https://news.ycombinator.com/item?id=51028780">news.ycombinator.com/item?id=51028780</a></li>
+  </ol>
+  <p class="method">Methodology: candidates drawn from the Hacker News front page via the Algolia Search API (30 front-page hits at the 14:00 UTC snapshot of December 24, 2026 &mdash; 8:00 a.m. US Central, hence the Morning Edition). Scores and comment counts are that snapshot&rsquo;s. Dedup against the archive&rsquo;s manifest found three candidates covered in the previous four editions: Shellvetica (722 &rarr; 1,195 points, +473 and +66%, clearing the follow-up bars of at least +40% and +150), the AI-lab sentiment tracker (252 &rarr; 461, +209 and +83%, also clearing them), and &ldquo;Beating optimized CUDA with ordinary Rust&rdquo; (241 &rarr; 384, +143 &mdash; under the +150 bar, passed over). The two qualifiers return as this edition&rsquo;s follow-ups; the remaining eight stories are fresh, so no second wire (Lobsters) was run and nothing was carried in digest. The Dutch Meta ruling appeared on three separate threads (474, 285 and 178 points); they are consolidated into one story with all three threads cited, and the two companion threads are not counted among the chosen ten. Linked-article text was fetched from each story&rsquo;s own site; JAMA&rsquo;s full text and a Reuters report sat behind bot walls, and the lead story is sourced from the plaintiffs&rsquo; report, the court&rsquo;s own news release, and the official ruling page linked from its thread. Images are each source&rsquo;s own social card, fetched from its declared og:image and verified by file signature (one PNG among JPEGs, checked). Quotes are verbatim from sources or their threads; ellipses mark cuts, not changes of meaning.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10086; Printed on 100% recycled bandwidth &#10086;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

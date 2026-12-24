@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-24-morning",
+      "date": "2026-12-24",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51036197,
+          "title": "Judge Bans Meta Glasses Effective Immediately in the Netherlands",
+          "score": 474,
+          "comments": 200
+        },
+        {
+          "id": 51025885,
+          "title": "Shellvetica",
+          "score": 1195,
+          "comments": 157
+        },
+        {
+          "id": 50999769,
+          "title": "We are entering the software singularity",
+          "score": 783,
+          "comments": 1138
+        },
+        {
+          "id": 51030873,
+          "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+          "score": 543,
+          "comments": 264
+        },
+        {
+          "id": 51033885,
+          "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+          "score": 488,
+          "comments": 228
+        },
+        {
+          "id": 51026332,
+          "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+          "score": 461,
+          "comments": 215
+        },
+        {
+          "id": 51030851,
+          "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+          "score": 411,
+          "comments": 143
+        },
+        {
+          "id": 51036170,
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "score": 327,
+          "comments": 204
+        },
+        {
+          "id": 51028780,
+          "title": "Paged Out Issue #10 [pdf]",
+          "score": 277,
+          "comments": 27
+        },
+        {
+          "id": 51029028,
+          "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
+          "score": 233,
+          "comments": 126
+        }
+      ]
+    },
+    {
       "folder": "2026-12-23-afternoon",
       "date": "2026-12-23",
       "label": "Afternoon",
@@ -2036,74 +2104,6 @@
           "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
           "score": 241,
           "comments": 74
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-03-morning",
-      "date": "2026-12-03",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50730738,
-          "title": "NSA advises immediate transition to post-quantum cryptography",
-          "score": 2448,
-          "comments": 1193
-        },
-        {
-          "id": 50734452,
-          "title": "What to Make of the NSA Advisory",
-          "score": 1014,
-          "comments": 289
-        },
-        {
-          "id": 50736464,
-          "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-          "score": 895,
-          "comments": 201
-        },
-        {
-          "id": 50740554,
-          "title": "Joint statement on transition to post-quantum cryptography",
-          "score": 409,
-          "comments": 383
-        },
-        {
-          "id": 50742477,
-          "title": "Anatomy of an AI Kill Chain",
-          "score": 332,
-          "comments": 240
-        },
-        {
-          "id": 50744748,
-          "title": "Stop It. Just Stop It",
-          "score": 326,
-          "comments": 130
-        },
-        {
-          "id": 50733083,
-          "title": "Laravel Go",
-          "score": 267,
-          "comments": 193
-        },
-        {
-          "id": 50736864,
-          "title": "After a year of tinkering, my factory is finally running smoothly",
-          "score": 266,
-          "comments": 330
-        },
-        {
-          "id": 50733624,
-          "title": "Zig gets improved float parser/formatter",
-          "score": 262,
-          "comments": 60
-        },
-        {
-          "id": 50719276,
-          "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
-          "score": 250,
-          "comments": 302
         }
       ]
     }
