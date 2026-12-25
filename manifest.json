@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-25-morning",
+      "date": "2026-12-25",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51027595,
+          "title": "Open-source AI backers are organizing for a Washington fight",
+          "score": 1730,
+          "comments": 616
+        },
+        {
+          "id": 51046440,
+          "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+          "score": 988,
+          "comments": 311
+        },
+        {
+          "id": 51041924,
+          "title": "Backdoor in upstream anacron since Dec 2025",
+          "score": 618,
+          "comments": 235
+        },
+        {
+          "id": 51043148,
+          "title": "A full 0-click AirDrop chain from a TLS bug",
+          "score": 376,
+          "comments": 107
+        },
+        {
+          "id": 51030842,
+          "title": "The hard problem of consciousness doesn't correlate with anything",
+          "score": 293,
+          "comments": 501
+        },
+        {
+          "id": 51048515,
+          "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile",
+          "score": 254,
+          "comments": 274
+        },
+        {
+          "id": 51045612,
+          "title": "What's New in Ruby 4.1",
+          "score": 217,
+          "comments": 79
+        },
+        {
+          "id": 51032936,
+          "title": "The IBM mainframe: How it runs and why it survives (2023)",
+          "score": 207,
+          "comments": 98
+        },
+        {
+          "id": 51028723,
+          "title": "For decades, he unclogged Mexico City's sewers. No one wants to replace him",
+          "score": 192,
+          "comments": 101
+        },
+        {
+          "id": 51042528,
+          "title": "Roc is sans-io",
+          "score": 155,
+          "comments": 37
+        }
+      ]
+    },
+    {
       "folder": "2026-12-24-afternoon",
       "date": "2026-12-24",
       "label": "Afternoon",
@@ -2054,74 +2122,6 @@
           "title": "Claude still falls for old jailbreak exploits",
           "score": 206,
           "comments": 101
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-04-morning",
-      "date": "2026-12-04",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50749139,
-          "title": "Rex is now available to everyone",
-          "score": 944,
-          "comments": 326
-        },
-        {
-          "id": 50749376,
-          "title": "Prelude 9B open European model",
-          "score": 928,
-          "comments": 246
-        },
-        {
-          "id": 50755448,
-          "title": "Qwen4-35B-A3B",
-          "score": 811,
-          "comments": 192
-        },
-        {
-          "id": 50754860,
-          "title": "I quit big tech to build with AI",
-          "score": 697,
-          "comments": 350
-        },
-        {
-          "id": 50750276,
-          "title": "Post-quantum key exchange in Tailscale v1.106",
-          "score": 465,
-          "comments": 87
-        },
-        {
-          "id": 50751970,
-          "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-          "score": 363,
-          "comments": 88
-        },
-        {
-          "id": 50756729,
-          "title": "Keeping HTTPS Connections Safe in Chrome",
-          "score": 355,
-          "comments": 189
-        },
-        {
-          "id": 50756365,
-          "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
-          "score": 299,
-          "comments": 255
-        },
-        {
-          "id": 50753804,
-          "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
-          "score": 269,
-          "comments": 767
-        },
-        {
-          "id": 50757517,
-          "title": "Intellectual Debt After Generative AI",
-          "score": 257,
-          "comments": 217
         }
       ]
     }
