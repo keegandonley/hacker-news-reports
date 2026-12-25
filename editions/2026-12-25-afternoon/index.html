@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 25, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 2,475 Points &middot; 1,154 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Friday, December 25, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">449 pts &middot; 360 cmts &middot; most-discussed of the ten (&#8224;)</span><b>Security Desk</b>A NixOS user finds a 12&thinsp;MB Go backdoor on a laptop &mdash; a customized ligolo-ng build phoning pytorch-models-cdn.com through a Vultr host in Singapore, installed in October by something already on the machine. ClamAV did not recognize it.</div>
+  <div class="cell"><span class="tag">530 pts &middot; 177 cmts &middot; most-upvoted of the day</span><b>Culture Desk</b>A 2022 essay on complexity returns to the top of the Christmas front page, and the thread asks what the grug brain makes of the machines that now write the code.</div>
+  <div class="cell"><span class="tag">407 pts &middot; 139 cmts</span><b>Field Desk</b>Ian Clarke announces Freenet 1.0: a decentralized web whose apps need no servers, after a year of the network running live &mdash; and &ldquo;still experimental&rdquo; in many respects, by its author&rsquo;s own caveat.</div>
+  <div class="cell"><span class="tag">253 pts &middot; 73 cmts</span><b>Security Desk</b>Coinbase confirms stolen corporate cash: reports put it near $80 million, moved into roughly 38,000 ETH and 18.7 million DAI. The bug is patched; customer funds, the exchange says, are unaffected.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Culture Desk &middot; The Long Return</span>
+    <h2 class="headline">A four-year-old essay on complexity tops the Christmas front page</h2>
+    <h3 class="deck">&ldquo;The Grug Brained Developer,&rdquo; Carson Gross&rsquo;s 2022 guide to thinking like a &ldquo;self-aware smol brained&rdquo; developer, returns with 530 points &mdash; the day&rsquo;s most-upvoted story &mdash; while the thread rewrites it for the age of AI assistants.</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 530 pts</b> &middot; 177 comments</span></div>
+    <p class="first">The most-upvoted story on Hacker News this Christmas afternoon is four years old. &ldquo;The Grug Brained Developer&rdquo; &mdash; Carson Gross&rsquo;s 2022 essay, subtitled &ldquo;a layman&rsquo;s guide to thinking like the self-aware smol brained&rdquo; &mdash; returned to the top of the front page with 530 points and 177 comments, ahead of every piece of news the day produced. The essay collects, in deliberately broken English, the lessons of a long programming life; its author also created the htmx library.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>Its organizing claim comes first: &ldquo;apex predator of grug is complexity.&rdquo; The grug-brained developer favors the 80/20 solution &mdash; &ldquo;80 want with 20 code,&rdquo; in the essay&rsquo;s phrasing &mdash; delays factoring a code base until real cut points &ldquo;emerge from code,&rdquo; and prizes the interface narrow enough to trap the complexity demon &ldquo;like trapped in crystal.&rdquo; The same suspicion meets process: the essay&rsquo;s warnings on agile methodology include the &ldquo;agile shaman&rdquo; who answers every failed project with &ldquo;you didn&rsquo;t do agile right!&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s life is the AI angle. &ldquo;No, grug not build that feature &mdash; jarvis build feature for grug,&rdquo; one reader wrote in the essay&rsquo;s own register, and the replies beneath it imagine the grug brain in the age of the &ldquo;magic thinking box.&rdquo; The most-linked follow-up is Gross&rsquo;s own later essay on working with AI. The thread&rsquo;s most serious note comes from a reader thirty years in, quoting the essay back at it: &ldquo;the world is ugly and gronky many times and so also must code be &mdash; this grug&rsquo;s hardest and most useful lesson of all.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Security Desk &middot; The Found Backdoor</span>
+    <h2 class="headline">A NixOS user finds a full backdoor on a laptop, and no trace of how it got there</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 449 pts</b> &middot; 360 cmts &middot; &#8224;</span></div>
+    <p class="first">The day&rsquo;s most-discussed thread, at 360 comments, began as a forum post: a NixOS user found a 12&thinsp;MB Go binary at <em>~/.local/share/nix/nix-update</em> &mdash; with a matching systemd user service and timer, none of it managed by home-manager &mdash; and had an AI model, DeepSeek, reverse-engineer it. The verdict: a heavily customized build of ligolo-ng, a reverse-tunnel and pivoting tool, garble-obfuscated with its module path mangled and its command-and-control domain encrypted at rest, carrying uTLS and uQUIC fingerprint mimicry, post-quantum crypto via cloudflare/circl, and protocol support for file upload, download, remote execution and port forwarding &mdash; full pivoting plus RCE. Its controller: pytorch-models-cdn.com, resolving to 139.180.189.72, a Vultr host in Singapore that threat intelligence has flagged as C2 since at least January 2025.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The installation is the eerie part. It landed October 22, 2026, between 22:04 and 22:07 &mdash; the binary written over roughly 95 seconds, then timer, service, chmod, daemon-reload &mdash; with no trace in bash history, no SSH login, no cron, no auditd (not enabled): something already running on the machine installed it. Under strace, the binary resolves its C2 domain on every attempt, connects on port 443, completes a TLS handshake with certificate verification disabled, sends about 347 bytes, receives about 928, and repeats that cycle exactly three times, roughly 300 seconds apart, before exiting. ClamAV did not recognize it; an older unexplained file, <em>~/.sys1og.conf</em>, has sat on the machine since July 17.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>Where it came from is the open question, and the thread&rsquo;s best lead is the poster&rsquo;s own: they use a third-party AI proxy service, and concede a malicious tool call returned during a long conversation could be the entry point. A reply warns that such proxies may buy tokens from upstream providers outside the customer&rsquo;s sight, and suggests auditing the coding agent&rsquo;s history first. Another reader flagged that the poster later found a user-level fwupd.service running nine minutes at 3.7&thinsp;GB of RAM before vanishing &mdash; the box may have been hit before October. One commenter&rsquo;s summary of the platform&rsquo;s reputation: &ldquo;I can&rsquo;t get a virus on my NixOS laptop because I can&rsquo;t even run a normal program from the Internet!&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; The Decentral Web</span>
+    <h2 class="headline">Freenet declares 1.0: a web with no servers, a year in the wild</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 407 pts</b> &middot; 139 cmts</span></div>
+    <figure>
+      <img src="images/freenet.png" alt="The announcement card for Freenet 1.0." loading="lazy">
+      <figcaption>The announcement card for Freenet 1.0. <span class="cr">Credit: freenet.org</span></figcaption>
+    </figure>
+    <p class="first">Ian Clarke announced Freenet 1.0 on Christmas Day &mdash; version 1.0 of what the announcement calls &ldquo;a decentralized replacement for the World Wide Web.&rdquo; Freenet applications need no servers: everyone running a node contributes a little bandwidth, storage and processing power, and that collective hosts every app on the network, so capacity grows with demand. The network has been up and running for a year, the announcement says, spent finding and fixing bugs, improving performance, and learning how routing and synchronization behave under real-world conditions.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The applications already on it: group chat (River), forums and imageboards (Fora), games including FreeChess and a shared 3D voxel world (VoxRedux), a collaborative pixel canvas (FreePlace), encrypted file transfer (FreeHole), microblogging (Freebird), search (clover-search), and more than 180 apps indexed on Atlas, a discovery directory built on Freenet itself. Clarke&rsquo;s caveat sits in the announcement: &ldquo;In many respects Freenet is still experimental.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>One correction, which the thread supplies and the announcement does not: today&rsquo;s Freenet is not the 1999 project of that name &mdash; that code base continues as Hyphanet. Today&rsquo;s Freenet is the architecture Clarke began in 2019 under the internal name Locutus, and the project&rsquo;s FAQ contrasts the previous version&rsquo;s focus on anonymity with the new one&rsquo;s priorities. &ldquo;I created Freenet in 1999,&rdquo; Clarke wrote in the thread. &ldquo;In 2019 I began working on a new architecture.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Money, Governance &amp; the AI Question</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Security Desk &middot; The Exchange</span>
+    <h2 class="headline">Coinbase confirms stolen corporate cash; reports put it near $80 million</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 253 pts</b> &middot; 73 cmts</span></div>
+    <figure>
+      <img src="images/coinbase.webp" alt="An illustration accompanying the report on the Coinbase theft." loading="lazy">
+      <figcaption>An illustration accompanying the report. <span class="cr">Credit: crypto.news</span></figcaption>
+    </figure>
+    <p class="first">Coinbase confirmed on Christmas Day that individuals exploited a vulnerability in its platform to steal corporate funds, saying there was &ldquo;no access to Coinbase systems or accounts&rdquo; and that customer funds, accounts and operations are unaffected. Reports put the withdrawals near $80 million, converted into roughly 38,000 ETH and 18.7 million DAI; Coinbase did not confirm the figure, calling the loss &ldquo;a small amount of Coinbase corporate cash taken through a bug in the platform.&rdquo; The bug is patched, and the exchange says it is pursuing the individuals responsible and working to recover the funds.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread&rsquo;s sharpest comment is aimed at the statement&rsquo;s wording, not the sum. &ldquo;The hackers didn&rsquo;t access the &lsquo;system&rsquo;, only the &lsquo;platform&rsquo;,&rdquo; one reader wrote, quoting the release against the reported $80 million. &ldquo;We can all rest easy. Merry Christmas yall.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; Governance</span>
+    <h2 class="headline">The Inference Cooperative sells inference by dues, run by its members</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 221 pts</b> &middot; 88 cmts</span></div>
+    <p class="first">The Inference Cooperative is a member-governed project offering what it calls more ethical AI inference: members pay dues on a sliding scale and, in return, get chat and API access to a catalog of models through shared, cooperatively governed infrastructure. It is fiscally sponsored by Metagov, a nonprofit, and funded through its Open Collective; it runs its own federated Matrix server, a governance forum and a member dashboard, with a charter covering values, membership and governance.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread divides on stewardship and responsibility. One backer vouched for the people behind it: &ldquo;They&rsquo;ve navigated waves of new technology with integrity and I trust them to steward this kind of project well.&rdquo; The sharpest question came from a reader who supports open-weight models but asked why open-weight organizations talk only about users&rsquo; rights and never their responsibilities &mdash; noting, as an example, that no open-weight model complies with the EU&rsquo;s text-watermarking rules.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; Privacy</span>
+    <h2 class="headline">An Ask HN reads Anthropic&rsquo;s privacy policy against itself, and the thread can&rsquo;t answer it</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 214 pts</b> &middot; 148 cmts</span></div>
+    <p class="first">An Ask HN posted Christmas Day turns Anthropic&rsquo;s privacy policy against itself. Section 2, as the poster quotes it, permits inputs and outputs to be used &ldquo;to train and improve Anthropic AI models, unless you opt out through your account settings&rdquo;; Section 10 permits use &ldquo;to improve the Services and conduct research (excluding model training).&rdquo; The question follows the gap between them: if a user opts out of training, can their Claude traces still be used to build RL environments for problems &ldquo;alike&rdquo; to the user&rsquo;s &mdash; which, the poster adds, &ldquo;would explain these subsidized $20/$200 subscriptions.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s answers are thinner than the question. &ldquo;No, we don&rsquo;t do that,&rdquo; one commenter replied &mdash; flatly, and without stating an affiliation. Another guessed that test and validation datasets are also built from &ldquo;not for training&rdquo; data, on no particular evidence. No answer from the company itself appears in the thread; what &ldquo;excluding model training&rdquo; excludes is left standing open.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. RELEASES, CULTURE & THE MAIL -->
+<div class="section-label"><span>Releases, Culture &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; The Long Support</span>
+    <h2 class="headline">Jev 1.16 ships with a 24-month guarantee and, by design, no benchmarks</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 100 pts</b> &middot; 56 cmts</span></div>
+    <figure>
+      <img src="images/jev.jpg" alt="The Jev 1.16 announcement card." loading="lazy">
+      <figcaption>The Jev 1.16 announcement card. <span class="cr">Credit: typesafe.ai</span></figcaption>
+    </figure>
+    <p class="first">TypeSafe&rsquo;s Jev 1.16 announcement opens with a disclaimer: the post contains &ldquo;no benchmarks, demos, over-optimization for attention, or claims of human demise and is more boring than regular AI releases, by design.&rdquo; The news underneath it is Long-Term Support, branded &ldquo;LTSafe&rdquo; &mdash; model versions meant to be deeply embedded in software that runs in the background for years, on a serving stack the company says it redesigned to sit &ldquo;on the frontier of intelligence-per-dollar&rdquo; while supporting exactly that.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The terms: every LTSafe model carries a 12-month deprecation notice, and Jev 1.16 &mdash; the first LTSafe release &mdash; carries a guaranteed lifespan of 24 months. The thread&rsquo;s most-upvoted comment was about the disclaimer, not the model: &ldquo;It is sad how refreshing this is.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; The Browser</span>
+    <h2 class="headline">Ladybird&rsquo;s Christmas alpha grows extension sidebars, shortcuts, native messaging</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 100 pts</b> &middot; 32 cmts</span></div>
+    <figure>
+      <img src="images/ladybird.png" alt="The release card for Ladybird 2026.52.0." loading="lazy">
+      <figcaption>The release card for Ladybird 2026.52.0 (alpha). <span class="cr">Credit: github.com</span></figcaption>
+    </figure>
+    <p class="first">Ladybird 2026.52.0, the browser project&rsquo;s Christmas-week alpha, is an extension-system release. Extensions can now show a resizable sidebar next to the page that stays open across tab switches (#18670); run in private windows with per-extension opt-in, off by default (#18949); exchange messages with applications on the user&rsquo;s computer through native messaging (#19127); and bind keyboard shortcuts to their commands (#19060). Older extensions from addons.mozilla.org that were refused over signature issues can now be installed (#19062).<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The &ldquo;password manager improvements&rdquo; of the HN headline are narrower than the phrase: Bitwarden&rsquo;s autofill suggestions below login fields now render as a list (#19053), and sites using HTTP authentication prompt for a username and password (#18036). Elsewhere, text fields with a datalist offer suggestions while typing (#18112); the address bar completes a site after a single visit and offers local-network devices by name (#19088, #19076); bookmarks can be multi-selected and dragged (#19486); and internationalized domain names render in their own script (#17678).<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The thread&rsquo;s argument is whether a browser should hold a password manager at all: one reader argues it &ldquo;should not exist&rdquo; inside any browser or operating system, since few users live on a single machine or a single browser &mdash; the feature&rsquo;s defenders did not carry the day in the thread, but the release notes answer in practice.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Holiday Front Page</span>
+    <h2 class="headline">Hacker News turns its numbers red and green for Christmas</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 120 pts</b> &middot; 49 cmts</span></div>
+    <p class="first">Hacker News is wearing its Christmas colors: the point and comment counters on the front page alternate red and green through the holiday. An Ask HN posted Christmas Day asked whether others saw it too &mdash; &ldquo;I noticed the numbers on HN are alternating red and green, is it just me? Love these Easter eggs.&rdquo; It is not new, the first reply confirmed: &ldquo;This happens every year on HN. Merry Christmas!&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread&rsquo;s one complaint is legibility &mdash; black text on the header&rsquo;s dark red is hard to read, one reader wrote, wishing for white &mdash; and the rest is greetings. The original poster signed off: &ldquo;Wishing all much joy and love today, may you also appreciate life for the little things.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <hr class="rule-thick" style="border:none;border-top:1px solid #b7ab93;margin:10px 0 8px">
+    <span class="kicker">Tools Desk &middot; Education</span>
+    <h2 class="headline">A 2019 list of challenging projects returns: text editors, emulators, compilers</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 81 pts</b> &middot; 32 cmts</span></div>
+    <figure>
+      <img src="images/challenging.png" alt="An illustration from the post on challenging projects." loading="lazy">
+      <figcaption>An illustration from the post. <span class="cr">Credit: austinhenley.com</span></figcaption>
+    </figure>
+    <p class="first">Austin Henley&rsquo;s 2019 essay &ldquo;Challenging projects every programmer should try&rdquo; returned to the front page on Christmas. The list is what he rebuilds whenever he wants to learn a new language or framework: a text editor &mdash; whose real problem is storing the document in memory, where a naive array fails on mid-document inserts and where ropes, gap buffers and piece tables live &mdash; a video game console emulator, flagged &ldquo;hard!&rdquo;, and a compiler, sketched as a Tiny BASIC compiler in, say, Python that outputs C#, so the learner spends the effort on lexing, recursive-descent parsing and code generation rather than on assembly.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>The thread adds to the list and argues with it. One reader suggested a self-hosted multiplayer drawing canvas &mdash; fast graphics rendering, with several users changing the same object at once; another credited small learning projects with giving him &ldquo;an edge&rdquo; at work and in casual conversation; a third gaped at the omissions: &ldquo;What a weird list&hellip; no brainf*ck compiler/interpreter?&rdquo;<sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <div class="pullquote" style="font-size:15.5px">&ldquo;It is sad how refreshing this is.&rdquo;<span class="attr">A reader on the Jev 1.16 thread, on an AI release with no benchmarks, demos or hype, by design &mdash; Quote of the Day<sup class="cite"><a href="#src13">[13]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>LOST: about $80 million in corporate cash, last seen as roughly 38,000 ETH and 18.7 million DAI. Coinbase is pursuing the individuals responsible.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p>FOUND: one 12&thinsp;MB Go binary in ~/.local/share/nix, dressed as a nix-update service. ClamAV does not know it; neither does its owner.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+      <p>SERVERS WANTED: none. Freenet 1.0 apps run on the collective bandwidth, storage and processing of their users.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">The Box Score &mdash; Points Across the Chosen Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="87" y1="6" x2="87" y2="344"></line>
+<line class="grid" x1="173" y1="6" x2="173" y2="344"></line>
+<line class="grid" x1="260" y1="6" x2="260" y2="344"></line>
+<line class="grid" x1="347" y1="6" x2="347" y2="344"></line>
+<line class="grid" x1="433" y1="6" x2="433" y2="344"></line>
+<line class="grid" x1="520" y1="6" x2="520" y2="344"></line>
+<rect x="0.5" y="22" width="459" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Grug Brained Developer</text>
+<text x="466" y="34" class="barval" font-weight="700">530 &#9733; &middot; 177 cmts</text>
+<rect x="0.5" y="56" width="389" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">NixOS laptop backdoor &#8224;</text>
+<text x="396" y="68" class="barval">449 &middot; 360</text>
+<rect x="0.5" y="90" width="353" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">Freenet 1.0</text>
+<text x="360" y="102" class="barval">407 &middot; 139</text>
+<rect x="0.5" y="124" width="219" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">Coinbase corporate theft</text>
+<text x="226" y="136" class="barval">253 &middot; 73</text>
+<rect x="0.5" y="158" width="192" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">Inference Cooperative</text>
+<text x="199" y="170" class="barval">221 &middot; 88</text>
+<rect x="0.5" y="192" width="185" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">Anthropic traces Ask HN</text>
+<text x="192" y="204" class="barval">214 &middot; 148</text>
+<rect x="0.5" y="226" width="104" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Christmas HN edition</text>
+<text x="111" y="238" class="barval">120 &middot; 49</text>
+<rect x="0.5" y="260" width="87" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Jev 1.16</text>
+<text x="94" y="272" class="barval">100 &middot; 56</text>
+<rect x="0.5" y="294" width="87" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Ladybird 2026.52.0</text>
+<text x="94" y="306" class="barval">100 &middot; 32</text>
+<rect x="0.5" y="328" width="70" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">Challenging projects</text>
+<text x="77" y="340" class="barval">81 &middot; 32</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+<text x="87" y="366" text-anchor="middle" class="barval" fill="#3d352a">100</text>
+<text x="173" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+<text x="260" y="366" text-anchor="middle" class="barval" fill="#3d352a">300</text>
+<text x="347" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+<text x="433" y="366" text-anchor="middle" class="barval" fill="#3d352a">500</text>
+<text x="520" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+<text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 22:00 UTC snapshot of December 25, 2026. All ten stories are fresh this edition &mdash; no Follow-Ups, no digest entries, no second wire.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:14.5px">A four-year-old complexity essay tops the day (530, 177); a NixOS user finds a full backdoor on a laptop (449, 360); Freenet declares 1.0 (407, 139); Coinbase confirms stolen corporate cash near $80M in reports (253, 73); a cooperative sells inference by dues (221, 88); an Ask HN asks what Anthropic&rsquo;s opt-out excludes (214, 148); the front page&rsquo;s numbers turn red and green for Christmas (120, 49); Jev 1.16 ships with a 24-month guarantee and no benchmarks (100, 56); Ladybird&rsquo;s alpha grows extension sidebars (100, 32); and a 2019 list of challenging projects returns (81, 32).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>2,475</td></tr>
+        <tr><td>Combined comments</td><td>1,154</td></tr>
+        <tr><td>Most-discussed of the ten (&#8224;)</td><td>NixOS laptop backdoor &middot; 360</td></tr>
+        <tr><td>Most-upvoted of the day</td><td>Grug Brained Developer &middot; 530</td></tr>
+        <tr><td>Snapshot</td><td>22:00 UTC &middot; Dec 25, 2026</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Coinbase Hack &ndash; $80M+ Stolen.&rdquo;</b> The $80 million is the reports&rsquo; estimate, not a figure Coinbase confirmed; the exchange calls it &ldquo;a small amount of Coinbase corporate cash&rdquo; and says customer funds, accounts and operations are unaffected. Confirmed: a platform bug, now patched; corporate cash taken; individuals pursued. The scale is the reports&rsquo; claim.</p>
+      <p><b>&ldquo;Freenet 1.0.&rdquo;</b> The name migrated. The project shipping as Freenet today began in 2019 under the internal name Locutus; the Freenet of 1999 &mdash; a different architecture, built around anonymity &mdash; continues today as Hyphanet. And 1.0 is a version number, not a finish line: the announcement itself says Freenet is &ldquo;still experimental&rdquo; in many respects.</p>
+      <p><b>&ldquo;Found a backdoor on my NixOS laptop.&rdquo;</b> NixOS is not implicated: the files sat outside the Nix store and outside home-manager&rsquo;s control, and the reverse engineering was performed by an AI model, per the post itself. The entry vector is unknown &mdash; the AI-proxy theory is the poster&rsquo;s own suspicion, not a finding.</p>
+      <p><b>&ldquo;Jev 1.16,&rdquo; headlined on Long-Term Support.</b> The general LTSafe guarantee is a 12-month deprecation notice. The 24-month guaranteed lifespan belongs to Jev 1.16 specifically, as the first LTSafe release &mdash; not to every LTSafe model that will follow it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The Christmas afternoon edition leads with the day&rsquo;s most-upvoted story &mdash; a four-year-old essay on complexity, returned to the top of the front page at 530 points &mdash; while the most-discussed thread, at 360 comments, belongs to a NixOS user who found a full backdoor on a laptop and no trace of how it arrived. All ten stories are fresh: no Follow-Ups, no digest, no second wire. Every article and thread fetched cleanly this run, which on Christmas Day is its own small presents under the tree.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">grugbrain.dev &mdash; &ldquo;The Grug Brained Developer,&rdquo; Carson Gross, 2022 &mdash; <a href="https://grugbrain.dev/">grugbrain.dev</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51049398">news.ycombinator.com/item?id=51049398</a></li>
+    <li data-n="[3]" id="src3">NixOS Discourse &mdash; &ldquo;Found a backdoor on my NixOS laptop disguised as a &lsquo;nix-update&rsquo; service?&rdquo; Dec 25, 2026 &mdash; <a href="https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793">discourse.nixos.org</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51050196">news.ycombinator.com/item?id=51050196</a></li>
+    <li data-n="[5]" id="src5">Freenet &mdash; &ldquo;Freenet 1.0,&rdquo; Ian Clarke, Dec 25, 2026 &mdash; <a href="https://freenet.org/about/news/freenet-1-0/">freenet.org</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51052051">news.ycombinator.com/item?id=51052051</a></li>
+    <li data-n="[7]" id="src7">crypto.news &mdash; &ldquo;Coinbase Hack &ndash; $80M+ Stolen,&rdquo; Dec 25, 2026 &mdash; <a href="https://crypto.news/coinbase-confirms-corporate-funds-theft/">crypto.news</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51049880">news.ycombinator.com/item?id=51049880</a></li>
+    <li data-n="[9]" id="src9">Inference Cooperative &mdash; project documentation &mdash; <a href="https://docs.inference.coop/">docs.inference.coop</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51050669">news.ycombinator.com/item?id=51050669</a></li>
+    <li data-n="[11]" id="src11">Ask HN &mdash; &ldquo;Does Anthropic use opted-out Claude traces to build RL environments?&rdquo; posted Dec 25, 2026, with its thread &mdash; <a href="https://news.ycombinator.com/item?id=51050528">news.ycombinator.com/item?id=51050528</a></li>
+    <li data-n="[12]" id="src12">TypeSafe &mdash; &ldquo;Jev 1.16: One small step for model number, one giant leap for prod,&rdquo; Dec 25, 2026 &mdash; <a href="https://typesafe.ai/blog/jev-1-16">typesafe.ai</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51052794">news.ycombinator.com/item?id=51052794</a></li>
+    <li data-n="[14]" id="src14">Ladybird &mdash; release 2026.52.0 (alpha) notes, Dec 2026 &mdash; <a href="https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0">github.com</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51049698">news.ycombinator.com/item?id=51049698</a></li>
+    <li data-n="[16]" id="src16">Austin Henley &mdash; &ldquo;Challenging projects every programmer should try,&rdquo; 2019 &mdash; <a href="https://austinhenley.com/blog/challengingprojects.html">austinhenley.com</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51052301">news.ycombinator.com/item?id=51052301</a></li>
+    <li data-n="[18]" id="src18">Ask HN &mdash; &ldquo;Christmas HN Edition?&rdquo; posted Dec 25, 2026, with its thread &mdash; <a href="https://news.ycombinator.com/item?id=51050983">news.ycombinator.com/item?id=51050983</a></li>
+  </ol>
+  <p class="method">Methodology: candidate pool drawn from hn.algolia.com (front_page, 50 hits) at the 22:00 UTC snapshot of December 25, 2026; points and comments are snapshot values. The ten stories were chosen fresh-first against the manifest of the previous four editions; all ten qualified as fresh, so no Follow-Up, digest or second-wire entries appear. Images are each story&rsquo;s own og:image. The Discourse thread&rsquo;s first fetch failed on a truncated URL and succeeded on retry; no other fetch degraded this run.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

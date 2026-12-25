@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-25-afternoon",
+      "date": "2026-12-25",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51049398,
+          "title": "The Grug Brained Developer (2022)",
+          "score": 530,
+          "comments": 177
+        },
+        {
+          "id": 51050196,
+          "title": "Found a backdoor on my NixOS laptop",
+          "score": 449,
+          "comments": 360
+        },
+        {
+          "id": 51052051,
+          "title": "Freenet 1.0",
+          "score": 407,
+          "comments": 139
+        },
+        {
+          "id": 51049880,
+          "title": "Coinbase Hack – $80M+ Stolen",
+          "score": 253,
+          "comments": 73
+        },
+        {
+          "id": 51050669,
+          "title": "Inference Cooperative",
+          "score": 221,
+          "comments": 88
+        },
+        {
+          "id": 51050528,
+          "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "score": 214,
+          "comments": 148
+        },
+        {
+          "id": 51050983,
+          "title": "Ask HN: Christmas HN Edition?",
+          "score": 120,
+          "comments": 49
+        },
+        {
+          "id": 51052794,
+          "title": "Jev 1.16",
+          "score": 100,
+          "comments": 56
+        },
+        {
+          "id": 51049698,
+          "title": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
+          "score": 100,
+          "comments": 32
+        },
+        {
+          "id": 51052301,
+          "title": "Challenging projects every programmer should try (2019)",
+          "score": 81,
+          "comments": 32
+        }
+      ]
+    },
+    {
       "folder": "2026-12-25-morning",
       "date": "2026-12-25",
       "label": "Morning",
@@ -2054,74 +2122,6 @@
           "title": "Open source firmware for MediaTek MT7601U USB WiFi cards",
           "score": 205,
           "comments": 71
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-04-afternoon",
-      "date": "2026-12-04",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50762585,
-          "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-          "score": 612,
-          "comments": 424
-        },
-        {
-          "id": 50759957,
-          "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
-          "score": 591,
-          "comments": 231
-        },
-        {
-          "id": 50760520,
-          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
-          "score": 528,
-          "comments": 303
-        },
-        {
-          "id": 50758376,
-          "title": "How I almost found the eMudhra d=4 Private Key",
-          "score": 328,
-          "comments": 65
-        },
-        {
-          "id": 50762368,
-          "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
-          "score": 286,
-          "comments": 119
-        },
-        {
-          "id": 50759568,
-          "title": "Got PQC?",
-          "score": 277,
-          "comments": 146
-        },
-        {
-          "id": 50758542,
-          "title": "An OS with no threads: The Actor Model",
-          "score": 265,
-          "comments": 139
-        },
-        {
-          "id": 50762554,
-          "title": "HN Jobs Trends",
-          "score": 258,
-          "comments": 153
-        },
-        {
-          "id": 50764235,
-          "title": "Into which trinitarian heresy hath ye fallen?",
-          "score": 226,
-          "comments": 141
-        },
-        {
-          "id": 50764475,
-          "title": "Claude still falls for old jailbreak exploits",
-          "score": 206,
-          "comments": 101
         }
       ]
     }
