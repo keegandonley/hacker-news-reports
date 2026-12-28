@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-28-afternoon",
+      "date": "2026-12-28",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51080837,
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "score": 2705,
+          "comments": 724
+        },
+        {
+          "id": 51086611,
+          "title": "Anthropic is stealing researchers' work and banning their accounts?",
+          "score": 1603,
+          "comments": 492
+        },
+        {
+          "id": 51083354,
+          "title": "US launches airstrikes on Cuba",
+          "score": 722,
+          "comments": 1760
+        },
+        {
+          "id": 51090336,
+          "title": "Claymation with Three.js",
+          "score": 468,
+          "comments": 85
+        },
+        {
+          "id": 51087429,
+          "title": "OpenSSH 10.7",
+          "score": 458,
+          "comments": 120
+        },
+        {
+          "id": 51093837,
+          "title": "Time to DeClaude",
+          "score": 374,
+          "comments": 62
+        },
+        {
+          "id": 51090466,
+          "title": "Major breach of Ansible's official registry",
+          "score": 332,
+          "comments": 78
+        },
+        {
+          "id": 51093501,
+          "title": "Linux man-pages are no longer maintained due to lack of funding",
+          "score": 299,
+          "comments": 137
+        },
+        {
+          "id": 51086990,
+          "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+          "score": 248,
+          "comments": 48
+        },
+        {
+          "id": 51093851,
+          "title": "Check if Claude's trojan ran on your device",
+          "score": 228,
+          "comments": 73
+        }
+      ]
+    },
+    {
       "folder": "2026-12-28-morning",
       "date": "2026-12-28",
       "label": "Morning",
@@ -33,7 +101,7 @@
         },
         {
           "id": 51080048,
-          "title": "M4 Max on Linux: up to 2.8× the battery life",
+          "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
           "score": 615,
           "comments": 310
         },
@@ -95,7 +163,7 @@
         },
         {
           "id": 51049880,
-          "title": "Coinbase Hack – $80M+ Stolen",
+          "title": "Coinbase Hack \u2013 $80M+ Stolen",
           "score": 253,
           "comments": 73
         },
@@ -267,7 +335,7 @@
         },
         {
           "id": 51028540,
-          "title": "Show HN: Say Sans – see how English sounds",
+          "title": "Show HN: Say Sans \u2013 see how English sounds",
           "score": 112,
           "comments": 54
         },
@@ -385,7 +453,7 @@
         },
         {
           "id": 51022963,
-          "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "title": "Show HN: Inferrax \u2013 Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
           "score": 284,
           "comments": 79
         },
@@ -503,7 +571,7 @@
       "items": [
         {
           "id": 51002442,
-          "title": "Claude won’t finish an XSS audit on my own website without “Defense Access”",
+          "title": "Claude won\u2019t finish an XSS audit on my own website without \u201cDefense Access\u201d",
           "score": 1658,
           "comments": 503
         },
@@ -557,7 +625,7 @@
         },
         {
           "id": 51010557,
-          "title": "Anthropic is speedrunning the “trust” problem",
+          "title": "Anthropic is speedrunning the \u201ctrust\u201d problem",
           "score": 193,
           "comments": 97
         }
@@ -583,7 +651,7 @@
         },
         {
           "id": 51002442,
-          "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+          "title": "Claude won't finish an XSS audit on my own website without \u201cDefense Access\u201d",
           "score": 1044,
           "comments": 279
         },
@@ -675,7 +743,7 @@
         },
         {
           "id": 50990663,
-          "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+          "title": "GPT\u2011Ada helps physicists make progress on decades-old problems",
           "score": 299,
           "comments": 133
         },
@@ -743,7 +811,7 @@
         },
         {
           "id": 50975293,
-          "title": "40C3 – Schedule Calendar",
+          "title": "40C3 \u2013 Schedule Calendar",
           "score": 274,
           "comments": 63
         },
@@ -781,7 +849,7 @@
         },
         {
           "id": 50947421,
-          "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+          "title": "NoModem \u2013 LTE on a $5 ESP32-S3: no modem chip, no SIM card",
           "score": 638,
           "comments": 168
         },
@@ -817,7 +885,7 @@
         },
         {
           "id": 50953208,
-          "title": "GPT‑Live‑1.2 with full-duplex video",
+          "title": "GPT\u2011Live\u20111.2 with full-duplex video",
           "score": 344,
           "comments": 155
         },
@@ -885,13 +953,13 @@
         },
         {
           "id": 50947421,
-          "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+          "title": "NoModem \u2013 LTE on a $5 ESP32-S3: no modem chip, no SIM card",
           "score": 388,
           "comments": 108
         },
         {
           "id": 50931799,
-          "title": "Gmail “Send as” for third-party accounts is staying",
+          "title": "Gmail \u201cSend as\u201d for third-party accounts is staying",
           "score": 372,
           "comments": 154
         },
@@ -965,7 +1033,7 @@
         },
         {
           "id": 50936130,
-          "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
+          "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets \u2013 command injection",
           "score": 204,
           "comments": 76
         }
@@ -1039,7 +1107,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky – Open-source alternative to OpenAI Skydive",
+          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
           "score": 557,
           "comments": 147
         },
@@ -1101,7 +1169,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky – Open-source alternative to OpenAI Skydive",
+          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
           "score": 346,
           "comments": 95
         },
@@ -1465,7 +1533,7 @@
         },
         {
           "id": 50882876,
-          "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+          "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia",
           "score": 534,
           "comments": 140
         },
@@ -1477,13 +1545,13 @@
         },
         {
           "id": 50839932,
-          "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
+          "title": "The S\u00d8PHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
           "score": 405,
           "comments": 180
         },
         {
           "id": 50876644,
-          "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+          "title": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
           "score": 396,
           "comments": 156
         },
@@ -1527,7 +1595,7 @@
         },
         {
           "id": 50850418,
-          "title": "OpenFace – A permanent archive for open-source AI models",
+          "title": "OpenFace \u2013 A permanent archive for open-source AI models",
           "score": 789,
           "comments": 159
         },
@@ -1743,7 +1811,7 @@
         },
         {
           "id": 50829167,
-          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
+          "title": "Olo \u2013 A whole desktop for Linux, in the spirit of BeOS",
           "score": 495,
           "comments": 234
         },
@@ -1787,7 +1855,7 @@
       "items": [
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 726,
           "comments": 205
         },
@@ -1805,7 +1873,7 @@
         },
         {
           "id": 50823377,
-          "title": "Theta – A foundation model trained on neural network weights directly",
+          "title": "Theta \u2013 A foundation model trained on neural network weights directly",
           "score": 424,
           "comments": 153
         },
@@ -1847,7 +1915,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 485,
           "comments": 190
         }
@@ -1873,7 +1941,7 @@
         },
         {
           "id": 50818064,
-          "title": "Anneal – Formal verification for Rust programs in Lean 4",
+          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
           "score": 493,
           "comments": 142
         },
@@ -1885,7 +1953,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
           "score": 409,
           "comments": 163
         },
@@ -1941,7 +2009,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 704,
           "comments": 669
         },
@@ -2027,7 +2095,7 @@
         },
         {
           "id": 50802204,
-          "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
           "score": 449,
           "comments": 405
         },
@@ -2054,74 +2122,6 @@
           "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
           "score": 388,
           "comments": 115
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-07-afternoon",
-      "date": "2026-12-07",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50795676,
-          "title": "Materia-UI: A Final Fantasy VII UI component library",
-          "score": 666,
-          "comments": 134
-        },
-        {
-          "id": 50793983,
-          "title": "Critical Vulnerability Chain in TeamViewer Clients",
-          "score": 494,
-          "comments": 133
-        },
-        {
-          "id": 50793627,
-          "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
-          "score": 457,
-          "comments": 160
-        },
-        {
-          "id": 50792816,
-          "title": "So all software is free as in money now?",
-          "score": 410,
-          "comments": 342
-        },
-        {
-          "id": 50798828,
-          "title": "Thank You HN: Six Years of Mathematics",
-          "score": 403,
-          "comments": 57
-        },
-        {
-          "id": 50797510,
-          "title": "They are vibecoding in the field",
-          "score": 318,
-          "comments": 194
-        },
-        {
-          "id": 50792971,
-          "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
-          "score": 285,
-          "comments": 58
-        },
-        {
-          "id": 50794287,
-          "title": "Tesla and SpaceX end talks over merger",
-          "score": 278,
-          "comments": 436
-        },
-        {
-          "id": 50794739,
-          "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
-          "score": 259,
-          "comments": 98
-        },
-        {
-          "id": 50797207,
-          "title": "Little Snitch 7 is available",
-          "score": 202,
-          "comments": 112
         }
       ]
     }

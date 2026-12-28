@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, Monday, December 28, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 7,437 Points &middot; 3,579 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 28, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">722 pts &middot; 1,760 cmts &middot; most-discussed of the day (&#8224;)</span><b>Field Desk</b>The United States has launched a &ldquo;precision strike&rdquo; on Cuba to eliminate its drone and missile program, AP reports; Cuba&rsquo;s president says the strike lacks legitimacy.</div>
+  <div class="cell"><span class="tag">2,705 pts &middot; 724 cmts &middot; most-upvoted &middot; Follow-Up</span><b>AI Desk</b>Umber Finch, the Claude Desktop device-check module, adds 837 points since the morning edition; a community checker now tells users how far the check ran.</div>
+  <div class="cell"><span class="tag">1,603 pts &middot; 492 cmts</span><b>AI Desk</b>A Seoul National University biologist stops using Claude after unpublished research ideas are followed by &ldquo;noticeably overlapping&rdquo; emails from Anthropic employees &mdash; and says he cannot prove causality.</div>
+  <div class="cell"><span class="tag">458 pts &middot; 120 cmts</span><b>Tools Desk</b>OpenSSH 10.7 lands with &ldquo;an unprecedented number of bug fixes,&rdquo; a new P-384 default key type, and the beginning of the end for compression.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Lead, and the Day&rsquo;s Longest Argument</span></div>
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">AI Desk &middot; The Lead Story &middot; Follow-Up</span>
+    <h2 class="headline">Umber Finch passes 2,700 points; a community tool now checks whether it ran</h2>
+    <h3 class="deck">The Claude Desktop device-check module, confirmed by Anthropic this morning as an abuse-detection test, is the day&rsquo;s most-upvoted story at the afternoon snapshot &mdash; joined on the front page by a script that reports how far the check got on a given machine.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 2,705 pts</b> &middot; &#9650; +837 since the morning edition</span></div>
+    <figure>
+      <img src="images/finch.png" alt="The card image of the Umber-Finch-check repository." loading="lazy">
+      <figcaption>The card image of Umber-Finch-check, the community script that reports whether the device check ran. <span class="cr">Credit: github.com/LayoutXML</span></figcaption>
+    </figure>
+    <p class="first">SAN FRANCISCO &mdash; The morning&rsquo;s most-upvoted story is the afternoon&rsquo;s too. Umber Finch, the encrypted device-check module LiteLoaderCC found inside Claude Desktop, stood at 1,868 points and 529 comments at the morning edition&rsquo;s snapshot; by 22:00 UTC it had reached 2,705 points and 724 comments &mdash; a gain of 837 points, or 44.8 percent, in eight hours. The facts of the morning held: Anthropic engineer Addy Osmani confirmed the module was &ldquo;a test on some Claude Desktop accounts&rdquo; to catch account farms and resold access, said it &ldquo;didn&rsquo;t read your chats,&rdquo; and said the test had been turned off.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The afternoon added a working answer to the question every affected user was asking. Umber-Finch-check, published by Rokas (LayoutXML), reads the records Claude Desktop saved on a machine and searches its logs for the line written when the module starts &mdash; then reports how far the check got: no trace, started, activated, or report accepted by the server. It also lists which affected versions appear in the logs, and when. The data lives in <em>~/Library/Application Support/Claude</em> on macOS, <em>%LOCALAPPDATA%\Claude-Data</em> or <em>%APPDATA%\Claude</em> on Windows, and <em>~/.config/Claude</em> on Linux; the script itself, its README states, &ldquo;only reads files and doesn&rsquo;t use the network.&rdquo; Version 20.3155.2 of the app removed the module entirely.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The tool&rsquo;s own caveats are stated as plainly as its results: finding nothing is not proof that nothing happened, because logs rotate, records can be deleted, and the server did not always request the values the records held. The author&rsquo;s verification was static &mdash; he downloaded the macOS build of 20.3155.1, read the code in app.asar without running the app, and published the archive&rsquo;s SHA-256 against Uptodown and a GitHub mirror. The thread&rsquo;s argument, meanwhile, moved from discovery to law: whether undisclosed device fingerprinting counts as a &ldquo;legitimate interest,&rdquo; whether the terms of service cover it, and the observation &mdash; offered both ways &mdash; that web anti-fraud vendors have fingerprinted browsers with impunity for years.<sup class="cite"><a href="#src2">[2]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The Kit &middot; Umber-Finch-check &middot; &#9733; 228 pts &middot; 73 cmts</div>
+      <table>
+        <tr><td>What it reports</td><td>no trace / started / activated / report accepted</td></tr>
+        <tr><td>Affected versions</td><td>listed from the user&rsquo;s own logs, with dates</td></tr>
+        <tr><td>Removed in</td><td>Claude Desktop 20.3155.2</td></tr>
+        <tr><td>Remote switch</td><td>4002541222, saved in fcache</td></tr>
+        <tr><td>Verification method</td><td>static read of app.asar, build 20.3155.1</td></tr>
+        <tr><td>Script networking</td><td>none; reads files only</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; The Claim</span>
+    <h2 class="headline">A biologist quits Claude over research ideas that surfaced in Anthropic email</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,603 pts</b> &middot; 492 cmts</span></div>
+    <figure>
+      <img src="images/researchers.jpg" alt="The Yonhap report's image of the Claude chatbot." loading="lazy">
+      <figcaption>The Yonhap report&rsquo;s image of Claude. The claim it covers is overlap, not proven appropriation. <span class="cr">Credit: yna.co.kr</span></figcaption>
+    </figure>
+    <p class="first">An accusation that Anthropic is &ldquo;stealing researchers&rsquo; work and banning their accounts,&rdquo; posted on X, drew 1,603 points by the afternoon snapshot. X serves no article text to this newsroom, so the working material is the thread and the reporting beneath it. Yonhap, on December 27, identified the case at the center: Martin Steinegger, a computational biologist at Seoul National University&rsquo;s School of Life Sciences, declared he would stop using Claude after entering unpublished research ideas into the model and then receiving unsolicited emails from Anthropic employees whose content, he told the agency, showed &ldquo;noticeably overlapping&rdquo; material. His own precision is the load-bearing sentence: he said he cannot prove any causality between the two events.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>Yonhap&rsquo;s context is the pattern, not the proof: in September, OpenAI announced it had solved the Navier&ndash;Stokes existence problem in 88 hours, and a New York University team publicly questioned the result given their own unpublished drafts and intermediate steps had been entered into Codex; a Dresden University of Technology group raised a similar suspicion about a group-theory result. OpenAI denied reading their sessions but said traces of the teams&rsquo; work could have entered training datasets. The thread adds Anthropic&rsquo;s own paper trail: the new Claude Conjectures grant terms, sections 3.4 and 3.5 as quoted in-thread, state that research submissions are not confidential and that applicants agree &mdash; &ldquo;You waive any claim arising from such similarities.&rdquo; Steinegger&rsquo;s wider worry, as he put it to Yonhap, is the asymmetry: researchers increasingly share unpublished ideas with AI systems and have almost no way to see how that information is used.<sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread&rsquo;s skeptics held the line the story needed. &ldquo;The third unsubstantiated Twitter rumor about Anthropic to make the front page in 24 hours,&rdquo; one reader wrote &mdash; &ldquo;A tweet is not a valid primary source!&rdquo; Another: the most serious allegation rests on one researcher&rsquo;s account, and no emails have been posted.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; The Hard News &middot; Most-Discussed of the Day &#8224;</span>
+    <h2 class="headline">U.S. strikes Cuba to &ldquo;eliminate its offensive drone and missile program&rdquo;</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 722 pts</b> &middot; 1,760 cmts &#8224;</span></div>
+    <p class="first">The Associated Press reports that the United States has launched a &ldquo;precision strike against Cuba to eliminate its offensive drone and missile program,&rdquo; announced by President Donald Trump in a Truth Social post. The AP article sits behind a bot wall for this newsroom, so its report is quoted here as it was quoted in the thread; the same thread carries Cuban President Miguel D&iacute;az-Canel&rsquo;s response, that Cuba posed no threat to the United States and that a military strike on his country would lack legitimacy.<sup class="cite"><a href="#src8">[8]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>By the afternoon snapshot the AP thread had drawn 1,760 comments &mdash; the most-discussed story of the day by a wide margin, and the second HN thread on the strikes after the morning edition carried the first. The argument inside ranges from the strike&rsquo;s legality and its precedent, to what China does next (one reader&rsquo;s flat assessment: Cuba sits &ldquo;unambiguously within the US sphere of power&rdquo;), to the reported rationale itself &mdash; that a drone-and-missile justification could be aimed at nearly any country. Wire follow-ups from Reuters and CNN are linked in the thread. Casualty and target details had not been independently verified in what this newsroom could read when this edition went to press.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Tools &amp; Departures</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Kit</span>
+    <h2 class="headline">A stop-motion clay kit for three.js, driven by a coding agent</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 468 pts</b> &middot; 85 cmts</span></div>
+    <figure>
+      <img src="images/clay.jpg" alt="The claymation repository's card image." loading="lazy">
+      <figcaption>The kit&rsquo;s card image: shapes pressed, lit, and animated in code. <span class="cr">Credit: github.com</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;Draw something and it comes alive.&rdquo; Claymation, a new repository from fournarin, is a stop-motion clay kit for three.js with a skill that teaches a coding agent to use it: describe a scene, and the agent sculpts it, lights it, animates it twelve poses a second, and renders the video. The constraint is the pitch &mdash; every shape is made in code, with no downloaded models and no video AI. It runs in Claude Code, Codex, Cursor and other agents, needs Node 22.20 or newer plus ffmpeg, and ships a browser version of about 210&thinsp;KB with three.js included. The author&rsquo;s test runs took an agent three to twenty-one minutes per scene, and are published in full, &ldquo;misses included.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup><sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread&rsquo;s critique is a craft critique. The results look like stop motion given a claymation style, one reader wrote, but &ldquo;everything is too perfect&rdquo; &mdash; the frames lack the small material differences a human animator leaves behind. Another observed that some of the clay structures look too narrow to stand up in real life. The author&rsquo;s own scope note concedes the boundary: a video model remains the better choice for crowds, real faces, or a camera flying through a city; this is for small sets and a few characters, seen close.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; The Release</span>
+    <h2 class="headline">OpenSSH 10.7: more changes than all of 2025, and a P-384 default</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 458 pts</b> &middot; 120 cmts</span></div>
+    <p class="first">OpenSSH 10.7, released today, contains &ldquo;an unprecedented number of bug fixes, including some with security impact&rdquo; &mdash; in the release&rsquo;s own measure, more changes were committed in the two and a half months since 10.6 than in the entirety of 2025. The volume is credited to reports from many community members &ldquo;and to Anthropic&rsquo;s OSS scanner. Thanks to everyone and everything who contributed.&rdquo; The notes are candid about the new pipeline: many security reports now arrive from AI models or with AI assistance, many prove to have no real-world impact, and some AI-discovered bugs have since been found independently by human researchers &mdash; which means adversaries can find them too, so the team will ship fixes more frequently rather than batching them.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The cryptographic turn is the other headline. Calling this its &ldquo;initial response to the growing uncertainty about classical cryptography, especially Finite Field cryptography and Elliptic Curve cryptography in 256-bit prime fields,&rdquo; the release changes ssh-keygen&rsquo;s default key type from ed25519 to ECDSA over a 384-bit prime field (NIST P-384), adds composite post-quantum ML-DSA-87/P-384 signatures, and begins removing compression from the protocol &mdash; the notes cite cryptographic vulnerabilities in compression&rsquo;s integration with SSH that &ldquo;do not appear that they can be reliably fixed.&rdquo; The fine print matters: aside from the first three security issues listed, the security bugs in this release &ldquo;have limited impact, are difficult to reach in practice and/or affect very rare and unlikely combinations&rdquo; of configuration and circumstance.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread split over the preamble&rsquo;s implications &mdash; what &ldquo;growing uncertainty about classical cryptography&rdquo; actually signals, and at what cost a 256-bit-curve break comes. One reader&rsquo;s arithmetic put any practical attack on P-256 far beyond existing computing budgets; another argued the rumors of subexponential attacks are just rumors. The release notes themselves commit to nothing beyond the migration: faster movement to post-quantum, stronger interim classical algorithms where needed, faster deprecation of the weakest.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Exit</span>
+    <h2 class="headline">DeClaude collects the case for cancelling Claude</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 374 pts</b> &middot; 62 cmts</span></div>
+    <figure>
+      <img src="images/declaude.jpg" alt="The cover image of de-claude.net." loading="lazy">
+      <figcaption>The site&rsquo;s cover. It asks readers to cancel and move their work elsewhere. <span class="cr">Credit: de-claude.net</span></figcaption>
+    </figure>
+    <p class="first">&ldquo;DeClaude is a community call to cancel Claude and move your work elsewhere.&rdquo; The site, launched around the day&rsquo;s accumulating Anthropic grievances, tracks research limits, bans and appeals, lists alternatives, and explains how to export your data and cancel. Its &ldquo;latest updates&rdquo; feed reads as a ledger of the past week: cross-project messaging arriving in paid beta, a research-lab operator reporting Opus 5.6 refusing a tokenizer task, the API no longer streaming thinking summaries incrementally, a r/ClaudeCode megathread gathering leaving-and-staying discussion, and Mistral&rsquo;s CEO criticizing Claude&rsquo;s pretraining restrictions.<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>What the thread took issue with was the format, not the anger. One reader went looking for the argument and found &ldquo;just news about Anthropic, without any particular theme&rdquo; &mdash; the articles &ldquo;don&rsquo;t seem designed to convince.&rdquo; Another supplied the missing design: a grid of the worst cases, &ldquo;facts &mdash; a call to action.&rdquo; The thread&rsquo;s sharpest find was contractual: Anthropic&rsquo;s terms, quoted in full, reserve the right to use submitted material for training even after opt-out when that material &ldquo;is flagged for safety review.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY, THE LEDGER & THE MAIL -->
+<div class="section-label"><span>Security, the Ledger &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Security Desk &middot; The Briefing</span>
+    <h2 class="headline">Zero-day compromise takes Ansible Galaxy offline</h2>
+    <h3 class="deck">Lava found an attacker inside Ansible Galaxy&rsquo;s production infrastructure on December 26; the registry has been offline since, and everything downloaded since December 7 needs verifying.</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 332 pts</b> &middot; 78 cmts</span></div>
+    <figure>
+      <img src="images/ansible.png" alt="Lava Security's diagram for the Ansible Galaxy compromise disclosure." loading="lazy">
+      <figcaption>Lava&rsquo;s disclosure graphics for the Galaxy compromise. <span class="cr">Credit: lava.security</span></figcaption>
+    </figure>
+    <p class="first">On December 26, the security firm Lava discovered that an attacker had exploited a zero-day vulnerability to compromise the production infrastructure of Ansible Galaxy &mdash; the public registry where thousands of automation collections, with hundreds of millions of downloads, are distributed. Lava reported it to Red Hat the same day; Galaxy has been offline since. On December 28 the Ansible Community team publicly confirmed a security incident affecting Galaxy and said the site will remain offline during the investigation. The attacker&rsquo;s activity dates to December 7, so Lava&rsquo;s guidance reaches back that far: any collection pulled from Galaxy since then, directly or through a mirror or cache, should have its integrity verified. Technical details of the vulnerability are being withheld during coordinated disclosure.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <p>Why it matters is the privilege model. Automation code runs with &ldquo;some of the highest privileges in an organization&rdquo; &mdash; a single workflow can change thousands of servers, switches and storage systems, and a compromised collection inherits that reach. Version pinning does not save you: a pinned version re-downloaded from a compromised registry may not match the release originally reviewed. Lava&rsquo;s one speculative line is already the thread&rsquo;s hook: &ldquo;the speed of the attacker&rsquo;s activity raises the possibility that AI tools were used in the attack.&rdquo; The commentariat largely declined the airplane analogies &mdash; not new categories of attack, one reader corrected, just more of them: &ldquo;more like the invention of the machine gun.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk &middot; The Ledger</span>
+    <h2 class="headline">The Linux man-pages maintainer stops, for lack of funding</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 299 pts</b> &middot; 137 cmts</span></div>
+    <p class="first">Alejandro Colomar, maintainer of the Linux man-pages, announced on December 25 that he is stopping work on man-pages and on the shadow project &mdash; &ldquo;temporarily and indefinitely&rdquo; &mdash; because the money ran out. His post to the linux-man and shadow lists, mirrored by LWN, gives the arithmetic: a sponsorship agreement that followed LWN&rsquo;s 2024 coverage began at &ldquo;the low end&rdquo; of what he proposed, on the understanding it would grow; it never grew, inflation did, and the sponsor count fell from five to three, leaving the total &ldquo;significantly below reasonable levels.&rdquo; Renewals take months and are uncertain every year. A separate Google program that funded his safety work on shadow ended when the project left the program&rsquo;s scope. The Sovereign Tech Agency ignored his requests; the Linux Foundation, though it helped him deal with sponsors, was never one of them.<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The thread quickly became the argument such endings now invite: whether models can maintain the pages. A reader&rsquo;s tally of the 2026 git history put Colomar at 58 percent of man-page commits and 67 percent of unique commits including infrastructure &mdash; the project&rsquo;s single point of failure, quantified. The pro-AI side proposed agents regenerating pages monthly for dollars; the pushback was immediate: someone still has to read it, and &ldquo;draw the rest of the owl&rdquo; is not a maintenance plan. One reply located the real asymmetry: documentation was the first thing companies cut, and &ldquo;a lot of the AI was trained on these exact man pages.&rdquo; Colomar closes the post the way he opened the debate &mdash; with an invitation to sponsor the work, and &ldquo;Merry Christmas!&rdquo;<sup class="cite"><a href="#src19">[19]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; The Congress Talk</span>
+    <h2 class="headline">A full-chain exploit reaches the Starlink dish over the local network</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 248 pts</b> &middot; 48 cmts</span></div>
+    <figure>
+      <img src="images/starlink.webp" alt="The 40C3 talk's poster image." loading="lazy">
+      <figcaption>The talk&rsquo;s image at 40C3, the Hamburg congress. <span class="cr">Credit: events.ccc.de</span></figcaption>
+    </figure>
+    <p class="first">At 40C3 in Hamburg, researchers presented what they describe as the first remote full-chain exploit against the Starlink User Terminal &mdash; the dish &mdash; requiring only access to its local network and no physical contact. That last clause is the news: previous public research, Lennert Wouters&rsquo; at KU Leuven, bypassed the terminal&rsquo;s Secure Boot through voltage glitching, which meant invasive physical access. The talk walks the whole chain: firmware dumped from eMMC and emulated, a remote-code-execution bug turned reliable, new exploitation techniques written for musl&rsquo;s mallocng allocator, ASLR defeated, arbitrary binaries run through an in-memory loader, and an existing kernel bug adapted to escape the AppArmor sandbox for unrestricted root.<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <p>Why the dish matters: it is the entry point to the constellation, guarded by mTLS with hardware-backed client credentials, signed firmware, a deliberately small exposed surface, and sandboxing &mdash; every layer of which this chain defeats. The context the organizers note is the conflicts that have made Starlink a target for nation-state actors. The disclosure ends better than most: a thread reader points to the recording&rsquo;s 34-minute mark, where the presenters say they reported the chain to SpaceX, and the company fixed the tftp daemon the same calendar day.<sup class="cite"><a href="#src20">[20]</a></sup><sup class="cite"><a href="#src21">[21]</a></sup></p>
+    <div class="pullquote" style="font-size:15px">&ldquo;Millions poured into AI machines, yet an essential project that&rsquo;s been around for decades can&rsquo;t be financially supported. Not to mention that a lot of the AI was trained on these exact man pages.&rdquo;<span class="attr">A reader in the man-pages thread &mdash; Quote of the Day<sup class="cite"><a href="#src19">[19]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>Registry closure: Ansible Galaxy, offline since December 26. Remains offline during the investigation. Reopening date: unlisted.</p>
+      <p>Sponsorship wanted: one maintainer, two projects (man-pages, shadow). Previous roster: five, then three. Inquiries to Alejandro Colomar, who signs his notice &ldquo;Merry Christmas!&rdquo;</p>
+      <p>Clay creature, free, to the contributor of one merged pull request. Stop-motion, twelve poses a second.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern><pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="37" y1="6" x2="37" y2="344"></line>
+<line class="grid" x1="74" y1="6" x2="74" y2="344"></line>
+<line class="grid" x1="111" y1="6" x2="111" y2="344"></line>
+<line class="grid" x1="149" y1="6" x2="149" y2="344"></line>
+<line class="grid" x1="186" y1="6" x2="186" y2="344"></line>
+<line class="grid" x1="223" y1="6" x2="223" y2="344"></line>
+<line class="grid" x1="260" y1="6" x2="260" y2="344"></line>
+<line class="grid" x1="297" y1="6" x2="297" y2="344"></line>
+<line class="grid" x1="334" y1="6" x2="334" y2="344"></line>
+<line class="grid" x1="371" y1="6" x2="371" y2="344"></line>
+<line class="grid" x1="409" y1="6" x2="409" y2="344"></line>
+<line class="grid" x1="446" y1="6" x2="446" y2="344"></line>
+<line class="grid" x1="483" y1="6" x2="483" y2="344"></line>
+<line class="grid" x1="520" y1="6" x2="520" y2="344"></line>
+<rect x="0.5" y="22" width="502" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Umber Finch, Day Two</text>
+<text x="509" y="34" class="barval" font-weight="700">2,705 &#9733; &middot; 724 cmts</text>
+<rect x="0.5" y="56" width="298" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">Anthropic and researchers</text>
+<text x="305" y="68" class="barval">1,603 &middot; 492</text>
+<rect x="0.5" y="90" width="134" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">US strikes Cuba &#8224;</text>
+<text x="141" y="102" class="barval">722 &middot; 1,760</text>
+<rect x="0.5" y="124" width="87" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">Claymation kit</text>
+<text x="94" y="136" class="barval">468 &middot; 85</text>
+<rect x="0.5" y="158" width="85" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">OpenSSH 10.7</text>
+<text x="92" y="170" class="barval">458 &middot; 120</text>
+<rect x="0.5" y="192" width="69" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">Time to DeClaude</text>
+<text x="76" y="204" class="barval">374 &middot; 62</text>
+<rect x="0.5" y="226" width="62" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Ansible Galaxy breach</text>
+<text x="69" y="238" class="barval">332 &middot; 78</text>
+<rect x="0.5" y="260" width="56" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Linux man-pages</text>
+<text x="63" y="272" class="barval">299 &middot; 137</text>
+<rect x="0.5" y="294" width="46" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Starlink dish exploit</text>
+<text x="53" y="306" class="barval">248 &middot; 48</text>
+<rect x="0.5" y="328" width="42" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">Umber Finch check</text>
+<text x="49" y="340" class="barval">228 &middot; 73</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+<text x="37" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+<text x="74" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+<text x="111" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+<text x="149" y="366" text-anchor="middle" class="barval" fill="#3d352a">800</text>
+<text x="186" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,000</text>
+<text x="223" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,200</text>
+<text x="260" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,400</text>
+<text x="297" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,600</text>
+<text x="334" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,800</text>
+<text x="371" y="366" text-anchor="middle" class="barval" fill="#3d352a">2,000</text>
+<text x="409" y="366" text-anchor="middle" class="barval" fill="#3d352a">2,200</text>
+<text x="446" y="366" text-anchor="middle" class="barval" fill="#3d352a">2,400</text>
+<text x="483" y="366" text-anchor="middle" class="barval" fill="#3d352a">2,600</text>
+<text x="520" y="366" text-anchor="middle" class="barval" fill="#3d352a">2,800</text>
+<text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple hardware coverage (none this edition)</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 22:00 UTC snapshot of December 28, 2026. Nine fresh stories and one Follow-Up, whose morning-edition score of 1,868 grew to 2,705 &mdash; the &#9650; +837 marked on the lead byline. No digest entries, no second wire.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:13.5px">Umber Finch returns at 2,705 points with a community checker (2,705, 724); a Seoul biologist quits Claude over overlapping emails (1,603, 492); the U.S. strikes Cuba, the AP thread becomes the day&rsquo;s biggest argument (722, 1,760); a clay kit animates three.js (468, 85); OpenSSH 10.7 out-changes all of 2025 (458, 120); DeClaude collects the case for cancelling (374, 62); a zero-day takes Ansible Galaxy offline (332, 78); the man-pages maintainer stops for lack of funding (299, 137); a full chain reaches the Starlink dish (248, 48); and the checker itself makes the front page (228, 73).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>7,437</td></tr>
+        <tr><td>Combined comments</td><td>3,579</td></tr>
+        <tr><td>Most-upvoted</td><td>Umber Finch, 2,705</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>US strikes Cuba, 1,760</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Trojan&rdquo; remains the discloser&rsquo;s word.</b> What Anthropic confirmed is a test for account farms and resold access, since turned off. The module was real, undisclosed, and structured so only Anthropic could read what it sent &mdash; but the confirmation never uses &ldquo;trojan,&rdquo; and the thread&rsquo;s own framing, &ldquo;obfuscated telemetry,&rdquo; is the more precise charge.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>A clean checker result narrows the question; it does not close it.</b> The Umber-Finch-check README states it directly: &ldquo;Finding nothing isn&rsquo;t proof that nothing happened&rdquo; &mdash; logs rotate, records can be deleted, and the server did not always request the stored values. Claude Desktop 20.3155.2 removed the module outright, which bounds the exposure window on its own.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+      <p><b>&ldquo;Stealing researchers&rsquo; work&rdquo; outruns the reporting.</b> Yonhap&rsquo;s subject, Martin Steinegger, says the emails &ldquo;noticeably overlapped&rdquo; with ideas discussed only inside Claude and also says he cannot prove causality between the two events. The Conjectures waiver clause is a real, accurately quoted grant-application term &mdash; not an admission of appropriation.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+      <p><b>&ldquo;Unprecedented&rdquo; describes volume, not severity.</b> OpenSSH 10.7&rsquo;s notes say more changes landed since 10.6 than in all of 2025 &mdash; and, in the same breath, that excepting the first three security issues listed, the security bugs have &ldquo;limited impact, are difficult to reach in practice and/or affect very rare and unlikely combinations.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Afternoon edition, December 28: the Umber Finch disclosure returns as the day&rsquo;s only Follow-Up, up 837 points since the morning, joined by a community checker that tells users how far the device check ran. The U.S. strike on Cuba is the day&rsquo;s most-discussed story and is reported from its thread after the AP&rsquo;s bot wall held; the X posts behind both Anthropic stories were bot-walled too, and the researchers&rsquo; claim is reported from Yonhap&rsquo;s coverage. Everything else was read at source.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">X &mdash; Addy Osmani&rsquo;s disclosure-response thread on the Umber Finch module, Dec 28, 2026 (bot-walled for this newsroom; reported via its HN thread) &mdash; <a href="https://twitter.com/addyosmani/status/2137276318526148657">twitter.com/addyosmani</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51080837">news.ycombinator.com/item?id=51080837</a></li>
+    <li data-n="[3]" id="src3">GitHub &mdash; LayoutXML, &ldquo;Umber-Finch-check: Check whether Claude Desktop&rsquo;s hidden device check ran on your computer,&rdquo; read at source &mdash; <a href="https://github.com/LayoutXML/Umber-Finch-check">github.com/LayoutXML/Umber-Finch-check</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093851">news.ycombinator.com/item?id=51093851</a></li>
+    <li data-n="[5]" id="src5">X &mdash; @centendwiz on Anthropic and researchers, Dec 28, 2026 (bot-walled for this newsroom; reported via its HN thread and Yonhap) &mdash; <a href="https://twitter.com/centendwiz/status/2137249654743941211">twitter.com/centendwiz</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51086611">news.ycombinator.com/item?id=51086611</a></li>
+    <li data-n="[7]" id="src7">Yonhap News &mdash; report on unpublished-research overlap claims, Dec 27, 2026, incl. Martin Steinegger, Seoul National University &mdash; <a href="https://www.yna.co.kr/view/AKR20261224165100017">yna.co.kr</a></li>
+    <li data-n="[8]" id="src8">AP News &mdash; &ldquo;US launches airstrikes on Cuba,&rdquo; Dec 28, 2026 (bot-walled for this newsroom; first sentence quoted in-thread) &mdash; <a href="https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1">apnews.com</a></li>
+    <li data-n="[9]" id="src9">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51083354">news.ycombinator.com/item?id=51083354</a></li>
+    <li data-n="[10]" id="src10">GitHub &mdash; fournarin, &ldquo;claymation: a clay kit for three.js and your coding agent,&rdquo; read at source &mdash; <a href="https://github.com/fournarin/claymation">github.com/fournarin/claymation</a></li>
+    <li data-n="[11]" id="src11">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51090336">news.ycombinator.com/item?id=51090336</a></li>
+    <li data-n="[12]" id="src12">OpenSSH &mdash; release notes for 10.7/10.7p1, Dec 28, 2026, read at source &mdash; <a href="https://www.openssh.org/releasenotes.html">openssh.org</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51087429">news.ycombinator.com/item?id=51087429</a></li>
+    <li data-n="[14]" id="src14">de-claude.net &mdash; &ldquo;Time to DeClaude,&rdquo; read at source &mdash; <a href="https://de-claude.net/">de-claude.net</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093837">news.ycombinator.com/item?id=51093837</a></li>
+    <li data-n="[16]" id="src16">Lava Security &mdash; &ldquo;Lava Uncovers Breach of Ansible&rsquo;s Official Registry,&rdquo; read at source &mdash; <a href="https://lava.security/blog/ansible-galaxy-compromise">lava.security</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51090466">news.ycombinator.com/item?id=51090466</a></li>
+    <li data-n="[18]" id="src18">Alejandro Colomar to linux-man, shadow, libc-alpha and linux-kernel, Dec 25, 2026 &mdash; &ldquo;Linux man-pages project maintenance,&rdquo; via LWN&rsquo;s list mirror, read at source &mdash; <a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/">lwn.net</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093501">news.ycombinator.com/item?id=51093501</a></li>
+    <li data-n="[20]" id="src20">40C3 program &mdash; &ldquo;A SpaceX Odyssey: Hacking the Starlink User Terminal,&rdquo; read at source &mdash; <a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">events.ccc.de</a></li>
+    <li data-n="[21]" id="src21">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51086990">news.ycombinator.com/item?id=51086990</a></li>
+  </ol>
+  <p class="method">Methodology: candidate pool drawn from hn.algolia.com (front_page, 50 hits) at the 22:00 UTC snapshot of December 28, 2026 (16:00 US Central); points and comments are snapshot values. The ten stories were chosen fresh-first against the manifest of the previous four editions: nine qualified as fresh, and one &mdash; Umber Finch &mdash; returned as a Follow-Up (1,868 &rarr; 2,705 points, +44.8 percent and +837, over both Follow-Up thresholds). No digest or second-wire entries were needed. Images are each story&rsquo;s own card image, verified by file signature. The AP article, both X posts, and LWN&rsquo;s first two responses were bot-walled or load-limited; the Cuba and Anthropic stories are reported from their HN threads (with AP&rsquo;s first sentence and D&iacute;az-Canel&rsquo;s response quoted in-thread), and the researchers&rsquo; claim from Yonhap&rsquo;s reporting; LWN&rsquo;s mirror of the man-pages post was read at source on retry. All other fetches succeeded.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
