@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-28-morning",
+      "date": "2026-12-28",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51080837,
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "score": 1868,
+          "comments": 529
+        },
+        {
+          "id": 51074546,
+          "title": "Pulling up the ladder, locking down the future",
+          "score": 1553,
+          "comments": 641
+        },
+        {
+          "id": 51083345,
+          "title": "I'm Exhausted",
+          "score": 1295,
+          "comments": 487
+        },
+        {
+          "id": 51072633,
+          "title": "New Collision Attacks on SHA-512",
+          "score": 635,
+          "comments": 192
+        },
+        {
+          "id": 51080048,
+          "title": "M4 Max on Linux: up to 2.8× the battery life",
+          "score": 615,
+          "comments": 310
+        },
+        {
+          "id": 51075712,
+          "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+          "score": 609,
+          "comments": 105
+        },
+        {
+          "id": 51084326,
+          "title": "U.S. Has Launched Military Strike on Cuba",
+          "score": 567,
+          "comments": 527
+        },
+        {
+          "id": 51081074,
+          "title": "Writing Leads to Thinking",
+          "score": 553,
+          "comments": 127
+        },
+        {
+          "id": 51073734,
+          "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+          "score": 406,
+          "comments": 83
+        },
+        {
+          "id": 51085372,
+          "title": "I Give Up on Games",
+          "score": 253,
+          "comments": 208
+        }
+      ]
+    },
+    {
       "folder": "2026-12-25-afternoon",
       "date": "2026-12-25",
       "label": "Afternoon",
@@ -2054,74 +2122,6 @@
           "title": "Little Snitch 7 is available",
           "score": 202,
           "comments": 112
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-07-morning",
-      "date": "2026-12-07",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50784883,
-          "title": "Making open-source models reliable research assistants for mathematicians",
-          "score": 946,
-          "comments": 327
-        },
-        {
-          "id": 50790743,
-          "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
-          "score": 595,
-          "comments": 135
-        },
-        {
-          "id": 50785014,
-          "title": "Cracking the cryptogram in a Zürich law firm's window",
-          "score": 576,
-          "comments": 95
-        },
-        {
-          "id": 50716851,
-          "title": "I randomly started caring about coconut water",
-          "score": 509,
-          "comments": 322
-        },
-        {
-          "id": 50753954,
-          "title": "Hardware design rules you should never break",
-          "score": 392,
-          "comments": 112
-        },
-        {
-          "id": 50787397,
-          "title": "NSA weighing restrictions on AI-powered cryptography work",
-          "score": 387,
-          "comments": 392
-        },
-        {
-          "id": 50781892,
-          "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
-          "score": 357,
-          "comments": 160
-        },
-        {
-          "id": 50790663,
-          "title": "FreeCAD 26.3 released, moving to three releases a year",
-          "score": 223,
-          "comments": 127
-        },
-        {
-          "id": 50793983,
-          "title": "RCE Exploit in TeamViewer",
-          "score": 211,
-          "comments": 50
-        },
-        {
-          "id": 50788025,
-          "title": "Open source firmware for MediaTek MT7601U USB WiFi cards",
-          "score": 205,
-          "comments": 71
         }
       ]
     }

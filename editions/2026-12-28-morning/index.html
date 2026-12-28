@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 28, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 8,354 Points &middot; 3,209 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Monday, December 28, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,868 pts &middot; 529 cmts &middot; most-upvoted of the day</span><b>AI Desk</b>An Anthropic engineer confirms Claude Desktop shipped &ldquo;Umber Finch,&rdquo; a device-check module that ran 153 system queries into a 136-field report; Anthropic calls it an abuse-detection test, now turned off.</div>
+  <div class="cell"><span class="tag">1,553 pts &middot; 641 cmts &middot; most-discussed of the ten (&#8224;)</span><b>Culture Desk</b>An essay argues the AI labs are &ldquo;pulling up the ladder&rdquo; &mdash; deciding what models may be used for, and the thread argues over whether the lockout is real.</div>
+  <div class="cell"><span class="tag">567 pts &middot; 527 cmts</span><b>Field Desk</b>The New York Times reports the United States has launched a military strike on Cuba; the primary article is paywalled, and the thread carries what is verifiable this morning.</div>
+  <div class="cell"><span class="tag">635 pts &middot; 192 cmts</span><b>Security Desk</b>Tsinghua researchers present the first practical collisions on 37- and 38-step SHA-512 &mdash; verified, and still less than half of the full 80-step algorithm.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Lead, and What the Day Argued About</span></div>
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">AI Desk &middot; The Lead Story</span>
+    <h2 class="headline">Anthropic confirms a hidden device-check module inside Claude Desktop</h2>
+    <h3 class="deck">A disclosure thread documents &ldquo;Umber Finch&rdquo; &mdash; 153 system queries, a 136-field report, and a separate collection set in Claude Code. Anthropic&rsquo;s in-thread confirmation calls it a test, already switched off.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 1,868 pts</b> &middot; 529 comments</span></div>
+    <p class="first">SAN FRANCISCO &mdash; The morning&rsquo;s most-upvoted story is a disclosure: Claude Desktop ships a device-check module named Umber Finch. In an offline Windows test, the disclosure thread reports, the module executed 153 system queries and assembled a 136-field report &mdash; hardware identifiers including the Windows MachineGuid and TPM endorsement keys; CPU, graphics, disk, motherboard and BIOS details; network configuration including signatures for the Clash and sing-box proxy tools; keyboard and mouse operation counts over five-second windows; virtual-machine and cloud fingerprints for VMware, VirtualBox, QEMU, Parallels, Xen, AWS, Google Cloud and Azure; and Windows security state from Defender status to BitLocker.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The confirmation came in the thread itself. A reply from Addy Osmani, the Anthropic engineer of the story&rsquo;s title: &ldquo;This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy. It didn&rsquo;t read your chats and we&rsquo;ve turned off the test. We&rsquo;ll share more about how it works if we decide to make this part of our abuse prevention.&rdquo; The original discloser followed up that the Windows and Mac builds ship the same module with the same SHA-256, the Mac build also using Apple&rsquo;s device-check framework.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>How it hid is the part the thread kept returning to. One reader who examined the binary describes a 255&thinsp;KB encrypted file with no local decryption key: when the gate was enabled server-side, the key arrived through a <em>/device_check_token</em> request, and the report went back to Anthropic encrypted &mdash; invisible to network inspection whether or not the payload was benign. Claude Code, the command-line tool, carries a separate collection set: device, account and session identifiers, working directory, shell type, and git state down to the branch, the username, changed files and recent commit messages. The thread&rsquo;s own correction sits on the headline: &ldquo;The title here appears &lsquo;editorialized&rsquo; at best,&rdquo; one commenter wrote &mdash; the confirmation describes a test, not malware. What the thread could not get past: the module was real, undisclosed, and structured so that only Anthropic could see what it sent.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The Umber Finch Ledger</div>
+      <table>
+        <tr><td>System queries in the Windows test</td><td>153</td></tr>
+        <tr><td>Fields in the resulting report</td><td>136</td></tr>
+        <tr><td>Module size (as examined by a reader)</td><td>255&thinsp;KB, encrypted</td></tr>
+        <tr><td>Platforms shipping it</td><td>Windows &amp; Mac, same SHA-256</td></tr>
+        <tr><td>Anthropic&rsquo;s status</td><td>&ldquo;Turned off&rdquo;</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Culture Desk &middot; Most-Discussed of the Day &#8224;</span>
+    <h2 class="headline">An essay on AI lockdowns becomes the day&rsquo;s longest argument</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,553 pts</b> &middot; 641 cmts &#8224;</span></div>
+    <figure>
+      <img src="images/ladder.jpg" alt="The essay&rsquo;s hero illustration." loading="lazy">
+      <figcaption>The hero illustration of &ldquo;Pulling Up the Ladder, Locking Down the Future.&rdquo; <span class="cr">Credit: joshstrange.com</span></figcaption>
+    </figure>
+    <p class="first">Josh Strange&rsquo;s essay, posted December 27, opens with technology as an equalizer: he built a tiny Facebook clone in high school on the same class of CPUs the professionals used, &ldquo;I don&rsquo;t [know how], but Facebook is doing it so it&rsquo;s possible.&rdquo; His argument is that AI is the first transformational technology to break that pattern, because the labs now arbitrate what their models may be used for &mdash; his examples include Anthropic blocking agent access to Amazon, models refusing to help create an LLM, and safeguards that prevent finding or fixing bugs in your own code.<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The passage the thread quoted most: &ldquo;Under the guise of safety they won&rsquo;t let you use their models to create competition&hellip; They want to treat knowledge as dangerous. In reality, knowledge is power and they want to keep it all for themselves.&rdquo; His analogy for where it heads: &ldquo;Today that means banning &lsquo;pre-training,&rsquo; tomorrow is it any agentic tool? That would be like Intel detecting when someone was doing chip design and shutting down the CPU.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The reply the thread ranked highest takes the other side of the practical question: independence beats equality, wrote skybrian &mdash; &ldquo;The way you get independence from an AI lab&rsquo;s rules is by being prepared to switch,&rdquo; so choosing another model should be as easy as a dropdown menu. rayiner argued no technology in history has had unlocked access this close to the frontier, and that the labs &ldquo;seem to have invented the lightbulb or the automobile&rdquo; &mdash; inventions competition copied, not monopolies. The thread&rsquo;s bleakest note was a screenshot of the mathematician Terence Tao asking an open model questions, and the worry that research ends up gated to &ldquo;the right department at a handful of American corporations.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Field Desk &middot; The Hard News</span>
+    <h2 class="headline">U.S. launches military strike on Cuba, NYT reports</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 567 pts</b> &middot; 527 cmts</span></div>
+    <p class="first">The New York Times&rsquo; live coverage reports that the United States has launched a military strike on Cuba. The primary article sits behind the Times&rsquo; paywall and bot defenses, so this report is drawn from what the thread could verify: the Times&rsquo; headline and the discussion beneath it. One commenter reports the administration&rsquo;s stated rationale as destroying Cuba&rsquo;s drone capabilities; the thread&rsquo;s context ranges from Cuba&rsquo;s hosting of Iranian and Russian drones to the 1962 missile crisis, and much of the argument over the strike&rsquo;s legality and precedent remained unresolved when this edition went to press.<sup class="cite"><a href="#src12">[12]</a></sup><sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>A related submission on the same news (item 51083354, some 270 comments) was flagged off the front page during the morning, splitting the discussion across two threads. Among the most personal replies was a commenter writing as a Cuban: Cubans have &ldquo;endured an oppresive dictature for way too long,&rdquo; and every Cuban with the opportunity to leave has taken it. The commentariat&rsquo;s argument &mdash; over whether the strike breaks with decades of American policy or continues it &mdash; largely talked past that one.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Culture, Hardware &amp; Language</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Confession</span>
+    <h2 class="headline">&ldquo;I&rsquo;m Exhausted&rdquo;: a 15-year software veteran says it out loud</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,295 pts</b> &middot; 487 cmts</span></div>
+    <p class="first">The day&rsquo;s third-most-upvoted story is a first-person post by eayurt, fifteen years in software, about change arriving &ldquo;blindly. There are no rules, no order, nothing. Nobody knows who is doing what.&rdquo; The exhaustion is not only professional: people now consult AI for everything &mdash; &ldquo;If the baby runs a fever at night, we ask it what to do. We consult it for recipes&hellip; But all of this is very tiring, because it isn&rsquo;t natural.&rdquo; The post closes by conceding it will end &ldquo;by blaming everything on AI,&rdquo; while acknowledging that is not the whole of it.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The replies ran from confirmation to history. One reader: &ldquo;Before AI I would use 100% of my brainpower during working hours and have nothing left afterwards&hellip; Now I spend maybe 70% at work and then continue at that level throughout the evening on personal projects. I am exhausted.&rdquo; Another located the drain in the rush to the next problem, with no time left to understand anything deeply. Several reached back for precedent &mdash; the anxieties echo arguments as old as the Industrial Revolution, one wrote, citing E.M. Forster&rsquo;s 1909 story &ldquo;The Machine Stops.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread&rsquo;s most-repeated advice was not a tool. It was a German reader&rsquo;s: get out, sit down, have a beer with a neighbor, and build something with metal or wood.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; The Measurement</span>
+    <h2 class="headline">Linux on an M4 Max MacBook cuts power draw by 32 to 64 percent</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 615 pts</b> &middot; 310 cmts</span></div>
+    <p class="first">A single 16-inch MacBook Pro, measured before and after 18 battery fixes to Linux plus work on the graphics driver and the desktop, now uses 32% to 64% less power depending on the workload. Static idle fell from 3.49&thinsp;W to 2.38&thinsp;W &mdash; a projected 28.5 hours rising to 41.9; light desktop use from 5.50&thinsp;W to 3.04&thinsp;W; 1080p60 video in a window from 8.83&thinsp;W to 3.16&thinsp;W, the source of the headline&rsquo;s &ldquo;up to 2.8&times;&rdquo;; nonstop 120&thinsp;fps scrolling from 15.50&thinsp;W to 5.71&thinsp;W. Against macOS idling at 4.78&thinsp;W, the lowest Linux reading of 2.34&thinsp;W is 51 percent below macOS.<sup class="cite"><a href="#src8">[8]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>Performance is reported unchanged: 4962 in glmark2 with &ldquo;0% frame rate loss and 0 GPU faults,&rdquo; deep sleep working, and the GPU restarting in 0.68 milliseconds on wake. The fine print matters at least as much as the numbers: the screen was set to 30 of 1000 brightness, and every hour figure is extrapolated from 12-second power samples, not from a full discharge.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread pressed exactly that point. The 12-second windows are not a 41.9-hour battery test, skeptics wrote, and a claim of idling below macOS deserves longer measurement before it is believed. The author&rsquo;s own summary line &mdash; less power, across the board, on hardware Apple made and Linux now manages &mdash; is the defensible one.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Language Desk &middot; The Craft</span>
+    <h2 class="headline">&ldquo;Writing leads to thinking,&rdquo; and the thread supplies the evidence</h2>
+    <div class="byline"><span>Language Desk</span><span class="score"><b>&#9733; 553 pts</b> &middot; 127 cmts</span></div>
+    <p class="first">An essay from the American Historical Association&rsquo;s <em>Perspectives</em> makes its argument in its title: writing leads to thinking. The AHA&rsquo;s site is bot-walled for this newsroom, so the working material is the thread&rsquo;s &mdash; and the thread&rsquo;s top reply put the mechanism as the Feynman technique: explaining something to another person forces the realization of how poorly you actually understand it. &ldquo;But it was so obvious in my head!&rdquo;<sup class="cite"><a href="#src14">[14]</a></sup><sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The evidence readers offered was personal and specific. One found that for every blog post he publishes, four or five die as drafts when the act of writing exposes that &ldquo;something fundamental about what I wanted to say was technically wrong.&rdquo; Another noticed the inverse law of comprehension: the better he understands something, the fewer words it takes to explain, and a year later it fits in a sentence.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <p>The thread&rsquo;s AI-era kicker came from a reader who has redoubled his writing practice rather than delegated it: &ldquo;Delegating a writing task to an LLM on a topic I don&rsquo;t understand well, is a good way to perpetuate my ignorance.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY, TOOLS & THE MAIL -->
+<div class="section-label"><span>Security, Tools &amp; The Mail</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Security Desk &middot; The Briefing</span>
+    <h2 class="headline">Practical SHA-512 collisions reach 38 steps of 80</h2>
+    <h3 class="deck">Tsinghua&rsquo;s Sitong Yuan and Hongbo Yu cut the cost of a 38-step collision from 2<sup>99.0</sup> to 2<sup>53.58</sup> compressions &mdash; verified with colliding pairs, and still less than half the real algorithm.</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 635 pts</b> &middot; 192 cmts</span></div>
+    <p class="first">Paper 2026/3595, posted to the IACR&rsquo;s eprint archive by Sitong Yuan and Hongbo Yu of Tsinghua University (received December 23, approved December 25), presents the first practical standard-IV collision attacks on 37- and 38-step SHA-512. At 37 steps, the attack needs 2<sup>52.39</sup> compressions and 99.29&thinsp;MiB of memory; at 38 steps, 2<sup>53.58</sup> compressions and 7.06&thinsp;GiB &mdash; both verified with concrete colliding message pairs. The previous practical record was 36 steps; 37 and 38 had sat at theoretical costs of 2<sup>75.2</sup> and 2<sup>99.0</sup>.<sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The same paper improves the theoretical attack on 39 steps to 2<sup>93.01</sup> compressions with 40&thinsp;MiB and zero precomputation, verified by a semi-free-start collision. Full SHA-512 runs 80 steps and is untouched by all of this. The thread did the arithmetic anyway: on an RTX&nbsp;5090, the 37-step collision takes an estimated 3&ndash;7 days; the 39-step attack would take on the order of 15&ndash;32 billion years.<sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>What the thread flagged instead of panic is the pace. Practical collisions have advanced from 28 steps in 2024 to 38 now; the 38-step cost fell by roughly 45 bits within the past year; and co-author Hongbo Yu was among the authors of the 2005 papers that broke MD5 and SHA-1. The paper notes its methods extend toward SHA-256 at 38&ndash;39 of that function&rsquo;s 64 rounds. A reader&rsquo;s summary held up best: not &ldquo;AI broke a fundamental crypto algorithm again,&rdquo; but &ldquo;a reason to be crypto-agile.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; The Parser</span>
+    <h2 class="headline">An algorithm for parsing JSON on the GPU, one prefix scan at a time</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 609 pts</b> &middot; 105 cmts</span></div>
+    <p class="first">&ldquo;JSON Huang,&rdquo; the first post in a series at chunkofcoal.com, reduces JSON parsing to parallel primitives &mdash; maps, monoids and prefix scans &mdash; implemented in <em>pleasant</em>, a Rust library the author is building to bring iterator ergonomics to GPU programming. The motivating puzzle: in the document <em>["hello, world", 28]</em> there are two commas but only one separator, and a GPU thread assigned to either comma cannot know which it is without knowing everything that came before it.<sup class="cite"><a href="#src10">[10]</a></sup><sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The author cites Raph Levien calling such problems &ldquo;humblingly parallel,&rdquo; and promises later posts on optimization and benchmarks against simdjson, whose throughput he is &ldquo;working locally&rdquo; to outperform &mdash; &ldquo;very promising (I swear).&rdquo; The thread&rsquo;s engineers put the threshold first: GPU transfer latency means the approach pays off only for documents past roughly 10&thinsp;KB, or where the parsed result stays on the GPU. One reader&rsquo;s Metal-accelerated ripgrep &mdash; 3.4&ndash;3.8&times; faster scanning a 256&thinsp;MiB log &mdash; was offered as the pattern working where it fits.<sup class="cite"><a href="#src10">[10]</a></sup><sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <div class="statbox">
+      <div class="t">Also in Tools &middot; The Catalog</div>
+      <table>
+        <tr><td colspan="2" style="text-align:left; font-weight:400; border-bottom:1px solid var(--rule); padding-bottom:5px">Tinyapps.org, &ldquo;an aging catalog of tiny, well-made software primarily for Windows,&rdquo; reached the front page at &#9733;&nbsp;406 pts &middot; 83 cmts &mdash; network, text, graphics, system, file, misc, Palm OS and macOS categories, with the bar set at 1.44&thinsp;MB, the capacity of a 3.5-inch floppy.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></td></tr>
+        <tr><td>The thread&rsquo;s best credential for the catalog</td><td>a Windows&nbsp;95 shareware newsletter, 1996&ndash;97, most apps under 2&thinsp;MB because downloads rode a 28.8&nbsp;Kbps modem &mdash; acquired by CNET at 120,000 subscribers</td></tr>
+        <tr><td>One reader&rsquo;s note on the era</td><td>the floppy was &ldquo;how people shared computer viruses before everyone had email&rdquo;</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Reversal</span>
+    <h2 class="headline">A game developer posts &ldquo;I give up on games,&rdquo; and names the reason</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 253 pts</b> &middot; 208 cmts</span></div>
+    <figure>
+      <img src="images/games.png" alt="The card image of the blog post." loading="lazy">
+      <figcaption>The blog&rsquo;s card image. <span class="cr">Credit: ivysly.com</span></figcaption>
+    </figure>
+    <p class="first">In a post dated December 17, the developer behind ivysly.com writes that AI &ldquo;has fucked it all up for me&rdquo;: debugging solo now feels like toiling &ldquo;out of obstinance, out of some abstract love for &lsquo;the craft&rsquo;,&rdquo; when the alternative is to &ldquo;spend $20 and have the damn computer do everything.&rdquo; The trap runs both ways &mdash; &ldquo;the more you rely on the thing for code, the more you&rsquo;re forced to rely on it.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <p>The core argument is inseparability: game design lives in the structure of the code &mdash; &ldquo;the code is, in one sense, the game itself!&rdquo; &mdash; so generated code feels like &ldquo;commissioning someone who&rsquo;s very skilled but doesn&rsquo;t understand exactly what I want.&rdquo; The post ends with its title&rsquo;s verdict: &ldquo;i give up. there is none. it&rsquo;s all toxic.&rdquo; The thread&rsquo;s counterpoint came from a developer who kept handcrafting: the instant AI does the work, &ldquo;it takes away the gratification of being proud of what I&rsquo;ve achieved&hellip; there&rsquo;s an angel in the details.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup><sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="pullquote" style="font-size:15px">&ldquo;This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy. It didn&rsquo;t read your chats and we&rsquo;ve turned off the test.&rdquo;<span class="attr">Anthropic&rsquo;s response in the Claude Desktop disclosure thread &mdash; Quote of the Day<sup class="cite"><a href="#src1">[1]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>MacBook Pro, 16-inch, M4 Max: 41.9 hours of idle battery on Linux. Conditions: screen at 30 of 1000, 12-second samples, extrapolated.</p>
+      <p>Claude Code CLI collects the git branch, the username, and the last commit message. Also the repository URL, hashed.</p>
+      <p>Floppy disk, 3.5-inch, 1.44&thinsp;MB: former medium of record for tiny software, and the old way people shared computer viruses.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern><pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="55" y1="6" x2="55" y2="344"></line>
+<line class="grid" x1="109" y1="6" x2="109" y2="344"></line>
+<line class="grid" x1="164" y1="6" x2="164" y2="344"></line>
+<line class="grid" x1="219" y1="6" x2="219" y2="344"></line>
+<line class="grid" x1="274" y1="6" x2="274" y2="344"></line>
+<line class="grid" x1="328" y1="6" x2="328" y2="344"></line>
+<line class="grid" x1="383" y1="6" x2="383" y2="344"></line>
+<line class="grid" x1="438" y1="6" x2="438" y2="344"></line>
+<line class="grid" x1="493" y1="6" x2="493" y2="344"></line>
+<rect x="0.5" y="22" width="511" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Umber Finch in Claude Desktop</text>
+<text x="518" y="34" class="barval" font-weight="700">1,868 &#9733; &middot; 529 cmts</text>
+<rect x="0.5" y="56" width="425" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">Pulling up the ladder &#8224;</text>
+<text x="432" y="68" class="barval">1,553 &middot; 641</text>
+<rect x="0.5" y="90" width="354" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">I&rsquo;m Exhausted</text>
+<text x="361" y="102" class="barval">1,295 &middot; 487</text>
+<rect x="0.5" y="124" width="174" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">SHA-512 collisions</text>
+<text x="181" y="136" class="barval">635 &middot; 192</text>
+<rect x="0.5" y="158" width="168" height="15" fill="url(#hatchred)"></rect>
+<text x="0" y="154" class="barlabel">M4 Max on Linux</text>
+<text x="175" y="170" class="barval">615 &middot; 310</text>
+<rect x="0.5" y="192" width="167" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">JSON Huang</text>
+<text x="174" y="204" class="barval">609 &middot; 105</text>
+<rect x="0.5" y="226" width="155" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Cuba strike</text>
+<text x="162" y="238" class="barval">567 &middot; 527</text>
+<rect x="0.5" y="260" width="151" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Writing leads to thinking</text>
+<text x="158" y="272" class="barval">553 &middot; 127</text>
+<rect x="0.5" y="294" width="111" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Tinyapps.org</text>
+<text x="118" y="306" class="barval">406 &middot; 83</text>
+<rect x="0.5" y="328" width="69" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">I give up on games</text>
+<text x="76" y="340" class="barval">253 &middot; 208</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+<text x="55" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+<text x="109" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+<text x="164" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+<text x="219" y="366" text-anchor="middle" class="barval" fill="#3d352a">800</text>
+<text x="274" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,000</text>
+<text x="328" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,200</text>
+<text x="383" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,400</text>
+<text x="438" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,600</text>
+<text x="493" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,800</text>
+<text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple hardware coverage</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 14:00 UTC snapshot of December 28, 2026. All ten stories are fresh this edition &mdash; no Follow-Ups, no digest entries, no second wire.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:13.5px">Anthropic confirms a device-check module in Claude Desktop (1,868, 529); an essay says the labs are pulling up the ladder (1,553, 641); a 15-year veteran posts &ldquo;I&rsquo;m Exhausted&rdquo; (1,295, 487); the U.S. strikes Cuba, the NYT reports (567, 527); practical SHA-512 collisions reach 38 of 80 steps (635, 192); an M4 Max MacBook idles at 2.38&thinsp;W on Linux (615, 310); JSON learns to parse on GPUs (609, 105); writing leads to thinking (553, 127); Tinyapps.org catalogs software under 1.44&thinsp;MB (406, 83); and a developer gives up on games (253, 208).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>10</td></tr>
+        <tr><td>Follow-ups</td><td>0</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>8,354</td></tr>
+        <tr><td>Combined comments</td><td>3,209</td></tr>
+        <tr><td>Most-upvoted</td><td>Umber Finch, 1,868</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Pulling up the ladder, 641</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Trojan&rdquo; is the headline&rsquo;s word, not the engineer&rsquo;s.</b> The HN title &mdash; &ldquo;Anthropic engineer confirms putting a trojan in Claude Desktop&rdquo; &mdash; adopts the discloser&rsquo;s framing. What the confirmation describes is a test for account farms and access resellers, now turned off. The module is real and was undisclosed, but &ldquo;trojan&rdquo; is an editorial addition; one commenter called the title &ldquo;editorialized at best.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>SHA-512 is not broken.</b> The new attacks are practical against 37- and 38-step reduced variants, and theoretical at 39. The full algorithm runs 80 steps, and its collision resistance stands. The gap between &ldquo;new collision attacks&rdquo; and &ldquo;SHA-512 broken&rdquo; is the entire story.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+      <p><b>&ldquo;Up to 2.8&times;&rdquo; is one workload.</b> The figure is 1080p60 video in a window, projected from 11.3 to 31.6 hours. Idle gains are 1.5&times; (32 percent less power), and all hour figures are extrapolated from 12-second samples at 30/1000 brightness &mdash; no full discharge was run.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <p><b>&ldquo;Banning&rdquo; overstates the mechanism.</b> The essay&rsquo;s charge aside, Anthropic sets terms for its own models; it cannot prohibit pre-training by others. The thread&rsquo;s top counterpoint names the practical remedy: be ready to switch.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Morning edition, December 28: ten fresh stories, none repeated from the previous four editions. Anthropic&rsquo;s confirmed device-check module leads; a Tsinghua paper moves practical SHA-512 collisions to 38 steps; the news of a U.S. military strike on Cuba is reported from its thread after the Times&rsquo; paywall held. The Times and the historians&rsquo; essay were paywalled or bot-walled this run; everything else was read at source.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">X &mdash; disclosure thread on Claude Desktop&rsquo;s Umber Finch module, with Anthropic&rsquo;s in-thread response, Dec 28, 2026 (read via public mirror; X serves no article text to this newsroom) &mdash; <a href="https://twitter.com/addyosmani/status/2137276318526148657">twitter.com/addyosmani</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51080837">news.ycombinator.com/item?id=51080837</a></li>
+    <li data-n="[3]" id="src3">Josh Strange &mdash; &ldquo;Pulling Up the Ladder, Locking Down the Future,&rdquo; Dec 27, 2026 &mdash; <a href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future">joshstrange.com</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51074546">news.ycombinator.com/item?id=51074546</a></li>
+    <li data-n="[5]" id="src5">Ask/Tell HN &mdash; &ldquo;I&rsquo;m Exhausted,&rdquo; posted by eayurt, Dec 28, 2026, with its thread &mdash; <a href="https://news.ycombinator.com/item?id=51083345">news.ycombinator.com/item?id=51083345</a></li>
+    <li data-n="[6]" id="src6">IACR eprint 2026/3595 &mdash; &ldquo;New Collision Attacks on SHA-512,&rdquo; Sitong Yuan and Hongbo Yu, Tsinghua University; received Dec 23, approved Dec 25, 2026 &mdash; <a href="https://eprint.iacr.org/2026/3595">eprint.iacr.org</a></li>
+    <li data-n="[7]" id="src7">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51072633">news.ycombinator.com/item?id=51072633</a></li>
+    <li data-n="[8]" id="src8">&ldquo;M4 Max on Linux: up to 2.8&times; the battery life&rdquo; &mdash; measurement report, one 16-inch MacBook Pro, Dec 28, 2026 &mdash; <a href="https://axxzywastaken.github.io/aurora-feed/">axxzywastaken.github.io</a></li>
+    <li data-n="[9]" id="src9">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51080048">news.ycombinator.com/item?id=51080048</a></li>
+    <li data-n="[10]" id="src10">chunkofcoal.com &mdash; &ldquo;JSON Huang: an algorithm for parsing JSON on GPUs, Part 1: maps, monoids, and prefix scans,&rdquo; Dec 27, 2026 &mdash; <a href="http://chunkofcoal.com/posts/gpu-json/">chunkofcoal.com</a></li>
+    <li data-n="[11]" id="src11">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51075712">news.ycombinator.com/item?id=51075712</a></li>
+    <li data-n="[12]" id="src12">The New York Times &mdash; &ldquo;U.S. Has Launched Military Strike on Cuba,&rdquo; live coverage, Dec 28, 2026 (paywalled and bot-walled for this newsroom; headline and link verified) &mdash; <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military">nytimes.com</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51084326">news.ycombinator.com/item?id=51084326</a></li>
+    <li data-n="[14]" id="src14">American Historical Association, <em>Perspectives</em> &mdash; &ldquo;Writing Leads to Thinking&rdquo; (bot-walled for this newsroom; reported from its thread) &mdash; <a href="https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-fe">historians.org</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51081074">news.ycombinator.com/item?id=51081074</a></li>
+    <li data-n="[16]" id="src16">Tinyapps.org &mdash; catalog of software under 1.44&thinsp;MB &mdash; <a href="https://tinyapps.org/">tinyapps.org</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51073734">news.ycombinator.com/item?id=51073734</a></li>
+    <li data-n="[18]" id="src18">ivysly.com &mdash; &ldquo;i give up on games,&rdquo; Dec 17, 2026 &mdash; <a href="https://ivysly.com/blog/i-give-up-on-games">ivysly.com</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51085372">news.ycombinator.com/item?id=51085372</a></li>
+  </ol>
+  <p class="method">Methodology: candidate pool drawn from hn.algolia.com (front_page, 50 hits) at the 14:00 UTC snapshot of December 28, 2026 (08:00 US Central); points and comments are snapshot values. The ten stories were chosen fresh-first against the manifest of the previous four editions; all ten qualified as fresh, so no Follow-Up, digest, or second-wire entries appear. Images are each story&rsquo;s own og:image. The X thread was read via a public mirror after X returned no article text; the NYT live page and the AHA Perspectives essay were paywalled or bot-walled and are reported from their HN threads; a Guardian alternative link from the Cuba thread returned no page. All other fetches succeeded.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
