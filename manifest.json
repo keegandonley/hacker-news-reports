@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-29-afternoon",
+      "date": "2026-12-29",
+      "label": "Afternoon",
+      "snapshot_utc": "22:00",
+      "items": [
+        {
+          "id": 51104011,
+          "title": "Unauthorized exfiltration from a testing environment",
+          "score": 1364,
+          "comments": 714
+        },
+        {
+          "id": 51107845,
+          "title": "Why Anthropic is a bad company",
+          "score": 515,
+          "comments": 209
+        },
+        {
+          "id": 51106419,
+          "title": "Europe's Electricity, Live",
+          "score": 452,
+          "comments": 193
+        },
+        {
+          "id": 51105330,
+          "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+          "score": 381,
+          "comments": 103
+        },
+        {
+          "id": 51101836,
+          "title": "Times the US military tried to shoot down the planet Venus",
+          "score": 308,
+          "comments": 65
+        },
+        {
+          "id": 51109070,
+          "title": "A 26-year-old glibc bug that gives you root without a password",
+          "score": 288,
+          "comments": 80
+        },
+        {
+          "id": 51102377,
+          "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+          "score": 262,
+          "comments": 180
+        },
+        {
+          "id": 51104263,
+          "title": "1700 rave tapes uploaded to the Internet Archive",
+          "score": 240,
+          "comments": 77
+        },
+        {
+          "id": 51106023,
+          "title": "Small, quirky, needy: building language models from scratch [video]",
+          "score": 209,
+          "comments": 20
+        },
+        {
+          "id": 51107070,
+          "title": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
+          "score": 110,
+          "comments": 13
+        }
+      ]
+    },
+    {
       "folder": "2026-12-29-morning",
       "date": "2026-12-29",
       "label": "Morning",
@@ -169,7 +237,7 @@
         },
         {
           "id": 51080048,
-          "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
+          "title": "M4 Max on Linux: up to 2.8× the battery life",
           "score": 615,
           "comments": 310
         },
@@ -231,7 +299,7 @@
         },
         {
           "id": 51049880,
-          "title": "Coinbase Hack \u2013 $80M+ Stolen",
+          "title": "Coinbase Hack – $80M+ Stolen",
           "score": 253,
           "comments": 73
         },
@@ -403,7 +471,7 @@
         },
         {
           "id": 51028540,
-          "title": "Show HN: Say Sans \u2013 see how English sounds",
+          "title": "Show HN: Say Sans – see how English sounds",
           "score": 112,
           "comments": 54
         },
@@ -521,7 +589,7 @@
         },
         {
           "id": 51022963,
-          "title": "Show HN: Inferrax \u2013 Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
           "score": 284,
           "comments": 79
         },
@@ -639,7 +707,7 @@
       "items": [
         {
           "id": 51002442,
-          "title": "Claude won\u2019t finish an XSS audit on my own website without \u201cDefense Access\u201d",
+          "title": "Claude won’t finish an XSS audit on my own website without “Defense Access”",
           "score": 1658,
           "comments": 503
         },
@@ -693,7 +761,7 @@
         },
         {
           "id": 51010557,
-          "title": "Anthropic is speedrunning the \u201ctrust\u201d problem",
+          "title": "Anthropic is speedrunning the “trust” problem",
           "score": 193,
           "comments": 97
         }
@@ -719,7 +787,7 @@
         },
         {
           "id": 51002442,
-          "title": "Claude won't finish an XSS audit on my own website without \u201cDefense Access\u201d",
+          "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
           "score": 1044,
           "comments": 279
         },
@@ -811,7 +879,7 @@
         },
         {
           "id": 50990663,
-          "title": "GPT\u2011Ada helps physicists make progress on decades-old problems",
+          "title": "GPT‑Ada helps physicists make progress on decades-old problems",
           "score": 299,
           "comments": 133
         },
@@ -879,7 +947,7 @@
         },
         {
           "id": 50975293,
-          "title": "40C3 \u2013 Schedule Calendar",
+          "title": "40C3 – Schedule Calendar",
           "score": 274,
           "comments": 63
         },
@@ -917,7 +985,7 @@
         },
         {
           "id": 50947421,
-          "title": "NoModem \u2013 LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+          "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
           "score": 638,
           "comments": 168
         },
@@ -953,7 +1021,7 @@
         },
         {
           "id": 50953208,
-          "title": "GPT\u2011Live\u20111.2 with full-duplex video",
+          "title": "GPT‑Live‑1.2 with full-duplex video",
           "score": 344,
           "comments": 155
         },
@@ -1021,13 +1089,13 @@
         },
         {
           "id": 50947421,
-          "title": "NoModem \u2013 LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+          "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
           "score": 388,
           "comments": 108
         },
         {
           "id": 50931799,
-          "title": "Gmail \u201cSend as\u201d for third-party accounts is staying",
+          "title": "Gmail “Send as” for third-party accounts is staying",
           "score": 372,
           "comments": 154
         },
@@ -1101,7 +1169,7 @@
         },
         {
           "id": 50936130,
-          "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets \u2013 command injection",
+          "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
           "score": 204,
           "comments": 76
         }
@@ -1175,7 +1243,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
+          "title": "Opensky – Open-source alternative to OpenAI Skydive",
           "score": 557,
           "comments": 147
         },
@@ -1237,7 +1305,7 @@
         },
         {
           "id": 50920909,
-          "title": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
+          "title": "Opensky – Open-source alternative to OpenAI Skydive",
           "score": 346,
           "comments": 95
         },
@@ -1601,7 +1669,7 @@
         },
         {
           "id": 50882876,
-          "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia",
+          "title": "I’m leaving Canonical and planning to support open source software in Namibia",
           "score": 534,
           "comments": 140
         },
@@ -1613,13 +1681,13 @@
         },
         {
           "id": 50839932,
-          "title": "The S\u00d8PHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
+          "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
           "score": 405,
           "comments": 180
         },
         {
           "id": 50876644,
-          "title": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
+          "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
           "score": 396,
           "comments": 156
         },
@@ -1663,7 +1731,7 @@
         },
         {
           "id": 50850418,
-          "title": "OpenFace \u2013 A permanent archive for open-source AI models",
+          "title": "OpenFace – A permanent archive for open-source AI models",
           "score": 789,
           "comments": 159
         },
@@ -1879,7 +1947,7 @@
         },
         {
           "id": 50829167,
-          "title": "Olo \u2013 A whole desktop for Linux, in the spirit of BeOS",
+          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
           "score": 495,
           "comments": 234
         },
@@ -1923,7 +1991,7 @@
       "items": [
         {
           "id": 50818064,
-          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
+          "title": "Anneal – Formal verification for Rust programs in Lean 4",
           "score": 726,
           "comments": 205
         },
@@ -1941,7 +2009,7 @@
         },
         {
           "id": 50823377,
-          "title": "Theta \u2013 A foundation model trained on neural network weights directly",
+          "title": "Theta – A foundation model trained on neural network weights directly",
           "score": 424,
           "comments": 153
         },
@@ -1983,7 +2051,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
           "score": 485,
           "comments": 190
         }
@@ -2009,7 +2077,7 @@
         },
         {
           "id": 50818064,
-          "title": "Anneal \u2013 Formal verification for Rust programs in Lean 4",
+          "title": "Anneal – Formal verification for Rust programs in Lean 4",
           "score": 493,
           "comments": 142
         },
@@ -2021,7 +2089,7 @@
         },
         {
           "id": 50813672,
-          "title": "Un cri de C\u0153ur chiffr\u00e9: restricting LLM usage for cryptography research is bad",
+          "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
           "score": 409,
           "comments": 163
         },
@@ -2054,74 +2122,6 @@
           "title": "Why did big pharmaceutical companies abandon antibiotics?",
           "score": 208,
           "comments": 194
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-08-afternoon",
-      "date": "2026-12-08",
-      "label": "Afternoon",
-      "snapshot_utc": "22:00",
-      "items": [
-        {
-          "id": 50805617,
-          "title": "Tell HN: Ten years ago I asked HN for help",
-          "score": 1352,
-          "comments": 225
-        },
-        {
-          "id": 50807594,
-          "title": "Security Update Regarding HashiCorp CI Systems",
-          "score": 725,
-          "comments": 317
-        },
-        {
-          "id": 50802204,
-          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
-          "score": 704,
-          "comments": 669
-        },
-        {
-          "id": 50810966,
-          "title": "Nano Banana 3",
-          "score": 680,
-          "comments": 347
-        },
-        {
-          "id": 50809071,
-          "title": "On Donald Knuth's lecture \"Claude and The Art of Computer Programming\"",
-          "score": 531,
-          "comments": 393
-        },
-        {
-          "id": 50808749,
-          "title": "Ask HN: I'm burned out",
-          "score": 470,
-          "comments": 263
-        },
-        {
-          "id": 50810882,
-          "title": "The EU is sneaking Chat Control through the backdoor",
-          "score": 468,
-          "comments": 217
-        },
-        {
-          "id": 50810899,
-          "title": "State of AI, 2026",
-          "score": 206,
-          "comments": 78
-        },
-        {
-          "id": 50811152,
-          "title": "Frank Miller has died",
-          "score": 206,
-          "comments": 71
-        },
-        {
-          "id": 50806994,
-          "title": "Local LLM development is here?",
-          "score": 163,
-          "comments": 195
         }
       ]
     }
