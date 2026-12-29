@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-29-morning",
+      "date": "2026-12-29",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51093837,
+          "title": "Time to DeClaude",
+          "score": 1864,
+          "comments": 459
+        },
+        {
+          "id": 51093851,
+          "title": "Check if Claude Desktop's hidden device check ran on your computer",
+          "score": 1033,
+          "comments": 346
+        },
+        {
+          "id": 51097445,
+          "title": "Removing a fraud prevention test from Claude",
+          "score": 867,
+          "comments": 623
+        },
+        {
+          "id": 51093131,
+          "title": "The Mind of a DeepSeek Engineer",
+          "score": 748,
+          "comments": 345
+        },
+        {
+          "id": 51092981,
+          "title": "What will enter the public domain in 2027?",
+          "score": 522,
+          "comments": 190
+        },
+        {
+          "id": 51097527,
+          "title": "OpenRouter for Uncensored Models",
+          "score": 490,
+          "comments": 169
+        },
+        {
+          "id": 51095312,
+          "title": "The recovery of the Morris Worm's original source code, after 38 years",
+          "score": 291,
+          "comments": 58
+        },
+        {
+          "id": 51097400,
+          "title": "Humane",
+          "score": 274,
+          "comments": 102
+        },
+        {
+          "id": 51102198,
+          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+          "score": 263,
+          "comments": 158
+        },
+        {
+          "id": 51092939,
+          "title": "Mosquito biting preferences at a large music festival",
+          "score": 222,
+          "comments": 123
+        }
+      ]
+    },
+    {
       "folder": "2026-12-28-afternoon",
       "date": "2026-12-28",
       "label": "Afternoon",
@@ -2054,74 +2122,6 @@
           "title": "Local LLM development is here?",
           "score": 163,
           "comments": 195
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-08-morning",
-      "date": "2026-12-08",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50798828,
-          "title": "Thank You HN: Six Years of Mathematics",
-          "score": 1143,
-          "comments": 136
-        },
-        {
-          "id": 50797973,
-          "title": "Ask HN: Is learning a waste of time?",
-          "score": 828,
-          "comments": 730
-        },
-        {
-          "id": 50805617,
-          "title": "Ten years ago I asked HN for help",
-          "score": 735,
-          "comments": 114
-        },
-        {
-          "id": 50800677,
-          "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
-          "score": 677,
-          "comments": 155
-        },
-        {
-          "id": 50797510,
-          "title": "They are vibecoding in the field",
-          "score": 616,
-          "comments": 327
-        },
-        {
-          "id": 50802204,
-          "title": "Alp\u00f6ge claims proofs for ABC, Vojta, and other major number theory conjectures",
-          "score": 449,
-          "comments": 405
-        },
-        {
-          "id": 50799160,
-          "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
-          "score": 422,
-          "comments": 91
-        },
-        {
-          "id": 50796504,
-          "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-          "score": 416,
-          "comments": 369
-        },
-        {
-          "id": 50797321,
-          "title": "Small acts of kindness matter more than you think (2023)",
-          "score": 405,
-          "comments": 236
-        },
-        {
-          "id": 50799662,
-          "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-          "score": 388,
-          "comments": 115
         }
       ]
     }

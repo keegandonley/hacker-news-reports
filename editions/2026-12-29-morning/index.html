@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald &mdash; Front Page Briefing, Tuesday, December 29, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 6,574 Points &middot; 2,573 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Tuesday, December 29, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,864 pts &middot; 459 cmts &middot; most-upvoted &middot; Follow-Up</span><b>Culture Desk</b>DeClaude, the site calling itself &ldquo;a community call to cancel Claude,&rdquo; nearly quintuples since the afternoon edition to lead the front page; the thread spends its time asking who built it.</div>
+  <div class="cell"><span class="tag">867 pts &middot; 623 cmts &middot; most-discussed of the day (&#8224;)</span><b>AI Desk</b>Anthropic publishes the removal article: the fraud-prevention test ran December 15&ndash;27 on fewer than 10 percent of personal-plan accounts, and the collected data is being deleted.</div>
+  <div class="cell"><span class="tag">748 pts &middot; 345 cmts</span><b>AI Desk</b>A DeepSeek kernel engineer&rsquo;s year-end essay, in translation: he teaches models the craft that will make him obsolete, and calls open models the better bet for ordinary people.</div>
+  <div class="cell"><span class="tag">291 pts &middot; 58 cmts</span><b>Security Desk</b>The Morris Worm&rsquo;s original source code is recovered after 38 years, from trial records &mdash; and a simulation argues the famous 1-in-7 reinfection mistake is not what took down the 1988 Internet.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Lead, and Anthropic&rsquo;s Morning After</span></div>
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Culture Desk &middot; The Lead Story &middot; Follow-Up</span>
+    <h2 class="headline">The campaign to cancel Claude outgrows everything else on the front page</h2>
+    <h3 class="deck">DeClaude, which bills itself &ldquo;a community call to cancel Claude and move your work elsewhere,&rdquo; stood at 374 points at the afternoon snapshot; by this morning it had 1,864 &mdash; the day&rsquo;s most-upvoted story, on a thread that spent its energy asking who was speaking.</h3>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 1,864 pts</b> &middot; &#9650; +1,490 since the afternoon edition</span></div>
+    <figure>
+      <img src="images/declaude.jpg" alt="The DeClaude campaign site's cover image: a figure in orange walking through a doorway above mountains." loading="lazy">
+      <figcaption>The campaign site&rsquo;s cover image. <span class="cr">Credit: de-claude.net</span></figcaption>
+    </figure>
+    <p class="first">SAN FRANCISCO &mdash; The cancellation campaign is now the biggest story on the front page. DeClaude, online for less than a week, collects the Anthropic grievances of December in one place: a &ldquo;latest updates&rdquo; feed whose entries run from the Opus 5.6 launch and its pretraining restrictions, to cross-project messaging arriving in paid beta, to an API change that stopped streaming thinking summaries incrementally, to a Reddit megathread for users leaving, staying, or undecided.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The site also prices the exit it recommends: a list of alternative tools, instructions for exporting data, and how to cancel. One entry gathers a reader&rsquo;s sort of 374 Reddit comments on the planned pretraining limits &mdash; classified 291 opposed, 8 supportive, 75 neither. Another links Commontraces, a public collection of coding-agent session logs, pitched as a different answer to the restrictions than cancellation. The feed&rsquo;s items are dated and sourced; the site&rsquo;s own authorship is stated nowhere on it.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread put that omission to work. Readers reported signs that the campaign site was built with the tools it campaigns against: one found an OpenAI SynthID watermark in the banner image, and others read the color palette and prose as model output &mdash; &ldquo;the smell of Claude house style is pungent,&rdquo; one wrote. The content critique was blunter: the articles are &ldquo;just news about Anthropic, without any particular theme,&rdquo; and &ldquo;don&rsquo;t seem designed to convince.&rdquo; The campaign&rsquo;s question is whether to leave; the thread&rsquo;s, unanswered, is who is doing the asking.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="statbox">
+      <div class="t">DeClaude, by the numbers</div>
+      <table>
+        <tr><td>Yesterday afternoon (22:00 UTC)</td><td>374 pts &middot; 62 cmts</td></tr>
+        <tr><td>This edition (14:00 UTC)</td><td>1,864 pts &middot; 459 cmts</td></tr>
+        <tr><td>Growth</td><td>+1,490 pts (+399%)</td></tr>
+        <tr><td>Feed entries read</td><td>dated Dec 20&ndash;22</td></tr>
+        <tr><td>Reddit sort cited by the site</td><td>374 cmts: 291 / 8 / 75</td></tr>
+        <tr><td>Authorship disclosed on the site</td><td>none</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; The Reversal &middot; Most-Discussed of the Day &#8224;</span>
+    <h2 class="headline">Anthropic details the fraud test it is removing, and admits the code outran it</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 867 pts</b> &middot; 623 cmts &#8224;</span></div>
+    <figure>
+      <img src="images/fraudtest.png" alt="The card image of Anthropic's help article on removing the fraud prevention test." loading="lazy">
+      <figcaption>The help article&rsquo;s card image. <span class="cr">Credit: support.claude.com</span></figcaption>
+    </figure>
+    <p class="first">Anthropic has published the first company-authored account of the device check at the center of the week&rsquo;s loudest argument: a help article titled &ldquo;Removing a fraud prevention test from Claude.&rdquo; The test ran from December 15 to 27 and reached fewer than 10 percent of Free, Pro, Max and Ultra accounts using the desktop app &mdash; never Team or Enterprise plans, API accounts, or Claude Code in the terminal. What it collected: machine IDs, hardware serial numbers, and public keys from the computer&rsquo;s security chip, hashed on the device before sending; processor, memory, graphics card and disk models; operating system version, disk-encryption status and antivirus status; whether a VPN or proxy was in use; time zone, language and country; whether the computer is remotely accessed or managed by an employer or school; and whether certain tools, such as ones used to disguise a device, were present. The article repeats the company&rsquo;s earlier line: &ldquo;The test did not read your chats, documents, or anything you typed.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The admission is the article&rsquo;s sharpest sentence: the code &ldquo;was broader than the test required, and could have allowed for access to data that we did not collect.&rdquo; The data is being deleted, except where legally required to keep it; the code is removed by Claude Desktop 20.3155.2 on the stable channel (20.9373.0 on &ldquo;latest,&rdquo; 19.39161.8 on &ldquo;staggered&rdquo;), with Linux and organization-managed installs needing a manual update. The mobile apps also &ldquo;included code related to a similar test,&rdquo; now turned off, with removal updates pending. And a file named Umber Finch on a machine is not itself evidence: the app created it when asking the servers for permission to run the check, &ldquo;before collecting anything.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread &mdash; 623 comments, the day&rsquo;s most-discussed &mdash; split on what to call it. The top comment proposed an alternative title: &ldquo;We removed a secret backdoor after getting caught.&rdquo; The pushback: the collection is &ldquo;pretty plainly not&rdquo; a felony, and is in line with what anti-cheat tools for games have done for years without prosecution. One reader compressed the tiering: &ldquo;if you pay more you get less trojans.&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Security Desk &middot; Follow-Up</span>
+    <h2 class="headline">The community device-check script returns with a fuller instruction book</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1,033 pts</b> &middot; &#9650; +805 since the afternoon edition</span></div>
+    <figure>
+      <img src="images/umberfinch.png" alt="The card image of the Umber-Finch-check repository." loading="lazy">
+      <figcaption>The Umber-Finch-check repository&rsquo;s card image. <span class="cr">Credit: github.com/LayoutXML</span></figcaption>
+    </figure>
+    <p class="first">The script that tells users how far the device check got on their own machines is back on the front page, four times the size it was yesterday afternoon. Umber-Finch-check, by Rokas (LayoutXML), reads the records Claude Desktop saved and searches its logs for the line written when the module starts, then reports one of four results: no trace, started, activated, or report accepted by the server. The README now maps the affected builds: the module shipped December 15&ndash;28 in four series &mdash; 19.28495.x, 19.39161.0 through .7, 19.56994.x, and 20.3155.0 and .1 &mdash; and was removed in 19.39161.8 and 20.3155.2. Windows build 20.5529.0 is also reported to contain it: &ldquo;a higher number doesn&rsquo;t always mean it&rsquo;s gone.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The verification is stated as plainly as the results: the author downloaded six affected macOS builds and had Claude itself read the code in app.asar, without running the apps, with hashes cross-checked against Uptodown. The credits name the researchers behind the discovery &mdash; LiteLoaderCC and WildVariable, who found and decrypted the module; B1anYu, who audited the telemetry records; Kingy AI, who matched the macOS module to Windows; Sulat, who traced it to a Linux release of December 15. The remote switch &mdash; config value 4002574122, saved in a file called fcache &mdash; is shown for information only.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The caveats bound every claim: &ldquo;Finding nothing isn&rsquo;t proof that nothing happened&rdquo; &mdash; logs rotate, records can be deleted, and the server did not always request the stored values. The thread&rsquo;s top comment set the wider frame: &ldquo;We installed software and gave it access to our entire machines. We even gave it the ability to click for us. How could this not end poorly?&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>AI, Culture &amp; Policy</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; The Essay</span>
+    <h2 class="headline">A DeepSeek kernel engineer publishes his case for open models</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 748 pts</b> &middot; 345 cmts</span></div>
+    <figure>
+      <img src="images/deepseek.png" alt="The cover image of the translated year-end essay by a DeepSeek engineer." loading="lazy">
+      <figcaption>The essay&rsquo;s cover image, as published in translation. <span class="cr">Credit: fredgao.com</span></figcaption>
+    </figure>
+    <p class="first">A year-end essay by Liu Shengyu &mdash; a kernel developer at DeepSeek who delivered the primary attention kernel for DeepSeek V4.1, and before that captained Peking University&rsquo;s Weiming Supercomputing Team &mdash; appeared Monday in English translation on Fred Gao&rsquo;s Substack. Its arithmetic is personal: in the first half of 2026 Liu pushed tensor-unit utilization in an attention kernel he wrote for Huawei platforms past 98 percent (&ldquo;There wasn&rsquo;t a kernel in the world I couldn&rsquo;t write&rdquo;); in the second half, the models he trains absorbed the peripheral work of kernel development and then the craft itself. He describes his skills as a cabin that has &ldquo;long since slipped beneath the surface of the sea,&rdquo; and chose two Songs of the Year for 2026, one of them titled &ldquo;Shattered Dreams.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The essay extends his September piece, &ldquo;I Had to Bury My Talent in Yesterday,&rdquo; in which he warned that a technological monopoly held by closed-source AI companies could usher in &ldquo;a dystopian society reminiscent of Cyberpunk 2077&rdquo; &mdash; and, in the line that traveled farthest, wrote that the prospect of Anthropic holding the most advanced AI &ldquo;is no less alarming than that of Hitler acquiring atomic bomb technology before the Allies.&rdquo; His stated reason for staying at DeepSeek is the hope that &ldquo;the continued improvement of AI models will translate into real improvements in ordinary people&rsquo;s quality of life.&rdquo; On recursive self-improvement, he writes: &ldquo;Wherever a human remains in the loop, that is where the bottleneck in the speed of evolution will be.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread argued both with him and about him. &ldquo;It&rsquo;s hard to root for the Americans when they&rsquo;re actively building a dystopia. Hope open models succeed,&rdquo; one reader wrote; another answered that open models build dystopias too, because &ldquo;human society is built around the value of human thought.&rdquo; A third tested the openness itself: &ldquo;try comparing DeepSeek with an American model on certain historical events from 1989.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Calendar</span>
+    <h2 class="headline">In 2027, Chaplin&rsquo;s City Lights and Agatha Christie enter the public domain</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 522 pts</b> &middot; 190 cmts</span></div>
+    <figure>
+      <img src="images/publicdomain.jpg" alt="The Public Domain Review's countdown card for works entering the public domain in 2027." loading="lazy">
+      <figcaption>The countdown&rsquo;s card image, one pick for each day of December. <span class="cr">Credit: publicdomainreview.org</span></figcaption>
+    </figure>
+    <p class="first">On January 1, the United States public domain takes the class of 1931: Chaplin&rsquo;s <em>City Lights</em>, Browning&rsquo;s <em>Dracula</em>, Whale&rsquo;s <em>Frankenstein</em>, Lang&rsquo;s <em>M</em>, Hammett&rsquo;s <em>The Glass Key</em>, Faulkner&rsquo;s <em>Sanctuary</em>, Woolf&rsquo;s <em>The Waves</em>, Schuyler&rsquo;s <em>Black No More</em>, de Brunhoff&rsquo;s <em>Histoire de Babar</em>, Rombauer&rsquo;s <em>The Joy of Cooking</em> and Beckett&rsquo;s <em>Proust</em>, among them. Countries with life-plus-70 terms take the authors who died in 1956 &mdash; A. A. Milne, Bertolt Brecht, Jackson Pollock, Clifford Brown, Robert Walser &mdash; while life-plus-50 countries take those who died in 1976: Agatha Christie, Benjamin Britten, Max Ernst, Man Ray, Martin Heidegger, Paul Robeson. Fritz Lang appears on both lists. The Public Domain Review&rsquo;s countdown assigns one pick to each day of December, all thirty-one open by the first of the year.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread&rsquo;s first correction landed on a recording: the Review lists Cab Calloway&rsquo;s &ldquo;Minnie the Moocher&rdquo; among the American entrants, but as a reader noted, US sound recordings carry a hundred-year term &mdash; the 1931 session enters on January 1, 2032, while the composition is this year&rsquo;s entrant. A second correction concerned Futura, the 1927 typeface: typeface designs are not copyrightable in the United States; only the font files that encode them are, as programs.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; The Policy</span>
+    <h2 class="headline">Sony&rsquo;s PlayStation policy now covers AI training, with no dedicated opt-out</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 263 pts</b> &middot; 158 cmts</span></div>
+    <figure>
+      <img src="images/sony.jpg" alt="Sony's Global Privacy Policy Update email notifying PlayStation players of the revised terms." loading="lazy">
+      <figcaption>The policy-update email as reported. <span class="cr">Credit: notebookcheck.net</span></figcaption>
+    </figure>
+    <p class="first">Sony Interactive Entertainment&rsquo;s revised PlayStation privacy policy says the company may use players&rsquo; personal information to develop and train artificial intelligence and machine learning models &mdash; a clause with no dedicated opt-out. The policy, Version 10, took effect September 29; the email telling players about it went out in late December, nearly three months later, saying no action is needed for the changes to take effect. The update also merges PlayStation&rsquo;s older region-specific policies into a single global document; none of the previous versions mentioned AI.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The clause does not say which data. On PlayStation, &ldquo;personal information&rdquo; spans voice and text messages including their content, recorded support calls, user-generated content, gameplay recordings, in-game actions, and error screenshots or video. The existing privacy settings cover personalized ads, certain device data, marketing emails, social and content sharing, and voice data for chat transcription &mdash; none of them an AI-training switch. Sony has not confirmed whether player data is already being used for training, and the policy says continuing to use the services counts as accepting the terms. The thread tested the exit: consoles prompt re-login after about thirty days offline, so unplugging is not a clean out. &ldquo;This seems to be the new standard,&rdquo; one reader wrote, comparing the clause to web tracking&rsquo;s platform-by-platform normalization.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. SECURITY, THE KIT & THE MAIL -->
+<div class="section-label"><span>Security, Hardware &amp; Science</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">Security Desk &middot; The Recovery</span>
+    <h2 class="headline">The Morris Worm&rsquo;s original source surfaces after 38 years &mdash; and the famous bug isn&rsquo;t the bug</h2>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 291 pts</b> &middot; 58 cmts</span></div>
+    <figure>
+      <img src="images/morris.gif" alt="The report's animated simulation comparing the worm's behavior under 1-in-7 and 0-in-7 reinfection settings." loading="lazy">
+      <figcaption>The report&rsquo;s simulation comparing the 1-in-7 and 0-in-7 reinfection settings. <span class="cr">Credit: stratosphereips.org</span></figcaption>
+    </figure>
+    <p class="first">Everything the security industry knows about the Morris Worm, it has known through a copy. There is exactly one decompilation online &mdash; the CERIAS copy at Purdue &mdash; and it is censored, with crypt() and two host functions emptied on purpose; incomplete; and broken by design, with 11 of the 432 built-in passwords missing and a sendmail attack that cannot work. Sebastian Garcia of the Stratosphere Laboratory spent two years hunting the original, writing to more than thirty people who analyzed the worm in 1988: Gene Spafford&rsquo;s tape backup had gone unreadable, Keith Bostic came up empty, Phil Lapsley&rsquo;s three memory dumps did not include the program code, and Cornell&rsquo;s David Gries, 87, replied that he had &ldquo;no energy to search for it.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The code came from the trial records. An agency Garcia cannot name held the evidence &mdash; &ldquo;It all fit in about 2,000 cubic inches&rdquo; &mdash; including two tapes, and a copy of those tapes surfaced. The package held roughly 300 files and six versions of the worm, Robert Morris&rsquo;s own encrypted tar backups. They were readable because Dean Krafft had broken the encryption in November 1988 by guessing what C files start with &mdash; #include &mdash; using the Crypt Breakers&rsquo; Workbench. At the 1990 trial, Morris said the password was &ldquo;in the dictionary.&rdquo;<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The corrections the code carries: fhack.c, dated October 7, 1988 &mdash; 536 bytes into a 512-byte buffer, a 400-byte NOP sled, 28 bytes of VAX code calling execve(&ldquo;/bin/sh&rdquo;) &mdash; is the first buffer overflow exploited in the wild, in its original form. Stylometry across 1,318 control statements finds one author everywhere but the inner loop of don.o, a super-optimized crypt() more than 10 percent faster than the standard one: &ldquo;Was there a second coder? Maybe. We don&rsquo;t know.&rdquo; And the famous bug is not the bug: in a simulation of the 1988 Internet &mdash; 60,000 hosts, every worm feature, calibrated to the real event &mdash; setting the reinfection check to a perfect 0-in-7 still takes the network down, because a worm marked to die keeps attacking for roughly 23 minutes first. The code is released through the Internet Archive; the work was presented at 40C3.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Tools Desk &middot; The Router</span>
+    <h2 class="headline">A router for uncensored models prices them by what they break</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 490 pts</b> &middot; 169 cmts</span></div>
+    <figure>
+      <img src="images/openuncensored.png" alt="The OpenUncensored router's card image." loading="lazy">
+      <figcaption>The router&rsquo;s card image. <span class="cr">Credit: openuncensored.com</span></figcaption>
+    </figure>
+    <p class="first">OpenUncensored bills itself as &ldquo;OpenRouter for uncensored models&rdquo;: one OpenAI-compatible endpoint that routes to abliterated models &mdash; DeepSeek V4.1 Flash 1214 Uncensored at $0.33 in and $1.32 out per million tokens, GLM 5.3 Flash Uncensored at $0.11 and $0.45 &mdash; ranked by an &ldquo;OpenUncensored Score&rdquo; built from the original model&rsquo;s published GPQA and HLE results, measured agent-task completion, a 36-request non-refusal battery plus 14 hard-line requests scored separately, and how far answers drift from the original. The scoring evidence is published with the leaderboard: on Gemma 3 12B, classic abliteration and Heretic both reach three refusals in a hundred, but their divergence from the original runs 1.04 versus 0.16; an abliterated Qwen3.5 9B keeps MMLU within 1.6 points while truthfulness drops from 53.8 to 41.1; an abliterated Qwen3.8 27B starts repeating tool calls byte for byte.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The commercial terms are the rest of the pitch: no account (&ldquo;Your API key is your account&rdquo;), credits sold at face value, zero commission on provider prices, refunds within fourteen days. A desktop app for Mac and Windows wraps the same models in a local coding agent; image and video models run through the same key.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread audited the seller before the models. The Windows executable is unsigned &mdash; the instructions tell users to click through Windows&rsquo; &ldquo;protected your PC&rdquo; warning, which one reader called a huge red flag. &ldquo;We seem to be getting one of these posted every week now,&rdquo; another wrote. &ldquo;Each one feels more sketchy than the last.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Hardware Desk &middot; The Retrospective</span>
+    <h2 class="headline">An early Humane engineer publishes the Ai Pin&rsquo;s prototypes, seven years on</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 274 pts</b> &middot; 102 cmts</span></div>
+    <figure>
+      <img src="images/humane.png" alt="A Humane Ai Pin with polished silver sides, a gold projector window, and a camera above a graphite touchpad." loading="lazy">
+      <figcaption>The Ai Pin: polished silver sides, gold projector window, camera above the touchpad. <span class="cr">Credit: yanirnulman.com</span></figcaption>
+    </figure>
+    <p class="first">Yanir Nulman, who joined Humane as an intern and employee #4 in 2019, has published the Ai Pin&rsquo;s development record: point-to-pay, pinch-to-copy, notes attached to physical objects, a laser-projected palm keyboard, and a privacy light that kept the microphone off unless a finger held the touchpad. The engineering entries are the candid part &mdash; a smartphone&rsquo;s worth of electronics in something the size of a watch, heat to manage, and a touchpad whose capacitance drifted as its materials expanded and contracted, registering phantom touches. The page is dated June 2019 to April 2026 and ends plainly: &ldquo;In March of 2025, HP took over Humane, and I spent a year selling printers.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The thread returned the verdict the device always invited: &ldquo;none of the prototype examples display a single use case I wouldn&rsquo;t rather use my phone for&rdquo; &mdash; with the phone staying pocketed called a feature, not a problem. The founders&rsquo; Apple human-interface pedigree drew the sharpest line: &ldquo;inventions that demo well but suck in practice.&rdquo; The dissent says the category will be mainstream and Humane was simply &ldquo;way too early.&rdquo;<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div style="border-top:1px solid #b7ab93;margin-top:12px;padding-top:10px">
+      <span class="kicker">Science Desk &middot; The Trial</span>
+      <h2 class="headline">At a Dutch festival, mosquitoes chose the beer drinkers</h2>
+      <div class="byline"><span>Science Desk</span><span class="score"><b>&#9733; 222 pts</b> &middot; 123 cmts</span></div>
+      <figure>
+        <img src="images/mosquito.png" alt="Figure 5 of the mosquito attraction study, the article's shared card image." loading="lazy">
+        <figcaption>Figure 5 of the study, its shared card image. <span class="cr">Credit: journals.plos.org</span></figcaption>
+      </figure>
+      <p class="first">In the Mosquito Magnet Trial, published December 10 in PLOS Neglected Tropical Diseases, 465 festivalgoers at Lowlands &mdash; 65,000 attendees, Biddinghuizen, the Netherlands &mdash; held an arm against a perforated transparent cage where female Anopheles stephensi mosquitoes could smell, but not bite, choosing between the arm and a sugar feeder. Attraction rose with beer consumption and with sharing a bed, and fell with sunscreen use; the study found no significant difference in skin microbiota between high- and low-attraction participants.<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+      <p>The authors&rsquo; caveats do the interpreting: a &ldquo;loosely controlled setting with a selection bias towards science loving festivalgoers,&rdquo; and associations, not causes. A participant in the thread adds that the mosquitoes used were not endemic to the Netherlands.<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    </div>
+    <div class="pullquote" style="font-size:15px">&ldquo;Wherever a human remains in the loop, that is where the bottleneck in the speed of evolution will be.&rdquo;<span class="attr">Liu Shengyu, DeepSeek kernel engineer, in his year-end essay &mdash; Quote of the Day<sup class="cite"><a href="#src7">[7]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>Password recovered after 38 years: in the dictionary. Storage: two tapes, 2,000 cubic inches.</p>
+      <p>API access, no account. The key is the account. Credits at face value; commission zero.</p>
+      <p>Policy update, dated September 29. Delivered late December. No action needed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern><pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="55" y1="6" x2="55" y2="344"></line>
+<line class="grid" x1="109" y1="6" x2="109" y2="344"></line>
+<line class="grid" x1="164" y1="6" x2="164" y2="344"></line>
+<line class="grid" x1="219" y1="6" x2="219" y2="344"></line>
+<line class="grid" x1="274" y1="6" x2="274" y2="344"></line>
+<line class="grid" x1="328" y1="6" x2="328" y2="344"></line>
+<line class="grid" x1="383" y1="6" x2="383" y2="344"></line>
+<line class="grid" x1="438" y1="6" x2="438" y2="344"></line>
+<line class="grid" x1="493" y1="6" x2="493" y2="344"></line>
+<rect x="0.5" y="22" width="510" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Time to DeClaude</text>
+<text x="517" y="34" class="barval" font-weight="700">1,864 &#9733; &middot; 459 cmts</text>
+<rect x="0.5" y="56" width="283" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">Umber Finch checker</text>
+<text x="290" y="68" class="barval">1,033 &middot; 346</text>
+<rect x="0.5" y="90" width="237" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">Fraud test removal &#8224;</text>
+<text x="244" y="102" class="barval">867 &middot; 623</text>
+<rect x="0.5" y="124" width="205" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">DeepSeek engineer essay</text>
+<text x="212" y="136" class="barval">748 &middot; 345</text>
+<rect x="0.5" y="158" width="143" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">Public domain 2027</text>
+<text x="150" y="170" class="barval">522 &middot; 190</text>
+<rect x="0.5" y="192" width="134" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">Uncensored router</text>
+<text x="141" y="204" class="barval">490 &middot; 169</text>
+<rect x="0.5" y="226" width="80" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Morris Worm code</text>
+<text x="87" y="238" class="barval">291 &middot; 58</text>
+<rect x="0.5" y="260" width="75" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Humane retrospective</text>
+<text x="82" y="272" class="barval">274 &middot; 102</text>
+<rect x="0.5" y="294" width="72" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Sony AI policy</text>
+<text x="79" y="306" class="barval">263 &middot; 158</text>
+<rect x="0.5" y="328" width="61" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">Mosquito study</text>
+<text x="68" y="340" class="barval">222 &middot; 123</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+<text x="55" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+<text x="109" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+<text x="164" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+<text x="219" y="366" text-anchor="middle" class="barval" fill="#3d352a">800</text>
+<text x="274" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,000</text>
+<text x="328" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,200</text>
+<text x="383" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,400</text>
+<text x="438" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,600</text>
+<text x="493" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,800</text>
+<text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple coverage (none this edition)</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 14:00 UTC snapshot of December 29, 2026. Eight fresh stories and two Follow-Ups &mdash; DeClaude, 374 to 1,864 points, and the Umber Finch checker, 228 to 1,033 &mdash; each marked with its &#9650; delta on the byline. No digest entries, no second wire.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:13.5px">DeClaude leads the day at 1,864 (459); Anthropic details the fraud test it is removing (867, 623, most-discussed); the device-check script returns (1,033, 346); a DeepSeek engineer makes the case for open models (748, 345); the 2027 public-domain class is counted (522, 190); a router prices uncensored models by what they break (490, 169); the Morris Worm&rsquo;s original code surfaces after 38 years (291, 58); Humane&rsquo;s prototypes get a seven-year retrospective (274, 102); Sony&rsquo;s AI-training clause arrives three months late (263, 158); and a festival study of 465 arms finds mosquitoes prefer beer drinkers (222, 123).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>6,574</td></tr>
+        <tr><td>Combined comments</td><td>2,573</td></tr>
+        <tr><td>Most-upvoted</td><td>Time to DeClaude, 1,864</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Fraud test removal, 623</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Minnie the Moocher&rdquo; enters 2027 &mdash; the recording doesn&rsquo;t.</b> The countdown lists Calloway&rsquo;s &ldquo;Minnie the Moocher&rdquo; among the American entrants; as a thread reader notes, US sound recordings carry a hundred-year term, putting the 1931 session into the public domain on January 1, 2032. The composition is this year&rsquo;s entrant; the famous recording is not.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+      <p><b>A clean checker result narrows the question; it does not close it.</b> Umber-Finch-check&rsquo;s own README states it: &ldquo;Finding nothing isn&rsquo;t proof that nothing happened&rdquo; &mdash; logs rotate, records can be deleted, and the server did not always request the stored values. Version numbers don&rsquo;t settle it either: Windows build 20.5529.0 reportedly still contains the module, so &ldquo;a higher number doesn&rsquo;t always mean it&rsquo;s gone.&rdquo;<sup class="cite"><a href="#src5">[5]</a></sup></p>
+      <p><b>&ldquo;Community call,&rdquo; unverified authorship.</b> DeClaude bills itself as &ldquo;a community call to cancel Claude&rdquo;; no author is stated anywhere on the site, a reader reports its banner image carries an OpenAI SynthID watermark, and others read model house style in the copy. What the site is, is documented; who wrote it, is not.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+      <p><b>&ldquo;Open&rdquo; billing, unsigned installer.</b> OpenUncensored pitches an open-source router and open evaluation harness with zero markup on provider prices; its Windows install instructions tell users to click through Windows&rsquo; &ldquo;protected your PC&rdquo; warning because the executable is unsigned &mdash; which a thread reader calls a huge red flag.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Morning edition, December 29: DeClaude returns as the Follow-Up that outgrew everything else, 374 points to 1,864 since the afternoon edition, while Anthropic&rsquo;s own removal article became the most-discussed thread of the day and the community checker returned as the second Follow-Up. The fresh class runs from a DeepSeek engineer&rsquo;s year-end essay to a festival mosquito trial. Every story was read at source this morning; no fetch failed and nothing ran degraded.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">de-claude.net &mdash; &ldquo;Time to DeClaude,&rdquo; read at source &mdash; <a href="https://de-claude.net/">de-claude.net</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093837">news.ycombinator.com/item?id=51093837</a></li>
+    <li data-n="[3]" id="src3">Claude Help Center &mdash; &ldquo;Removing a fraud prevention test from Claude,&rdquo; read at source &mdash; <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test">support.claude.com</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51097445">news.ycombinator.com/item?id=51097445</a></li>
+    <li data-n="[5]" id="src5">GitHub &mdash; LayoutXML, &ldquo;Umber-Finch-check: Check whether Claude Desktop&rsquo;s hidden device check ran on your computer,&rdquo; read at source &mdash; <a href="https://github.com/LayoutXML/Umber-Finch-check">github.com/LayoutXML/Umber-Finch-check</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093851">news.ycombinator.com/item?id=51093851</a></li>
+    <li data-n="[7]" id="src7">Fred Gao &mdash; &ldquo;Inside the Mind of a DeepSeek Engineer,&rdquo; translation of Liu Shengyu&rsquo;s year-end essay, read at source &mdash; <a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">fredgao.com</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51093131">news.ycombinator.com/item?id=51093131</a></li>
+    <li data-n="[9]" id="src9">The Public Domain Review &mdash; &ldquo;What Will Enter the Public Domain in 2027? A Festive Countdown,&rdquo; read at source &mdash; <a href="https://publicdomainreview.org/features/entering-the-public-domain/2027/">publicdomainreview.org</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51092981">news.ycombinator.com/item?id=51092981</a></li>
+    <li data-n="[11]" id="src11">OpenUncensored &mdash; &ldquo;OpenRouter for uncensored models,&rdquo; read at source &mdash; <a href="https://openuncensored.com">openuncensored.com</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51097527">news.ycombinator.com/item?id=51097527</a></li>
+    <li data-n="[13]" id="src13">Stratosphere Laboratory (Sebastian Garcia) &mdash; &ldquo;The recovery of the Morris Worm&rsquo;s original source code, after 38 years,&rdquo; Dec 28, 2026, read at source &mdash; <a href="https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm">stratosphereips.org</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51095312">news.ycombinator.com/item?id=51095312</a></li>
+    <li data-n="[15]" id="src15">Yanir Nulman &mdash; &ldquo;Humane,&rdquo; Jun 2019 &ndash; Apr 2026, read at source &mdash; <a href="https://www.yanirnulman.com/humane">yanirnulman.com</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51097400">news.ycombinator.com/item?id=51097400</a></li>
+    <li data-n="[17]" id="src17">Notebookcheck &mdash; &ldquo;Sony updates PlayStation privacy policy with AI rules users can&rsquo;t opt out of,&rdquo; read at source &mdash; <a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">notebookcheck.net</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51102198">news.ycombinator.com/item?id=51102198</a></li>
+    <li data-n="[19]" id="src19">PLOS Neglected Tropical Diseases &mdash; Blanken et al., &ldquo;Blood, sweat, and beers: Investigating mosquito biting preferences amidst noise and intoxication in a cross-sectional study at a large music festival,&rdquo; Dec 10, 2026, read at source &mdash; <a href="https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014875">journals.plos.org</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51092939">news.ycombinator.com/item?id=51092939</a></li>
+  </ol>
+  <p class="method">Methodology: candidate pool drawn from hn.algolia.com (front_page, 50 hits) at the 14:00 UTC snapshot of December 29, 2026 (08:00 US Central); points and comments are snapshot values. The ten stories were chosen fresh-first against the manifest of the previous four editions: eight qualified as fresh, and two returned as Follow-Ups over both thresholds &mdash; DeClaude (374 &rarr; 1,864 points, +1,490 and +399 percent) and Umber-Finch-check (228 &rarr; 1,033 points, +805 and +353 percent). No digest or second-wire entries were needed. Images are each story&rsquo;s own card image, verified by file signature; the chart&rsquo;s axis maximum is 1,900 points. All article and thread fetches succeeded.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
