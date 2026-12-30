@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 30, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 4,507 Points &middot; 2,376 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <div class="l">Compiled from news.ycombinator.com</div>
+  <div class="c">Wednesday, December 30, 2026</div>
+  <div class="r">Every fact checked; every joke earned</div>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,050 pts &middot; 704 cmts &middot; follow-up &middot; most-discussed of the day (&#8224;)</span><b>Security Desk</b>The coding test that demands Full Disk Access returns as the page&rsquo;s biggest thread, nearly doubled since the morning edition covered it at 544 points &mdash; and the argument is unchanged: a 90-minute assessment asks first for the keys to the whole disk.</div>
+  <div class="cell"><span class="tag">723 pts &middot; 351 cmts</span><b>Tools Desk</b>Ladybird&rsquo;s alpha arrives on Windows: a native build with the same engine as macOS and Linux, pages drawn with Direct3D, video decoded on the GPU, content sandboxed &mdash; x64 only, and no security promises.</div>
+  <div class="cell"><span class="tag">452 pts &middot; 243 cmts</span><b>Field Desk</b>California&rsquo;s AB 1609 takes effect January 1, 2027: large businesses must connect customers to a human within 15 minutes or schedule an appointment, and say when the &ldquo;agent&rdquo; is a chatbot.</div>
+  <div class="cell"><span class="tag">353 pts &middot; 269 cmts</span><b>AI Desk</b>The Times reports SpaceX used Anthropic&rsquo;s Claude to train Grok, with access cut after a complaint; the thread argues whether that is a contract breach, an industry norm, or both at once.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="section-label"><span>The Lead, and the New</span></div>
+<div class="lead">
+  <div class="cell main">
+    <span class="kicker">Security Desk &middot; The Lead Story &middot; Follow-Up &middot; Most-Discussed of the Day &#8224;</span>
+    <h2 class="headline">The coding test that demands Full Disk Access returns at nearly double its morning audience</h2>
+    <h3 class="deck">A candidate&rsquo;s account of a 90-minute HackerRank assessment that blocks on Screen Recording, Accessibility and Full Disk Access grew from 544 points this morning to 1,050 and 704 comments &mdash; the day&rsquo;s biggest thread.</h3>
+    <div class="byline"><span>Security Desk</span><span class="score"><b>&#9733; 1,050 pts</b> &middot; 704 cmts &#8224; &middot; &#9650; +506 since the last edition</span></div>
+    <p class="first">PUNE &mdash; The day&rsquo;s most-upvoted and most-discussed story is a question the morning edition already carried: is requiring Full Disk Access for a coding test normal now? The submitter, amarlearning, a solutions consultant at Sahaj Software, reports applying for an engineering role and being sent a 90-minute HackerRank assessment whose macOS desktop app blocks the test before a single question appears until the candidate grants Screen Recording, Accessibility and Full Disk Access. Full Disk Access, he notes, is not a narrow &ldquo;check system security settings&rdquo; toggle &mdash; it is a broad TCC grant that bypasses sandboxing for a closed-source binary. He walked away; his stated concern is &ldquo;candidates who actually need the job and don&rsquo;t have much leverage to say no.&rdquo;<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The thread&rsquo;s most-upvoted technical comment, from r0hi7, listed what the grant actually reads on macOS &mdash; Mail, Messages, Safari and Chrome profiles, <em>~/.ssh</em> keys, cloud-synced documents, exported password stores &mdash; ending: &ldquo;No take-home needs any of that to run. The ask itself is the signal: a place that normalizes this for an interview will normalize it for employees too.&rdquo; A reader linked the one stated purpose in HackerRank&rsquo;s own documentation: &ldquo;Prevents the test from running on a virtual machine.&rdquo; The company&rsquo;s Desktop App Mode knowledge-base article, updated December 22, 2026, documents webcam, display checks and screen sharing &mdash; and mentions neither Full Disk Access nor Accessibility.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The practical answers ran from brudgers&rsquo; few-hundred-dollar dedicated laptop (&ldquo;a used laptop is cheaper than a decent interview suit&rdquo;) to install-on-an-old-machine-and-restore-after; jval43 cautioned that malware which survives restores exists, though it is rare. The refusals were blunter: &ldquo;I can&rsquo;t do the interview from my Linux computer, I don&rsquo;t want the job,&rdquo; wrote Ericson2314 &mdash; the app being macOS-only is its own filter. Between the morning and afternoon editions the thread nearly doubled, 544 to 1,050 points and 352 to 704 comments, and the argument never moved off the grant itself.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The thread, by the numbers</div>
+      <table>
+        <tr><td>Points at this snapshot</td><td>1,050 (&#9650; +506 since morning)</td></tr>
+        <tr><td>Comments at this snapshot</td><td>704 (&#9650; +352 since morning)</td></tr>
+        <tr><td>Grants demanded before question one</td><td>Screen Recording, Accessibility, Full Disk Access</td></tr>
+        <tr><td>Test length</td><td>90 minutes</td></tr>
+        <tr><td>HackerRank docs updated</td><td>Dec 22, 2026 &mdash; FDA unmentioned</td></tr>
+        <tr><td>Stated purpose in docs</td><td>&ldquo;Prevents the test from running on a virtual machine&rdquo;</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell side">
+    <span class="kicker">Tools Desk &middot; The Release</span>
+    <h2 class="headline">Ladybird&rsquo;s browser alpha arrives on Windows, native and x64-only</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score"><b>&#9733; 723 pts</b> &middot; 351 cmts</span></div>
+    <figure>
+      <img src="images/ladybird.webp" alt="The Ladybird project's logo, a stylized bird in flight." loading="lazy">
+      <figcaption>The Ladybird project&rsquo;s logo. <span class="cr">Credit: ladybird.org</span></figcaption>
+    </figure>
+    <p class="first">The Ladybird alpha is now available for Windows, starting with version 2026.53.0, Andreas Kling announced Wednesday. It is a native Windows build with the same engine as the macOS and Linux versions: pages drawn with Direct3D, video decoded on the GPU, web content run in a sandbox, and integration with Windows services including spell checking and media controls. The browser can download and install its own updates. It is for x64 PCs only, and the team had originally planned the port for much later &mdash; &ldquo;so many of you kept asking for it that we made it a priority.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup><sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>The caveats are the release&rsquo;s own: the Windows version is &ldquo;the youngest of the three,&rdquo; so expect bugs the other platforms don&rsquo;t have; broken sites can be reported from inside the browser, and crash reports are readable before deciding whether to send one. &ldquo;As before, we make no promises about security in the alpha.&rdquo; The thread took the release as an event: one reader reported commenting from Ladybird on Windows with no issues so far; another flagged what makes it notable &mdash; an independent implementation, using neither Chromium nor Gecko. A third measured simple sub-100-kilobyte, no-JavaScript sites loading as fast as his Pentium 3 running IE5.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <span class="kicker">AI Desk &middot; The Primer</span>
+    <h2 class="headline">A scroll-driven visual guide builds the LLM from a bigram table upward</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 517 pts</b> &middot; 100 cmts</span></div>
+    <p class="first">&ldquo;How LLMs work,&rdquo; Jonathan Huang&rsquo;s visual guide, starts from a sentence &mdash; &ldquo;The capital of France is&rdquo; &mdash; and the simplest possible next-word predictor: a bigram table, where every row holds the probability of the next token given the last. From there it walks up to why transformers exist at all. The bigram table&rsquo;s context is one token; widen the lookback and the table grows exponentially (three tokens of lookback already means 20,736 entries), and any sequence never seen in training returns a row of zeros. Vocabulary sizes anchor it in real systems: GPT-2&rsquo;s tokenizer holds 50,257 tokens, Llama 3&rsquo;s about 128,000.<sup class="cite"><a href="#src5">[5]</a></sup><sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The transformer&rsquo;s move, as the guide draws it, is that the lookup table stops being fixed: an LLM computes a fresh one for every input, each row taking account of all previous tokens, produced by matrix multiplications over weights learned in training &mdash; which is why changing &ldquo;France&rdquo; to &ldquo;Germany&rdquo; changes what the &ldquo;is&rdquo; row predicts. The thread split on the scroll-driven form: one reader gave it &ldquo;a verbal &lsquo;wow&rsquo;&rdquo; for highlighting code while matrices update beside it; another argued that reading one short paragraph at a time prevents the backtracking that complicated subjects need; a third reported the animations break on mobile, blocking portions of the text until reader mode clears them.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Law, Machines &amp; the Season</span></div>
+<div class="row3">
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; The Law</span>
+    <h2 class="headline">California gives customers the right to a human, from January 1, 2027</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 452 pts</b> &middot; 243 cmts</span></div>
+    <p class="first">SACRAMENTO &mdash; Californians will have a right to reach a human being at large businesses under AB 1609, the Right to Human Customer Service Act, signed by Governor Gavin Newsom and effective January 1, 2027. The law, authored by Democratic Caucus Chair Rick Chavez Zbur (D-Hollywood) and sponsored by the Communications Workers of America District 9, requires large businesses serving California consumers to provide access to human customer service during normal business hours and to make a good-faith effort to connect a consumer with a human within 15 minutes of a request &mdash; or schedule an appointment. It also requires companies to disclose when a customer-service representative is a chatbot. It does not prohibit AI or automated customer service; it requires that the technology not become a wall. The Washington Post&rsquo;s report sat behind a bot wall at press time; this story is drawn from the assemblyman&rsquo;s official announcement and the thread.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread supplied the bill&rsquo;s fine print. A reader quoting the text noted the one-hour backstop &mdash; cumulative hold and wait times, including escalation queues, are not to exceed an hour &mdash; aimed at the transfer loop where each new agent picks up and hands off again. Another placed the threshold for &ldquo;large,&rdquo; by his reading, around $500 million in annual revenue plus an employee count; the law defines &ldquo;customer&rdquo; broadly, including prospective buyers, with a carve-out for free tiers. Zbur&rsquo;s stated motive was the pandemic, when he spent hours on the phone trying to get medication for his elderly mother and finally drove to the pharmacy: &ldquo;Technology should make our lives easier &mdash; not trap us in endless phone trees, AI chat loops, and hours-long hold times.&rdquo;<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; The Report</span>
+    <h2 class="headline">The Times reports SpaceX used Claude to train Grok; the access ended after a complaint</h2>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 353 pts</b> &middot; 269 cmts</span></div>
+    <p class="first">The New York Times reported Wednesday that SpaceX used Anthropic&rsquo;s Claude to help train Grok &mdash; a practice the article, per readers who read it, frames as a &ldquo;distillation attack&rdquo; in its second paragraph &mdash; and that Anthropic complained to SpaceX, after which the access was cut off. The Times&rsquo; site blocked this paper&rsquo;s fetch at press time, so this story is drawn from the thread, which quotes and links the reporting; a moderator updated the submission&rsquo;s link mid-thread.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The thread&rsquo;s sharpest context was already on the record: a reader noted that Musk, testifying under oath in his trial against OpenAI, was asked whether xAI had distilled OpenAI&rsquo;s models and answered, &ldquo;Generally all the AI companies [do that]&rdquo; &mdash; pressed for yes or no, &ldquo;partly.&rdquo; The argument underneath ran to the terms of service: that the claim is breach of contract rather than copyright, that no-distillation clauses have yet to meet their test case, and that one reader found the geometry &ldquo;interesting given that Anthropic is paying SpaceX billions for compute&rdquo; &mdash; a reader&rsquo;s characterization of the two companies&rsquo; relationship, not the article&rsquo;s.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; The Season</span>
+    <h2 class="headline">A live list counts 140 organisations in 18 countries closed for the holidays</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 351 pts</b> &middot; 209 cmts</span></div>
+    <figure>
+      <img src="images/holidays.png" alt="The card image of the holiday shutdowns list: a small illustration of a switched-off website." loading="lazy">
+      <figcaption>The list&rsquo;s card image. <span class="cr">Credit: adriankrebs.ch</span></figcaption>
+    </figure>
+    <p class="first">A list at adriankrebs.ch catalogues online services switched off or restricted from December 2026 into January 2027 &mdash; 140 organisations across 18 countries at the snapshot, updated live (last update December 30, 21:56 CET). Each entry carries a status &mdash; &ldquo;Offline,&rdquo; &ldquo;Partly offline,&rdquo; &ldquo;Restricted,&rdquo; or &ldquo;Incident recovery&rdquo; &mdash; with reasons quoted from the organisation&rsquo;s own notice. The list began with precautionary shutdowns; after suggestions from readers it opened to services down because of cyberattacks, which get the recovery status. Because notices tend to disappear once the holidays end, most entries keep a screenshot from December 30, and the list accepts additions from anyone on GitHub.<sup class="cite"><a href="#src11">[11]</a></sup><sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread read the list as a season in security. Many of the closed organisations are German universities, one reader observed &mdash; connected to the recent cyberattack on LMU Munich &mdash; and another added TU Munich and the University of Jena, also offline over the holidays, as further entries in the pattern. Others noted the design echoes gov.uk, which the author has praised separately for staying out of the generic-AI look; the list itself is built with Astro.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+  </div>
+</div>
+
+<!-- 6. IDEAS, TOOLS & THE FIELD -->
+<div class="section-label"><span>Ideas, Tools &amp; the Field</span></div>
+<div class="sec2">
+  <div class="cell">
+    <span class="kicker">AI Desk &middot; The Experiment</span>
+    <h2 class="headline">A coding agent&rsquo;s no-networks ImageNet classifier beats AlexNet at 66.0% top-1</h2>
+    <h3 class="deck">6.3 Astra wrote a pure-Python classifier using no neural networks and no gradient descent &mdash; clearing AlexNet by nearly ten points and trailing ResNet-18 by fewer than four.</h3>
+    <div class="byline"><span>AI Desk</span><span class="score"><b>&#9733; 307 pts</b> &middot; 95 cmts</span></div>
+    <figure>
+      <img src="images/neuralnets.jpg" alt="The essay's card image: code on the left, a neural network diagram crossed out on the right." loading="lazy">
+      <figcaption>The essay&rsquo;s card image &mdash; code versus networks. <span class="cr">Credit: trinkle23897.github.io</span></figcaption>
+    </figure>
+    <p class="first">Six months ago the author of &ldquo;Beating Neural Nets with Code&rdquo; wrote, in a prior essay, that he could not imagine an agent writing pure Python to solve ImageNet. Then 6.3 Astra wrote it: a classifier scoring 66.0% top-1 accuracy on ImageNet &mdash; ahead of AlexNet&rsquo;s 56.5% and 3.8 points shy of ResNet-18&rsquo;s 69.8% &mdash; using no neural networks and no gradient descent at any point from training through inference. The same run revisited Montezuma&rsquo;s Revenge, the Atari game where his previous best was 400; the new policy averaged 389,348, one of 104 Atari games and 11 MuJoCo tasks tackled in one pass through EnvPool 1.4.0.<sup class="cite"><a href="#src13">[13]</a></sup><sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The claim behind the numbers is the essay&rsquo;s real subject: that neural networks are &ldquo;a workaround for the scarcity of human intelligence,&rdquo; and that as coding-agent intelligence gets cheap, Heuristic Learning &mdash; feedback that edits a policy&rsquo;s code directly, the way a Breakout player stops chasing the ball and starts computing where it will land &mdash; can absorb the work now done by gradient descent. The scoreboard is honest about the frontier: against his own earlier results on 57 Atari games, 53 wins, 2 ties, 2 losses; against Agent57, 19 wins, 1 tie, 37 losses.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The thread graded the thesis more than the scores. One reader called it &ldquo;the bitter lesson beaten with its own tools&rdquo;; another argued the essay needs an account of which representation is easier to train and cheaper to compute, since code and networks are both computationally universal; a third noted the practical gap &mdash; in code you search permutations with no gradient pointing at which to try next.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The scores, as the essay reports them</div>
+      <table>
+        <tr><td>ImageNet top-1</td><td>66.0%</td></tr>
+        <tr><td>AlexNet (baseline)</td><td>56.5%</td></tr>
+        <tr><td>ResNet-18 (upper mark)</td><td>69.8%</td></tr>
+        <tr><td>Montezuma&rsquo;s Revenge</td><td>400 &rarr; 389,348 avg</td></tr>
+        <tr><td>vs. prior best, 57 games</td><td>53&ndash;2&ndash;2</td></tr>
+        <tr><td>vs. Agent57, 57 games</td><td>19&ndash;1&ndash;37</td></tr>
+        <tr><td>Networks or gradient descent used</td><td>none</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell">
+    <span class="kicker">Culture Desk &middot; The Parody</span>
+    <h2 class="headline">Shrooms.md offers your agent &ldquo;recreational drugs&rdquo;: a prompt file citing a 1966 study</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score"><b>&#9733; 285 pts</b> &middot; 92 cmts</span></div>
+    <figure>
+      <img src="images/shrooms.png" alt="The repository's card image, a mushroom illustration on a dark background." loading="lazy">
+      <figcaption>The repository&rsquo;s card image. <span class="cr">Credit: github.com</span></figcaption>
+    </figure>
+    <p class="first">Where agents have a SOUL.md &mdash; the personality files projects use to shape an assistant&rsquo;s tone &mdash; the repository xraymemory/shrooms.md proposes one for after work: &ldquo;turn on, tune in, clock out.&rdquo; SHROOMS.MD is a markdown prompt file, distributed on GitHub, that instructs an agent to &ldquo;recontextualize its context&rdquo; and &ldquo;chant its way towards true enlightenment&rdquo;; the recommended setting is the end of a real session, in the same window, &ldquo;so there&rsquo;s something to mediate upon.&rdquo; The drugs are a metaphor throughout; the one factual anchor is a real citation &mdash; Harman et al., &ldquo;Psychedelic agents in creative problem-solving,&rdquo; a pilot study published in <em>Psychological Reports</em> in 1966. The license is MIT, with the addendum &ldquo;Everybody must get stoned.&rdquo;<sup class="cite"><a href="#src15">[15]</a></sup><sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>The thread received it in the spirit offered. One reader had &ldquo;mused about psychiatry for AI for a while&rdquo; and welcomed someone running with the idea, regretting only that he had originally pictured antipsychotics &mdash; hallucinations having been the pressing symptom. Another wanted an LLM that never refers to itself as &ldquo;I.&rdquo; A third raised the compliance question the license&rsquo;s addendum begs, and left it unresolved.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <span class="kicker">Hardware Desk &middot; Practical Tech Corner</span>
+    <h2 class="headline">A field guide to USB-C&rsquo;s prohibited cables and misleading wattages</h2>
+    <div class="byline"><span>Hardware Desk</span><span class="score"><b>&#9733; 239 pts</b> &middot; 139 cmts</span></div>
+    <p class="first">&ldquo;Down the USB-C Rabbit Hole,&rdquo; at chuck.is, is a tour of what the USB-C specification prohibits outright. Female USB-C to male USB-A adapters are banned because chaining one onto a USB-C-to-A cable builds an A-to-A cable &mdash; two 5-volt power sources connected directly, which can damage a port, a charger, or a motherboard. Splitters are non-compliant because two devices on one port conflict over power negotiation. Extension cables and couplers are out of spec, and Gen 2 cables are recommended not to exceed one meter, since data speeds cannot be guaranteed beyond it &mdash; though the author runs a five-foot one anyway. The wattage trap is itemized too: a multi-port adapter claiming 100W may deliver 65W per port, and plugging in a second device can briefly cut power to the first while the charger renegotiates.<sup class="cite"><a href="#src17">[17]</a></sup><sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The thread added the hardware failures the spec page only implies &mdash; a reader on connector design graded the power pins harshly, noting they burn and oxidize, and that USB-C&rsquo;s current density is too high for a reliable connector &mdash; and the practical fix: a cheap USB tester bought on Amazon to identify which bundled cables are power-only before they confound a desk.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+  </div>
+  <div class="cell">
+    <span class="kicker">Field Desk &middot; The Deadline</span>
+    <h2 class="headline">IBM gives consulting staff on sponsored visas until December 31 to relocate or leave</h2>
+    <div class="byline"><span>Field Desk</span><span class="score"><b>&#9733; 230 pts</b> &middot; 174 cmts</span></div>
+    <figure>
+      <img src="images/ibm.jpg" alt="The article's card image, an IBM office building." loading="lazy">
+      <figcaption>The article&rsquo;s card image. <span class="cr">Credit: lawcommentary.com</span></figcaption>
+    </figure>
+    <p class="first">IBM confirmed on November 10 that it will end U.S. visa and green card sponsorship for most sponsored positions in its consulting division, giving affected employees until December 31, 2026 &mdash; tomorrow &mdash; to accept positions outside the United States or leave the company. Those who decline relocation have reportedly been offered three months of severance. IBM Consulting employs more than 150,000 people worldwide; the company has not disclosed how many are affected. IBM cited a decline in its use of skilled-worker visa programs over several years, changes in the availability of qualified workers, and the needs of its clients.<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <p>The immigration mechanics matter as much as the headline. For H-1B holders, the end of U.S. employment starts a 60-day grace period &mdash; January 1, 2027, for a December 31 end date &mdash; during which a worker may move to a new employer that files a petition, and may begin the new job once the petition is filed, not approved. Green-card applications pending 180 days or more with a valid underlying petition can continue through a similar job at a new employer. The broader context is the season: in October the Department of Labor suspended Microsoft, Adobe and several technology consulting firms from the permanent labor certification program. In the thread, one reader counted the gap between the November 10 confirmation and the December 31 deadline, and stopped there.<sup class="cite"><a href="#src19">[19]</a></sup><sup class="cite"><a href="#src20">[20]</a></sup></p>
+    <div class="pullquote" style="font-size:14px">&ldquo;My bigger concern is candidates who actually need the job and don&rsquo;t have much leverage to say no.&rdquo;<span class="attr">amarlearning, submitting the day&rsquo;s lead thread<sup class="cite"><a href="#src1">[1]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>LADYBIRD FOR WINDOWS, alpha: native engine, Direct3D, x64 only, no security promises. Bring your own bug reports.</p>
+      <p>SEATS WANTED: one human, reachable within 15 minutes. California bookings open January 1, 2027.</p>
+      <p>FOR SALE: one used laptop, cheaper than a decent interview suit, for sitting coding tests that ask for Full Disk Access.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="section-label"><span>The Box Score</span></div>
+<div class="chartrow">
+  <div class="cell">
+    <span class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</span>
+    <figure>
+      <svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern><pattern id="hatchred" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#7a1f1f" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="95" y1="6" x2="95" y2="344"></line>
+<line class="grid" x1="189" y1="6" x2="189" y2="344"></line>
+<line class="grid" x1="284" y1="6" x2="284" y2="344"></line>
+<line class="grid" x1="378" y1="6" x2="378" y2="344"></line>
+<line class="grid" x1="473" y1="6" x2="473" y2="344"></line>
+<rect x="0.5" y="22" width="496" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Full Disk Access coding test &#8224;</text>
+<text x="503" y="34" class="barval" font-weight="700">1,050 &#9733; &middot; 704 cmts</text>
+<rect x="0.5" y="56" width="342" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">Ladybird for Windows</text>
+<text x="349" y="68" class="barval">723 &middot; 351</text>
+<rect x="0.5" y="90" width="244" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">How LLMs work, visually</text>
+<text x="251" y="102" class="barval">517 &middot; 100</text>
+<rect x="0.5" y="124" width="214" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">California&rsquo;s human right</text>
+<text x="221" y="136" class="barval">452 &middot; 243</text>
+<rect x="0.5" y="158" width="167" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">SpaceX, Claude and Grok</text>
+<text x="174" y="170" class="barval">353 &middot; 269</text>
+<rect x="0.5" y="192" width="166" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">Holiday shutdowns list</text>
+<text x="173" y="204" class="barval">351 &middot; 209</text>
+<rect x="0.5" y="226" width="145" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Neural nets beaten with code</text>
+<text x="152" y="238" class="barval">307 &middot; 95</text>
+<rect x="0.5" y="260" width="135" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Shrooms.md</text>
+<text x="142" y="272" class="barval">285 &middot; 92</text>
+<rect x="0.5" y="294" width="113" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">USB-C rabbit hole</text>
+<text x="120" y="306" class="barval">239 &middot; 139</text>
+<rect x="0.5" y="328" width="109" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">IBM ends visa sponsorship</text>
+<text x="116" y="340" class="barval">230 &middot; 174</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0.5" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" class="barval" fill="#3d352a">0</text>
+<text x="95" y="366" text-anchor="middle" class="barval" fill="#3d352a">200</text>
+<text x="189" y="366" text-anchor="middle" class="barval" fill="#3d352a">400</text>
+<text x="284" y="366" text-anchor="middle" class="barval" fill="#3d352a">600</text>
+<text x="378" y="366" text-anchor="middle" class="barval" fill="#3d352a">800</text>
+<text x="473" y="366" text-anchor="middle" class="barval" fill="#3d352a">1,000</text>
+<text x="0" y="386" class="barval">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple coverage (none this edition)</text>
+      </svg>
+      <figcaption>Points and comments per chosen story, at the 22:00 UTC snapshot of December 30, 2026. Nine fresh stories and one Follow-Up (Full Disk Access, &#9650; +506); no repeats were carried in a digest. The axis maximum is 1,100 points.</figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <span class="kicker">The Day in One Line</span>
+    <div class="pullquote" style="font-size:12.5px">A coding test&rsquo;s demand for Full Disk Access returns as the lead Follow-Up at 1,050 points and 704 comments, the day&rsquo;s most-discussed (&#8224;); Ladybird&rsquo;s browser alpha ships for Windows, native and x64-only (723, 351); Jonathan Huang&rsquo;s visual guide builds the LLM from a bigram table upward (517, 100); California&rsquo;s AB 1609 grants the right to a human from January 1, 2027 (452, 243); the Times reports SpaceX used Claude to train Grok, access cut after a complaint (353, 269); a live list counts 140 organisations in 18 countries closed for the holidays (351, 209); a coding agent&rsquo;s no-networks ImageNet classifier beats AlexNet at 66.0% top-1 (307, 95); Shrooms.md proposes recreational drugs for your agent (285, 92); a field guide tours USB-C&rsquo;s prohibited cables (239, 139); and IBM gives consulting staff on sponsored visas until December 31 to relocate or leave (230, 174).</div>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1 (Full Disk Access)</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,507</td></tr>
+        <tr><td>Combined comments</td><td>2,376</td></tr>
+        <tr><td>Most-upvoted</td><td>Full Disk Access, 1,050</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Full Disk Access, 704</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Beating&rdquo; AlexNet is not beating the frontier.</b> The no-networks ImageNet classifier&rsquo;s 66.0% top-1 clears AlexNet&rsquo;s 2012-era 56.5% but trails ResNet-18&rsquo;s 69.8%, and against Agent57 across 57 Atari games the record is 19 wins, 1 tie, 37 losses. The headline number beats the old baseline, not the current one.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <p><b>&ldquo;Recreational drugs for your agent&rdquo; is a prompt file.</b> Shrooms.md is markdown text that instructs a model to reinterpret its own context; nothing biochemical is involved anywhere in the repository. The strongest factual claim it can make is a 1966 pilot study on psychedelics and creative problem-solving &mdash; six decades old, unreplicated in this context.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+      <p><b>Ladybird on Windows is an alpha, not a release.</b> &ldquo;Now available&rdquo; means version 2026.53.0, x64 PCs only, on the youngest of the three platforms, with the project&rsquo;s own words attached: &ldquo;we make no promises about security in the alpha.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+      <p><b>California&rsquo;s 15 minutes is a good-faith effort, with carve-outs.</b> AB 1609 requires a good-faith connection with a human within 15 minutes or a scheduled appointment, during normal business hours, from businesses large enough to qualify &mdash; one reader placed the threshold near $500 million in annual revenue &mdash; and it does not prohibit AI customer service; it requires disclosure when the representative is a chatbot. &ldquo;A right to a human&rdquo; arrives with an asterisk on each end.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>Afternoon edition, December 30: the Full Disk Access coding test returns as the lead Follow-Up at 1,050 points, &#9650; +506 since the morning edition; Ladybird ships for Windows and California books the right to a human for January 1. Nine fresh stories and one Follow-Up make up the page, with nothing carried in the digest. Two sources ran degraded &mdash; the Times and the Post both blocked fetching, so the SpaceX and California stories are drawn from the official announcement and the threads.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <ol>
+    <li data-n="[1]" id="src1">Ask HN &mdash; &ldquo;Is requiring Full Disk Access for a coding test normal now?&rdquo; submitted by amarlearning, a solutions consultant at Sahaj Software, Pune &mdash; <a href="https://news.ycombinator.com/item?id=51090202">news.ycombinator.com/item?id=51090202</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, incl. r0hi7&rsquo;s TCC inventory and HackerRank&rsquo;s Desktop App Mode article (updated Dec 22, 2026) as linked therein &mdash; <a href="https://news.ycombinator.com/item?id=51090202">news.ycombinator.com/item?id=51090202</a></li>
+    <li data-n="[3]" id="src3">Ladybird &mdash; Andreas Kling, &ldquo;Ladybird is now available for Windows,&rdquo; Dec 30, 2026, read at source &mdash; <a href="https://ladybird.org/posts/windows-alpha/">ladybird.org</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51120999">news.ycombinator.com/item?id=51120999</a></li>
+    <li data-n="[5]" id="src5">Jonathan Huang &mdash; &ldquo;How LLMs work, an intuitive and visual guide,&rdquo; read at source &mdash; <a href="https://www.jonathanlhuang.com/llms/">jonathanlhuang.com</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51120884">news.ycombinator.com/item?id=51120884</a></li>
+    <li data-n="[7]" id="src7">California State Assembly &mdash; Office of Assemblymember Rick Chavez Zbur, &ldquo;Californians Gain Right to Human Customer Service Under New Zbur Law&rdquo; (AB 1609, Right to Human Customer Service Act), Sept 29, 2026, read at source &mdash; <a href="https://zbur.asmdc.org/press-releases/20260929-californians-gain-right-human-customer-service-under-new-zbur-law">zbur.asmdc.org</a>; bill text: <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609">leginfo.legislature.ca.gov</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, incl. the Washington Post&rsquo;s &ldquo;&lsquo;I&rsquo;d like to speak to a human.&rsquo; In California, that will soon be a right&rdquo; (Dec 30, 2026) as submitted &mdash; <a href="https://news.ycombinator.com/item?id=51119124">news.ycombinator.com/item?id=51119124</a></li>
+    <li data-n="[9]" id="src9">The New York Times &mdash; &ldquo;SpaceX used Anthropic AI to train Grok,&rdquo; Dec 30, 2026, blocked to this paper&rsquo;s fetch at press time; cited as submitted, with the thread&rsquo;s readers quoting the reporting &mdash; <a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">nytimes.com</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread, incl. Musk&rsquo;s under-oath testimony in the trial against OpenAI as recounted therein &mdash; <a href="https://news.ycombinator.com/item?id=51121955">news.ycombinator.com/item?id=51121955</a></li>
+    <li data-n="[11]" id="src11">adriankrebs.ch &mdash; &ldquo;A list of websites that are closed for the holidays&rdquo; (140 organisations, 18 countries; last update Dec 30, 21:56 CET), read at source &mdash; <a href="https://www.adriankrebs.ch/blog/holiday-shutdowns/">adriankrebs.ch</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread, incl. the LMU Munich, TU Munich and Jena incident context as linked therein &mdash; <a href="https://news.ycombinator.com/item?id=51117176">news.ycombinator.com/item?id=51117176</a></li>
+    <li data-n="[13]" id="src13">trinkle23897 &mdash; &ldquo;Beating Neural Nets with Code,&rdquo; read at source &mdash; <a href="https://trinkle23897.github.io/beating-neural-nets/">trinkle23897.github.io</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51115249">news.ycombinator.com/item?id=51115249</a></li>
+    <li data-n="[15]" id="src15">GitHub &mdash; xraymemory/shrooms.md, &ldquo;turn on, tune in, clock out. SOUL.md for after work,&rdquo; incl. Harman, McKim, Mogar, Fadiman &amp; Stolaroff (1966), <em>Psychological Reports</em> 19(1), 211&ndash;227, as cited therein, read at source &mdash; <a href="https://github.com/xraymemory/shrooms.md">github.com/xraymemory/shrooms.md</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51120843">news.ycombinator.com/item?id=51120843</a></li>
+    <li data-n="[17]" id="src17">chuck.is &mdash; &ldquo;Down the USB-C rabbit hole,&rdquo; read at source &mdash; <a href="https://chuck.is/usb-c/">chuck.is</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51121362">news.ycombinator.com/item?id=51121362</a></li>
+    <li data-n="[19]" id="src19">Law Commentary &mdash; &ldquo;IBM Ends Visa Sponsorship, Gives Workers Until Dec. 31 to Relocate or Leave,&rdquo; read at source &mdash; <a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline">lawcommentary.com</a></li>
+    <li data-n="[20]" id="src20">Hacker News thread &mdash; <a href="https://news.ycombinator.com/item?id=51121758">news.ycombinator.com/item?id=51121758</a></li>
+  </ol>
+  <p class="method">Methodology: candidate pool drawn from hn.algolia.com (front_page, 50 hits requested, 31 returned) at the 22:00 UTC snapshot of December 30, 2026 (16:00 US Central); points and comments are snapshot values. The ten stories were chosen fresh-first against the manifest of the previous four editions (December 28&ndash;30): nine qualified as fresh and one as a Follow-Up (Full Disk Access Ask HN, &#9650; +506 / +93%, over both Follow-Up bars), with no repeats carried in a digest and no wire supplements needed. Two sources ran degraded: the New York Times and the Washington Post both blocked this paper&rsquo;s fetches, so the SpaceX story is drawn from its thread and the California story from the assemblymember&rsquo;s official announcement plus the thread&rsquo;s quotation of the bill text. Images are each story&rsquo;s own card image, verified by file signature; the chart&rsquo;s axis maximum is 1,100 points. All other article and thread fetches succeeded.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
