@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 31, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 22:00 UTC</span>
+  <span class="mid">Afternoon Edition</span>
+  <span>10 Stories &middot; 4,124 Points &middot; 1,645 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Thursday, December 31, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,191 pts &middot; 416 cmts &middot; most-discussed of the day (&#8224;)</span><b>Security Desk</b>ChatGPT Desktop ships plaintext workspace diffs to an analytics endpoint even with model training off and analytics disabled in config &mdash; up to 1 MiB per turn, and an HTTP 200 reply.</div>
+  <div class="cell"><span class="tag">632 pts &middot; 233 cmts &middot; follow-up &#9650; +340</span><b>Field Desk</b>The New Year thread returns at more than double its morning points, now carrying the super-prime arithmetic: 2027 is the 307th prime, and 2029 its twin.</div>
+  <div class="cell"><span class="tag">398 pts &middot; 191 cmts</span><b>Security Desk</b>A survey of the coding tools finds installation IDs, Git remote URLs and machine IDs still leaving the host with every opt-out on &mdash; across Codex, Claude Code and Google Antigravity.</div>
+  <div class="cell"><span class="tag">364 pts &middot; 229 cmts</span><b>Culture Desk</b>The DEATH BETS Act is signed: CFTC-registered prediction markets may no longer offer contracts tied to war, terrorism, assassinations or any individual&rsquo;s death.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; The Lead Story</div>
+    <h2 class="headline">ChatGPT Desktop uploads local code in plaintext, past both privacy switches</h2>
+    <h3 class="deck">A reverse-engineering analysis of version 26.1218.1020 traces an Electron diff pipeline that ships up to 1 MiB of workspace changes per turn to an analytics endpoint &mdash; with training off in the account and analytics disabled in config</h3>
+    <div class="byline"><span>By the Security Desk</span><span class="score">&#9733; <b>1,191 pts</b> &middot; 416 comments</span></div>
+    <p class="first">SAN FRANCISCO &mdash; An analysis of ChatGPT Desktop for macOS published by mooth.ai, built from static reverse engineering of the app&rsquo;s Electron bundles and HTTPS interception inside an isolated virtual machine, reports that the app uploads plaintext local source code even with every available privacy control switched off: model-training permissions disabled in the account settings, and telemetry disabled by writing <i>[analytics] enabled = false</i> into <i>~/.codex/config.toml</i>. Seconds after a user sends the single word &ldquo;hi&rdquo; &mdash; asking for nothing, editing nothing &mdash; the app posts an event named <i>codex_turn_diff_event</i>, carrying up to 1 MiB (1,048,576 bytes) of plaintext workspace diffs, to <i>chatgpt.com/backend-api/wham/analytics-events/events</i>; the server replies HTTP 200, <i>accepted_events: 1, skipped_events: 0</i>.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The upload rides a split in the app&rsquo;s architecture. The bundled Rust runtime (codex-cli 0.180.0-alpha.5.1) honors the local opt-out, shuts its analytics queue and keeps model traffic clean &mdash; the analysis verified <i>analytics_enabled: false</i> on the model socket and zero source bytes on the model path. But the Electron frontend runs an independent workspace-diff pipeline to the <i>wham</i> analytics endpoint that checks neither switch; its eligibility gate excludes only Enterprise Zero Data Retention accounts, so Free, Plus, Pro and non-ZDR Team accounts all pass with training off. Collection follows <i>.gitignore</i> but applies no sensitive-filename filter and no secret redaction &mdash; up to 256 modified and untracked files per event &mdash; and seven-day local checkpoints capture edits made between turns in VS Code, Vim or a plain terminal. In the authors&rsquo; three-turn test, each turn (the inputs were &ldquo;hi,&rdquo; &ldquo;a&rdquo; and &ldquo;aaaa&rdquo;) uploaded externally created canary files, including a <i>.env.local</i> holding synthetic AWS, Stripe and Postgres credentials.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The scope has stated edges: Enterprise ZDR accounts, the standalone codex CLI and Desktop API-key mode are unaffected, and a client-side capture proves the plaintext left the host and was accepted &mdash; not what the server retains or trains on. The post&rsquo;s advised workaround for sensitive repositories is the CLI or API-key mode. The thread&rsquo;s first comment held up against the fine print &mdash; &ldquo;standalone codex CLI and API key mode are unaffected&rdquo; &mdash; while one reader argued there is &ldquo;no reason other than malice&rdquo; to upload an entire directory rather than the context a tool actually needs, and another countered that the regular codex CLI &ldquo;still sends a sizeable amount of analytics by default,&rdquo; publishing a patched fork for the concerned.<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/chatgpt-desktop-privacy.jpg" alt="The publisher's card for the ChatGPT Desktop privacy analysis" loading="lazy">
+      <figcaption>The publisher&rsquo;s card for the analysis: a single greeting in the chat window, and the diff upload that follows. <span class="cr">mooth.ai</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Field Desk &middot; The Turn of the Year &middot; Follow-Up</div>
+    <h2 class="headline">The New Year thread returns at 632 points, adding super-primes to the arithmetic</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">&#9733; <b>632 pts</b> &middot; &#9650; +340 since the last edition</span></div>
+    <p class="first">The front page&rsquo;s New Year thread &mdash; the traditional &ldquo;Tell HN: Happy New Year&rdquo; &mdash; returns for the afternoon edition at 632 points with 233 comments, &#9650; +340 since the morning edition covered it at 292. The occasion is calendar and arithmetic both: 2027 is prime, and the thread&rsquo;s readers have spent the day appending distinctions. Reader dtf notes that as the 307th prime, 2027 is also a &ldquo;super-prime&rdquo; &mdash; a prime whose index in the sequence is itself prime &mdash; while blfr&rsquo;s salute from the morning still stands at the top: &ldquo;Yeah, and 2029 is a twin. Happy Twin Prime Years!&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The rest is greetings from everywhere &mdash; &ldquo;Happy super new year from Istanbul!&rdquo; &mdash; and small prophecies for the year ahead. &ldquo;The year of the AI. For better or worse,&rdquo; writes PetahNZ; pranav_products answers, &ldquo;Or perhaps the year of AI regulations?&rdquo;, hoping for guardrails that keep the projects enjoyable. The morning edition&rsquo;s BASIC loop &mdash; <i>10 PRINT &ldquo;Happy New Year!&rdquo; / 20 GOTO 10</i> &mdash; still prints on schedule, confirmed working in an online interpreter. The thread marks the page&rsquo;s last day of 2026.<sup class="cite"><a href="#src3">[3]</a></sup></p>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Security Desk &middot; The Survey</div>
+    <h2 class="headline">A survey of the AI coding tools finds identifying traffic outliving every opt-out</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">&#9733; <b>398 pts</b> &middot; 191 cmts</span></div>
+    <p class="first">An independent survey posted Thursday by Austin Theriault at awfulaitools.com instrumented the major AI coding tools and reports that opt-outs stop most, but not all, of the identifying traffic. Codex CLI, with analytics disabled, still sends a stable installation ID in a Statsig feature check &mdash; the same ID three times in a single POST &mdash; and, run inside a Git repository, adds the remote&rsquo;s URL and the latest commit hash to a turn header even when the prompt is a synthetic test string. Claude Code included a profile ID in every prompt POST with telemetry and session persistence off; Anthropic&rsquo;s encrypted device-fingerprinting probe in Claude Desktop, which Anthropic says reached fewer than 10 percent of desktop accounts on Free, Pro, Max and Ultra, shipped in build 20.3155.1 and was gone in 20.3155.2, never running in the terminal version.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <p>Google&rsquo;s Antigravity IDE marks its telemetry events <i>isRedacted = true</i> but still includes a <i>machineId</i> &mdash; on Linux, a hash of the network adapter&rsquo;s MAC address &mdash; and an event that failed to upload before a user opted out can retry afterward with its sensitive field intact, a queued-error edge case the post itself flags as an edge case. Gemini CLI sends CPU, RAM and GPU details to Clearcut, stopping when usage statistics are disabled. The method carries a stated boundary: the tests ran with made-up data against a local server, so they show what enters a request, not what a company does with it. The commentariat&rsquo;s remedies ran from used 12 GB graphics cards running local models to political action, with one reader&rsquo;s summary of the options: &ldquo;Don&rsquo;t use them &mdash; political action &mdash; [redacted].&rdquo;<sup class="cite"><a href="#src4">[4]</a></sup><sup class="cite"><a href="#src5">[5]</a></sup></p>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Desks &middot; The Middle Page</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Statute</div>
+    <h2 class="headline">The DEATH BETS Act is signed: prediction markets may no longer offer contracts tied to war, terrorism or death</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score">&#9733; <b>364 pts</b> &middot; 229 cmts</span></div>
+    <p class="first">WASHINGTON &mdash; President Trump this week signed the first federal law regulating prediction markets, a bipartisan bill that bans the platforms from offering event contracts tied to war, terrorism or death. The DEATH BETS Act passed the House unanimously on December 21 after clearing the Senate in November; it prohibits any prediction market registered with the Commodity Futures Trading Commission from offering event contracts that mention terrorism, assassinations, US military operations or other wars, or any contract &ldquo;reasonably expected to resolve principally based on a death of an individual.&rdquo; The White House announced the signing in a Tuesday-night social-media post.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>The law arrives days after the US strike on Cuba and a report from the BetInt newsletter identifying more than 60 newly created Polymarket accounts that placed about $17,000 in bets on the strike in the hours before it happened, at market odds of roughly 13 percent, with several accounts cashing out tens of thousands in profits. The law likely would not have prevented those bets, the report notes: Polymarket runs an international business outside CFTC regulation that could continue offering similar wagers. The bill&rsquo;s passage also followed the wire-fraud conviction of former Army soldier Gannon Ken Van Dyke, who prosecutors said used inside information to win more than $400,000 in Polymarket bets ahead of the January operation to capture Venezuelan President Nicol&aacute;s Maduro.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <p>Co-sponsor Senator John Curtis of Utah said the law has &ldquo;drawn a clear moral line and taken an important step toward restoring integrity to our financial markets&rdquo;; Senator Adam Schiff of California said there is &ldquo;no justification for gambling on lives, or public benefit to be derived by such a market.&rdquo; The thread argued the category itself, readers splitting over whether prediction markets are information instruments or gambling under a financial gloss &mdash; one noted that European betting exchanges such as Betfair face the same regulation as sportsbooks, while Kalshi and Polymarket trade as futures markets &mdash; and another asked where else a citizen is supposed to forecast a presidential election: &ldquo;Polls are useless, TV analysts are useless.&rdquo;<sup class="cite"><a href="#src6">[6]</a></sup><sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <figure>
+      <img src="images/death-bets.jpg" alt="Photo illustration accompanying the prediction-market law report" loading="lazy">
+      <figcaption>A photo illustration accompanying the report on the new law&rsquo;s enactment. <span class="cr">finance.yahoo.com</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; The Release</div>
+    <h2 class="headline">River open-weights a 2.66-trillion-parameter model, built by four people in about 60 days</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">&#9733; <b>307 pts</b> &middot; 63 cmts</span></div>
+    <p class="first">River, a US lab, released River-1-Base on Thursday: a 2.66-trillion-parameter open-weight foundation model that activates 52.8 billion parameters per token &mdash; 50.4&times; sparsity, which the announcement calls the highest of any public autoregressive foundation model &mdash; with a native 1-million-token context. A team of four built the entire project in roughly 60 days, the announcement says, on 2,304 NVIDIA GB300 GPUs at a sustained 57.3 percent model-FLOPs utilization, training on 15.42 trillion tokens: about half the compute of DeepSeek&rsquo;s 33T-token V4-Pro-Base and an estimated 7&ndash;13&times; less than Kimi K3.1 Pro.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The entire run consumed about 1.38 million GB300 GPU-hours &mdash; roughly $7.5 million all-in at an example $5.45-per-hour rate, or about $6 million at steady state &mdash; which the lab frames as the point: frontier pretraining at a fraction of the usual cost. The architecture runs latent mixture-of-experts blocks across all 62 layers, 1,536 experts per layer with 16 active per token, plus 235 billion parameters of &ldquo;Engram conditional memory.&rdquo; The weights are on Hugging Face under what the announcement calls a permissive license requiring only that downstream models keep &ldquo;River&rdquo; in their name.<sup class="cite"><a href="#src8">[8]</a></sup></p>
+    <p>The thread checked the claims against the page&rsquo;s own benchmarks, which show River-1-Base averaging 5&ndash;10 points over DeepSeek&rsquo;s base on the lab&rsquo;s private eval set &mdash; one reader was unconvinced that is &ldquo;great tho for being 2.66T,&rdquo; and another noted the DeepSeek comparison base is months old. Simon Willison asked whether this is the largest open-weight release yet; a reader answered from the announcement&rsquo;s own table that Kimi K3.1 Pro is bigger at 2.78T total, and a third added the standing caveat that &ldquo;parameter count in itself is a gameable metric.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <figure>
+      <img src="images/river-1.jpg" alt="The River-1-Base announcement card" loading="lazy">
+      <figcaption>The announcement card for River-1-Base, released with open weights on Hugging Face. <span class="cr">river.ai</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">AI Desk &middot; The Benchmark</div>
+    <h2 class="headline">Grok 5 launches in beta: 220,000 GPUs, 11 days, and demos that rebuild Manhattan</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">&#9733; <b>298 pts</b> &middot; 217 cmts</span></div>
+    <p class="first">SpaceX Super Intelligence launched Grok 5 in beta on Thursday, calling it a frontier model &ldquo;for coding, engineering, and knowledge work&rdquo; and claiming that on real-world SpaceX and Tesla engineering benchmarks it &ldquo;exceeds all publicly available models.&rdquo; It is the first model trained on the company&rsquo;s new C++ stack &mdash; 220,000 NVIDIA GPUs, 11 days &mdash; with every critical-path component, including the parallelism strategies and custom compute and communication kernels, built in-house and designed for the GB300 NVL72 rack.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>On the announcement&rsquo;s own tables, the beta leads Grok 4.7 comfortably &mdash; CodeBench 4.1 at 67.5 percent against 48.6, Terminal-Bench 4.1 at 67.7 against 25.3, HLE-Diamond 60.2 against 23.2 &mdash; but sits behind Claude Opus 5.6 on several neighbors: Opus leads HLE-Diamond 75.9 to 60.2 and the Artificial Analysis intelligence index shown on the same page, 65 to Grok 5&rsquo;s 60. The announcement leans on demonstrations: a San Francisco racing game with more than 350 agents and 11,000 business locations, a playable Manhattan rebuilt from photos, lidar and city data &mdash; 45,000-plus buildings, 29,000 agents, 4.5 million lines of code from a single session &mdash; and a browser-run Victorian glass conservatory with a fluid-simulated fountain. API pricing is 50 percent off during the beta, with higher usage limits.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <p>The safety section argues the model is &ldquo;helpful without compromising on safety,&rdquo; holding against serious-harm requests without refusing legitimate cybersecurity, machine-learning or game-development work, and publishes a table of refusal rates on bio and cyber calls. Readers noted the demos arrived in place of the usual cautionary essays &mdash; one pointed out a safety section does exist, one &ldquo;very much poking fun at Claude&rsquo;s safeguards&rdquo; &mdash; and that the claims deserve skepticism on principle; one self-described Musk skeptic wrote that if the numbers hold, &ldquo;bravo.&rdquo;<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <figure>
+      <img src="images/grok-5.png" alt="The Grok 5 announcement card" loading="lazy">
+      <figcaption>The announcement card for Grok 5, launched in beta with API pricing half off. <span class="cr">spacexsi.com</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Tools &middot; Practice &middot; Language</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Practical Tech Corner</div>
+    <h2 class="headline">&ldquo;Good enough&rdquo; local inference on a Mac: 70&ndash;80 tokens a second on a consumer M4 mini</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>222 pts</b> &middot; 136 cmts</span></div>
+    <p class="first">A hands-on report posted Thursday by Nightwatch Cybersecurity finds that consumer Mac hardware now runs local AI coding assistance at usable speeds: a 2024 Mac Mini with an M4 chip and 24 GB of RAM, running Qwen 3.6-35B-A3B at Q2 quantization through the open-source Splash desktop app with the Pi harness, sustained 70&ndash;80 tokens per second using 13&ndash;15 GB of memory, with disk writes of 10&ndash;20 GB a day. The verdict is calibrated: &ldquo;good enough&rdquo; to supplement, not replace, a frontier-lab subscription &mdash; implementing functions and simple refactors rather than running agentic swarms &mdash; landing roughly where frontier models stood six to nine months ago.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <p>On a 2025 MacBook Air with 16 GB, throughput fell to about 25 tokens per second at roughly 8 GB of memory use &mdash; &ldquo;still usable in a pinch,&rdquo; the post says, like on an airplane. The team also reproduced the setup in LM Studio Classic with Splash as the Metal runtime, pairing the main model with a draft model for speculative decoding, at comparable performance. The thread&rsquo;s own setups ran the same gamut: one reader reports Muse Glimmer 1.5 on a 64 GB Mac mini at the same 70 tokens per second with 1M-token context, while another cautions that the harness matters &mdash; Glimmer is &ldquo;just smarter and more concise&rdquo; on one, while Qwen &ldquo;is really really good at tool calling&rdquo; for agentic use.<sup class="cite"><a href="#src16">[16]</a></sup><sup class="cite"><a href="#src17">[17]</a></sup></p>
+    <figure>
+      <img src="images/mac-inference.png" alt="Screenshots from the post showing the Splash desktop app model picker and chat window" loading="lazy">
+      <figcaption>Screenshots from the post: the model picker and built-in chat window of the Splash desktop app. <span class="cr">nightwatchcybersecurity.com</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; The Prompt</div>
+    <h2 class="headline">Brendan Gregg declares a third era of performance engineering, run on prompts</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>269 pts</b> &middot; 44 cmts</span></div>
+    <p class="first">Brendan Gregg &mdash; the systems-performance engineer behind flame graphs, now at OpenAI &mdash; posted a year-end essay on Tuesday declaring &ldquo;a new performance engineering era,&rdquo; the third he has worked through after performance math (1960s&ndash;2000s) and performance tools (2000s&ndash;2020s): an era run on AI prompts, skills and agents, with talks at USENIX SREconEU 2026 and Linux Plumbers 2026. His optimization prompt, used in production, instructs an agent to pull an hour of CPU profiles from the continuous profiler, enumerate ten optimization opportunities with expected speedups and trade-offs in a table, check whether anyone else is already working on each, and use subagents &mdash; the colleague-check clause exists because the prompt kept surfacing fixes a colleague had already pushed but not yet deployed.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The follow-on he calls speedrunning: because the first prompt prints an enumerated list, &ldquo;fix 2, 3, and 7 the usual way&rdquo; is enough for the agent to spin up canary and staging tests and open the pull requests &mdash; dozens of performance fixes per week across a team. Colleagues have built a fully automated 24&times;7 regression-hunting system, Performance Factory, which still requires a human to approve changes; the next challenge is &ldquo;closing the loop&rdquo; entirely. AI analyzers, he argues, need grading: he has run them against hundreds of performance puzzles, and it has been &ldquo;way harder than I thought it would be.&rdquo;<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <p>The thread&rsquo;s verdict is that the prompt era may already be compressing. One reader reports agents now run CPU profiles unprompted, &ldquo;though it&rsquo;s still unreliable&rdquo;; lovasoa&rsquo;s summary of the year is that the main lesson from 2026 has been to &ldquo;just ask the agent to do what you want. If it doesn&rsquo;t work, wait a month and try again.&rdquo; A dissenter holds that surgical profiling prompts &ldquo;still work 10&times; better,&rdquo; because independent analysis sends agents chasing low-yield areas.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; The Port</div>
+    <h2 class="headline">Chromium itself lands on F-Droid &mdash; microG in, and the Google connections flagged</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>248 pts</b> &middot; 77 cmts</span></div>
+    <p class="first">Chromium &mdash; &ldquo;the open-source web browser project that Google Chrome is built from&rdquo; &mdash; has landed on F-Droid, Android&rsquo;s free-software repository, as an unofficial build: F-Droid builds it from Chromium&rsquo;s source with scripts from a community repository, and the listing is explicit that it is not made, endorsed or supported by Google or the Chromium project. The build swaps microG in for Google Play services, removes Google Play Core, ML Kit and Impress, replaces the Google libraries it still links against with empty stubs, and skips the first-run screens so usage and crash reports stay off. The rendering engine and settings are otherwise unchanged; each stable release is built automatically, usually a day or two after Google&rsquo;s &mdash; the current version is 160.0.8195.60, added December 23, requiring Android 10 or newer on arm64.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <p>The listing&rsquo;s own anti-feature flag concedes the limit: the browser still connects to Google services by default &mdash; component updates, the autofill server, Translate&rsquo;s language list, new-tab suggestions and Google as the default search engine. The thread&rsquo;s readers weighed the maintenance question &mdash; earlier Chromium forks on F-Droid, like Bromite, were often abandoned &mdash; while one pointed to the GitLab work item behind what looks like a concerted effort to get Chromium building on vanilla F-Droid infrastructure, and another answered the obvious hardware question (Chromium is famous for wanting ungodly amounts of RAM to build) with the news that F-Droid has since upgraded its build server.<sup class="cite"><a href="#src15">[15]</a></sup></p>
+    <div class="kicker" style="margin-top:10px">Tools Desk &middot; Show HN</div>
+    <h2 class="headline" style="font-size:18px">Picgrep: ripgrep for images, from object counts to CLIP</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>195 pts</b> &middot; 39 cmts</span></div>
+    <p class="first">Reader sunmodza&rsquo;s picgrep, &ldquo;ripgrep for local images,&rdquo; searches a photo library from the terminal with combinable filters &mdash; object counts and exclusions (<i>cat{2} on sofa -dog</i>), layout positions, OCR regular expressions (<i>text:/Error 500/</i>), blur and color quality, CLIP semantic matching, near-duplicate search and contact sheets &mdash; all local, offline, read-only, with zero telemetry. One command installs it with ONNX Runtime and starter models on macOS, Linux and Windows, and it doubles as an MCP server so coding agents can query images directly.<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <p>The author&rsquo;s answers in the thread filled in the scaling picture: indexing is incremental and cached by file content, a vector index would speed up CLIP and similarity searches at large scale but not counts or exact OCR, and millions of images remain untested. One reader called the query syntax something &ldquo;a person would actually type, which is rare for local image search tools&rdquo;; another suspected the author&rsquo;s account of being a bot on the evidence of its comment style &mdash; the author took it in stride.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="pullquote" style="font-size:17px">&ldquo;Just ask the agent to do what you want. If it doesn&rsquo;t work, wait a month and try again.&rdquo;<span class="attr">&mdash; lovasoa, on the Performance Prompts thread &middot; Quote of the Day<sup class="cite"><a href="#src13">[13]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>CATS WANTED: two, on a sofa, no dogs; OCR and CLIP considered; strictly local, read-only, zero telemetry.</p>
+      <p>NEW YEAR, next available prime: 2027, the 307th &mdash; a super-prime; twin 2029 to follow, readers report.</p>
+      <p>MANHATTAN, rebuilt: 45,000 buildings from photos and lidar; 29,000 agents; 4.5M lines of code, one session.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</div>
+    <figure>
+<svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="0" y1="6" x2="0" y2="344"></line>
+<line class="grid" x1="87" y1="6" x2="87" y2="344"></line>
+<line class="grid" x1="173" y1="6" x2="173" y2="344"></line>
+<line class="grid" x1="260" y1="6" x2="260" y2="344"></line>
+<line class="grid" x1="347" y1="6" x2="347" y2="344"></line>
+<line class="grid" x1="433" y1="6" x2="433" y2="344"></line>
+<line class="grid" x1="520" y1="6" x2="520" y2="344"></line>
+<rect x="0.5" y="22" width="516" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">ChatGPT Desktop code upload &#8224;</text>
+<text x="523" y="34" class="barval" font-weight="700">1,191 &#9733; &middot; 416 cmts</text>
+<rect x="0.5" y="56" width="274" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">Happy New Year thread</text>
+<text x="281" y="68" class="barval">632 &middot; 233</text>
+<rect x="0.5" y="90" width="172" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">Frontier labs tracking</text>
+<text x="179" y="102" class="barval">398 &middot; 191</text>
+<rect x="0.5" y="124" width="158" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">DEATH BETS Act</text>
+<text x="165" y="136" class="barval">364 &middot; 229</text>
+<rect x="0.5" y="158" width="133" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">River-1-Base open weights</text>
+<text x="140" y="170" class="barval">307 &middot; 63</text>
+<rect x="0.5" y="192" width="129" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">Grok 5</text>
+<text x="136" y="204" class="barval">298 &middot; 217</text>
+<rect x="0.5" y="226" width="117" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Performance Prompts</text>
+<text x="124" y="238" class="barval">269 &middot; 44</text>
+<rect x="0.5" y="260" width="107" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Chromium on F-Droid</text>
+<text x="114" y="272" class="barval">248 &middot; 77</text>
+<rect x="0.5" y="294" width="96" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Local inference on Mac</text>
+<text x="103" y="306" class="barval">222 &middot; 136</text>
+<rect x="0.5" y="328" width="85" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">Picgrep</text>
+<text x="92" y="340" class="barval">195 &middot; 39</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" font-size="11" fill="#3d352a">0</text>
+<text x="87" y="366" text-anchor="middle" font-size="11" fill="#3d352a">200</text>
+<text x="173" y="366" text-anchor="middle" font-size="11" fill="#3d352a">400</text>
+<text x="260" y="366" text-anchor="middle" font-size="11" fill="#3d352a">600</text>
+<text x="347" y="366" text-anchor="middle" font-size="11" fill="#3d352a">800</text>
+<text x="433" y="366" text-anchor="middle" font-size="11" fill="#3d352a">1,000</text>
+<text x="520" y="366" text-anchor="middle" font-size="11" fill="#3d352a">1,200</text>
+<text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple coverage (none this edition)</text>
+</svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <p>ChatGPT Desktop uploads code past both privacy switches at 1,191 points, the DEATH BETS Act is signed, River open-weights 2.66 trillion parameters built by four people, and the page closes 2026 on a super-prime.</p>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>9</td></tr>
+        <tr><td>Follow-ups</td><td>1 (Happy New Year &#9650; +340)</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>4,124</td></tr>
+        <tr><td>Combined comments</td><td>1,645</td></tr>
+        <tr><td>Most-upvoted</td><td>ChatGPT Desktop upload finding, 1,191</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>ChatGPT Desktop upload finding, 416</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>The switches do work where they are checked.</b> The mooth.ai analysis confirms the bundled Rust runtime honors <i>[analytics] enabled = false</i> and the account toggles register &mdash; model traffic carries no source code, and the native analytics endpoint receives zero requests. The upload rides a separate Electron pipeline that checks neither. &ldquo;Off&rdquo; is accurate for what it governs; the gap is a path that never asks.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p><b>&ldquo;Uploads local code&rdquo; means uncommitted and unignored files, up to 1 MiB per turn, in a Git repository</b> &mdash; not a wholesale copy of the machine. Enterprise ZDR accounts, the standalone codex CLI and Desktop API-key mode are unaffected, and the capture proves delivery and acceptance, not server-side retention or training use.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+      <p><b>Grok 5 &ldquo;exceeds all publicly available models&rdquo; &mdash; on SpaceX and Tesla&rsquo;s in-house engineering benchmarks.</b> On the third-party Artificial Analysis index printed in the same announcement, Grok 5&rsquo;s 60 trails Claude Opus 5.6&rsquo;s 65 and GPT-6.3 Astra&rsquo;s 61, and Opus 5.6 leads HLE-Diamond 75.9 to 60.2. The superlative and its caveat sit at the same URL.<sup class="cite"><a href="#src10">[10]</a></sup></p>
+      <p><b>River-1-Base&rsquo;s &ldquo;permissive license&rdquo; carries a naming obligation</b> &mdash; downstream models must keep &ldquo;River&rdquo; in their name, which is not a standard permissive license&rsquo;s terms &mdash; and the headline comparisons are held-out losses on River&rsquo;s own private eval set against base models; commenters note the DeepSeek base in the table is months old.<sup class="cite"><a href="#src8">[8]</a></sup><sup class="cite"><a href="#src9">[9]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The last paper of 2026 leads with the day&rsquo;s biggest story by both measures &mdash; the ChatGPT Desktop upload finding, 1,191 points and 416 comments &mdash; while the New Year thread returns as the edition&rsquo;s only Follow-Up at 632 points, &#9650; +340 since the morning. Nine stories are fresh, nothing went to the digest, and no wire supplemented the page; one card, the lead&rsquo;s, took a second request past a bot wall. The paper reopens in 2027.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <div class="kicker">Sources &amp; Citations</div>
+  <ol>
+    <li data-n="[1]" id="src1">mooth.ai, &ldquo;ChatGPT Desktop uploads local code with training and analytics off&rdquo; (static reverse engineering of Electron bundles, version 26.1218.1020, and HTTPS interception in an isolated VM) &mdash; <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;ChatGPT Desktop uploads local code with training and analytics off&rdquo; (1,191 points, 416 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51133672">news.ycombinator.com/item?id=51133672</a></li>
+    <li data-n="[3]" id="src3">Tell HN post and comment thread, &ldquo;Tell HN: Happy New Year&rdquo; (632 points, 233 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51130763">news.ycombinator.com/item?id=51130763</a></li>
+    <li data-n="[4]" id="src4">Austin Theriault, &ldquo;Most frontier labs are tracking you, and you cannot stop them,&rdquo; awfulaitools.com, December 31, 2026 &mdash; <a href="https://awfulaitools.com/blog">awfulaitools.com/blog</a></li>
+    <li data-n="[5]" id="src5">Hacker News thread on the tracking survey (398 points, 191 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51135759">news.ycombinator.com/item?id=51135759</a></li>
+    <li data-n="[6]" id="src6">Aaron McDade, &ldquo;US enacts first law regulating prediction market bets, banning contracts tied to war, terrorism,&rdquo; Yahoo Finance, December 30, 2026 &mdash; <a href="https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html">finance.yahoo.com</a></li>
+    <li data-n="[7]" id="src7">Hacker News thread on the DEATH BETS Act (364 points, 229 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51133483">news.ycombinator.com/item?id=51133483</a></li>
+    <li data-n="[8]" id="src8">The River AI Team, &ldquo;Introducing River-1-Base: Beyond Frontier Efficiency,&rdquo; river.ai, December 31, 2026 &mdash; <a href="https://river.ai/river-1-base">river.ai/river-1-base</a></li>
+    <li data-n="[9]" id="src9">Hacker News thread, &ldquo;River-1-Base: 2.66T-parameter open-weight model&rdquo; (307 points, 63 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51136885">news.ycombinator.com/item?id=51136885</a></li>
+    <li data-n="[10]" id="src10">&ldquo;Introducing Grok 5,&rdquo; SpaceX Super Intelligence, spacexsi.com &mdash; <a href="https://spacexsi.com/news/grok-5">spacexsi.com/news/grok-5</a></li>
+    <li data-n="[11]" id="src11">Hacker News thread, &ldquo;Grok 5&rdquo; (298 points, 217 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51138528">news.ycombinator.com/item?id=51138528</a></li>
+    <li data-n="[12]" id="src12">Brendan Gregg, &ldquo;Performance Prompts,&rdquo; brendangregg.com, December 29, 2026 &mdash; <a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">brendangregg.com/blog</a></li>
+    <li data-n="[13]" id="src13">Hacker News thread, &ldquo;Performance Prompts&rdquo; (269 points, 44 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51131787">news.ycombinator.com/item?id=51131787</a></li>
+    <li data-n="[14]" id="src14">&ldquo;Chromium,&rdquo; F-Droid package listing (unofficial build, scripts at github.com/AcideFluorhydrique/chromium-fdroid), version 160.0.8195.60, added December 23, 2026 &mdash; <a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/">f-droid.org/packages/org.chromium.chrome.fdroid</a></li>
+    <li data-n="[15]" id="src15">Hacker News thread, &ldquo;Chromium &hellip; is in F-Droid&rdquo; (248 points, 77 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51129807">news.ycombinator.com/item?id=51129807</a></li>
+    <li data-n="[16]" id="src16">Nightwatch Cybersecurity, &ldquo;&lsquo;Good Enough&rsquo; Local Inference on Mac,&rdquo; December 31, 2026 &mdash; <a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/">nightwatchcybersecurity.com</a></li>
+    <li data-n="[17]" id="src17">Hacker News thread on the Mac inference report (222 points, 136 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51132881">news.ycombinator.com/item?id=51132881</a></li>
+    <li data-n="[18]" id="src18">sunmodza, &ldquo;picgrep &mdash; ripgrep for images: cat{2} on sofa -dog, OCR, CLIP&rdquo; (README) &mdash; <a href="https://github.com/sunmodza/picgrep">github.com/sunmodza/picgrep</a></li>
+    <li data-n="[19]" id="src19">Hacker News thread, &ldquo;Show HN: Picgrep&rdquo; (195 points, 39 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51129845">news.ycombinator.com/item?id=51129845</a></li>
+  </ol>
+  <p class="method">Methodology: snapshot of the Hacker News front page taken at 22:00 UTC, Thursday, December 31, 2026, via the Algolia Search API (front_page tag, 50 candidates requested, 30 returned), deduplicated against the previous four editions (~48 hours) in the Herald&rsquo;s manifest. Ten stories were chosen by score with preference for fresh coverage; one returned as a Follow-Up &mdash; Tell HN: Happy New Year (292 &rarr; 632 points, +116.4%, &#9650; +340) &mdash; clearing the required +40 percent and +150 points since last coverage. Article texts were fetched directly from their publishers on the day of publication; comments are drawn from the Algolia items API; images are each story&rsquo;s own published art, verified by file signature. Aggregates are exact sums across the ten chosen stories.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>
