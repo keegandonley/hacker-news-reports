@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hacker Herald — Front Page Briefing, December 31, 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ecdd'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23191510' stroke-width='4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23191510'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ecdd; --paper2:#eee4cf; --ink:#191510; --ink-soft:#3d352a;
+  --rule:#191510; --rule-soft:#b7ab93; --accent:#7a1f1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#241b13}
+body{
+  font-family:'Source Serif 4', Georgia, serif;
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% -10%, #f7f1e3 0%, var(--paper) 55%, var(--paper2) 100%);
+  max-width:1220px; margin:24px auto; padding:32px 38px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border-left:1px solid #d8cdb6; border-right:1px solid #d8cdb6;
+}
+a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-soft)}
+a:hover{background:var(--ink); color:var(--paper)}
+sup.cite a{border:none; font-weight:700; color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+  border-top:2.5px solid var(--rule); border-bottom:1px solid var(--rule); padding:5px 2px;}
+.topbar .mid{font-weight:700}
+
+/* ---------- nameplate ---------- */
+.nameplate{text-align:center; padding:26px 0 14px}
+.nameplate h1{
+  font-family:'Playfair Display', Georgia, serif; font-weight:900; text-transform:uppercase;
+  font-size:clamp(44px, 8vw, 96px); line-height:1; letter-spacing:.045em;
+}
+.nameplate .sub{
+  display:flex; align-items:center; gap:14px; justify-content:center;
+  margin-top:11px; font-style:italic; font-size:14px; color:var(--ink-soft);
+}
+.nameplate .sub::before,.nameplate .sub::after{content:""; height:1px; background:var(--rule); flex:1; max-width:130px}
+.dateline{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+  border-top:3px double var(--rule); border-bottom:3px double var(--rule);
+  padding:6px 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+}
+.dateline .l{text-align:left} .dateline .r{text-align:right}
+.dateline .c{font-weight:700; font-size:13px}
+
+/* ---------- bulletin strip ---------- */
+.bulletins{display:flex; border-bottom:1px solid var(--rule)}
+.bulletins .cell{flex:1; padding:9px 14px 10px; font-size:12.5px; line-height:1.35}
+.bulletins .cell+.cell{border-left:1px solid var(--rule-soft)}
+.bulletins b{display:block; font-family:'Playfair Display',serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:.16em; margin:2px 0 3px; color:var(--accent)}
+.bulletins .tag{font-size:10px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase}
+
+/* ---------- generic article ---------- */
+.kicker{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--accent)}
+h2.headline{font-family:'Playfair Display',serif; font-weight:900; line-height:1.05; margin:5px 0 3px}
+h3.deck{font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:16px; color:var(--ink-soft); line-height:1.35; margin-bottom:7px}
+.byline{font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; padding:3px 0; margin:7px 0 10px}
+p{font-size:14.5px; line-height:1.52; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin-bottom:9px}
+p.first::first-letter{
+  font-family:'Playfair Display',serif; font-weight:900; float:left;
+  font-size:52px; line-height:.82; padding:4px 7px 0 0}
+.score{font-size:11px; letter-spacing:.04em; color:var(--ink-soft); white-space:nowrap}
+.score b{color:var(--accent)}
+.jump{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; text-align:right; color:var(--ink-soft); margin-top:3px}
+
+figure{margin:6px 0 11px}
+figure img{width:100%; display:block; filter:sepia(.28) contrast(1.06) brightness(1.01); border:1px solid var(--rule)}
+figcaption{font-size:10.5px; letter-spacing:.06em; padding:4px 2px 0; color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft); line-height:1.4}
+figcaption .cr{float:right; text-transform:uppercase; font-size:9px; letter-spacing:.14em}
+
+.pullquote{border-top:2.5px solid var(--rule); border-bottom:2.5px solid var(--rule); padding:11px 6px; margin:11px 0;
+  font-family:'Playfair Display',serif; font-style:italic; font-weight:700; font-size:19px; line-height:1.32; text-align:center}
+.pullquote .attr{display:block; font-family:'Source Serif 4',serif; font-style:normal; font-size:10.5px;
+  letter-spacing:.18em; text-transform:uppercase; margin-top:6px; color:var(--ink-soft)}
+
+.statbox{border:1.5px solid var(--rule); padding:10px 12px; margin:11px 0; background:rgba(255,255,255,.28)}
+.statbox .t{font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid var(--rule); padding-bottom:4px; margin-bottom:6px}
+.statbox table{width:100%; border-collapse:collapse; font-size:12.5px}
+.statbox td{padding:2.5px 0; border-bottom:1px dotted var(--rule-soft)}
+.statbox tr:last-child td{border-bottom:none}
+.statbox td:last-child{text-align:right; font-weight:600}
+
+/* ---------- page grid ---------- */
+.section-label{display:flex; align-items:center; gap:12px; margin:2px 0 10px}
+.section-label span{font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+  letter-spacing:.34em; text-transform:uppercase; white-space:nowrap}
+.section-label::before,.section-label::after{content:""; height:1px; background:var(--rule); flex:1}
+
+.lead{display:grid; grid-template-columns:1.6fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.lead>.cell{padding:16px 18px 18px}
+.lead>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.lead .main h2.headline{font-size:42px}
+.lead .side h2.headline{font-size:23px}
+
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.row3>.cell{padding:16px 18px 18px}
+.row3>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.row3 h2.headline{font-size:21px}
+
+.sec2{display:grid; grid-template-columns:1.25fr 1fr 1fr; border-bottom:1px solid var(--rule)}
+.sec2>.cell{padding:16px 18px 18px}
+.sec2>.cell+.cell{border-left:1px solid var(--rule-soft)}
+.sec2 h2.headline{font-size:20px}
+
+.chartrow{display:grid; grid-template-columns:1.5fr 1fr; border-bottom:1px solid var(--rule)}
+.chartrow>.cell{padding:16px 18px 20px}
+.chartrow>.cell+.cell{border-left:1px solid var(--rule-soft)}
+
+/* video */
+.videobox{border:1.5px solid var(--rule); margin:9px 0 11px; background:var(--ink)}
+.videobox .vt{font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper);
+  padding:4px 8px; display:flex; justify-content:space-between}
+.videobox iframe{display:block; width:100%; aspect-ratio:16/9; border:0}
+
+figure svg{display:block; width:100%; height:auto}
+svg text{font-family:'Source Serif 4',serif}
+svg .barlabel{font-size:12px; font-weight:600}
+svg .barval{font-size:11px}
+svg .axis{stroke:var(--ink); stroke-width:1}
+svg .grid{stroke:var(--rule-soft); stroke-width:.6; stroke-dasharray:2 3}
+
+/* corrections */
+.corrections{border:2px solid var(--rule); padding:11px 14px 8px; margin:11px 0}
+.corrections .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:8px}
+.corrections p{font-size:12px; line-height:1.5; margin-bottom:7px; text-align:left; hyphens:none}
+.corrections b{letter-spacing:.05em}
+
+/* publisher's note */
+.publisher{padding:18px 8px 16px; text-align:center}
+.publisher .t{font-size:11px; letter-spacing:.34em; text-transform:uppercase; font-weight:700; margin-bottom:8px}
+.publisher p{font-style:italic; font-size:15.5px; line-height:1.55; max-width:780px; margin:0 auto 8px; text-align:center}
+.publisher .sig{font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:.02em}
+
+/* sources */
+.rule-thick{border-top:3px double var(--rule); margin:16px 0 14px}
+.sources{columns:2; column-gap:34px; column-rule:1px solid var(--rule-soft); font-size:12px; line-height:1.5; margin-top:8px}
+.sources ol{list-style:none}
+.sources li{margin-bottom:7px; break-inside:avoid}
+.sources li::before{content:attr(data-n)" "; font-weight:700; color:var(--accent)}
+.method{font-size:11px; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--rule-soft); margin-top:12px; padding-top:9px; line-height:1.5}
+
+/* classifieds */
+.classifieds{border:2px solid var(--rule); padding:10px 12px; margin-top:12px; font-size:11px; line-height:1.55}
+.classifieds .t{text-align:center; font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:11px;
+  border-bottom:1px solid var(--rule); padding-bottom:5px; margin-bottom:7px}
+.classifieds p{text-align:left; font-size:11px; margin-bottom:5px; hyphens:none}
+
+footer.colophon{margin-top:18px; border-top:3px double var(--rule); padding-top:9px;
+  display:flex; justify-content:space-between; gap:12px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* ---- mobile ---- */
+.cell{min-width:0}
+.sources li,.method,figcaption{overflow-wrap:anywhere}
+@media (max-width:980px){
+  body{margin:0;padding:16px 14px 28px;box-shadow:none;border:none}
+  .topbar{flex-direction:column;gap:2px;text-align:center;font-size:10px;letter-spacing:.1em;padding:5px 0}
+  .nameplate{padding:18px 0 10px}
+  .nameplate h1{font-size:clamp(34px,11.5vw,60px);letter-spacing:.02em}
+  .nameplate .sub{font-size:13px;gap:10px}
+  .nameplate .sub::before,.nameplate .sub::after{min-width:18px}
+  .dateline{grid-template-columns:minmax(0,1fr);gap:1px;text-align:center;font-size:10.5px;letter-spacing:.1em}
+  .dateline .l,.dateline .r{text-align:center}
+  .bulletins{flex-direction:column}
+  .bulletins .cell{padding:9px 2px 10px}
+  .bulletins .cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead,.row3,.sec2,.chartrow{grid-template-columns:minmax(0,1fr)}
+  .lead>.cell,.row3>.cell,.sec2>.cell,.chartrow>.cell{padding:14px 2px 16px}
+  .lead>.cell+.cell,.row3>.cell+.cell,.sec2>.cell+.cell,.chartrow>.cell+.cell{border-left:none;border-top:1px solid var(--rule-soft)}
+  .lead .main h2.headline{font-size:31px}
+  .lead .side h2.headline,.row3 h2.headline,.sec2 h2.headline{font-size:22px}
+  p{text-align:left}
+  .section-label span{white-space:normal;text-align:center;letter-spacing:.16em;font-size:13px}
+  .pullquote{font-size:18px !important}
+  .sources{columns:1}
+  footer.colophon{flex-direction:column;align-items:center;text-align:center;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="topbar">
+  <span>Hacker News Front Page &middot; Snapshot 14:00 UTC</span>
+  <span class="mid">Morning Edition</span>
+  <span>10 Stories &middot; 5,475 Points &middot; 2,359 Comments</span>
+</div>
+
+<!-- 2. NAMEPLATE -->
+<div class="nameplate">
+  <h1>The Hacker Herald</h1>
+  <div class="sub">The front page, read closely and set in type &mdash; a briefing for Keegan</div>
+</div>
+<div class="dateline">
+  <span class="l">Compiled from news.ycombinator.com</span>
+  <span class="c">Thursday, December 31, 2026</span>
+  <span class="r">Every fact checked; every joke earned</span>
+</div>
+
+<!-- 3. BULLETINS -->
+<div class="bulletins">
+  <div class="cell"><span class="tag">1,211 pts &middot; 560 cmts &middot; follow-up &middot; most-discussed of the day (&#8224;)</span><b>Tools Desk</b>The Ladybird browser alpha ships natively for Windows, x64-only, and returns to the page at nearly double yesterday&rsquo;s coverage &mdash; 723 points at the last edition, 1,211 now, &#9650; +488.</div>
+  <div class="cell"><span class="tag">684 pts &middot; 260 cmts</span><b>Security Desk</b>A repository of raw, checksummed Claude Desktop cache files places a Sift Science fraud beacon behind <i>s-cdn.anthropic.com</i> and shows it receiving the plaintext title of a private conversation.</div>
+  <div class="cell"><span class="tag">634 pts &middot; 387 cmts</span><b>Security Desk</b>NIST&rsquo;s transitions page now deprecates elliptic curves below 384 bits &mdash; P-256 and Ed25519 among them &mdash; disallowed after December 31, 2027, with RSA&rsquo;s deprecation to follow in 2028.</div>
+  <div class="cell"><span class="tag">434 pts &middot; 206 cmts</span><b>Science Desk</b>A Deep Science Ventures study puts twice the produce on the plate for 1960s-level minerals &mdash; and pairs the widening gap with shrunken GLP-1 appetites.</div>
+</div>
+
+<!-- 4. LEAD SPREAD -->
+<div class="lead">
+  <div class="cell main">
+    <div class="kicker">Security Desk &middot; The Lead Story</div>
+    <h2 class="headline">Raw cache files place a fraud tracker inside Claude Desktop, receiving private chat titles</h2>
+    <h3 class="deck">A checksummed evidence repository says Sift Science&rsquo;s beacon ran behind an anthropic.com subdomain &mdash; and that one request carried a health-related conversation title in plaintext</h3>
+    <div class="byline"><span>By the Security Desk</span><span class="score">&#9733; <b>684 pts</b> &middot; 260 comments</span></div>
+    <p class="first">SAN FRANCISCO &mdash; A repository of unedited Chromium cache files, published on GitHub by David Bellamy and submitted to Hacker News by reader jacquesm, claims to show that the macOS Claude Desktop app loaded a third-party fraud tracker, Sift Science, behind a cloaked subdomain &mdash; and that the tracker&rsquo;s beacon received the plaintext titles of private conversations alongside account identifiers.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup> The evidence is two raw cache entries with SHA-256 checksums: a 1&times;1 GIF beacon response from <i>s-cdn.anthropic.com/images/497750.gif</i>, dated September 11, 2026 at 20:46:34 GMT, and a cached copy of <i>s-cdn.anthropic.com/s.js</i>, a Sift script bundling FingerprintJS2, from November 24, 2026.<sup class="cite"><a href="#src1">[1]</a></sup></p>
+    <p>The beacon URL, the repository says, carried a conversation title &mdash; <i>&ldquo;B12 and pins and needles relief &mdash; Claude&rdquo;</i> &mdash; together with the chat URL, account and session IDs, and roughly 75 hardware and browser fingerprint parameters. The subdomain resolves through a CNAME to Sift&rsquo;s <i>b-0.hexagon-cdn.com</i>, so the requests appear to leave for an anthropic.com address while actually serving a third party. Anthropic does list Sift publicly on its subprocessor list, for &ldquo;fraud and abuse detection&rdquo;; the repository&rsquo;s allegations are the cloaking and the payload. Bellamy&rsquo;s post, quoted in the thread, notes the chosen beacon &ldquo;does not represent the most sensitive information of mine that was sent to Sift,&rdquo; and the repository includes shell commands for any macOS Claude Desktop user to check their own cache.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <p>The commentariat took the finding in two directions. One reader, zsoltkacsandi, read the subscription model as the hinge &mdash; subscriber sessions supply training signal, so third-party harnesses stay locked out &mdash; while egeozcan noted that of the big three labs, only OpenAI allows a subscription to be used from a third-party harness. ReptileMan&rsquo;s verdict on that asymmetry: &ldquo;I can&rsquo;t believe the day has come when sam altman is the good guy.&rdquo;<sup class="cite"><a href="#src2">[2]</a></sup></p>
+    <figure>
+      <img src="images/claude-sift.png" alt="The evidence repository as its card appears on GitHub: DavidBellamy/claude-sift-beacon-evidence" loading="lazy">
+      <figcaption>The evidence repository&rsquo;s card as it appears on GitHub: raw cache files, checksums, and verification steps. <span class="cr">github.com</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell side">
+    <div class="kicker">Tools Desk &middot; The Release &middot; Follow-Up</div>
+    <h2 class="headline">Ladybird&rsquo;s Windows alpha arrives native: Direct3D, a sandbox, x64-only</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>1,211 pts</b> &middot; &#9650; +488 since the last edition</span></div>
+    <p class="first">The Ladybird browser alpha is now available for Windows, Andreas Kling announced Wednesday, starting with version 2026.53.0 &mdash; a native build with the same engine as the macOS and Linux releases, drawing pages with Direct3D, decoding video on the GPU, and running web content in a sandbox.<sup class="cite"><a href="#src3">[3]</a></sup> The team had planned the port for much later; &ldquo;so many of you kept asking for it that we made it a priority.&rdquo; It integrates Windows spell-checking and media controls, updates itself, and for now runs on x64 PCs only. Kling&rsquo;s standing caveat is unchanged: &ldquo;we make no promises about security in the alpha.&rdquo;<sup class="cite"><a href="#src3">[3]</a></sup></p>
+    <p>The thread&rsquo;s first ports of call are speed and friction. One reader compares the experience to &ldquo;using firefox in 2006 or chrome in ~2009&rdquo;; another reports that his no-JavaScript sites, near-instant on an old Pentium 3 running IE5, load with comparable snap in Ladybird. The rough edges are specific: no native SOCKS5 support yet (an undocumented <i>ALL_PROXY</i> setting reportedly works), Firefox add-ons only mostly, and cookie banners that survive the browser&rsquo;s own blocker.<sup class="cite"><a href="#src4">[4]</a></sup></p>
+    <figure>
+      <img src="images/ladybird-windows-alpha.webp" alt="The Ladybird browser wordmark" loading="lazy">
+      <figcaption>The Ladybird wordmark; the Windows alpha is the third platform for the independent engine. <span class="cr">ladybird.org</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell side">
+    <div class="kicker">AI Desk &middot; The Primer &middot; Follow-Up</div>
+    <h2 class="headline">A visual guide builds an LLM from a one-word lookup table upward</h2>
+    <div class="byline"><span>AI Desk</span><span class="score">&#9733; <b>1,085 pts</b> &middot; &#9650; +568 since the last edition</span></div>
+    <p class="first">Jonathan Huang&rsquo;s interactive essay &ldquo;How LLMs work&rdquo; starts from a single sentence &mdash; &ldquo;The capital of France is&rdquo; &mdash; and a bigram table with a vocabulary of twelve tokens: given <i>is</i>, answer Paris 50 percent of the time, Berlin 30 percent.<sup class="cite"><a href="#src5">[5]</a></sup> The guide then walks the reader through autoregressive generation, in which each output token is fed back as input, and through the model&rsquo;s failure modes: a two-token lookup can&rsquo;t distinguish &ldquo;France is&rdquo; from &ldquo;Germany is,&rdquo; and widening the window makes the table grow exponentially &mdash; four tokens of lookback over a twelve-token vocabulary is 20,736 entries &mdash; while sequences never seen in training return all zeros. From there it builds to the transformer, attention and weights.<sup class="cite"><a href="#src5">[5]</a></sup></p>
+    <p>The thread is largely a wish that more teaching looked like this. &ldquo;I wish I had math textbooks in this format,&rdquo; writes one reader; amitp notes that several major labs are now explicitly working on visual interactive explanations &mdash; Gemini&rsquo;s generative UI, Claude&rsquo;s visuals, ChatGPT&rsquo;s generative interfaces &mdash; for want of existing training data.<sup class="cite"><a href="#src6">[6]</a></sup> The piece returns to the page at 1,085 points, &#9650; +568 since the last edition covered it at 517.<sup class="cite"><a href="#src6">[6]</a></sup></p>
+    <div class="pullquote">&ldquo;I wish I had math textbooks in this format when I was in school.&rdquo;<span class="attr">&mdash; NullHypothesist, on the LLM primer<sup class="cite"><a href="#src6">[6]</a></sup></span></div>
+  </div>
+</div>
+
+<!-- 5. ROW OF 3 -->
+<div class="section-label"><span>Desks &middot; The Middle Page</span></div>
+<div class="row3">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; The Deadline</div>
+    <h2 class="headline">NIST deprecates P-256 and Ed25519 now, with disallowed dates through 2032</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">&#9733; <b>634 pts</b> &middot; 387 cmts</span></div>
+    <p class="first">NIST&rsquo;s Cryptographic Algorithm Transitions page &mdash; last updated December 30 &mdash; now lists elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, as deprecated, and recommends migrating off them now; after December 31, 2027 they are disallowed, with an exception for verifying information already protected.<sup class="cite"><a href="#src7">[7]</a></sup> Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed outright. After December 31, 2028, other quantum-vulnerable public-key algorithms &mdash; RSA among them &mdash; are deprecated, and after December 31, 2032 they are planned to be generally disallowed.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The page names its drivers: continued progress toward a cryptanalytically relevant quantum computer, and &ldquo;cryptanalytic advances recently disclosed by U.S. frontier SI labs&rdquo; that affect traditional public-key algorithms. Executive Order 14412, &ldquo;Securing the Nation Against Advanced Cryptographic Attacks,&rdquo; calls for urgent migration to post-quantum cryptography, and NIST says it will update the page as it assesses new research results and risks.<sup class="cite"><a href="#src7">[7]</a></sup></p>
+    <p>The thread argues over the clock. AnotherGoodName calls a 2028 deprecation date &ldquo;a very very long timeline&rdquo; in this era &mdash; &ldquo;I don&rsquo;t think you can set timelines 2 years out for these kinds of things anymore&rdquo; &mdash; while raegis finds two years abrupt and nan60 asks whether this is &ldquo;the final warning bell.&rdquo; Sroussey&rsquo;s read: AI-assisted quantum algorithm work cut the qubit requirements for known attacks &ldquo;by orders of magnitude in 2026.&rdquo;<sup class="cite"><a href="#src8">[8]</a></sup></p>
+  </div>
+  <div class="cell">
+    <div class="kicker">Science Desk &middot; The Study</div>
+    <h2 class="headline">Study: UK wheat, apples and carrots carry half the minerals of the 1960s</h2>
+    <div class="byline"><span>Science Desk</span><span class="score">&#9733; <b>434 pts</b> &middot; 206 cmts</span></div>
+    <p class="first">LONDON &mdash; Researchers at Deep Science Ventures report that wheat, apples and carrots now carry about half the mineral content of their 1960s counterparts, with cereals, bread, carrots, apples and peas down 20 to 50 percent across several key nutrients &mdash; leaving roughly twice the produce on the plate for the same potassium, magnesium or copper.<sup class="cite"><a href="#src9">[9]</a></sup> The report attributes the decline to decades of breeding and farming for yield: cereal yields per hectare are up 215 percent since the 1960s, while more than two billion people worldwide live with at least one clinical micronutrient deficiency.<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The report&rsquo;s sharpest number pairs fields with pharmacies: reduced crop nutrients, combined with GLP-1 weight-loss drugs such as Ozempic and Mounjaro, could push around five million UK working-age adults below safe levels of essential vitamins and minerals. Examples follow the arithmetic &mdash; women would need four slices of wholemeal bread for a third of the recommended daily selenium; fewer than a third of bread-wheat varieties released since the 1960s meet the zinc target; low potassium intake can raise stroke risk by up to 21 percent, and strokes already cost the UK around &pound;26 billion a year. &ldquo;For 60 years we&rsquo;ve measured food security in calories and tonnes per hectare, and on those measures we&rsquo;ve done remarkably well,&rdquo; said Will Summers, senior associate for climate at DSV &mdash; &ldquo;but we&rsquo;ve been quietly hollowing out what&rsquo;s inside our food.&rdquo;<sup class="cite"><a href="#src9">[9]</a></sup></p>
+    <p>The thread pushes back on the framing. D-Machine calls the claim &ldquo;mostly false in the first place,&rdquo; reading the data as dilution from higher-yield crops rather than soil exhaustion; dabinat&rsquo;s summary is blunter: &ldquo;the natural result of only measuring and rewarding one metric: weight.&rdquo;<sup class="cite"><a href="#src10">[10]</a></sup></p>
+    <figure>
+      <img src="images/vegetables-nutrition.jpg" alt="Carrots and other vegetables on a market display" loading="lazy">
+      <figcaption>Carrots named in the study among crops down 20&ndash;50 percent in key minerals since the 1960s. <span class="cr">independent.co.uk</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">Culture Desk &middot; The Investigation</div>
+    <h2 class="headline">A Times investigation finds a Sri Lankan &ldquo;academy&rdquo; still training hundreds to farm AI hate aimed at Britain</h2>
+    <div class="byline"><span>Culture Desk</span><span class="score">&#9733; <b>299 pts</b> &middot; 302 cmts</span></div>
+    <p class="first">Nearly 300 people were logged on to an online class run by Sri Lankan influencer Geeth Sooriyapura, each having paid &pound;17 &mdash; about &pound;5,000 from that course alone &mdash; to learn how to profit from racist AI-generated videos aimed at British Facebook users, according to an investigation by The Times, more than a year after Meta said it had removed pages linked to his network.<sup class="cite"><a href="#src11">[11]</a></sup> A 2025 investigation by the Bureau of Investigative Journalism, the Institute for Strategic Dialogue and The Times tied Sooriyapura and his students to 128 Facebook pages and groups with a combined following of about 1.6 million. Meta removed the flagged pages; it has refused to remove his three main accounts, which the report says continue to promote the course.</p>
+    <p>The instruction, as observed: build a small local following first, then pivot to audiences in Britain, the United States and Canada, where views earn more; change a page&rsquo;s stated location so it appears trustworthy; use ChatGPT to produce videos designed to provoke. One student page, &ldquo;Britain Uncovered,&rdquo; lists the address and phone number of Fallsbrook Motors, a 70-year-old family-run garage in London that told the paper it had no connection to the page and had never heard of it. Sooriyapura opened his &ldquo;Soori Academy&rdquo; in 2024, when Meta expanded a scheme that pays creators for high-engagement posts including AI-generated material; he claims $300,000 earned from Facebook, and told the class, &ldquo;I check all the pages of my students.&rdquo; The Institute for Strategic Dialogue concluded in 2025 that the network is driven by profit rather than ideology.<sup class="cite"><a href="#src11">[11]</a></sup></p>
+    <p>The thread reached for precedents &mdash; Cambridge Analytica, an earlier Guardian investigation of pro-Trump networks, a CBC report on Vietnamese firms targeting Canadians with fake AI news &mdash; with several readers settling on the same mechanism: platforms that reward engagement make propaganda a service, and the buyers choose the audience. The Tamil Guardian, which republished the report, notes that Sri Lanka remains one of the most dangerous places in the world to be a journalist, with at least 41 media workers killed during and after the war.<sup class="cite"><a href="#src12">[12]</a></sup></p>
+    <figure>
+      <img src="images/srilanka-academy.jpg" alt="Geeth Sooriyapura wearing a headset and sitting in a gaming chair" loading="lazy">
+      <figcaption>Geeth Sooriyapura, in a photograph shared on his social media accounts. <span class="cr">tamilguardian.com</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- 6. SECURITY & PRACTICAL -->
+<div class="section-label"><span>Security &middot; Practice &middot; Language</span></div>
+<div class="sec2">
+  <div class="cell">
+    <div class="kicker">Security Desk &middot; Security Briefing</div>
+    <h2 class="headline">WhatsApp for Mac, reverse engineered: a 198-field record for every conversation</h2>
+    <div class="byline"><span>Security Desk</span><span class="score">&#9733; <b>340 pts</b> &middot; 117 cmts</span></div>
+    <p class="first">Researchers at symbolic.software reverse engineered WhatsApp for Mac 27.1.19 and report that the app can compile a detailed history of a relationship without reading a single message: one analytics record carries 198 fields for a single conversation.<sup class="cite"><a href="#src13">[13]</a></sup> The instrumented client, they write, can log when a reply is started and when the draft is cleared &mdash; neither event containing the words typed &mdash; how loud a voice note was, how much background noise the microphone picked up, how often the recording was paused and replayed, how much of each received voice note was played, how fast each contact&rsquo;s messages are opened, and which links are clicked from the built-in browser.</p>
+    <p>One identifier shared across seven reporting routines makes the counters joinable: the number of calls declined in a chat can sit beside a separate record of whether the other person was blocked or reported. Blocked screenshot attempts on View Once photos can be logged with the chat ID and media type even when the capture is stopped. The authors are careful about the limits: they could not verify whether the typing and draft events reach WhatsApp&rsquo;s servers, could not confirm which capture methods trigger the screenshot report on a Mac, and note that some records carry no chat ID at all. The documentation&rsquo;s claim is about what the client records, and the analysis is published field by field.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+    <p>The commentariat&rsquo;s summary travels fast: transport encryption only bounds what crosses the wire, and a closed client instrumented before encryption reconstructs &ldquo;almost the entire social graph and intent layer without ever touching the ciphertext,&rdquo; as one reader put it. Another asked the practical question &mdash; whether any privacy setting turns the client-side records off &mdash; and the post itself supplies the honest answer for every field: what is recorded, and what could not be verified.<sup class="cite"><a href="#src14">[14]</a></sup></p>
+    <figure>
+      <img src="images/whatsapp-metadata.png" alt="Diagram banner from the WhatsApp metadata study, showing a conversation record with 198 fields" loading="lazy">
+      <figcaption>The study&rsquo;s banner: one conversation, 198 fields, none of them message text. <span class="cr">symbolic.software</span></figcaption>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">Tools Desk &middot; Practical Tech Corner</div>
+    <h2 class="headline">Computer, Please: a Linux box behind port 22, where your SSH key is the account</h2>
+    <div class="byline"><span>Tools Desk</span><span class="score">&#9733; <b>275 pts</b> &middot; 83 cmts</span></div>
+    <p class="first">A small project at computerplease.dev offers a Linux computer with no signup flow: connect over SSH &mdash; any username, port 22 &mdash; and your key&rsquo;s fingerprint becomes the account.<sup class="cite"><a href="#src15">[15]</a></sup> The same key returns to the same files; a different key gets a separate disk; share the private key and you share the machine. Inside, unkernel runs Linux compiled to WebAssembly inside a Cloudflare Durable Object, with kwemu emulating aarch64; the user gets Alpine, Bash and outbound internet, with SQLite for the disk.</p>
+    <p>A coding agent runs on Workers AI in the same Durable Object but outside the VM &mdash; in the guest it is just a command, and the model&rsquo;s credentials never enter the machine. The limits are posted plainly: 30 agent prompts an hour, 150 a day per machine.<sup class="cite"><a href="#src15">[15]</a></sup> The thread supplies the lineage: &ldquo;We used to call this a &lsquo;shell account,&rsquo;&rdquo; writes vonunov, and readers trade the old addresses and their spiritual descendants &mdash; peak.org, the tildeverse, and veeti&rsquo;s verdict for the chat generation: &ldquo;Reject Discord, install irssi.&rdquo; LeoPanthera flags the README&rsquo;s ed25519 advice against the day&rsquo;s cryptography news; cyanite&rsquo;s reply is that it is &ldquo;almost certainly not of concern&rdquo; for these use cases.<sup class="cite"><a href="#src16">[16]</a></sup></p>
+    <div class="statbox">
+      <div class="t">The Machine, As Specified</div>
+      <table>
+        <tr><td>Signup</td><td>An SSH key</td></tr>
+        <tr><td>Kernel</td><td>Linux compiled to WebAssembly</td></tr>
+        <tr><td>CPU</td><td>aarch64, emulated (kwemu)</td></tr>
+        <tr><td>Disk</td><td>SQLite, per key</td></tr>
+        <tr><td>Agent budget</td><td>30 prompts/hr &middot; 150/day</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cell">
+    <div class="kicker">Language Desk &middot; The Case for Julia</div>
+    <h2 class="headline">Why I love Julia: a developer&rsquo;s case for 1-indexing, &lsquo;end&rsquo; and Pkg</h2>
+    <div class="byline"><span>Language Desk</span><span class="score">&#9733; <b>221 pts</b> &middot; 110 cmts</span></div>
+    <p class="first">A blogger at blog.ofdisorder.de, introduced to Julia &ldquo;unwillingly&rdquo; while reading JuliaHEP code, posts seven heavily opinionated reasons to switch, having found C++, Rust, Python, R and MATLAB each wanting: package-manager hell in C++ and MATLAB, no clean matrix support in C++, Rust and Python, slowness in R, MATLAB and Python.<sup class="cite"><a href="#src17">[17]</a></sup> The argument opens with indexing &mdash; 1-indexed loops read cleaner, with a side-by-side Levenshtein distance in Julia and C++ &mdash; and continues to the <i>end</i> keyword in place of &ldquo;curly brace spam,&rdquo; and to Pkg, which &ldquo;fetches the dependencies, fixes clashes, precompiles everything for you, and then cleans up after itself. It&rsquo;s beautiful!&rdquo;</p>
+    <p>The thread counters with performance and momentum. Hatmatrix concedes the syntax but notes the advantage &ldquo;diminishes quite a bit&rdquo; once real speed requires preallocation, mutation and work around the garbage collector; ergodicthought answers with the compiler&rsquo;s own toolkit &mdash; escape analysis, scalar replacement, inlining, allocation elimination. Drnick1&rsquo;s counterpoint is the decade&rsquo;s: &ldquo;now that AI can directly write C++ or Rust, Julia is less relevant.&rdquo;<sup class="cite"><a href="#src18">[18]</a></sup></p>
+    <div class="kicker" style="margin-top:10px">Field Desk &middot; The Turn of the Year</div>
+    <h2 class="headline" style="font-size:18px">The front page ends the year by computing the next prime one</h2>
+    <div class="byline"><span>Field Desk</span><span class="score">&#9733; <b>292 pts</b> &middot; 102 cmts</span></div>
+    <p class="first">A Tell HN post from reader pranshuchittora marks the eve with two lines of Python &mdash; <i>from sympy import nextprime / print(nextprime(2017))</i> &mdash; which prints 2027: the next year that is prime, an integer divisible only by 1 and itself.<sup class="cite"><a href="#src19">[19]</a></sup> Reader blfr extends the arithmetic: &ldquo;Yeah, and 2029 is a twin. Happy Twin Prime Years!&rdquo; &mdash; consecutive primes two apart, arriving back to back. The thread&rsquo;s other tributes run older: mindcrime offers a BASIC eternal return &mdash; <i>10 PRINT &ldquo;Happy New Year!&rdquo; / 20 GOTO 10</i> &mdash; run in yabasic, and onion2k confirms it works in an online interpreter. The page closes its year on it: 292 points, 102 comments, and a proof by sympy.<sup class="cite"><a href="#src19">[19]</a></sup></p>
+    <div class="pullquote" style="font-size:17px">&ldquo;It can compile a detailed history of your relationship with another person without reading a single message.&rdquo;<span class="attr">&mdash; symbolic.software, on WhatsApp for Mac &middot; Quote of the Day<sup class="cite"><a href="#src13">[13]</a></sup></span></div>
+    <div class="classifieds">
+      <div class="t">Classifieds &mdash; Rates: 1 Karma per line</div>
+      <p>FREE COMPUTER, no forms: port 22, any username; your key is the account; 30 agent prompts an hour.</p>
+      <p>PRIME YEARS, next available: 2027; twin 2029 following, readers report.</p>
+      <p>WHEAT, 1960s grade, wanted: four slices of wholemeal bread now yield a third of a day&rsquo;s selenium.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. BOX SCORE -->
+<div class="chartrow">
+  <div class="cell">
+    <div class="kicker">Points &amp; Comments &middot; The Day&rsquo;s Ten</div>
+    <figure>
+<svg viewBox="0 0 640 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of the ten chosen stories by Hacker News points, with comment counts" style="width:100%; height:auto; display:block">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="none"></rect><line x1="0" y1="0" x2="0" y2="5" stroke="#191510" stroke-width="3.2"></line></pattern></defs>
+<line class="grid" x1="0" y1="6" x2="0" y2="344"></line>
+<line class="grid" x1="80" y1="6" x2="80" y2="344"></line>
+<line class="grid" x1="160" y1="6" x2="160" y2="344"></line>
+<line class="grid" x1="240" y1="6" x2="240" y2="344"></line>
+<line class="grid" x1="320" y1="6" x2="320" y2="344"></line>
+<line class="grid" x1="400" y1="6" x2="400" y2="344"></line>
+<line class="grid" x1="480" y1="6" x2="480" y2="344"></line>
+<rect x="0.5" y="22" width="484" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="18" class="barlabel">Ladybird for Windows &#8224;</text>
+<text x="491" y="34" class="barval" font-weight="700">1,211 &#9733; &middot; 560 cmts</text>
+<rect x="0.5" y="56" width="434" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="52" class="barlabel">How LLMs work, visually</text>
+<text x="441" y="68" class="barval">1,085 &middot; 232</text>
+<rect x="0.5" y="90" width="274" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="86" class="barlabel">Claude Sift beacon evidence</text>
+<text x="281" y="102" class="barval">684 &middot; 260</text>
+<rect x="0.5" y="124" width="254" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="120" class="barlabel">NIST crypto transitions</text>
+<text x="261" y="136" class="barval">634 &middot; 387</text>
+<rect x="0.5" y="158" width="174" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="154" class="barlabel">Vegetables' nutrient decline</text>
+<text x="181" y="170" class="barval">434 &middot; 206</text>
+<rect x="0.5" y="192" width="136" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="188" class="barlabel">WhatsApp metadata study</text>
+<text x="143" y="204" class="barval">340 &middot; 117</text>
+<rect x="0.5" y="226" width="120" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="222" class="barlabel">Sri Lankan AI hate 'academy'</text>
+<text x="127" y="238" class="barval">299 &middot; 302</text>
+<rect x="0.5" y="260" width="117" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="256" class="barlabel">Tell HN: Happy New Year</text>
+<text x="124" y="272" class="barval">292 &middot; 102</text>
+<rect x="0.5" y="294" width="110" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="290" class="barlabel">Computer, Please</text>
+<text x="117" y="306" class="barval">275 &middot; 83</text>
+<rect x="0.5" y="328" width="88" height="15" fill="url(#hatch)"></rect>
+<text x="0" y="324" class="barlabel">Why I love Julia</text>
+<text x="95" y="340" class="barval">221 &middot; 110</text>
+<line class="axis" x1="0.5" y1="6" x2="0.5" y2="352"></line>
+<line class="axis" x1="0" y1="352" x2="520" y2="352"></line>
+<text x="0" y="366" text-anchor="start" font-size="11" fill="#3d352a">0</text>
+<text x="80" y="366" text-anchor="middle" font-size="11" fill="#3d352a">200</text>
+<text x="160" y="366" text-anchor="middle" font-size="11" fill="#3d352a">400</text>
+<text x="240" y="366" text-anchor="middle" font-size="11" fill="#3d352a">600</text>
+<text x="320" y="366" text-anchor="middle" font-size="11" fill="#3d352a">800</text>
+<text x="400" y="366" text-anchor="middle" font-size="11" fill="#3d352a">1,000</text>
+<text x="480" y="366" text-anchor="middle" font-size="11" fill="#3d352a">1,200</text>
+<text x="0" y="386" font-size="11" fill="#3d352a">&#9733; = points &middot; cmts = comments &middot; &#8224; most-discussed story of the day &middot; red hatch = Apple coverage (none this edition)</text>
+</svg>
+    </figure>
+  </div>
+  <div class="cell">
+    <div class="kicker">The Day in One Line</div>
+    <p>Ladybird returns for Windows at 1,211 points, a fraud beacon surfaces in Claude Desktop&rsquo;s cache, NIST retires small elliptic curves, and the page ends the year asking sympy for the next prime.</p>
+    <div class="statbox">
+      <div class="t">Front Page Ledger</div>
+      <table>
+        <tr><td>Stories chosen</td><td>10</td></tr>
+        <tr><td>Fresh stories</td><td>8</td></tr>
+        <tr><td>Follow-ups</td><td>2 (Ladybird &#9650;+488; LLM primer &#9650;+568)</td></tr>
+        <tr><td>Carried in digest</td><td>0</td></tr>
+        <tr><td>Combined points</td><td>5,475</td></tr>
+        <tr><td>Combined comments</td><td>2,359</td></tr>
+        <tr><td>Most-upvoted</td><td>Ladybird for Windows, 1,211</td></tr>
+        <tr><td>Most-discussed (&#8224;)</td><td>Ladybird for Windows, 560</td></tr>
+        <tr><td>Wire supplements</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="corrections">
+      <div class="t">Corrections &amp; Clarifications</div>
+      <p><b>&ldquo;Half as nutritious&rdquo; means minerals, in some crops, per one report.</b> The headline says vegetables are half as nutritious; the DSV research concerns minerals &mdash; potassium, magnesium, copper, selenium, zinc &mdash; down 20 to 50 percent in wheat, apples, carrots and peas, not vitamins or macronutrients at large. Thread readers who read the study call the stronger claim &ldquo;mostly false in the first place,&rdquo; attributing the dilution to breeding for yield rather than soil alone.<sup class="cite"><a href="#src9">[9]</a></sup><sup class="cite"><a href="#src10">[10]</a></sup></p>
+      <p><b>Deprecated is not disallowed.</b> NIST&rsquo;s page deprecates P-256 and Ed25519 now but permits their use &mdash; outside legacy verification &mdash; until December 31, 2027; RSA&rsquo;s deprecation only begins after December 31, 2028. A deprecation is the start of a migration clock, not a break.<sup class="cite"><a href="#src7">[7]</a></sup><sup class="cite"><a href="#src8">[8]</a></sup></p>
+      <p><b>The WhatsApp findings carry their own hedges.</b> The reverse engineers could not verify whether the typing and draft-clearing events reach WhatsApp&rsquo;s servers, could not confirm which capture methods trigger the View Once screenshot report on a Mac, and note that some records carry no chat ID. What is documented is what the client can record &mdash; 198 fields per chat &mdash; not, for every field, where it goes.<sup class="cite"><a href="#src13">[13]</a></sup></p>
+      <p><b>&ldquo;Evidence&rdquo; is cache files plus one author&rsquo;s conclusions.</b> The Sift repository publishes raw cache entries with checksums, and the CNAME, account UUIDs and plaintext chat title are visible in them; but the framing &mdash; including that the published beacon &ldquo;does not represent the most sensitive information&rdquo; sent &mdash; is the repository author&rsquo;s. Anthropic does list Sift publicly as a subprocessor for fraud and abuse detection.<sup class="cite"><a href="#src1">[1]</a></sup><sup class="cite"><a href="#src2">[2]</a></sup></p>
+    </div>
+  </div>
+</div>
+
+<!-- 8. PUBLISHER'S NOTE -->
+<div class="publisher">
+  <div class="t">Publisher&rsquo;s Note</div>
+  <p>The last paper of the year is led by the freshest story on the page &mdash; the Sift beacon evidence, at 684 points &mdash; while the day&rsquo;s biggest audience sits beside it: Ladybird&rsquo;s Windows alpha returns as a Follow-Up at 1,211 points, &#9650; +488 since yesterday afternoon&rsquo;s edition, with the LLM primer following at &#9650; +568. The other eight stories are fresh; nothing needed the digest box, and no wire supplemented the page. The Sri Lankan academy investigation, the WhatsApp study and the Sift repository ran with their sources&rsquo; own published images or none. The next edition typesets the next front page &mdash; the first of 2027.</p>
+  <div class="sig">&mdash; The Herald</div>
+</div>
+
+<!-- 9. SOURCES -->
+<div class="rule-thick"></div>
+<div class="sources">
+  <div class="kicker">Sources &amp; Citations</div>
+  <ol>
+    <li data-n="[1]" id="src1">David Bellamy, &ldquo;Claude Sift Beacon Evidence&rdquo; (evidence repository, raw cache files and SHA-256 checksums) &mdash; <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">github.com/DavidBellamy/claude-sift-beacon-evidence</a></li>
+    <li data-n="[2]" id="src2">Hacker News thread, &ldquo;Claude Sift Beacon Evidence&rdquo; (684 points, 260 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51130170">news.ycombinator.com/item?id=51130170</a></li>
+    <li data-n="[3]" id="src3">Andreas Kling, &ldquo;Ladybird is now available for Windows,&rdquo; ladybird.org, December 30, 2026 &mdash; <a href="https://ladybird.org/posts/windows-alpha/">ladybird.org/posts/windows-alpha</a></li>
+    <li data-n="[4]" id="src4">Hacker News thread, &ldquo;Ladybird is now available for Windows&rdquo; (1,211 points, 560 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51120999">news.ycombinator.com/item?id=51120999</a></li>
+    <li data-n="[5]" id="src5">Jonathan Huang, &ldquo;How LLMs work, an intuitive and visual guide&rdquo; &mdash; <a href="https://www.jonathanlhuang.com/llms/">jonathanlhuang.com/llms</a></li>
+    <li data-n="[6]" id="src6">Hacker News thread, &ldquo;How LLMs work, an intuitive and visual guide&rdquo; (1,085 points, 232 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51120884">news.ycombinator.com/item?id=51120884</a></li>
+    <li data-n="[7]" id="src7">NIST Computer Security Resource Center, &ldquo;Cryptographic Algorithm Transitions,&rdquo; last updated December 30, 2026 &mdash; <a href="https://csrc.nist.gov/projects/crypto-transitions">csrc.nist.gov/projects/crypto-transitions</a></li>
+    <li data-n="[8]" id="src8">Hacker News thread, &ldquo;Cryptographic Algorithm Transitions&rdquo; (634 points, 387 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51125724">news.ycombinator.com/item?id=51125724</a></li>
+    <li data-n="[9]" id="src9">&ldquo;Vegetables are now half as nutritious than 60 years ago?&rdquo; (Deep Science Ventures study report), The Independent, December 2026 &mdash; <a href="https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html">independent.co.uk</a></li>
+    <li data-n="[10]" id="src10">Hacker News thread on the DSV nutrient study (434 points, 206 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51120890">news.ycombinator.com/item?id=51120890</a></li>
+    <li data-n="[11]" id="src11">&ldquo;Sri Lankan &lsquo;academy&rsquo; trains hundreds to flood Britain with AI-generated hate&rdquo; (reporting on a Times investigation), Tamil Guardian, December 2026 &mdash; <a href="https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite">tamilguardian.com</a></li>
+    <li data-n="[12]" id="src12">Hacker News thread on the Sri Lankan academy investigation (299 points, 302 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51130327">news.ycombinator.com/item?id=51130327</a></li>
+    <li data-n="[13]" id="src13">symbolic.software, &ldquo;WhatsApp&rsquo;s metadata collection undermines end-to-end encryption,&rdquo; December 30, 2026 &mdash; <a href="https://symbolic.software/blog/2026-12-30-whatsapp/">symbolic.software/blog</a></li>
+    <li data-n="[14]" id="src14">Hacker News thread on the WhatsApp study (340 points, 117 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51129195">news.ycombinator.com/item?id=51129195</a></li>
+    <li data-n="[15]" id="src15">&ldquo;Computer, please.&rdquo; &mdash; <a href="https://computerplease.dev/">computerplease.dev</a></li>
+    <li data-n="[16]" id="src16">Hacker News thread, &ldquo;Computer, Please&rdquo; (275 points, 83 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51127216">news.ycombinator.com/item?id=51127216</a></li>
+    <li data-n="[17]" id="src17">&ldquo;7 good reasons to switch to Julia,&rdquo; blog.ofdisorder.de &mdash; <a href="https://blog.ofdisorder.de/blogs/006.html">blog.ofdisorder.de/blogs/006.html</a></li>
+    <li data-n="[18]" id="src18">Hacker News thread, &ldquo;Why I love Julia&rdquo; (221 points, 110 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51116563">news.ycombinator.com/item?id=51116563</a></li>
+    <li data-n="[19]" id="src19">Tell HN post and comment thread, &ldquo;Tell HN: Happy New Year&rdquo; (292 points, 102 comments) &mdash; <a href="https://news.ycombinator.com/item?id=51130763">news.ycombinator.com/item?id=51130763</a></li>
+  </ol>
+  <p class="method">Methodology: snapshot of the Hacker News front page taken at 14:00 UTC, Thursday, December 31, 2026, via the Algolia Search API (front_page tag, 50 candidates), deduplicated against the previous four editions (~48 hours) in the Herald&rsquo;s manifest. Ten stories were chosen by score with preference for fresh coverage; two returned as Follow-Ups &mdash; Ladybird for Windows (723 &rarr; 1,211 points, +67.6%) and the LLM primer (517 &rarr; 1,085 points, +109.9%) &mdash; both clearing the required +40 percent and +150 points since last coverage. Article texts were fetched directly from their publishers on the day of publication; comments are drawn from the Algolia items API; images are each story&rsquo;s own published art, verified by file signature. Aggregates are exact sums across the ten chosen stories.</p>
+</div>
+
+<!-- 10. COLOPHON -->
+<footer class="colophon">
+  <span>The Hacker Herald &mdash; Typeset from the Hacker News front page</span>
+  <span>&#10087; Printed on 100% recycled bandwidth &#10087;</span>
+  <span><a href="https://keegandonley.github.io/hacker-news-reports/">Archive</a> &middot; &copy; 2026 Keegan &middot; All karma reserved</span>
+</footer>
+
+</body>
+</html>

@@ -2,6 +2,74 @@
   "_note": "Cross-edition memory for The Hacker Herald. The run PREPENDS one entry per edition (newest first, cap 30) and never edits older entries. `items` are the 10 stories covered, with score/comments at publication. Seed note: the two seed entries use HN values as of seeding time (2026-10-29), not exact publication-time values.",
   "editions": [
     {
+      "folder": "2026-12-31-morning",
+      "date": "2026-12-31",
+      "label": "Morning",
+      "snapshot_utc": "14:00",
+      "items": [
+        {
+          "id": 51120999,
+          "title": "Ladybird is now available for Windows",
+          "score": 1211,
+          "comments": 560
+        },
+        {
+          "id": 51120884,
+          "title": "How LLMs work, an intuitive and visual guide",
+          "score": 1085,
+          "comments": 232
+        },
+        {
+          "id": 51130170,
+          "title": "Claude Sift Beacon Evidence",
+          "score": 684,
+          "comments": 260
+        },
+        {
+          "id": 51125724,
+          "title": "Cryptographic Algorithm Transitions",
+          "score": 634,
+          "comments": 387
+        },
+        {
+          "id": 51120890,
+          "title": "Vegetables are now half as nutritious than 60 years ago?",
+          "score": 434,
+          "comments": 206
+        },
+        {
+          "id": 51129195,
+          "title": "WhatsApp's metadata collection undermines end-to-end encryption",
+          "score": 340,
+          "comments": 117
+        },
+        {
+          "id": 51130327,
+          "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+          "score": 299,
+          "comments": 302
+        },
+        {
+          "id": 51130763,
+          "title": "Tell HN: Happy New Year",
+          "score": 292,
+          "comments": 102
+        },
+        {
+          "id": 51127216,
+          "title": "Computer, Please",
+          "score": 275,
+          "comments": 83
+        },
+        {
+          "id": 51116563,
+          "title": "Why I love Julia",
+          "score": 221,
+          "comments": 110
+        }
+      ]
+    },
+    {
       "folder": "2026-12-30-afternoon",
       "date": "2026-12-30",
       "label": "Afternoon",
@@ -2066,74 +2134,6 @@
           "title": "GitLab Pushes a Prompt Injection to Every Instance",
           "score": 208,
           "comments": 106
-        }
-      ]
-    },
-    {
-      "folder": "2026-12-10-morning",
-      "date": "2026-12-10",
-      "label": "Morning",
-      "snapshot_utc": "14:00",
-      "items": [
-        {
-          "id": 50826306,
-          "title": "The internet needs new locks. Don't let NSA pick them",
-          "score": 1188,
-          "comments": 469
-        },
-        {
-          "id": 50837118,
-          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-          "score": 775,
-          "comments": 116
-        },
-        {
-          "id": 50828982,
-          "title": "After Oakland installed classroom air purifiers, kids missed less school",
-          "score": 662,
-          "comments": 312
-        },
-        {
-          "id": 50836021,
-          "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-          "score": 498,
-          "comments": 307
-        },
-        {
-          "id": 50829167,
-          "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
-          "score": 495,
-          "comments": 234
-        },
-        {
-          "id": 50833569,
-          "title": "Run iOS 27 as an App on Android",
-          "score": 374,
-          "comments": 132
-        },
-        {
-          "id": 50836606,
-          "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days",
-          "score": 321,
-          "comments": 153
-        },
-        {
-          "id": 50828804,
-          "title": ".NET Framework flaw lets unauthenticated attackers run code",
-          "score": 283,
-          "comments": 111
-        },
-        {
-          "id": 50827147,
-          "title": "GPUI Has Its Own Repository",
-          "score": 269,
-          "comments": 88
-        },
-        {
-          "id": 50807851,
-          "title": "Surviving the RAMpocalypse: swap, zram and zswap on Linux",
-          "score": 228,
-          "comments": 76
         }
       ]
     }
